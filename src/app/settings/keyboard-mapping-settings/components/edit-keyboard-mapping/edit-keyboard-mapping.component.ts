@@ -86,7 +86,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public updateKeys($keys: string[]): void {
-    var currentValue: string[] = this.actionTriggerDataForm.get('keys')?.value ?? []
+    const currentValue: string[] = this.actionTriggerDataForm.get('keys')?.value ?? []
 
     $keys.forEach(item => {
       if (!currentValue.includes(item)) {
