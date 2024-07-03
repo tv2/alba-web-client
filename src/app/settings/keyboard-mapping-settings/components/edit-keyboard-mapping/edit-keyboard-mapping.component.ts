@@ -86,7 +86,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public updateKeys($keys: string[]): void {
-    var currentValue: string[] = this.actionTriggerDataForm.get('keys')?.value ?? []
+    const currentValue: string[] = this.actionTriggerDataForm.get('keys')?.value ?? []
 
     $keys.forEach(item => {
       if (!currentValue.includes(item)) {
@@ -143,13 +143,11 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private createEditKeyboardMapping(): KeyboardMapping {
-    var formValues = this.actionTriggerForm.getRawValue()
-
     return {
       action: {} as Tv2PartAction,
       actionTrigger: {
         ...this.keyboardMapping?.actionTrigger,
-        ...formValues,
+        ...this.actionTriggerForm.getRawValue(),
       },
     }
   }
