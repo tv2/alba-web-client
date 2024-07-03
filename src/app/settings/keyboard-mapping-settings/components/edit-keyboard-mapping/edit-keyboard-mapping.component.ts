@@ -143,14 +143,11 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private createEditKeyboardMapping(): KeyboardMapping {
-    debugger
-    var formValues = this.actionTriggerForm.getRawValue()
-
     return {
       action: {} as Tv2PartAction,
       actionTrigger: {
         ...this.keyboardMapping?.actionTrigger,
-        ...formValues,
+        ...this.actionTriggerForm.getRawValue(),
       },
     }
   }
