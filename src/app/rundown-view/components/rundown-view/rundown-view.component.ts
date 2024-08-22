@@ -9,6 +9,7 @@ import { ConnectionStatusObserver } from '../../../core/services/connection-stat
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { Subject, takeUntil } from 'rxjs'
 import { NotificationService } from '../../../shared/services/notification.service'
+import { RundownMode } from '../../../core/enums/rundown-mode'
 
 @Component({
   selector: 'sofie-rundown-view',
@@ -17,14 +18,15 @@ import { NotificationService } from '../../../shared/services/notification.servi
 })
 export class RundownViewComponent implements OnInit, OnDestroy {
   public rundown?: Rundown
-  private connectionStatusSubscription: EventSubscription
-  private rundownSubscription?: EventSubscription
-  private readonly logger: Logger
   public keyBindings: KeyBinding[] = []
   public keystrokes: string[] = []
   public rundownWasRemoved: boolean
   public isLoadingRundown: boolean = true
   public shouldShowPopupNotifications: boolean
+  protected readonly RundownMode = RundownMode
+  private connectionStatusSubscription: EventSubscription
+  private rundownSubscription?: EventSubscription
+  private readonly logger: Logger
 
   private readonly destroySubject: Subject<void> = new Subject()
 

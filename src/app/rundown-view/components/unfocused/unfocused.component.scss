@@ -1,0 +1,23 @@
+:host {
+  display: none;
+
+  &.unfocused {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border: dashed var(--attention-color) 10px;
+    z-index: 1000;
+  }
+
+  .label {
+    display: block;
+    color: var(--attention-color);
+    opacity: 0.75;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+  }
+}
