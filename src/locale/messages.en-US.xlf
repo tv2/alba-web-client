@@ -514,9 +514,9 @@
         <source>segment.unsynced.label</source>
         <target>UNSYNCED</target>
       </trans-unit>
-      <trans-unit id="6781261479904084115" datatype="html">
-        <source> edit-keyboard-mapping.toggle-virtual-keyboard.button </source>
-        <target state="new">Toggle virtual keyboard </target>
+      <trans-unit id="6122372718616566008" datatype="html">
+        <source>global.focus.out-of-focus</source>
+        <target state="new">Window is out of focus</target>
       </trans-unit>
     </body>
   </file>
