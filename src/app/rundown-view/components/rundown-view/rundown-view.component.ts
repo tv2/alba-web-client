@@ -23,11 +23,11 @@ export class RundownViewComponent implements OnInit, OnDestroy {
   public rundownWasRemoved: boolean
   public isLoadingRundown: boolean = true
   public shouldShowPopupNotifications: boolean
+
   protected readonly RundownMode = RundownMode
   private connectionStatusSubscription: EventSubscription
   private rundownSubscription?: EventSubscription
   private readonly logger: Logger
-
   private readonly destroySubject: Subject<void> = new Subject()
 
   @HostBinding('tabindex')

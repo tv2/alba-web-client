@@ -8,6 +8,7 @@ import { Component, HostBinding, HostListener } from '@angular/core'
 export class UnfocusedComponent {
   @HostBinding('class.unfocused')
   protected isUnfocused = false
+  protected readonly outOfFocusMessage: string = $localize`global.focus.out-of-focus`
 
   @HostListener('window:blur')
   public onFocusRemoved(): void {
