@@ -19,4 +19,12 @@ export class UnfocusedComponent {
   public onFocus(): void {
     this.isUnfocused = false
   }
+
+  public getCenterPositionForLabel(): string {
+    const isWindowHeightLargerThanCurrentScreenHeight: boolean = window.innerHeight > window.screen.availHeight
+    if (!isWindowHeightLargerThanCurrentScreenHeight) {
+      return `${window.innerHeight / 2}`
+    }
+    return `${window.screen.availHeight / 2}`
+  }
 }
