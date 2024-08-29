@@ -32,12 +32,13 @@ export class SystemKeyBindingFactory {
       this.createRundownKeyBinding('Take', ['AnyEnter'], () => this.takeNext(rundown)),
       this.createRundownKeyBinding('Reset Rundown', ['Escape'], () => this.resetRundown(rundown)),
       this.createRundownKeyBinding('Deactivate Rundown', ['Control', 'Shift', 'Backquote'], () => this.deactivateRundown(rundown)),
-      this.createRundownKeyBinding('Set Segment Above as Next', ['Alt', 'ArrowUp'], () => this.setSegmentAboveNextAsNext(rundown)),
-      this.createRundownKeyBinding('Set Segment Below as Next', ['Alt', 'ArrowDown'], () => this.setSegmentBelowNextAsNext(rundown)),
-      this.createRundownKeyBinding('Set Earlier Part as Next', ['Alt', 'ArrowLeft'], () => this.setEarlierPartAsNext(rundown)),
-      this.createRundownKeyBinding('Set Later Part as Next', ['Alt', 'ArrowRight'], () => this.setLaterPartAsNext(rundown)),
+      this.createRundownKeyBinding('Set Segment above as next', ['Alt', 'ArrowUp'], () => this.setSegmentAboveNextAsNext(rundown)),
+      this.createRundownKeyBinding('Set Segment below as next', ['Alt', 'ArrowDown'], () => this.setSegmentBelowNextAsNext(rundown)),
+      this.createRundownKeyBinding('Set earlier Part as next', ['Alt', 'ArrowLeft'], () => this.setEarlierPartAsNext(rundown)),
+      this.createRundownKeyBinding('Set later Part as next', ['Alt', 'ArrowRight'], () => this.setLaterPartAsNext(rundown)),
       this.createRundownKeyBinding('Cycle MiniShelf', ['Tab'], () => this.miniShelfCycleService.cycleMiniShelfForward(rundown)),
-      this.createRundownKeyBinding('Cycle MiniShelf', ['Alt', 'Tab'], () => this.miniShelfCycleService.cycleMiniShelfBackward(rundown)),
+      this.createRundownKeyBinding('Backward-cycle MiniShelf', ['Alt', 'Tab'], () => this.miniShelfCycleService.cycleMiniShelfBackward(rundown)),
+      this.createRundownKeyBinding('Backward-cycle MiniShelf', ['Control', 'Alt', 'Shift', 'Delete'], () => this.miniShelfCycleService.cycleMiniShelfBackward(rundown)),
     ]
   }
 
