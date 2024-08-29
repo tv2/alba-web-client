@@ -353,6 +353,27 @@ describe(RundownEntityService.name, () => {
       })
     })
   })
+
+  describe(RundownEntityService.prototype.insertPartInSegment.name, () => {
+    describe('when a part marked as next is inserted into a segment', () => {
+      it('unmarks the segment marked as next before inserting part as next', () => {
+        const nextSegmentId: string = 'next-segment-id'
+        const newPart: Part = TestEntityFactory.createPart({ segmentId: nextSegmentId, isNext: true })
+        const onAirPart: Part = TestEntityFactory.createPart({ isOnAir: true })
+        const segment: Segment = TestEntityFactory.createSegment({ isOnAir: true, isNext: false, parts: [onAirPart] })
+        const nextSegment: Segment = TestEntityFactory.createSegment({ id: nextSegmentId, isNext: true })
+        const rundown: Rundown = TestEntityFactory.createRundown({ segments: [segment, nextSegment] })
+        const mockedSegmentEntityService: SegmentEntityService = mock<SegmentEntityService>()
+        when(mockedSegmentEntityService.unmarkSegmentAsNext(anything())).thenCall(segment => segment)
+        when(mockedSegmentEntityService.insertPartAsNext(anything(), anything())).thenCall(segment => segment)
+        const testee: RundownEntityService = createTestee(instance(mockedSegmentEntityService))
+
+        testee.insertPartAsNext(rundown, newPart)
+
+        verify(mockedSegmentEntityService.unmarkSegmentAsNext(nextSegment)).calledBefore(mockedSegmentEntityService.insertPartAsNext(nextSegment, newPart))
+      })
+    })
+  })
 })
 
 function createTestee(maybeSegmentService?: SegmentEntityService): RundownEntityService {

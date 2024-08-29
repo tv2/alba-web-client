@@ -163,6 +163,10 @@ export class RundownEntityService {
   }
 
   public insertPartInSegment(rundown: Rundown, part: Part): Rundown {
+    if (part.isNext) {
+      return this.insertPartAsNext(rundown, part)
+    }
+
     return {
       ...rundown,
       segments: rundown.segments.map(segment =>
