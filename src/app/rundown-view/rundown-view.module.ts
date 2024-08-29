@@ -39,6 +39,7 @@ import { InvalidSegmentComponent } from './components/invalid-segment/invalid-se
 import { StickySegmentComponent } from './components/sticky-segment/sticky-segment.component'
 import { AttentionBannerComponent } from './components/attention-banner/attention-banner.component'
 import { InvalidPartTooltipComponent } from './components/rundown-tooltips/invalid-part-tooltip/invalid-part-tooltip.component'
+import { UnfocusedComponent } from './components/unfocused/unfocused.component'
 
 @NgModule({
   declarations: [
@@ -67,6 +68,7 @@ import { InvalidPartTooltipComponent } from './components/rundown-tooltips/inval
     StickySegmentComponent,
     AttentionBannerComponent,
     InvalidPartTooltipComponent,
+    UnfocusedComponent,
   ],
   exports: [SegmentComponent],
   providers: [

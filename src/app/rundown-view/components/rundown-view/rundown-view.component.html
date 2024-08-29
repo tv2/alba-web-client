@@ -6,6 +6,7 @@
 
 <ng-template #rundownLoaded>
     <ng-container *ngIf="rundown; else rundownRemoved">
+        <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE"></sofie-unfocused>
         <sofie-rundown-header [rundown]="rundown"></sofie-rundown-header>
         <sofie-on-air-details-panel [rundown]="rundown"></sofie-on-air-details-panel>
         <div class="rundown-viewport">
