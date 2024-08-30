@@ -136,8 +136,6 @@ export class SystemKeyBindingFactory {
       label,
       onMatched,
       shouldMatchOnKeyRelease: true,
-      shouldPreventDefaultBehaviourForPartialMatches: true,
-      shouldPreventDefaultBehaviourOnKeyPress: true,
       useExclusiveMatching: true,
       useOrderedMatching: false,
     }

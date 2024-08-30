@@ -7,6 +7,4 @@ export interface KeyBinding {
   readonly shouldMatchOnKeyRelease: boolean
   readonly useExclusiveMatching: boolean
   readonly useOrderedMatching: boolean
-  readonly shouldPreventDefaultBehaviourOnKeyPress: boolean
-  readonly shouldPreventDefaultBehaviourForPartialMatches: boolean
 }
