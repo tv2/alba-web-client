@@ -36,10 +36,7 @@ export class Tv2KeyBindingEventService implements KeyBindingEventService {
       this.deregisterKeystroke(keyCode)
       return
     }
-    const shouldPreventDefaultBehaviour: boolean = this.keyBindings.some(keyBinding => this.keyBindingMatcher.shouldPreventDefaultBehaviour(keyBinding, this.keystrokes, KeyEventType.RELEASED))
-    if (shouldPreventDefaultBehaviour) {
-      event.preventDefault()
-    }
+    event.preventDefault()
     const matchedKeyBindings: KeyBinding[] = this.keyBindings.filter(keyBinding => this.keyBindingMatcher.isMatching(keyBinding, this.keystrokes, KeyEventType.RELEASED))
     this.deregisterKeystroke(keyCode)
     if (matchedKeyBindings.length === 0) {
@@ -65,15 +62,12 @@ export class Tv2KeyBindingEventService implements KeyBindingEventService {
     if (!this.isTargetingEventAreaNode(event, eventAreaNode)) {
       return
     }
+    event.preventDefault()
     if (event.repeat) {
       return
     }
     const keyCode: string = event.code
     this.registerKeystroke(keyCode)
-    const shouldPreventDefaultBehaviour: boolean = this.keyBindings.some(keyBinding => this.keyBindingMatcher.shouldPreventDefaultBehaviour(keyBinding, this.keystrokes, KeyEventType.PRESSED))
-    if (shouldPreventDefaultBehaviour) {
-      event.preventDefault()
-    }
     const matchedKeyBindings: KeyBinding[] = this.keyBindings.filter(keyBinding => this.keyBindingMatcher.isMatching(keyBinding, this.keystrokes, KeyEventType.PRESSED))
     if (matchedKeyBindings.length === 0) {
       return
