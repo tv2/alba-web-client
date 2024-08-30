@@ -11,6 +11,6 @@ export class StatusOverviewComponent {
   public readonly oldStatusOverviewUrl: SafeResourceUrl
 
   constructor(domSanitizer: DomSanitizer) {
-    this.oldStatusOverviewUrl = domSanitizer.bypassSecurityTrustResourceUrl(`${environment.oldSofieBaseUrl}/status/system`)
+    this.oldStatusOverviewUrl = domSanitizer.bypassSecurityTrustResourceUrl(`${environment.oldSofieBaseUrl}/status/system?admin=1`)
   }
 }
