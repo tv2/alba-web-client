@@ -315,8 +315,6 @@ function createKeyBinding(keyBinding: Partial<KeyBinding>): KeyBinding {
     label: '',
     onMatched(): void {},
     shouldMatchOnKeyRelease: false,
-    shouldPreventDefaultBehaviourForPartialMatches: false,
-    shouldPreventDefaultBehaviourOnKeyPress: false,
     useExclusiveMatching: false,
     useOrderedMatching: false,
     ...keyBinding,
