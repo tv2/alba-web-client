@@ -151,8 +151,6 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
       label: this.getActionTriggerLabel(actionTrigger, action),
       onMatched: () => this.actionService.executeAction(action.id, rundownId, actionTrigger.data.actionArguments).subscribe(),
       shouldMatchOnKeyRelease: true,
-      shouldPreventDefaultBehaviourOnKeyPress: true,
-      shouldPreventDefaultBehaviourForPartialMatches: true,
       useExclusiveMatching: true,
       useOrderedMatching: false,
       background: this.getKeyBindingBackgroundColour(actionTrigger, action),

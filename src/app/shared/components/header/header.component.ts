@@ -1,26 +1,28 @@
-import { Component, ElementRef, OnInit } from '@angular/core'
+import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Paths } from '../../../app-routing.module'
-import { Title } from '@angular/platform-browser'
+import { TitleService } from '../../../core/services/title-service'
+import { Subject, takeUntil } from 'rxjs'
 
 @Component({
   selector: 'sofie-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
 })
-export class HeaderComponent implements OnInit {
-  public title: string
-  public elementRef: ElementRef
+export class HeaderComponent implements OnInit, OnDestroy {
+  protected title: string
+  protected readonly Paths = Paths
+  private readonly unsubscribeSubject: Subject<void> = new Subject<void>()
 
-  public readonly Paths = Paths
-
-  constructor(
-    elementRef: ElementRef,
-    private readonly titleService: Title
-  ) {
-    this.elementRef = elementRef
-  }
+  constructor(private readonly titleService: TitleService) {}
 
   public ngOnInit(): void {
-    this.title = this.titleService.getTitle()
+    this.titleService
+      .subscribeToTitle()
+      .pipe(takeUntil(this.unsubscribeSubject))
+      .subscribe(title => (this.title = title))
+  }
+
+  public ngOnDestroy(): void {
+    this.unsubscribeSubject.unsubscribe()
   }
 }

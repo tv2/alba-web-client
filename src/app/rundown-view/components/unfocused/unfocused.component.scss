@@ -1,9 +1,8 @@
 :host {
   display: none;
-  align-content: center;
 
   &.unfocused {
-    display: block;
+    display: flex;
     position: fixed;
     top: 0;
     bottom: 0;
@@ -14,13 +13,12 @@
   }
 
   .label {
-    display: block;
-    rotate: -45deg;
+    width: 100%;
     color: var(--attention-color);
     opacity: 0.35;
     font-size: 4rem;
     font-weight: bold;
-    text-align: center;
     text-transform: uppercase;
+    text-align: center;
   }
 }

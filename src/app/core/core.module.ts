@@ -41,6 +41,7 @@ import { StatusMessageEventObserver } from './services/status-message-event-obse
 import { ActionEventObserver } from './services/action-event-observer.service'
 import { ActionEventParser } from './abstractions/action-event-parser'
 import { ZodActionEventParser } from './parsers/zod-action-event-parser.service'
+import { TitleService } from './services/title-service'
 
 @NgModule({
   declarations: [],
@@ -74,6 +75,7 @@ import { ZodActionEventParser } from './parsers/zod-action-event-parser.service'
     { provide: MediaEventParser, useClass: ZodMediaEventParserService },
     StatusMessageEventObserver,
     { provide: StatusMessageEventParser, useClass: ZodStatusMessageEventParser },
+    TitleService,
   ],
 })
 export class CoreModule extends EnsureLoadedOnceGuard {
