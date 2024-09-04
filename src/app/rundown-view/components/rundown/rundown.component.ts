@@ -16,6 +16,7 @@ import { PartEvent } from '../../../core/models/rundown-event'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { RundownEventType } from '../../../core/models/rundown-event-type'
 
+const SCROLL_VIEW_TO_SEGMENT_ON_STARTUP_DELAY_IN_MS: number = 1000
 const DEBOUNCE_EVENT_THRESHOLD_IN_MS: number = 100
 const SMOOTH_SCROLL_CONFIGURATION: ScrollIntoViewOptions = {
   behavior: 'smooth',
@@ -46,6 +47,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   private rundownActionsSubscription: Subscription
   private debounceTimer?: NodeJS.Timeout
   private highestPriorityEvent?: PartEvent
+  private scrolledNextSegmentId?: string
 
   @ViewChild('segmentList')
   public segmentListElement: ElementRef<HTMLCanvasElement>
@@ -71,8 +73,17 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
       .then(rundownActionsObservable => rundownActionsObservable.subscribe(this.onActionsChanged.bind(this)))
       .then(rundownActionsSubscription => (this.rundownActionsSubscription = rundownActionsSubscription))
       .catch(error => this.logger.data(error).error('Failed subscribing to rundown actions changes.'))
-
     this.subscribeToEventObserver()
+    this.scrollViewToNextSegmentAfterDuration(SCROLL_VIEW_TO_SEGMENT_ON_STARTUP_DELAY_IN_MS)
+  }
+
+  private scrollViewToNextSegmentAfterDuration(delayInMs: number): void {
+    setTimeout(() => {
+      const nextSegmentId: string | undefined = this.rundown.segments.find(segment => segment.isNext)?.id
+      if (nextSegmentId) {
+        this.scrollViewToSegment(nextSegmentId)
+      }
+    }, delayInMs)
   }
 
   private subscribeToEventObserver(): void {
@@ -96,6 +107,12 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
       if (!this.highestPriorityEvent) {
         return
       }
+
+      const currentNextSegment: Segment | undefined = this.rundown.segments.find(segment => segment.isNext)
+      if (currentNextSegment?.id === this.scrolledNextSegmentId) {
+        return
+      }
+
       this.scrollViewToSegment(this.highestPriorityEvent.segmentId)
       this.highestPriorityEvent = undefined
     }, DEBOUNCE_EVENT_THRESHOLD_IN_MS)
@@ -124,6 +141,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
     }
 
     segmentElement.scrollIntoView(SMOOTH_SCROLL_CONFIGURATION)
+    this.scrolledNextSegmentId = segmentId
   }
 
   public isInsideViewport(element: HTMLElement): boolean {
