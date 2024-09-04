@@ -310,7 +310,7 @@ describe(SegmentEntityService.name, () => {
     })
   })
 
-  describe(SegmentEntityService.prototype.removeUnplannedUnplayedPartsAndPieces.name, () => {
+  describe(SegmentEntityService.prototype.removeUnplannedUnplayedPartsAndPiecesExceptNextPart.name, () => {
     it('removes unplanned unplayed parts', () => {
       const playedPart: Part = TestEntityFactory.createPart({ isPlanned: true })
       const playedUnplannedPart: Part = TestEntityFactory.createPart({ isPlanned: false, playedDuration: 1234 })
@@ -322,7 +322,7 @@ describe(SegmentEntityService.name, () => {
       const segment: Segment = TestEntityFactory.createSegment({ parts })
       const testee: SegmentEntityService = createTestee()
 
-      const result: Segment = testee.removeUnplannedUnplayedPartsAndPieces(segment)
+      const result: Segment = testee.removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment)
 
       expect(result.parts).toEqual(expectedParts)
     })
@@ -334,10 +334,36 @@ describe(SegmentEntityService.name, () => {
       const mockedPartEntityService: PartEntityService = createMockOfPartEntityService()
       const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
 
-      testee.removeUnplannedUnplayedPartsAndPieces(segment)
+      testee.removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment)
 
       verify(mockedPartEntityService.reset(onAirPart)).never()
       verify(mockedPartEntityService.reset(nextPart)).once()
+    })
+  })
+
+  describe('next Part is unplanned', () => {
+    it('does not remove the next Part', () => {
+      const onAirPart: Part = TestEntityFactory.createPart({ isOnAir: true })
+      const nextPart: Part = TestEntityFactory.createPart({ isNext: true, isPlanned: false })
+      const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
+
+      const testee: SegmentEntityService = createTestee()
+
+      const result: Segment = testee.removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment)
+      expect(result.parts).toContain(nextPart)
+    })
+
+    it('does not reset the Pieces of the next Part', () => {
+      const onAirPart: Part = TestEntityFactory.createPart({ isOnAir: true })
+      const nextPart: Part = TestEntityFactory.createPart({ isNext: true, isPlanned: false })
+      const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
+
+      const mockedPartEntityService: PartEntityService = createMockOfPartEntityService()
+      const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+
+      testee.removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment)
+
+      verify(mockedPartEntityService.reset(nextPart)).never()
     })
   })
 })
