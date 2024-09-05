@@ -112,12 +112,8 @@ export class SegmentEntityService {
   }
 
   public removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment: Segment): Segment {
-    const partFilter: (part: Part) => boolean = (part: Part) => part.isOnAir || part.isPlanned || part.playedDuration > 0 || this.isPartUnplannedAndNext(part)
+    const partFilter: (part: Part) => boolean = (part: Part) => part.isOnAir || part.isPlanned || part.playedDuration > 0 || part.isNext
     return this.removePartsNotMatchingFilter(segment, partFilter)
-  }
-
-  private isPartUnplannedAndNext(part: Part): boolean {
-    return !part.isPlanned && part.isNext
   }
 
   public insertPiece(segment: Segment, partId: string, piece: Piece): Segment {
