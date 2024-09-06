@@ -46,7 +46,7 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
       this.studioConfiguration = studioConfiguration
       this.updateMediaAndCalculate()
     })
-  
+
     this.rundownStateService.subscribeToOnAirPart(this.segment.rundownId).subscribe(onAirPart => {
       const onAirTv2Part: Tv2Part | undefined = onAirPart as Tv2Part | undefined
       this.actionIdForOnAirPart = onAirTv2Part?.metadata?.actionId
