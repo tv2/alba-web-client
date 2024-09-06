@@ -95,15 +95,25 @@ export class SegmentEntityService {
     }
   }
 
+  private removeUnplannedUnplayedPartsAndPieces(segment: Segment): Segment {
+    const partFilter: (part: Part) => boolean = (part: Part) => part.isOnAir || part.isPlanned || part.playedDuration > 0
+    return this.removePartsNotMatchingFilter(segment, partFilter)
+  }
+
+  private removePartsNotMatchingFilter(segment: Segment, partFilter: (part: Part) => boolean): Segment {
+    return {
+      ...segment,
+      parts: segment.parts.filter(partFilter).map(part => (part.isNext && part.isPlanned ? this.partEntityService.reset(part) : part)),
+    }
+  }
+
   private insertElementAtIndex<T>(elements: T[], element: T, index: number): T[] {
     return [...elements.slice(0, index), element, ...elements.slice(index)]
   }
 
-  public removeUnplannedUnplayedPartsAndPieces(segment: Segment): Segment {
-    return {
-      ...segment,
-      parts: segment.parts.filter(part => part.isOnAir || part.isPlanned || part.playedDuration > 0).map(part => (part.isNext ? this.partEntityService.reset(part) : part)),
-    }
+  public removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment: Segment): Segment {
+    const partFilter: (part: Part) => boolean = (part: Part) => part.isOnAir || part.isPlanned || part.playedDuration > 0 || part.isNext
+    return this.removePartsNotMatchingFilter(segment, partFilter)
   }
 
   public insertPiece(segment: Segment, partId: string, piece: Piece): Segment {

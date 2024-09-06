@@ -73,7 +73,7 @@ export class RundownEntityService {
   public setNext(rundown: Rundown, rundownCursor: RundownCursor): Rundown {
     const segmentsWithNextSegmentPossiblyReset: Segment[] = this.resetSegmentIfOffAir(rundown.segments, rundownCursor.segmentId)
     const segmentsWithoutUnplannedUnplayedParts: Segment[] = segmentsWithNextSegmentPossiblyReset.map(segment =>
-      segment.isNext ? this.segmentEntityService.removeUnplannedUnplayedPartsAndPieces(segment) : segment
+      segment.isNext ? this.segmentEntityService.removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment) : segment
     )
     return {
       ...rundown,
