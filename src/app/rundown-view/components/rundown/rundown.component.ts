@@ -37,6 +37,8 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   public startOffsetsInMsFromPlayheadForSegments: Record<string, number> = {}
   public isRundownActive: boolean
 
+  protected readonly window = window
+
   private rundownTimingContextSubscription?: Subscription
   private readonly logger: Logger
   private readonly rundownEventSubscriptions: EventSubscription[] = []

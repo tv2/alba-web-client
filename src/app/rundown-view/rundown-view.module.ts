@@ -39,6 +39,7 @@ import { InvalidSegmentComponent } from './components/invalid-segment/invalid-se
 import { AttentionBannerComponent } from './components/attention-banner/attention-banner.component'
 import { InvalidPartTooltipComponent } from './components/rundown-tooltips/invalid-part-tooltip/invalid-part-tooltip.component'
 import { UnfocusedComponent } from './components/unfocused/unfocused.component'
+import { ScrollingModule } from '@angular/cdk/scrolling'
 
 @NgModule({
   declarations: [
@@ -78,6 +79,6 @@ import { UnfocusedComponent } from './components/unfocused/unfocused.component'
     MiniShelfNavigationService,
     SystemKeyBindingFactory,
   ],
-  imports: [SharedModule, RundownViewRoutesModule, MatCardModule, MatButtonModule, CdkMenuModule, ProducerShelfModule],
+  imports: [SharedModule, RundownViewRoutesModule, MatCardModule, MatButtonModule, CdkMenuModule, ProducerShelfModule, ScrollingModule],
 })
 export class RundownViewModule {}

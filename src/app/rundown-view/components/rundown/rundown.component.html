@@ -1,5 +1,5 @@
-<div class="segments">
-    <ng-container #segmentList *ngFor="let segment of rundown?.segments; trackBy: trackSegment">
+<cdk-virtual-scroll-viewport itemSize="100" [minBufferPx]="1000" [maxBufferPx]="2000" class="segments">
+  <div #segmentList *cdkVirtualFor="let segment of rundown?.segments; trackBy: trackSegment">
         <sofie-invalid-segment *ngIf="segment.invalidity; else miniShelfTemplate" [segment]="segment">
         </sofie-invalid-segment>
         <ng-template #miniShelfTemplate>
@@ -17,10 +17,9 @@
                     [isRundownActiveOrRehearsal]="isActiveOrRehearsal"
                     [isAutoNextStarted]="isAutoNextStarted"
                     [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
-                    [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
+                    [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart ?? 0 | maximum: 0"
                     [currentEpochTime]="currentEpochTime"
             ></sofie-segment>
         </ng-template>
-    </ng-container>
-</div>
-
+    </div>
+</cdk-virtual-scroll-viewport>
