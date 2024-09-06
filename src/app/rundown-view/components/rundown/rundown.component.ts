@@ -16,7 +16,7 @@ import { PartEvent } from '../../../core/models/rundown-event'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { RundownEventType } from '../../../core/models/rundown-event-type'
 
-const SCROLL_VIEW_TO_SEGMENT_ON_STARTUP_DELAY_IN_MS: number = 1000
+const SCROLL_VIEW_TO_SEGMENT_DELAY_IN_MS: number = 1000
 const DEBOUNCE_EVENT_THRESHOLD_IN_MS: number = 100
 const SMOOTH_SCROLL_CONFIGURATION: ScrollIntoViewOptions = {
   behavior: 'smooth',
@@ -74,7 +74,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
       .then(rundownActionsSubscription => (this.rundownActionsSubscription = rundownActionsSubscription))
       .catch(error => this.logger.data(error).error('Failed subscribing to rundown actions changes.'))
     this.subscribeToEventObserver()
-    this.scrollViewToNextSegmentAfterDuration(SCROLL_VIEW_TO_SEGMENT_ON_STARTUP_DELAY_IN_MS)
+    this.scrollViewToNextSegmentAfterDuration(SCROLL_VIEW_TO_SEGMENT_DELAY_IN_MS)
   }
 
   private scrollViewToNextSegmentAfterDuration(delayInMs: number): void {
@@ -89,7 +89,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   private subscribeToEventObserver(): void {
     this.rundownEventSubscriptions.push(this.rundownEventObserver.subscribeToRundownTake(event => this.prioritizedDebounce(event)))
     this.rundownEventSubscriptions.push(this.rundownEventObserver.subscribeToRundownSetNext(event => this.prioritizedDebounce(event)))
-    this.rundownEventSubscriptions.push(this.rundownEventObserver.subscribeToRundownReset(() => this.scrollViewToNextSegmentAfterDuration(SCROLL_VIEW_TO_SEGMENT_ON_STARTUP_DELAY_IN_MS)))
+    this.rundownEventSubscriptions.push(this.rundownEventObserver.subscribeToRundownReset(() => this.scrollViewToNextSegmentAfterDuration(SCROLL_VIEW_TO_SEGMENT_DELAY_IN_MS)))
   }
 
   private prioritizedDebounce(event: PartEvent): void {
