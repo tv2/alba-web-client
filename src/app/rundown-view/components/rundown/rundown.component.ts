@@ -89,6 +89,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   private subscribeToEventObserver(): void {
     this.rundownEventSubscriptions.push(this.rundownEventObserver.subscribeToRundownTake(event => this.prioritizedDebounce(event)))
     this.rundownEventSubscriptions.push(this.rundownEventObserver.subscribeToRundownSetNext(event => this.prioritizedDebounce(event)))
+    this.rundownEventSubscriptions.push(this.rundownEventObserver.subscribeToRundownReset(() => this.scrollViewToNextSegmentAfterDuration(SCROLL_VIEW_TO_SEGMENT_ON_STARTUP_DELAY_IN_MS)))
   }
 
   private prioritizedDebounce(event: PartEvent): void {
