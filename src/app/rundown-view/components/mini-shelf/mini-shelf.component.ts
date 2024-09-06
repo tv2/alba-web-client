@@ -28,7 +28,6 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
   private actionIdForOnAirPart?: string
   private actionIdForNextPart?: string
 
-  private readonly fallbackPreviewUrl: string = 'assets/sofie-logo.svg'
   protected media: Media | undefined
   private configurationServiceSubscription: Subscription
   private mediaSubscription?: Subscription
@@ -47,7 +46,7 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
       this.studioConfiguration = studioConfiguration
       this.updateMediaAndCalculate()
     })
-
+  
     this.rundownStateService.subscribeToOnAirPart(this.segment.rundownId).subscribe(onAirPart => {
       const onAirTv2Part: Tv2Part | undefined = onAirPart as Tv2Part | undefined
       this.actionIdForOnAirPart = onAirTv2Part?.metadata?.actionId
@@ -94,11 +93,7 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   protected get mediaPreviewUrl(): string {
-    if (!this.studioConfiguration?.settings.mediaPreviewUrl) {
-      return this.fallbackPreviewUrl
-    }
-
-    return `${this.studioConfiguration.settings.mediaPreviewUrl}/media/thumbnail/${this.segment.metadata?.miniShelfVideoClipFile}`
+    return `${this.studioConfiguration?.settings.mediaPreviewUrl}/media/thumbnail/${this.segment.metadata?.miniShelfVideoClipFile}`
   }
 
   public getSanitizedTitle(): string {
@@ -123,7 +118,7 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   protected handleMissingImage(event: Event): void {
-    ;(event.target as HTMLImageElement).src = this.fallbackPreviewUrl
+    ;(event.target as HTMLImageElement).alt = 'Thumbnail not found.'
   }
 
   private updateMedia(media: Media | undefined): void {
