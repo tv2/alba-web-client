@@ -25,10 +25,12 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
 
   public positionInVideoInMs: number = 0
 
+  protected mediaPreviewUrl: string
+
   private actionIdForOnAirPart?: string
   private actionIdForNextPart?: string
 
-  private readonly fallbackPreviewUrl: string = 'assets/sofie-logo.svg'
+  private readonly fallbackPreviewUrl: string = 'assets/transparent.png'
   protected media: Media | undefined
   private configurationServiceSubscription: Subscription
   private mediaSubscription?: Subscription
@@ -40,7 +42,9 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
     private readonly configurationService: ConfigurationService,
     private readonly mediaStateService: MediaStateService,
     private readonly rundownStateService: RundownStateService
-  ) {}
+  ) {
+    this.mediaPreviewUrl = this.fallbackPreviewUrl
+  }
 
   public ngOnInit(): void {
     this.configurationServiceSubscription = this.configurationService.getStudioConfiguration().subscribe((studioConfiguration: StudioConfiguration) => {
@@ -49,13 +53,11 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
     })
 
     this.rundownStateService.subscribeToOnAirPart(this.segment.rundownId).subscribe(onAirPart => {
-      const onAirTv2Part: Tv2Part | undefined = onAirPart as Tv2Part | undefined
-      this.actionIdForOnAirPart = onAirTv2Part?.metadata?.actionId
+      this.actionIdForOnAirPart = (onAirPart as Tv2Part | undefined)?.metadata?.actionId
     })
 
     this.rundownStateService.subscribeToNextPart(this.segment.rundownId).subscribe(nextPart => {
-      const nextTv2Part: Tv2Part | undefined = nextPart as Tv2Part | undefined
-      this.actionIdForNextPart = nextTv2Part?.metadata?.actionId
+      this.actionIdForNextPart = (nextPart as Tv2Part | undefined)?.metadata?.actionId
     })
   }
 
@@ -93,12 +95,13 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
     this.mediaSubscription?.unsubscribe()
   }
 
-  protected get mediaPreviewUrl(): string {
-    if (!this.studioConfiguration?.settings.mediaPreviewUrl) {
-      return this.fallbackPreviewUrl
+  protected updateMediaPreviewUrl(): void {
+    if (!this.studioConfiguration?.settings.mediaPreviewUrl || this.isMediaUnavailable) {
+      this.mediaPreviewUrl = this.fallbackPreviewUrl
+      return
     }
 
-    return `${this.studioConfiguration.settings.mediaPreviewUrl}/media/thumbnail/${this.segment.metadata?.miniShelfVideoClipFile}`
+    this.mediaPreviewUrl = `${this.studioConfiguration.settings.mediaPreviewUrl}/media/thumbnail/${this.segment.metadata?.miniShelfVideoClipFile}`
   }
 
   public getSanitizedTitle(): string {
@@ -122,13 +125,14 @@ export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
     this.actionService.executeAction(this.videoClipAction.id, this.segment.rundownId).subscribe()
   }
 
-  protected handleMissingImage(event: Event): void {
-    ;(event.target as HTMLImageElement).src = this.fallbackPreviewUrl
+  protected handleMissingImage(): void {
+    this.mediaPreviewUrl = this.fallbackPreviewUrl
   }
 
   private updateMedia(media: Media | undefined): void {
     this.media = media
     this.calculateMediaDurationInMsWithoutPostroll()
+    this.updateMediaPreviewUrl()
   }
 
   public get isMediaUnavailable(): boolean {

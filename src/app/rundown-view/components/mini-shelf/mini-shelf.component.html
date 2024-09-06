@@ -11,9 +11,9 @@
         <img
             #thumbnail
             class="thumbnail"
-            [src]=mediaPreviewUrl
+            [src]="mediaPreviewUrl"
             [alt]="segment.name? segment.name : 'Title is not available.'"
-            (error)=handleMissingImage($event)
+            (error)="handleMissingImage()"
         />
         <div class="note">
             <span class="title">{{ getSanitizedTitle() | uppercase }}</span>
