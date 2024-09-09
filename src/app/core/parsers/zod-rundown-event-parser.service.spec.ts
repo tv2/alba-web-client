@@ -239,7 +239,7 @@ describe(ZodRundownEventParser.name, () => {
           isPlanned: false,
           isUntimed: false,
           isUnsynced: false,
-          replacedPieces: [],
+          replacedPlannedPieces: [],
         },
       }
 
@@ -283,7 +283,7 @@ describe(ZodRundownEventParser.name, () => {
           isPlanned: false,
           isUntimed: false,
           isUnsynced: false,
-          replacedPieces: [],
+          replacedPlannedPieces: [],
         },
       }
 
