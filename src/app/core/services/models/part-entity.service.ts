@@ -41,13 +41,13 @@ export class PartEntityService {
   }
 
   public reset(part: Part): Part {
-    const pieces: Piece[] = [...part.pieces, ...part.replacedPieces].filter(piece => piece.isPlanned)
+    const pieces: Piece[] = [...part.pieces, ...part.replacedPlannedPieces].filter(piece => piece.isPlanned)
     return {
       ...part,
       playedDuration: 0,
       executedAt: 0,
       pieces,
-      replacedPieces: [],
+      replacedPlannedPieces: [],
     }
   }
 
@@ -110,7 +110,7 @@ export class PartEntityService {
     return {
       ...part,
       pieces: [...part.pieces.filter(piece => piece.id !== replacedPieceId), newPiece],
-      replacedPieces: pieceToBeReplaced?.isPlanned ? [...part.replacedPieces, pieceToBeReplaced] : part.replacedPieces,
+      replacedPlannedPieces: pieceToBeReplaced?.isPlanned ? [...part.replacedPlannedPieces, pieceToBeReplaced] : part.replacedPlannedPieces,
     }
   }
 }

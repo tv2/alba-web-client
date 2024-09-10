@@ -90,7 +90,7 @@ export class ZodEntityParser implements EntityParser {
         actionId: zod.string().optional(),
       })
       .optional(),
-    replacedPieces: zod.array(this.pieceParser).default([]),
+    replacedPlannedPieces: zod.array(this.pieceParser).default([]),
     invalidity: this.invalidityParser.optional(),
   })
 
