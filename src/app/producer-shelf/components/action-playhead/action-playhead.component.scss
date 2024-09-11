@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  width: 4px;
+  height: 100px;
+  background-color: var(--on-air-color);
+  margin-right: 6px;
+
+  &::before {
+    display: block;
+    content: " ";
+    border: 10px solid transparent;
+    border-left: 10px solid var(--on-air-color);
+    margin-left: 4px;
+  }
+}

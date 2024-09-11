@@ -92,6 +92,7 @@ import { ActionSelectorComponent } from './components/action-selector/action-sel
 import { VideoHoverScrubComponent } from './components/video-hover-scrub/video-hover-scrub.component'
 import { ColorPickerComponent } from './components/color-picker/color-picker.component'
 import { NgxColorsModule } from 'ngx-colors'
+import { ActionRankService } from './services/action-rank.service'
 
 @NgModule({
   declarations: [
@@ -234,6 +235,7 @@ import { NgxColorsModule } from 'ngx-colors'
     TimerPipe,
     TranslateActionTypePipe,
     FormatKeyboardKeysPipe,
+    ActionRankService,
   ],
 })
 export class SharedModule {}

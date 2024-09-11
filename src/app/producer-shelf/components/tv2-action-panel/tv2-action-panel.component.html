@@ -1,8 +1,8 @@
 <div class="title">{{ title }}</div>
 <div class="actions">
-    <sofie-tv2-action-card
-        *ngFor="let action of actions; trackBy: trackAction"
-        [action]="action"
-        (click)="onExecuteAction(action)"
-    ></sofie-tv2-action-card>
+  <ng-container *ngFor="let action of actions; trackBy: trackAction">
+    <sofie-action-playhead *ngIf="action.id === actionIdNearestToOnAirPart"></sofie-action-playhead>
+    <sofie-tv2-action-card [action]="action" (click)="onExecuteAction(action)"></sofie-tv2-action-card>
+  </ng-container>
+  <sofie-action-playhead *ngIf="isPastLastAction"></sofie-action-playhead>
 </div>
