@@ -1,14 +1,26 @@
-import { Component, EventEmitter, HostBinding, Input, OnChanges, Output, SimpleChanges } from '@angular/core'
+import {
+  Component, ElementRef,
+  EventEmitter,
+  HostBinding,
+  Input,
+  OnChanges, OnInit,
+  Output,
+  SimpleChanges, ViewChild,
+  ViewContainerRef
+} from '@angular/core'
 import { Segment } from 'src/app/core/models/segment'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
+
+const SCROLL_VIEW_TO_ACTION_DELAY_IN_MS: number = 1000
+const SCROLL_MARGIN_IN_PX: number = 60
 
 @Component({
   selector: 'sofie-tv2-action-panel',
   templateUrl: './tv2-action-panel.component.html',
   styleUrls: ['./tv2-action-panel.component.scss'],
 })
-export class Tv2ActionPanelComponent implements OnChanges {
+export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   @Input()
   public title: string
 
@@ -25,36 +37,66 @@ export class Tv2ActionPanelComponent implements OnChanges {
   @HostBinding('class.scrollable')
   public isScrollable: boolean = true
 
+  @ViewChild('actionsContainer')
+  public actionsViewportRef: ElementRef<HTMLElement>
+
   @Output()
   public executeAction: EventEmitter<Tv2Action> = new EventEmitter()
 
   protected actionIdNearestToOnAirPart?: string
   protected isPastLastAction: boolean = false
 
-  public constructor(private readonly actionRankService: ActionRankService) {}
-
   public onExecuteAction(action: Tv2Action): void {
     this.executeAction.emit(action)
   }
 
+  public ngOnInit(): void {
+    setTimeout(() => this.scrollActionIntoView(this.actionIdNearestToOnAirPart ?? ''), SCROLL_VIEW_TO_ACTION_DELAY_IN_MS)
+  }
+
   public ngOnChanges(changes: SimpleChanges): void {
     if ('actionRankForOnAirPart' in changes || 'actions' in changes) {
-      this.updatePlayheadPosition(this.actionRankForOnAirPart)
+      const actionIdNearestToOnAirPart = this.getActionIdNearestToOnAirPart(this.actionRankForOnAirPart)
+      this.isPastLastAction = this.getIsPastLastAction(this.actionRankForOnAirPart)
+
+      if (actionIdNearestToOnAirPart !== this.actionIdNearestToOnAirPart) {
+        this.scrollActionIntoView(actionIdNearestToOnAirPart ?? '')
+      }
+      this.actionIdNearestToOnAirPart = actionIdNearestToOnAirPart
     }
   }
 
-  private updatePlayheadPosition(actionRankForOnAirPart: number | undefined): void {
-    if (actionRankForOnAirPart === undefined) {
-      this.actionIdNearestToOnAirPart = undefined
-      this.isPastLastAction = false
+  private scrollActionIntoView(actionId: string): void {
+    const actionsViewport: HTMLElement | null = this.actionsViewportRef?.nativeElement
+    if (!actionsViewport) {
       return
     }
-    this.actionIdNearestToOnAirPart = this.actions.find(action => action.rank >= actionRankForOnAirPart)?.id
 
+    if (this.isPastLastAction) {
+      const lastPlayheadElement: HTMLElement | null = actionsViewport.lastElementChild as HTMLElement | null
+      const leftPositionInPx: number = lastPlayheadElement?.offsetLeft ?? 0
+      actionsViewport.scrollTo({ left: leftPositionInPx, behavior: 'smooth' })
+      return
+    }
+
+    const actionElement: HTMLElement | null = actionsViewport.querySelector(`[data-action-id="${actionId}"]`)
+    const leftPositionInPx: number = (actionElement?.offsetLeft ?? 0) - SCROLL_MARGIN_IN_PX
+    actionsViewport.scrollTo({ left: leftPositionInPx, behavior: 'smooth' })
+  }
+
+  private getActionIdNearestToOnAirPart(actionRankForOnAirPart: number | undefined): string | undefined {
+    if (actionRankForOnAirPart === undefined) {
+      return undefined
+    }
+    return this.actions.find(action => action.rank >= actionRankForOnAirPart)?.id
+  }
+
+  private getIsPastLastAction(actionRankForOnAirPart: number | undefined): boolean {
+    if (actionRankForOnAirPart === undefined) {
+      return false
+    }
     const highestActionRank = this.actions.reduce((highestActionRank, action) => Math.max(highestActionRank, action.rank), 0)
-    this.isPastLastAction = highestActionRank < actionRankForOnAirPart
-
-    // TODO: Add scroll
+    return highestActionRank < actionRankForOnAirPart
   }
 
   public trackAction(_index: number, action: Tv2Action): string {
