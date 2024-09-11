@@ -10,7 +10,7 @@
   .title {
     color: var(--text-color);
     font-weight: bold;
-    padding: 10px 20px;
+    padding: 10px 20px 0 20px;
   }
 
   .actions {
@@ -55,8 +55,21 @@
 
     .actions {
       flex-wrap: nowrap;
+      overflow-y: visible;
       overflow-x: scroll;
       padding-bottom: 10px;
+      padding-top: 10px;
+
+      sofie-tv2-action-card {
+        transition: scale 0.5s, border 0.5s, margin 0.5s;
+      }
     }
+  }
+
+  .isFromOnAirPart {
+    border: 2px solid var(--white-color);
+    scale: 1.1;
+    margin: 0 6px;
+    transition: scale 0.5s, border 0.5s, margin 0.5s;
   }
 }

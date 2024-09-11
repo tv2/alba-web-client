@@ -43,8 +43,11 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   @Output()
   public executeAction: EventEmitter<Tv2Action> = new EventEmitter()
 
+  protected actionRankForPartAfterOnAirPart: number = 0
   protected actionIdNearestToOnAirPart?: string
   protected isPastLastAction: boolean = false
+
+  public constructor(private readonly actionRankService: ActionRankService) {}
 
   public onExecuteAction(action: Tv2Action): void {
     this.executeAction.emit(action)
@@ -63,7 +66,23 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
         this.scrollActionIntoView(actionIdNearestToOnAirPart ?? '')
       }
       this.actionIdNearestToOnAirPart = actionIdNearestToOnAirPart
+      this.actionRankForPartAfterOnAirPart = this.getActionRankForPartAfterOnAirPart()
     }
+  }
+
+  private getActionIdNearestToOnAirPart(actionRankForOnAirPart: number | undefined): string | undefined {
+    if (actionRankForOnAirPart === undefined) {
+      return undefined
+    }
+    return this.actions.find(action => action.rank >= actionRankForOnAirPart)?.id
+  }
+
+  private getIsPastLastAction(actionRankForOnAirPart: number | undefined): boolean {
+    if (actionRankForOnAirPart === undefined) {
+      return false
+    }
+    const highestActionRank = this.actions.reduce((highestActionRank, action) => Math.max(highestActionRank, action.rank), 0)
+    return highestActionRank < actionRankForOnAirPart
   }
 
   private scrollActionIntoView(actionId: string): void {
@@ -84,19 +103,9 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
     actionsViewport.scrollTo({ left: leftPositionInPx, behavior: 'smooth' })
   }
 
-  private getActionIdNearestToOnAirPart(actionRankForOnAirPart: number | undefined): string | undefined {
-    if (actionRankForOnAirPart === undefined) {
-      return undefined
-    }
-    return this.actions.find(action => action.rank >= actionRankForOnAirPart)?.id
-  }
+  private getActionRankForPartAfterOnAirPart(): number {
+    return this.actionRankForOnAirPart === undefined ? 0 : this.actionRankService.getActionRankAfter(this.actionRankForOnAirPart)
 
-  private getIsPastLastAction(actionRankForOnAirPart: number | undefined): boolean {
-    if (actionRankForOnAirPart === undefined) {
-      return false
-    }
-    const highestActionRank = this.actions.reduce((highestActionRank, action) => Math.max(highestActionRank, action.rank), 0)
-    return highestActionRank < actionRankForOnAirPart
   }
 
   public trackAction(_index: number, action: Tv2Action): string {
