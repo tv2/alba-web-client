@@ -10,5 +10,5 @@
       (click)="onExecuteAction(action)"
     ></sofie-tv2-action-card>
   </ng-container>
-  <sofie-action-playhead *ngIf="isPastLastAction"></sofie-action-playhead>
+  <sofie-action-playhead *ngIf="isPastLastAction && actions.length > 0"></sofie-action-playhead>
 </div>
