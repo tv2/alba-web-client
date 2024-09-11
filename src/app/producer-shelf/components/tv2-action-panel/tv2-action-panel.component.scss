@@ -61,7 +61,7 @@
       padding-top: 10px;
 
       sofie-tv2-action-card {
-        transition: scale 0.5s, border 0.5s, margin 0.5s;
+        transition: scale 0.2s, border 0.2s, margin 0.2s;
       }
     }
   }
@@ -70,6 +70,6 @@
     border: 2px solid var(--white-color);
     scale: 1.1;
     margin: 0 6px;
-    transition: scale 0.5s, border 0.5s, margin 0.5s;
+    transition: scale 0.2s, border 0.2s, margin 0.2s;
   }
 }
