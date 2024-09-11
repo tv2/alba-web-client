@@ -17,12 +17,8 @@ import { RundownMode } from '../../../core/enums/rundown-mode'
 import { RundownEventType } from '../../../core/models/rundown-event-type'
 
 const SCROLL_VIEW_TO_SEGMENT_DELAY_IN_MS: number = 1000
-const DEBOUNCE_EVENT_THRESHOLD_IN_MS: number = 100
-const SMOOTH_SCROLL_CONFIGURATION: ScrollIntoViewOptions = {
-  behavior: 'smooth',
-  block: 'nearest',
-  inline: 'nearest',
-}
+const DEBOUNCE_EVENT_THRESHOLD_IN_MS: number = 200
+const SCROLL_MARGIN_IN_PX: number = 100
 
 @Component({
   selector: 'sofie-rundown',
@@ -57,6 +53,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
     private readonly partEntityService: PartEntityService,
     private readonly rundownEventObserver: RundownEventObserver,
     private readonly actionStateService: ActionStateService,
+    private readonly hostViewportRef: ElementRef<HTMLElement>,
     logger: Logger
   ) {
     this.logger = logger.tag('RundownComponent')
@@ -81,7 +78,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
     setTimeout(() => {
       const nextSegmentId: string | undefined = this.rundown.segments.find(segment => segment.isNext)?.id
       if (nextSegmentId) {
-        this.scrollViewToSegment(nextSegmentId)
+        this.scrollToSegment(nextSegmentId)
       }
     }, delayInMs)
   }
@@ -114,7 +111,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
         return
       }
 
-      this.scrollViewToSegment(this.highestPriorityEvent.segmentId)
+      this.scrollToSegment(this.highestPriorityEvent.segmentId)
       this.highestPriorityEvent = undefined
     }, DEBOUNCE_EVENT_THRESHOLD_IN_MS)
   }
@@ -135,19 +132,36 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
     }
   }
 
-  public scrollViewToSegment(segmentId: string): void {
-    const segmentElement: HTMLElement | null = document.querySelector(`sofie-segment[data-segment-id="${segmentId}"]`)
-    if (!segmentElement || this.isInsideViewport(segmentElement)) {
+  public scrollToSegment(segmentId: string): void {
+    const hostElement: HTMLElement | null = this.hostViewportRef.nativeElement
+    if (!hostElement) {
       return
     }
 
-    segmentElement.scrollIntoView(SMOOTH_SCROLL_CONFIGURATION)
+    const segmentElement: HTMLElement | null = document.querySelector(`sofie-segment[data-segment-id="${segmentId}"]`)
+    if (!segmentElement || this.isInsideViewport(segmentElement, hostElement)) {
+      return
+    }
+
+    hostElement.scrollTo({ top: this.getSegmentBoundaryPosition(segmentElement, hostElement), behavior: 'smooth' })
     this.scrolledNextSegmentId = segmentId
   }
 
-  public isInsideViewport(element: HTMLElement): boolean {
-    const elementRect: DOMRect = element.getBoundingClientRect()
-    return elementRect.top >= this.segmentListElement.nativeElement.clientHeight && elementRect.bottom <= (window.innerHeight || document.documentElement.clientHeight)
+  private isInsideViewport(element: HTMLElement, viewportElement: HTMLElement): boolean {
+    const elementTop: number = element.offsetTop
+    const elementBottom: number = elementTop + element.clientHeight
+    const scrollTop: number = viewportElement.scrollTop
+    const scrollBottom: number = scrollTop + viewportElement.clientHeight
+
+    return elementTop >= scrollTop && elementBottom <= scrollBottom
+  }
+
+  private getSegmentBoundaryPosition(segmentElement: HTMLElement, viewportElement: HTMLElement): number {
+    const isSegmentAboveViewport: boolean = viewportElement.scrollTop > segmentElement.offsetTop
+    if (isSegmentAboveViewport) {
+      return segmentElement.offsetTop - SCROLL_MARGIN_IN_PX
+    }
+    return segmentElement.offsetTop - (viewportElement.clientHeight - segmentElement.clientHeight - SCROLL_MARGIN_IN_PX)
   }
 
   private onRundownTimingContextChanged(rundownTimingContext: RundownTimingContext): void {
