@@ -18,7 +18,7 @@ import { RundownEventType } from '../../../core/models/rundown-event-type'
 
 const SCROLL_VIEW_TO_SEGMENT_DELAY_IN_MS: number = 1000
 const DEBOUNCE_EVENT_THRESHOLD_IN_MS: number = 200
-const SCROLL_MARGIN_IN_PX: number = 100
+const SCROLL_MARGIN_IN_PX: number = 140
 
 @Component({
   selector: 'sofie-rundown',
