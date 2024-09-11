@@ -5,6 +5,7 @@
     <sofie-tv2-action-card
       [attr.data-action-id]="action.id"
       [class.isFromOnAirPart]="actionRankForOnAirPart && action.rank >= actionRankForOnAirPart && action.rank < actionRankForPartAfterOnAirPart"
+      [class.isInPast]="actionRankForOnAirPart && action.rank < actionRankForOnAirPart"
       [action]="action"
       (click)="onExecuteAction(action)"
     ></sofie-tv2-action-card>
