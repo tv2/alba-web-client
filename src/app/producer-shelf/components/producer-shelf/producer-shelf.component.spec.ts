@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { ProducerShelfComponent } from './producer-shelf.component'
-import { anyString, instance, mock, when } from '@typestrong/ts-mockito'
+import { anyString, anything, instance, mock, when } from '@typestrong/ts-mockito'
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { ActionService } from '../../../shared/abstractions/action.service'
@@ -33,6 +33,11 @@ describe(ProducerShelfComponent.name, () => {
     const mockedConfigurationService: ConfigurationService = mock<ConfigurationService>()
     when(mockedConfigurationService.getShelfConfiguration()).thenReturn(instance(mock<Observable<ShelfConfiguration>>()))
 
+    const mockedRundownEventObserver: RundownEventObserver = mock<RundownEventObserver>()
+    when(mockedRundownEventObserver.subscribeToRundownTake(anything())).thenReturn({ unsubscribe(): void { return } })
+    when(mockedRundownEventObserver.subscribeToRundownReset(anything())).thenReturn({ unsubscribe(): void { return } })
+    when(mockedRundownEventObserver.subscribeToRundownDeactivation(anything())).thenReturn({ unsubscribe(): void { return } })
+
     await TestBed.configureTestingModule({
       declarations: [ProducerShelfComponent],
       providers: [
@@ -42,7 +47,7 @@ describe(ProducerShelfComponent.name, () => {
         { provide: ConfigurationService, useValue: instance(mockedConfigurationService) },
         { provide: ConfigurationEventObserver, useValue: instance(mock<ConfigurationEventObserver>()) },
         { provide: ActionRankService, useValue: instance(mock<ActionRankService>()) },
-        { provide: RundownEventObserver, useValue: instance(mock<RundownEventObserver>()) },
+        { provide: RundownEventObserver, useValue: instance(mockedRundownEventObserver) },
         { provide: Logger, useValue: createLogger() },
       ],
     }).compileComponents()
