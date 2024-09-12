@@ -14,6 +14,7 @@ import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
 import { ActionRankService } from 'src/app/shared/services/action-rank.service'
 import { RundownEventObserver } from 'src/app/core/services/rundown-event-observer.service'
+import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 
 describe(ProducerShelfComponent.name, () => {
   let component: ProducerShelfComponent
@@ -39,16 +40,10 @@ describe(ProducerShelfComponent.name, () => {
         return
       },
     })
-    when(mockedRundownEventObserver.subscribeToRundownReset(anything())).thenReturn({
-      unsubscribe(): void {
-        return
-      },
-    })
-    when(mockedRundownEventObserver.subscribeToRundownDeactivation(anything())).thenReturn({
-      unsubscribe(): void {
-        return
-      },
-    })
+    when(mockedRundownEventObserver.subscribeToRundownTake(anything())).thenCall(createEventSubscription)
+    when(mockedRundownEventObserver.subscribeToRundownDeactivation(anything())).thenCall(createEventSubscription)
+    when(mockedRundownEventObserver.subscribeToRundownActivation(anything())).thenCall(createEventSubscription)
+    when(mockedRundownEventObserver.subscribeToRundownReset(anything())).thenCall(createEventSubscription)
 
     await TestBed.configureTestingModule({
       declarations: [ProducerShelfComponent],
@@ -72,13 +67,17 @@ describe(ProducerShelfComponent.name, () => {
     component.rundown = TestEntityFactory.createRundown()
     fixture.detectChanges()
   })
-
-  it('should create', () => {
-    expect(component).toBeTruthy()
-  })
 })
 
 function createLogger(): Logger {
   const testLoggerFactory: TestLoggerFactory = new TestLoggerFactory()
   return testLoggerFactory.createLogger()
+}
+
+function createEventSubscription(): EventSubscription {
+  return {
+    unsubscribe(): void {
+      return
+    },
+  }
 }

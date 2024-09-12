@@ -74,6 +74,7 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
 
     this.rundownEvenSubscriptions = [
       this.rundownEventObserver.subscribeToRundownTake(event => this.updateActionRankForOnAirPart(event.segmentId, event.partId)),
+      this.rundownEventObserver.subscribeToRundownActivation(() => (this.actionRankForOnAirPart = 0)),
       this.rundownEventObserver.subscribeToRundownDeactivation(() => (this.actionRankForOnAirPart = undefined)),
       this.rundownEventObserver.subscribeToRundownReset(() => (this.actionRankForOnAirPart = 0)),
     ]
