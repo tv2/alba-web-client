@@ -34,9 +34,21 @@ describe(ProducerShelfComponent.name, () => {
     when(mockedConfigurationService.getShelfConfiguration()).thenReturn(instance(mock<Observable<ShelfConfiguration>>()))
 
     const mockedRundownEventObserver: RundownEventObserver = mock<RundownEventObserver>()
-    when(mockedRundownEventObserver.subscribeToRundownTake(anything())).thenReturn({ unsubscribe(): void { return } })
-    when(mockedRundownEventObserver.subscribeToRundownReset(anything())).thenReturn({ unsubscribe(): void { return } })
-    when(mockedRundownEventObserver.subscribeToRundownDeactivation(anything())).thenReturn({ unsubscribe(): void { return } })
+    when(mockedRundownEventObserver.subscribeToRundownTake(anything())).thenReturn({
+      unsubscribe(): void {
+        return
+      },
+    })
+    when(mockedRundownEventObserver.subscribeToRundownReset(anything())).thenReturn({
+      unsubscribe(): void {
+        return
+      },
+    })
+    when(mockedRundownEventObserver.subscribeToRundownDeactivation(anything())).thenReturn({
+      unsubscribe(): void {
+        return
+      },
+    })
 
     await TestBed.configureTestingModule({
       declarations: [ProducerShelfComponent],
