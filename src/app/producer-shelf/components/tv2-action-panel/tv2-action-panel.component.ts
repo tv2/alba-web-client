@@ -49,8 +49,8 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
 
   public ngOnChanges(changes: SimpleChanges): void {
     if ('actionRankForOnAirPart' in changes || 'actions' in changes) {
-      const actionIdNearestToOnAirPart = this.getActionIdNearestToOnAirPart(this.actionRankForOnAirPart)
-      this.isPastLastAction = this.getIsPastLastAction(this.actionRankForOnAirPart)
+      const actionIdNearestToOnAirPart: string | undefined = this.getActionIdNearestToOnAirPart(this.actionRankForOnAirPart)
+      this.updateIsPastLastAction(this.actionRankForOnAirPart)
 
       if (actionIdNearestToOnAirPart !== this.actionIdNearestToOnAirPart) {
         this.scrollActionIntoView(actionIdNearestToOnAirPart ?? '')
@@ -67,12 +67,13 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
     return this.actions.find(action => action.rank >= actionRankForOnAirPart)?.id
   }
 
-  private getIsPastLastAction(actionRankForOnAirPart: number | undefined): boolean {
+  private updateIsPastLastAction(actionRankForOnAirPart: number | undefined): void {
     if (actionRankForOnAirPart === undefined) {
-      return false
+      this.isPastLastAction = false
+      return
     }
-    const highestActionRank = this.actions.reduce((highestActionRank, action) => Math.max(highestActionRank, action.rank), 0)
-    return highestActionRank < actionRankForOnAirPart
+    const highestActionRank: number = this.actions.reduce((highestActionRank, action) => Math.max(highestActionRank, action.rank), 0)
+    this.isPastLastAction = highestActionRank < actionRankForOnAirPart
   }
 
   private scrollActionIntoView(actionId: string): void {
