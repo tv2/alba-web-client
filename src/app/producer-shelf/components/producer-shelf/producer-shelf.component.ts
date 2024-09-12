@@ -48,6 +48,7 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
 
   private actionsSubscription?: EventSubscription
   private configurationEventSubscription?: EventSubscription
+  private rundownEvenSubscriptions: EventSubscription[] = []
 
   private readonly logger: Logger
 
@@ -65,16 +66,17 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
   }
 
   public ngOnInit(): void {
-    // TODO: This never unsubscribes.
     this.actionStateService
       .subscribeToRundownActions(this.rundown.id)
       .then(actionsObservable => actionsObservable.subscribe(this.onActionsChanged.bind(this)))
       .then(actionsSubscription => (this.actionsSubscription = actionsSubscription))
       .catch(error => this.logger.data(error).error('Failed subscribing to actions.'))
 
-    this.rundownEventObserver.subscribeToRundownTake(event => this.updateActionRankForOnAirPart(event.segmentId, event.partId))
-    this.rundownEventObserver.subscribeToRundownDeactivation(() => (this.actionRankForOnAirPart = undefined))
-    this.rundownEventObserver.subscribeToRundownReset(() => (this.actionRankForOnAirPart = 0))
+    this.rundownEvenSubscriptions = [
+      this.rundownEventObserver.subscribeToRundownTake(event => this.updateActionRankForOnAirPart(event.segmentId, event.partId)),
+      this.rundownEventObserver.subscribeToRundownDeactivation(() => (this.actionRankForOnAirPart = undefined)),
+      this.rundownEventObserver.subscribeToRundownReset(() => (this.actionRankForOnAirPart = 0)),
+    ]
     this.updateActionRankForOnAirPartFromRundownState()
 
     this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => {
@@ -162,5 +164,6 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
   public ngOnDestroy(): void {
     this.actionsSubscription?.unsubscribe()
     this.configurationEventSubscription?.unsubscribe()
+    this.rundownEvenSubscriptions.forEach(subscription => subscription.unsubscribe())
   }
 }
