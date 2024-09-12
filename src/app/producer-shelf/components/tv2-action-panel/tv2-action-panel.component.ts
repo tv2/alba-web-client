@@ -5,10 +5,9 @@ import {
   Input,
   OnChanges, OnInit,
   Output,
-  SimpleChanges, ViewChild,
-  ViewContainerRef
+  SimpleChanges,
+  ViewChild,
 } from '@angular/core'
-import { Segment } from 'src/app/core/models/segment'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
 
