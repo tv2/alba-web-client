@@ -72,9 +72,9 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
       .then(actionsSubscription => (this.actionsSubscription = actionsSubscription))
       .catch(error => this.logger.data(error).error('Failed subscribing to actions.'))
 
-    this.rundownEventObserver.subscribeToRundownTake((event) => this.updateActionRankForOnAirPart(event.segmentId, event.partId))
-    this.rundownEventObserver.subscribeToRundownDeactivation(() => this.actionRankForOnAirPart = undefined)
-    this.rundownEventObserver.subscribeToRundownReset(() => this.actionRankForOnAirPart = 0)
+    this.rundownEventObserver.subscribeToRundownTake(event => this.updateActionRankForOnAirPart(event.segmentId, event.partId))
+    this.rundownEventObserver.subscribeToRundownDeactivation(() => (this.actionRankForOnAirPart = undefined))
+    this.rundownEventObserver.subscribeToRundownReset(() => (this.actionRankForOnAirPart = 0))
     this.updateActionRankForOnAirPartFromRundownState()
 
     this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => {

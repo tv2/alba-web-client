@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component } from '@angular/core'
 
 @Component({
   selector: 'sofie-action-playhead',
   templateUrl: './action-playhead.component.html',
-  styleUrls: ['./action-playhead.component.scss']
+  styleUrls: ['./action-playhead.component.scss'],
 })
 export class ActionPlayheadComponent {}

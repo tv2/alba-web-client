@@ -12,6 +12,8 @@ import { Action } from '../../../shared/models/action'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
+import { ActionRankService } from 'src/app/shared/services/action-rank.service'
+import { RundownEventObserver } from 'src/app/core/services/rundown-event-observer.service'
 
 describe(ProducerShelfComponent.name, () => {
   let component: ProducerShelfComponent
@@ -39,6 +41,8 @@ describe(ProducerShelfComponent.name, () => {
         { provide: ActionService, useValue: instance(mock<ActionService>()) },
         { provide: ConfigurationService, useValue: instance(mockedConfigurationService) },
         { provide: ConfigurationEventObserver, useValue: instance(mock<ConfigurationEventObserver>()) },
+        { provide: ActionRankService, useValue: instance(mock<ActionRankService>()) },
+        { provide: RundownEventObserver, useValue: instance(mock<RundownEventObserver>()) },
         { provide: Logger, useValue: createLogger() },
       ],
     }).compileComponents()

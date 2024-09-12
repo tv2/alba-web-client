@@ -6,7 +6,10 @@ const MAX_PARTS_IN_SEGMENT: number = 1000 // Notice: Must match PART_RANK_FRACTI
 @Injectable()
 export class ActionRankService {
   public getActionRankForPart(segment: Segment, partId: string): number {
-    const partIndex: number = Math.max(0, segment.parts.findIndex(part => part.id == partId))
+    const partIndex: number = Math.max(
+      0,
+      segment.parts.findIndex(part => part.id == partId)
+    )
     return segment.rank + partIndex / MAX_PARTS_IN_SEGMENT
   }
 

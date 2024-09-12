@@ -1,13 +1,4 @@
-import {
-  Component, ElementRef,
-  EventEmitter,
-  HostBinding,
-  Input,
-  OnChanges, OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core'
+import { Component, ElementRef, EventEmitter, HostBinding, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
 
@@ -46,7 +37,7 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   protected actionIdNearestToOnAirPart?: string
   protected isPastLastAction: boolean = false
 
-  public constructor(private readonly actionRankService: ActionRankService) {}
+  constructor(private readonly actionRankService: ActionRankService) {}
 
   public onExecuteAction(action: Tv2Action): void {
     this.executeAction.emit(action)
@@ -104,7 +95,6 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
 
   private getActionRankForPartAfterOnAirPart(): number {
     return this.actionRankForOnAirPart === undefined ? 0 : this.actionRankService.getActionRankAfter(this.actionRankForOnAirPart)
-
   }
 
   public trackAction(_index: number, action: Tv2Action): string {
