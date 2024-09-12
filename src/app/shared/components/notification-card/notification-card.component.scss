@@ -17,7 +17,7 @@
     --status-code-color: var(--danger-color);
   }
 
-  &.warning {
+  &.warning, &.unknown {
     --status-code-color: var(--attention-color);
   }
 }

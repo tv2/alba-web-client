@@ -71,6 +71,7 @@ export class NotificationPanelComponent implements OnInit, OnDestroy {
   }
 
   private loadStatusMessages(): void {
+    this.notifications = []
     this.systemInformationService.getStatusMessages().subscribe(statusMessages => statusMessages.map(statusMessage => this.notificationStateService.createNotificationFromStatusMessage(statusMessage)))
   }
 
