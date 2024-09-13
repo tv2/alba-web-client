@@ -67,6 +67,10 @@ describe(ProducerShelfComponent.name, () => {
     component.rundown = TestEntityFactory.createRundown()
     fixture.detectChanges()
   })
+
+  it('should create', () => {
+    expect(component).toBeTruthy()
+  })
 })
 
 function createLogger(): Logger {
