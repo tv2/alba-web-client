@@ -3315,6 +3315,62 @@ __metadata:
   languageName: node
   linkType: hard
 
+"alba-web-client@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "alba-web-client@workspace:."
+  dependencies:
+    "@angular-devkit/build-angular": ^14.2.7
+    "@angular-eslint/builder": 14.4.0
+    "@angular-eslint/eslint-plugin": 14.4.0
+    "@angular-eslint/eslint-plugin-template": 14.4.0
+    "@angular-eslint/schematics": 14.4.0
+    "@angular-eslint/template-parser": 14.4.0
+    "@angular/animations": ^14.2.0
+    "@angular/cdk": ^14.2.6
+    "@angular/cli": ~14.2.7
+    "@angular/common": ^14.2.0
+    "@angular/compiler": ^14.2.0
+    "@angular/compiler-cli": ^14.2.0
+    "@angular/core": ^14.2.0
+    "@angular/forms": ^14.2.0
+    "@angular/language-service": ^16.2.8
+    "@angular/localize": 14.3.0
+    "@angular/material": ^14.2.6
+    "@angular/platform-browser": ^14.2.0
+    "@angular/platform-browser-dynamic": ^14.2.0
+    "@angular/router": ^14.2.0
+    "@fortawesome/angular-fontawesome": 0.11.1
+    "@fortawesome/fontawesome-svg-core": ^6.4.2
+    "@fortawesome/free-solid-svg-icons": ^6.4.2
+    "@tv2media/logger": ^2.0.2
+    "@types/jasmine": ~4.0.0
+    "@types/uuid": ^9.0.8
+    "@typescript-eslint/eslint-plugin": 5.43.0
+    "@typescript-eslint/parser": 5.43.0
+    "@typestrong/ts-mockito": ^2.6.6
+    eslint: ^8.28.0
+    eslint-config-prettier: ^9.0.0
+    eslint-plugin-prettier: ^5.0.0
+    jasmine-core: ~4.3.0
+    karma: ~6.4.0
+    karma-chrome-launcher: ~3.1.0
+    karma-coverage: ~2.2.0
+    karma-jasmine: ~5.1.0
+    karma-jasmine-html-reporter: ~2.0.0
+    ng-extract-i18n-merge: 2.8.3
+    ngx-colors: 3.1.4
+    prettier: ^3.0.3
+    prettier-eslint: ^15.0.1
+    rimraf: ^5.0.5
+    rxjs: ~7.5.0
+    tslib: ^2.3.0
+    typescript: ~4.7.2
+    uuid: ^9.0.1
+    zod: ^3.22.2
+    zone.js: ~0.11.4
+  languageName: unknown
+  linkType: soft
+
 "ansi-colors@npm:4.1.3":
   version: 4.1.3
   resolution: "ansi-colors@npm:4.1.3"
@@ -7732,62 +7788,6 @@ __metadata:
   checksum: 51ed04b6ad8fec9ddabfcbebc0fefdbfdb2d8f526a0edbaf1a1ddb14fc321c6f6e908b799bd5411b67ad1cae7885a51b9a61cb10a94376212a0575afd1f28e21
   languageName: node
   linkType: hard
-
-"ng-sofie@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "ng-sofie@workspace:."
-  dependencies:
-    "@angular-devkit/build-angular": ^14.2.7
-    "@angular-eslint/builder": 14.4.0
-    "@angular-eslint/eslint-plugin": 14.4.0
-    "@angular-eslint/eslint-plugin-template": 14.4.0
-    "@angular-eslint/schematics": 14.4.0
-    "@angular-eslint/template-parser": 14.4.0
-    "@angular/animations": ^14.2.0
-    "@angular/cdk": ^14.2.6
-    "@angular/cli": ~14.2.7
-    "@angular/common": ^14.2.0
-    "@angular/compiler": ^14.2.0
-    "@angular/compiler-cli": ^14.2.0
-    "@angular/core": ^14.2.0
-    "@angular/forms": ^14.2.0
-    "@angular/language-service": ^16.2.8
-    "@angular/localize": 14.3.0
-    "@angular/material": ^14.2.6
-    "@angular/platform-browser": ^14.2.0
-    "@angular/platform-browser-dynamic": ^14.2.0
-    "@angular/router": ^14.2.0
-    "@fortawesome/angular-fontawesome": 0.11.1
-    "@fortawesome/fontawesome-svg-core": ^6.4.2
-    "@fortawesome/free-solid-svg-icons": ^6.4.2
-    "@tv2media/logger": ^2.0.2
-    "@types/jasmine": ~4.0.0
-    "@types/uuid": ^9.0.8
-    "@typescript-eslint/eslint-plugin": 5.43.0
-    "@typescript-eslint/parser": 5.43.0
-    "@typestrong/ts-mockito": ^2.6.6
-    eslint: ^8.28.0
-    eslint-config-prettier: ^9.0.0
-    eslint-plugin-prettier: ^5.0.0
-    jasmine-core: ~4.3.0
-    karma: ~6.4.0
-    karma-chrome-launcher: ~3.1.0
-    karma-coverage: ~2.2.0
-    karma-jasmine: ~5.1.0
-    karma-jasmine-html-reporter: ~2.0.0
-    ng-extract-i18n-merge: 2.8.3
-    ngx-colors: 3.1.4
-    prettier: ^3.0.3
-    prettier-eslint: ^15.0.1
-    rimraf: ^5.0.5
-    rxjs: ~7.5.0
-    tslib: ^2.3.0
-    typescript: ~4.7.2
-    uuid: ^9.0.1
-    zod: ^3.22.2
-    zone.js: ~0.11.4
-  languageName: unknown
-  linkType: soft
 
 "ngx-colors@npm:3.1.4":
   version: 3.1.4
