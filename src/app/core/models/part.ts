@@ -17,6 +17,6 @@ export interface Part {
   readonly isPlanned: boolean
   readonly isUntimed: boolean
   readonly metadata?: unknown
-  readonly replacedPieces: readonly Piece[]
+  readonly replacedPlannedPieces: readonly Piece[]
   readonly invalidity?: Invalidity
 }

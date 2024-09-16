@@ -12,6 +12,10 @@ import { ConfigurationService } from '../../../shared/services/configuration.ser
 import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
 import { ShelfConfigurationUpdatedEvent } from '../../../core/models/configuration-event'
+import { RundownEventObserver } from 'src/app/core/services/rundown-event-observer.service'
+import { Segment } from 'src/app/core/models/segment'
+import { RundownMode } from '../../../core/enums/rundown-mode'
+import { ActionRankService } from '../../../shared/services/action-rank.service'
 
 interface ActionPanel {
   name: string
@@ -37,11 +41,14 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
 
   public staticButtonActions: Tv2Action[] = []
 
+  protected actionRankForOnAirPart?: number
+
   private shelfConfiguration?: ShelfConfiguration
   private actions: Tv2Action[] = []
 
   private actionsSubscription?: EventSubscription
   private configurationEventSubscription?: EventSubscription
+  private rundownEvenSubscriptions: EventSubscription[] = []
 
   private readonly logger: Logger
 
@@ -51,6 +58,8 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
     private readonly actionService: ActionService,
     private readonly configurationService: ConfigurationService,
     private readonly configurationEventObserver: ConfigurationEventObserver,
+    private readonly rundownEventObserver: RundownEventObserver,
+    private readonly actionRankService: ActionRankService,
     logger: Logger
   ) {
     this.logger = logger.tag('ProducerShelfComponent')
@@ -63,6 +72,14 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
       .then(actionsSubscription => (this.actionsSubscription = actionsSubscription))
       .catch(error => this.logger.data(error).error('Failed subscribing to actions.'))
 
+    this.rundownEvenSubscriptions = [
+      this.rundownEventObserver.subscribeToRundownTake(event => this.updateActionRankForOnAirPart(event.segmentId, event.partId)),
+      this.rundownEventObserver.subscribeToRundownActivation(() => (this.actionRankForOnAirPart = 0)),
+      this.rundownEventObserver.subscribeToRundownDeactivation(() => (this.actionRankForOnAirPart = undefined)),
+      this.rundownEventObserver.subscribeToRundownReset(() => (this.actionRankForOnAirPart = 0)),
+    ]
+    this.updateActionRankForOnAirPartFromRundownState()
+
     this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => {
       this.shelfConfiguration = shelfConfiguration
       this.updateActionPanels()
@@ -72,6 +89,21 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
       this.shelfConfiguration = event.shelfConfiguration
       this.updateActionPanels()
     })
+  }
+
+  private updateActionRankForOnAirPart(segmentId: string, partId: string): void {
+    if (this.rundown.mode === RundownMode.INACTIVE) {
+      this.actionRankForOnAirPart = undefined
+      return
+    }
+
+    const segment: Segment | undefined = this.rundown.segments.find(segment => segment.id === segmentId)
+    if (!segment) {
+      this.actionRankForOnAirPart = undefined
+      return
+    }
+
+    this.actionRankForOnAirPart = this.actionRankService.getActionRankForPart(segment, partId)
   }
 
   private updateActionPanels(): void {
@@ -93,6 +125,22 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
     this.actions = this.getValidTv2Actions(actions)
     this.updateActionPanels()
     this.updateStaticButtonActions()
+    this.updateActionRankForOnAirPartFromRundownState()
+  }
+
+  private updateActionRankForOnAirPartFromRundownState(): void {
+    const onAirSegment: Segment | undefined = this.rundown.segments.find(segment => segment.isOnAir)
+    if (!onAirSegment) {
+      const hasNextSegment: boolean = this.rundown.segments.some(segment => segment.isNext)
+      this.actionRankForOnAirPart = hasNextSegment ? 0 : undefined
+      return
+    }
+    const onAirPartId: string | undefined = onAirSegment.parts.find(part => part.isOnAir)?.id
+    if (!onAirPartId) {
+      this.actionRankForOnAirPart = undefined
+      return
+    }
+    this.updateActionRankForOnAirPart(onAirSegment.id, onAirPartId)
   }
 
   private updateStaticButtonActions(): void {
@@ -117,5 +165,6 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
   public ngOnDestroy(): void {
     this.actionsSubscription?.unsubscribe()
     this.configurationEventSubscription?.unsubscribe()
+    this.rundownEvenSubscriptions.forEach(subscription => subscription.unsubscribe())
   }
 }
