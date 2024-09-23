@@ -17,7 +17,7 @@
                     [isRundownActiveOrRehearsal]="isActiveOrRehearsal"
                     [isAutoNextStarted]="isAutoNextStarted"
                     [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
-                    [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart ?? 0 | maximum: 0"
+                    [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
                     [currentEpochTime]="currentEpochTime"
             ></sofie-segment>
         </ng-template>
