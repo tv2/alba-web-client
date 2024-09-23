@@ -1,28 +1,29 @@
 import { Injectable } from '@angular/core'
 import {
-  RundownInfinitePiecesUpdatedEvent,
-  RundownActivatedEvent,
-  RundownDeactivatedEvent,
-  RundownResetEvent,
-  PartSetAsNextEvent,
-  PartTakenEvent,
-  RundownDeletedEvent,
-  RundownPartInsertedAsOnAirEvent,
-  RundownPartInsertedAsNextEvent,
-  RundownPieceInsertedEvent,
-  RundownCreatedEvent,
-  RundownUpdatedEvent,
-  SegmentUpdatedEvent,
-  SegmentDeletedEvent,
-  SegmentCreatedEvent,
+  AutoNextStartedEvent,
+  BulkIngestEvent,
   PartCreatedEvent,
   PartDeletedEvent,
-  PartUpdatedEvent,
-  SegmentUnsyncedEvent,
+  PartSetAsNextEvent,
+  PartTakenEvent,
   PartUnsyncedEvent,
-  AutoNextStartedEvent,
-  RundownRehearseEvent,
+  PartUpdatedEvent,
+  RundownActivatedEvent,
+  RundownCreatedEvent,
+  RundownDeactivatedEvent,
+  RundownDeletedEvent,
+  RundownInfinitePiecesUpdatedEvent,
+  RundownPartInsertedAsNextEvent,
+  RundownPartInsertedAsOnAirEvent,
+  RundownPieceInsertedEvent,
   RundownPieceReplacedEvent,
+  RundownRehearseEvent,
+  RundownResetEvent,
+  RundownUpdatedEvent,
+  SegmentCreatedEvent,
+  SegmentDeletedEvent,
+  SegmentUnsyncedEvent,
+  SegmentUpdatedEvent,
 } from '../models/rundown-event'
 import * as zod from 'zod'
 import { RundownEventType } from '../models/rundown-event-type'
@@ -235,6 +236,13 @@ export class ZodRundownEventParser implements RundownEventParser {
       .transform((part: unknown) => this.entityParser.parsePart(part)),
   })
 
+  private readonly bulkIngestEventParser = zod.object({
+    type: zod.literal(RundownEventType.BULK_INGEST_UPDATES),
+    timestamp: zod.number(),
+    rundownId: zod.string().min(1),
+    ingestEvents: zod.object({}).passthrough().array(),
+  })
+
   constructor(private readonly entityParser: EntityParser) {}
 
   public parseRundownActivatedEvent(event: unknown): RundownActivatedEvent {
@@ -327,5 +335,9 @@ export class ZodRundownEventParser implements RundownEventParser {
 
   public parsePartUnsyncedEvent(event: unknown): PartUnsyncedEvent {
     return this.partUnsyncedEventParser.parse(event)
+  }
+
+  public parseBulkIngestEvent(event: unknown): BulkIngestEvent {
+    return this.bulkIngestEventParser.parse(event) as unknown as BulkIngestEvent
   }
 }

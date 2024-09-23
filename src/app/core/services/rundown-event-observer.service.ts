@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core'
 import { RundownEventParser } from '../abstractions/rundown-event.parser'
 import { RundownEventType } from '../models/rundown-event-type'
 import {
+  AutoNextStartedEvent,
+  BulkIngestEvent,
   PartCreatedEvent,
   PartDeletedEvent,
   PartSetAsNextEvent,
@@ -14,18 +16,17 @@ import {
   RundownDeactivatedEvent,
   RundownDeletedEvent,
   RundownInfinitePiecesUpdatedEvent,
-  RundownResetEvent,
-  RundownPartInsertedAsOnAirEvent,
   RundownPartInsertedAsNextEvent,
+  RundownPartInsertedAsOnAirEvent,
   RundownPieceInsertedEvent,
+  RundownPieceReplacedEvent,
+  RundownRehearseEvent,
+  RundownResetEvent,
   RundownUpdatedEvent,
   SegmentCreatedEvent,
   SegmentDeletedEvent,
   SegmentUnsyncedEvent,
-  AutoNextStartedEvent,
   SegmentUpdatedEvent,
-  RundownRehearseEvent,
-  RundownPieceReplacedEvent,
 } from '../models/rundown-event'
 import { Logger } from '../abstractions/logger.service'
 
@@ -172,6 +173,13 @@ export class RundownEventObserver {
     return this.eventObserver.subscribe(
       RundownEventType.PART_UNSYNCED,
       this.createEventValidatingConsumer(onPartUnsynced, this.rundownEventParser.parsePartUnsyncedEvent.bind(this.rundownEventParser))
+    )
+  }
+
+  public subscribeToBulkIngestEvents(onBulkIngest: (event: BulkIngestEvent) => void): EventSubscription {
+    return this.eventObserver.subscribe(
+      RundownEventType.BULK_INGEST_UPDATES,
+      this.createEventValidatingConsumer(onBulkIngest, this.rundownEventParser.parseBulkIngestEvent.bind(this.rundownEventParser))
     )
   }
 
