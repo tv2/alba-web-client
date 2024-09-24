@@ -7,7 +7,6 @@ import { NotificationService } from '../../../shared/services/notification.servi
 import { DialogColorScheme, DialogSeverity } from '../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 
 @Component({
-  selector: 'sofie-sofie-settings',
   templateUrl: './sofie-settings.component.html',
   styleUrls: ['./sofie-settings.component.scss'],
 })
