@@ -4,15 +4,12 @@ import { environment } from '../../../../environments/environment'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 import { DialogService } from '../../../shared/services/dialog.service'
 import { NotificationService } from '../../../shared/services/notification.service'
-import {
-  DialogColorScheme,
-  DialogSeverity
-} from '../../../shared/components/confirmation-dialog/confirmation-dialog.component'
+import { DialogColorScheme, DialogSeverity } from '../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 
 @Component({
   selector: 'sofie-sofie-settings',
   templateUrl: './sofie-settings.component.html',
-  styleUrls: ['./sofie-settings.component.scss']
+  styleUrls: ['./sofie-settings.component.scss'],
 })
 export class SofieSettingsComponent {
   public readonly sofieSettingsUrl: SafeResourceUrl
