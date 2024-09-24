@@ -1,36 +1,42 @@
-.button {
-  cursor: pointer;
+:host {
+  display: inline-block;
 
-  font-size: 1rem;
+  .button {
+    height: 100%;
 
-  border-radius: 4px;
-  border: 1px solid var(--gray-color);
+    font-size: 1rem;
 
-  color: var(--black-color);
-  background-color: var(--white-color);
+    border-radius: 4px;
+    border: 1px solid var(--gray-color);
 
-  &:hover {
-    filter: brightness(95%);
-  }
+    color: var(--black-color);
+    background-color: var(--white-color);
 
-  &:disabled,
-  &[disabled] {
-    cursor: auto;
-    filter: brightness(70%);
-  }
+    cursor: pointer;
 
-  &.danger {
-    background-color: var(--danger-color);
-    color: var(--white-color);
-  }
+    &:hover {
+      filter: brightness(95%);
+    }
 
-  &.warning {
-    background-color: var(--attention-color);
-    color: var(--white-color);
-  }
+    &:disabled,
+    &[disabled] {
+      cursor: auto;
+      filter: brightness(70%);
+    }
 
-  &.primary {
-    background-color: var(--primary-color);
-    color: var(--white-color);
+    &.danger {
+      background-color: var(--danger-color);
+      color: var(--white-color);
+    }
+
+    &.warning {
+      background-color: var(--attention-color);
+      color: var(--white-color);
+    }
+
+    &.primary {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+    }
   }
 }
