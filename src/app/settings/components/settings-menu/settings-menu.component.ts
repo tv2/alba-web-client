@@ -34,8 +34,8 @@ export class SettingsMenuComponent implements OnInit, OnDestroy {
       ],
     },
     {
-      name: $localize`settings.clear-cache.label`,
-      routerLink: [SettingsPath.CLEAR_CACHE],
+      name: $localize`settings.sofie-settings.label`,
+      routerLink: [SettingsPath.SOFIE_SETTINGS],
     },
   ]
 

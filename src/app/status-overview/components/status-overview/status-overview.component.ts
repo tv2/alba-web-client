@@ -8,9 +8,9 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser'
   styleUrls: ['./status-overview.component.scss'],
 })
 export class StatusOverviewComponent {
-  public readonly oldStatusOverviewUrl: SafeResourceUrl
+  public readonly sofieStatusOverviewUrl: SafeResourceUrl
 
   constructor(domSanitizer: DomSanitizer) {
-    this.oldStatusOverviewUrl = domSanitizer.bypassSecurityTrustResourceUrl(`${environment.oldSofieBaseUrl}/status/system?admin=1`)
+    this.sofieStatusOverviewUrl = domSanitizer.bypassSecurityTrustResourceUrl(`${environment.sofieBaseUrl}/status/system?admin=1`)
   }
 }
