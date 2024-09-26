@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostBinding, Input, OnDestroy, OnInit, ViewChild } from '@angular/core'
-import { Tv2Action, Tv2ActionContentType, Tv2VideoClipAction } from '../../../shared/models/tv2-action'
+import { Tv2Action, Tv2ActionContentType, Tv2GraphicsAction, Tv2VideoClipAction } from '../../../shared/models/tv2-action'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 import { StudioConfiguration } from '../../../shared/models/studio-configuration'
 import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
@@ -47,9 +47,8 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
           this.studioConfiguration = studioConfiguration
           this.updateVideoClipThumbnailUrl()
         })
-
-      this.subscribeToMedia()
     }
+    this.subscribeToMedia()
   }
 
   private updateVideoClipThumbnailUrl(): void {
@@ -63,16 +62,43 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   }
 
   private subscribeToMedia(): void {
-    if (!this.isVideoClipAction()) {
+    if (!this.isActionWithMedia()) {
       return
     }
-    const videoClipAction: Tv2VideoClipAction = this.action as Tv2VideoClipAction
     this.mediateStateService
-      .subscribeToMedia(videoClipAction.metadata.fileName)
+      .subscribeToMedia(this.getMediaSourceName())
       .pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(media => {
         this.media = media
       })
+  }
+
+  private isActionWithMedia(): boolean {
+    if (this.isVideoClipAction()) {
+      return true
+    }
+
+    if (this.isGraphicsAction()) {
+      const graphicsAction: Tv2GraphicsAction = this.action as Tv2GraphicsAction
+      return !!graphicsAction.metadata.sourceName
+    }
+    return false
+  }
+
+  private isGraphicsAction(): boolean {
+    return this.action.metadata.contentType === Tv2ActionContentType.GRAPHICS
+  }
+
+  private getMediaSourceName(): string {
+    if (this.isVideoClipAction()) {
+      const videoClipAction: Tv2VideoClipAction = this.action as Tv2VideoClipAction
+      return videoClipAction.metadata.fileName
+    }
+    if (this.isGraphicsAction()) {
+      const graphicsAction: Tv2GraphicsAction = this.action as Tv2GraphicsAction
+      return graphicsAction.metadata.sourceName!
+    }
+    throw new Error("Trying to fetch Media SourceName from an Action that doesn't have Media")
   }
 
   public getThumbnailHeight(): number {
@@ -90,7 +116,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
 
   @HostBinding('class.missing-source')
   public get isMediaMissing(): boolean {
-    return this.isVideoClipAction() && !this.media
+    return this.isActionWithMedia() && !this.media
   }
 
   private getActionContentType(): string {
