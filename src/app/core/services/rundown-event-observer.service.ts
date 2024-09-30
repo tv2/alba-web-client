@@ -22,7 +22,6 @@ import {
   SegmentCreatedEvent,
   SegmentDeletedEvent,
   SegmentUnsyncedEvent,
-  AutoNextStartedEvent,
   SegmentUpdatedEvent,
   RundownRehearseEvent,
   RundownPieceReplacedEvent,
@@ -62,13 +61,6 @@ export class RundownEventObserver {
 
   public subscribeToRundownTake(onTaken: (event: PartTakenEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(RundownEventType.TAKEN, this.createEventValidatingConsumer(onTaken, this.rundownEventParser.parseTakenEvent.bind(this.rundownEventParser)))
-  }
-
-  public subscribeToRundownAutoNext(onAutoNextStarted: (event: AutoNextStartedEvent) => void): EventSubscription {
-    return this.eventObserver.subscribe(
-      RundownEventType.AUTO_NEXT_STARTED,
-      this.createEventValidatingConsumer(onAutoNextStarted, this.rundownEventParser.parseAutoNextStartedEvent.bind(this.rundownEventParser))
-    )
   }
 
   public subscribeToRundownSetNext(onSetNext: (event: PartSetAsNextEvent) => void): EventSubscription {
