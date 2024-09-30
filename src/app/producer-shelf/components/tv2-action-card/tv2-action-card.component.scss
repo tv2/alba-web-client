@@ -39,6 +39,10 @@
 
   &.graphics {
     background-color: var(--tv2-graphics-color);
+
+    &.missing-source {
+      background: var(--transparent-and-red-stripes), var(--tv2-graphics-color);
+    }
   }
 
   &.remote {

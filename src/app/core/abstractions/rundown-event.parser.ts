@@ -1,28 +1,29 @@
 import { Injectable } from '@angular/core'
 import {
-  RundownInfinitePiecesUpdatedEvent,
-  RundownActivatedEvent,
-  RundownDeactivatedEvent,
-  RundownResetEvent,
-  PartSetAsNextEvent,
-  PartTakenEvent,
-  RundownDeletedEvent,
-  RundownPartInsertedAsOnAirEvent,
-  RundownPartInsertedAsNextEvent,
-  RundownPieceInsertedEvent,
-  RundownCreatedEvent,
-  RundownUpdatedEvent,
-  SegmentUpdatedEvent,
-  SegmentDeletedEvent,
+  AutoNextStartedEvent,
+  BulkIngestEvent,
   PartCreatedEvent,
   PartDeletedEvent,
-  SegmentCreatedEvent,
-  PartUpdatedEvent,
-  SegmentUnsyncedEvent,
+  PartSetAsNextEvent,
+  PartTakenEvent,
   PartUnsyncedEvent,
-  AutoNextStartedEvent,
-  RundownRehearseEvent,
+  PartUpdatedEvent,
+  RundownActivatedEvent,
+  RundownCreatedEvent,
+  RundownDeactivatedEvent,
+  RundownDeletedEvent,
+  RundownInfinitePiecesUpdatedEvent,
+  RundownPartInsertedAsNextEvent,
+  RundownPartInsertedAsOnAirEvent,
+  RundownPieceInsertedEvent,
   RundownPieceReplacedEvent,
+  RundownRehearseEvent,
+  RundownResetEvent,
+  RundownUpdatedEvent,
+  SegmentCreatedEvent,
+  SegmentDeletedEvent,
+  SegmentUnsyncedEvent,
+  SegmentUpdatedEvent,
 } from '../models/rundown-event'
 
 @Injectable()
@@ -72,4 +73,6 @@ export abstract class RundownEventParser {
   public abstract parsePartDeletedEvent(event: unknown): PartDeletedEvent
 
   public abstract parsePartUnsyncedEvent(event: unknown): PartUnsyncedEvent
+
+  public abstract parseBulkIngestEvent(event: unknown): BulkIngestEvent
 }
