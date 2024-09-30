@@ -33,7 +33,7 @@ import { ConnectionStatusObserver } from './connection-status-observer.service'
 import { RundownEntityService } from './models/rundown-entity.service'
 import { Logger } from '../abstractions/logger.service'
 import { Part } from '../models/part'
-import { IngestEventType } from '../models/rundown-event-type'
+import { RundownEventType } from '../models/rundown-event-type'
 
 @Injectable()
 export class RundownStateService implements OnDestroy {
@@ -259,47 +259,47 @@ export class RundownStateService implements OnDestroy {
   private handleBulkIngestEvents(event: BulkIngestEvent): void {
     event.ingestEvents.forEach(ingestEvent => {
       switch (ingestEvent.type) {
-        case IngestEventType.PART_CREATED: {
+        case RundownEventType.PART_CREATED: {
           this.insertPartFromEvent(ingestEvent as PartCreatedEvent)
           break
         }
-        case IngestEventType.PART_UPDATED: {
+        case RundownEventType.PART_UPDATED: {
           this.updatePartFromEvent(ingestEvent as PartUpdatedEvent)
           break
         }
-        case IngestEventType.PART_DELETED: {
+        case RundownEventType.PART_DELETED: {
           this.deletePartFromEvent(ingestEvent as PartDeletedEvent)
           break
         }
-        case IngestEventType.PART_UNSYNCED: {
+        case RundownEventType.PART_UNSYNCED: {
           this.unsyncPartFromEvent(ingestEvent as PartUnsyncedEvent)
           break
         }
-        case IngestEventType.SEGMENT_CREATED: {
+        case RundownEventType.SEGMENT_CREATED: {
           this.insertSegmentFromEvent(ingestEvent as SegmentCreatedEvent)
           break
         }
-        case IngestEventType.SEGMENT_UPDATED: {
+        case RundownEventType.SEGMENT_UPDATED: {
           this.updateSegmentFromEvent(ingestEvent as SegmentUpdatedEvent)
           break
         }
-        case IngestEventType.SEGMENT_DELETED: {
+        case RundownEventType.SEGMENT_DELETED: {
           this.deleteSegmentFromEvent(ingestEvent as SegmentDeletedEvent)
           break
         }
-        case IngestEventType.SEGMENT_UNSYNCED: {
+        case RundownEventType.SEGMENT_UNSYNCED: {
           this.unsyncSegmentFromEvent(ingestEvent as SegmentUnsyncedEvent)
           break
         }
-        case IngestEventType.RUNDOWN_CREATED: {
+        case RundownEventType.RUNDOWN_CREATED: {
           this.createRundownFromEvent(ingestEvent as RundownCreatedEvent)
           break
         }
-        case IngestEventType.RUNDOWN_UPDATED: {
+        case RundownEventType.RUNDOWN_UPDATED: {
           this.updateRundownFromEvent(ingestEvent as RundownUpdatedEvent)
           break
         }
-        case IngestEventType.RUNDOWN_DELETED: {
+        case RundownEventType.RUNDOWN_DELETED: {
           this.deleteRundownFromEvent(ingestEvent as RundownDeletedEvent)
           break
         }
