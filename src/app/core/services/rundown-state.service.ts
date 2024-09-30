@@ -1,28 +1,27 @@
 import { Injectable, OnDestroy } from '@angular/core'
 import {
-  BulkIngestEvent,
-  PartCreatedEvent,
-  PartDeletedEvent,
-  PartSetAsNextEvent,
-  PartTakenEvent,
-  PartUnsyncedEvent,
-  PartUpdatedEvent,
-  RundownActivatedEvent,
-  RundownCreatedEvent,
-  RundownDeactivatedEvent,
-  RundownDeletedEvent,
   RundownInfinitePiecesUpdatedEvent,
-  RundownPartInsertedAsNextEvent,
-  RundownPartInsertedAsOnAirEvent,
-  RundownPieceInsertedEvent,
-  RundownPieceReplacedEvent,
-  RundownRehearseEvent,
+  PartSetAsNextEvent,
   RundownResetEvent,
+  PartTakenEvent,
+  RundownActivatedEvent,
+  RundownDeactivatedEvent,
+  RundownPartInsertedAsOnAirEvent,
+  RundownPartInsertedAsNextEvent,
+  RundownPieceInsertedEvent,
   RundownUpdatedEvent,
-  SegmentCreatedEvent,
-  SegmentDeletedEvent,
-  SegmentUnsyncedEvent,
   SegmentUpdatedEvent,
+  SegmentDeletedEvent,
+  PartCreatedEvent,
+  SegmentCreatedEvent,
+  PartUpdatedEvent,
+  PartDeletedEvent,
+  SegmentUnsyncedEvent,
+  PartUnsyncedEvent,
+  RundownCreatedEvent,
+  RundownDeletedEvent,
+  RundownRehearseEvent,
+  RundownPieceReplacedEvent,
 } from '../models/rundown-event'
 import { BehaviorSubject, lastValueFrom, Observable } from 'rxjs'
 import { Rundown } from '../models/rundown'
@@ -33,7 +32,6 @@ import { ConnectionStatusObserver } from './connection-status-observer.service'
 import { RundownEntityService } from './models/rundown-entity.service'
 import { Logger } from '../abstractions/logger.service'
 import { Part } from '../models/part'
-import { RundownEventType } from '../models/rundown-event-type'
 
 @Injectable()
 export class RundownStateService implements OnDestroy {
@@ -105,7 +103,6 @@ export class RundownStateService implements OnDestroy {
       this.rundownEventObserver.subscribeToPartDeletion(this.deletePartFromEvent.bind(this)),
       this.rundownEventObserver.subscribeToSegmentUnsync(this.unsyncSegmentFromEvent.bind(this)),
       this.rundownEventObserver.subscribeToPartUnsynced(this.unsyncPartFromEvent.bind(this)),
-      this.rundownEventObserver.subscribeToBulkIngestEvents(this.handleBulkIngestEvents.bind(this)),
     ]
   }
 
@@ -254,57 +251,6 @@ export class RundownStateService implements OnDestroy {
     }
     const updatedRundown: Rundown = this.rundownEntityService.unsyncPartInSegment(rundownSubject.value, event.part)
     rundownSubject.next(updatedRundown)
-  }
-
-  private handleBulkIngestEvents(event: BulkIngestEvent): void {
-    event.ingestEvents.forEach(ingestEvent => {
-      switch (ingestEvent.type) {
-        case RundownEventType.PART_CREATED: {
-          this.insertPartFromEvent(ingestEvent as PartCreatedEvent)
-          break
-        }
-        case RundownEventType.PART_UPDATED: {
-          this.updatePartFromEvent(ingestEvent as PartUpdatedEvent)
-          break
-        }
-        case RundownEventType.PART_DELETED: {
-          this.deletePartFromEvent(ingestEvent as PartDeletedEvent)
-          break
-        }
-        case RundownEventType.PART_UNSYNCED: {
-          this.unsyncPartFromEvent(ingestEvent as PartUnsyncedEvent)
-          break
-        }
-        case RundownEventType.SEGMENT_CREATED: {
-          this.insertSegmentFromEvent(ingestEvent as SegmentCreatedEvent)
-          break
-        }
-        case RundownEventType.SEGMENT_UPDATED: {
-          this.updateSegmentFromEvent(ingestEvent as SegmentUpdatedEvent)
-          break
-        }
-        case RundownEventType.SEGMENT_DELETED: {
-          this.deleteSegmentFromEvent(ingestEvent as SegmentDeletedEvent)
-          break
-        }
-        case RundownEventType.SEGMENT_UNSYNCED: {
-          this.unsyncSegmentFromEvent(ingestEvent as SegmentUnsyncedEvent)
-          break
-        }
-        case RundownEventType.RUNDOWN_CREATED: {
-          this.createRundownFromEvent(ingestEvent as RundownCreatedEvent)
-          break
-        }
-        case RundownEventType.RUNDOWN_UPDATED: {
-          this.updateRundownFromEvent(ingestEvent as RundownUpdatedEvent)
-          break
-        }
-        case RundownEventType.RUNDOWN_DELETED: {
-          this.deleteRundownFromEvent(ingestEvent as RundownDeletedEvent)
-          break
-        }
-      }
-    })
   }
 
   private resetRundownFromEvent(event: RundownResetEvent): void {

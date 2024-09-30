@@ -125,8 +125,3 @@ export interface PartUnsyncedEvent extends RundownEvent {
   type: RundownEventType.PART_UNSYNCED
   part: Part
 }
-
-export interface BulkIngestEvent extends RundownEvent {
-  type: RundownEventType.BULK_INGEST_UPDATES
-  ingestEvents: RundownEvent[]
-}
