@@ -20,10 +20,11 @@ export class NotificationService {
   }
 
   public createNotificationFromStatusMessage(statusMessage: StatusMessage): void {
-    const message: string = `${statusMessage.title}: ${statusMessage.message}` + (statusMessage.statusCode === StatusCode.GOOD ? ` Okay` : '')
+    const message: string = `${statusMessage.message}${(statusMessage.statusCode === StatusCode.GOOD ? ` Okay` : '')}`
     const notification: Notification = {
       id: statusMessage.id,
-      message,
+      title: statusMessage.title,
+      message: message,
       statusCode: statusMessage.statusCode,
       isPersistent: statusMessage.statusCode !== StatusCode.GOOD,
     }
@@ -35,7 +36,7 @@ export class NotificationService {
     this.newNotificationSubject.next(notification)
   }
 
-  private createNotification(message: string, statusCode: StatusCode, id?: string): Notification {
+  private createNotification(title: string, message: string, statusCode: StatusCode, id?: string): Notification {
     return {
       id: id ?? generateUuid(),
       message,

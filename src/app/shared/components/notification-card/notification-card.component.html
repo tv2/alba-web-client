@@ -1,2 +1,5 @@
-<div class="text">{{ notification.message }}</div>
+<div class="text">
+  <span *ngIf="notification.title" style="display: block; font-weight: 500;">{{ notification.title }}</span>
+  {{ notification.message }}
+</div>
 <sofie-icon-button *ngIf="isRemovable" (click)="remove()" [icon]="Icon.X_MARK" [iconSize]="IconSize.M"></sofie-icon-button>
