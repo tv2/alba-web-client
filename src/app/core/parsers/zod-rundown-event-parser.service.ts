@@ -1,32 +1,30 @@
 import { Injectable } from '@angular/core'
 import {
-  AutoNextStartedEvent,
-  BulkIngestEvent,
-  PartCreatedEvent,
-  PartDeletedEvent,
+  RundownInfinitePiecesUpdatedEvent,
+  RundownActivatedEvent,
+  RundownDeactivatedEvent,
+  RundownResetEvent,
   PartSetAsNextEvent,
   PartTakenEvent,
-  PartUnsyncedEvent,
-  PartUpdatedEvent,
-  RundownActivatedEvent,
-  RundownCreatedEvent,
-  RundownDeactivatedEvent,
   RundownDeletedEvent,
-  RundownInfinitePiecesUpdatedEvent,
-  RundownPartInsertedAsNextEvent,
   RundownPartInsertedAsOnAirEvent,
+  RundownPartInsertedAsNextEvent,
   RundownPieceInsertedEvent,
-  RundownPieceReplacedEvent,
-  RundownRehearseEvent,
-  RundownResetEvent,
+  RundownCreatedEvent,
   RundownUpdatedEvent,
-  SegmentCreatedEvent,
-  SegmentDeletedEvent,
-  SegmentUnsyncedEvent,
   SegmentUpdatedEvent,
+  SegmentDeletedEvent,
+  SegmentCreatedEvent,
+  PartCreatedEvent,
+  PartDeletedEvent,
+  PartUpdatedEvent,
+  SegmentUnsyncedEvent,
+  PartUnsyncedEvent,
+  RundownRehearseEvent,
+  RundownPieceReplacedEvent,
 } from '../models/rundown-event'
 import * as zod from 'zod'
-import { IngestEventType, RundownEventType } from '../models/rundown-event-type'
+import { RundownEventType } from '../models/rundown-event-type'
 import { EntityParser } from '../abstractions/entity-parser.service'
 import { RundownEventParser } from '../abstractions/rundown-event.parser'
 
@@ -62,12 +60,6 @@ export class ZodRundownEventParser implements RundownEventParser {
     rundownId: zod.string().min(1),
     segmentId: zod.string().min(1),
     partId: zod.string().min(1),
-  })
-
-  private readonly rundownAutoNextStartedEventParser = zod.object({
-    type: zod.literal(RundownEventType.AUTO_NEXT_STARTED),
-    timestamp: zod.number(),
-    rundownId: zod.string().min(1),
   })
 
   private readonly rundownSetNextEventParser = zod.object({
@@ -135,7 +127,7 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly rundownCreatedEventParser = zod.object({
-    type: zod.literal(IngestEventType.RUNDOWN_CREATED),
+    type: zod.literal(RundownEventType.RUNDOWN_CREATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     rundown: zod
@@ -145,7 +137,7 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly rundownUpdatedEventParser = zod.object({
-    type: zod.literal(IngestEventType.RUNDOWN_UPDATED),
+    type: zod.literal(RundownEventType.RUNDOWN_UPDATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     basicRundown: zod
@@ -155,13 +147,13 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly rundownDeletedEventParser = zod.object({
-    type: zod.literal(IngestEventType.RUNDOWN_DELETED),
+    type: zod.literal(RundownEventType.RUNDOWN_DELETED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
   })
 
   private readonly segmentCreatedEventParser = zod.object({
-    type: zod.literal(IngestEventType.SEGMENT_CREATED),
+    type: zod.literal(RundownEventType.SEGMENT_CREATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     segment: zod
@@ -171,7 +163,7 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly segmentUpdatedEventParser = zod.object({
-    type: zod.literal(IngestEventType.SEGMENT_UPDATED),
+    type: zod.literal(RundownEventType.SEGMENT_UPDATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     segment: zod
@@ -181,14 +173,14 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly segmentDeletedEventParser = zod.object({
-    type: zod.literal(IngestEventType.SEGMENT_DELETED),
+    type: zod.literal(RundownEventType.SEGMENT_DELETED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     segmentId: zod.string().min(1),
   })
 
   private readonly segmentUnsyncedEventParser = zod.object({
-    type: zod.literal(IngestEventType.SEGMENT_UNSYNCED),
+    type: zod.literal(RundownEventType.SEGMENT_UNSYNCED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     unsyncedSegment: zod
@@ -199,7 +191,7 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly partCreatedEventParser = zod.object({
-    type: zod.literal(IngestEventType.PART_CREATED),
+    type: zod.literal(RundownEventType.PART_CREATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     part: zod
@@ -209,7 +201,7 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly partUpdatedEventParser = zod.object({
-    type: zod.literal(IngestEventType.PART_UPDATED),
+    type: zod.literal(RundownEventType.PART_UPDATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     part: zod
@@ -219,7 +211,7 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly partDeletedEventParser = zod.object({
-    type: zod.literal(IngestEventType.PART_DELETED),
+    type: zod.literal(RundownEventType.PART_DELETED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     segmentId: zod.string().min(1),
@@ -227,31 +219,13 @@ export class ZodRundownEventParser implements RundownEventParser {
   })
 
   private readonly partUnsyncedEventParser = zod.object({
-    type: zod.literal(IngestEventType.PART_UNSYNCED),
+    type: zod.literal(RundownEventType.PART_UNSYNCED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     part: zod
       .object({})
       .passthrough()
       .transform((part: unknown) => this.entityParser.parsePart(part)),
-  })
-
-  private readonly bulkIngestEventParser = zod.object({
-    type: zod.literal(IngestEventType.BULK_INGEST_UPDATES),
-    timestamp: zod.number(),
-    rundownId: zod.string().min(1),
-    ingestEvents: this.rundownCreatedEventParser
-      .or(this.rundownUpdatedEventParser)
-      .or(this.rundownDeletedEventParser)
-      .or(this.segmentCreatedEventParser)
-      .or(this.segmentUpdatedEventParser)
-      .or(this.segmentDeletedEventParser)
-      .or(this.segmentUnsyncedEventParser)
-      .or(this.partCreatedEventParser)
-      .or(this.partUpdatedEventParser)
-      .or(this.partDeletedEventParser)
-      .or(this.partUnsyncedEventParser)
-      .array(),
   })
 
   constructor(private readonly entityParser: EntityParser) {}
@@ -274,10 +248,6 @@ export class ZodRundownEventParser implements RundownEventParser {
 
   public parseTakenEvent(event: unknown): PartTakenEvent {
     return this.rundownTakenEventParser.parse(event)
-  }
-
-  public parseAutoNextStartedEvent(event: unknown): AutoNextStartedEvent {
-    return this.rundownAutoNextStartedEventParser.parse(event)
   }
 
   public parseSetNextEvent(event: unknown): PartSetAsNextEvent {
@@ -346,9 +316,5 @@ export class ZodRundownEventParser implements RundownEventParser {
 
   public parsePartUnsyncedEvent(event: unknown): PartUnsyncedEvent {
     return this.partUnsyncedEventParser.parse(event)
-  }
-
-  public parseBulkIngestEvent(event: unknown): BulkIngestEvent {
-    return this.bulkIngestEventParser.parse(event) as unknown as BulkIngestEvent
   }
 }

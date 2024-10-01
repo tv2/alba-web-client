@@ -47,10 +47,7 @@ export class SystemKeyBindingFactory {
   }
 
   public createInactiveRundownKeyBindings(rundown: Rundown): StyledKeyBinding[] {
-    return [
-      this.createRundownKeyBinding('Activate Rundown', ['Backquote'], () => this.dialogConfirmationService.openActivateRundownDialog(rundown)),
-      this.createRundownKeyBinding('Reset Rundown', ['Escape'], () => this.resetRundown(rundown)),
-    ]
+    return [this.createRundownKeyBinding('Activate Rundown', ['Backquote'], () => this.dialogConfirmationService.openActivateRundownDialog(rundown))]
   }
 
   private takeNext(rundown: Rundown): void {

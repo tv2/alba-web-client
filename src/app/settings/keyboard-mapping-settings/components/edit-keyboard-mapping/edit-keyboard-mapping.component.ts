@@ -62,7 +62,7 @@ export class EditKeyboardMappingComponent implements OnInit {
       label: this.formBuilder.control<string>(this.keyboardMapping?.actionTrigger.data.label ?? ''),
       keys: this.formBuilder.control<string[] | undefined>(this.keyboardMapping?.actionTrigger.data.keys, [Validators.required]),
       overrideColor: this.formBuilder.control<string>(this.keyboardMapping?.actionTrigger.data.overrideColor ?? ''),
-      triggerOn: this.formBuilder.control<KeyEventType>(KeyEventType.RELEASED, [Validators.required]),
+      triggerOn: this.formBuilder.control<KeyEventType>(this.keyboardMapping?.actionTrigger.data.triggerOn ?? KeyEventType.RELEASED, [Validators.required]),
       mappedToKeys: this.formBuilder.control<string[]>(this.keyboardMapping?.actionTrigger.data.mappedToKeys ?? []),
     })
 

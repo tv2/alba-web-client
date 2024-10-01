@@ -91,7 +91,6 @@ function createMockOfRundownEventObserver(): RundownEventObserver {
   const mockedRundownEventObserver: RundownEventObserver = mock<RundownEventObserver>()
   when(mockedRundownEventObserver.subscribeToRundownActivation(anyString())).thenCall(() => createMockedEventSubscription())
   when(mockedRundownEventObserver.subscribeToRundownDeactivation(anything())).thenCall(() => createMockedEventSubscription())
-  when(mockedRundownEventObserver.subscribeToRundownAutoNext(anything())).thenCall(() => createMockedEventSubscription())
   when(mockedRundownEventObserver.subscribeToRundownSetNext(anything())).thenCall(() => createMockedEventSubscription())
   when(mockedRundownEventObserver.subscribeToRundownReset(anything())).thenCall(() => createMockedEventSubscription())
   when(mockedRundownEventObserver.subscribeToRundownUpdates(anything())).thenCall(() => createMockedEventSubscription())
