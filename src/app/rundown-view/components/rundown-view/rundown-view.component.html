@@ -1,6 +1,9 @@
 <ng-container *ngIf="isLoadingRundown; else rundownLoaded">
     <div class="removed-rundown">
-        <mat-card-title class="c-loading-rundown">Loading the rundown...</mat-card-title>
+        <mat-card-title class="c-loading-rundown">Loading the rundown...</mat-card-title><br/><br/>
+        <a href="/">
+            <button mat-raised-button>Go back to rundown overview</button>
+        </a>
     </div>
 </ng-container>
 
