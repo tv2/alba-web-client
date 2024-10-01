@@ -5,7 +5,7 @@ import { EventSubscription } from '../../event-system/abstractions/event-observe
 import { ConnectionStatusObserver } from './connection-status-observer.service'
 import { BasicRundown } from '../models/basic-rundown'
 import { BasicRundownService } from '../abstractions/basic-rundown.service'
-import { RundownCreatedEvent, RundownDeletedEvent, RundownEvent, RundownUpdatedEvent } from '../models/rundown-event'
+import { RundownCreatedEvent, RundownEvent, RundownUpdatedEvent } from '../models/rundown-event'
 import { BasicRundownEntityService } from './models/basic-rundown-entity.service'
 import { Logger } from '../abstractions/logger.service'
 
@@ -109,7 +109,7 @@ export class BasicRundownStateService implements OnDestroy {
     this.basicRundownsSubject.next(this.basicRundowns)
   }
 
-  private deleteBasicRundownFromEvent(event: RundownDeletedEvent): void {
+  private deleteBasicRundownFromEvent(event: RundownEvent): void {
     this.basicRundowns = this.basicRundowns.filter(basicRundown => basicRundown.id !== event.rundownId)
     this.basicRundownsSubject.next(this.basicRundowns)
   }

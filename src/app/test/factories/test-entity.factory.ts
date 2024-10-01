@@ -9,7 +9,7 @@ import { RundownTimingType } from '../../core/enums/rundown-timing-type'
 import { Part } from '../../core/models/part'
 import { Piece } from '../../core/models/piece'
 import { Rundown } from '../../core/models/rundown'
-import { AutoNextStartedEvent, PartSetAsNextEvent, RundownResetEvent } from '../../core/models/rundown-event'
+import { PartSetAsNextEvent, RundownResetEvent } from '../../core/models/rundown-event'
 import { RundownEventType } from '../../core/models/rundown-event-type'
 import { Segment } from '../../core/models/segment'
 import { Tv2SegmentMetadata } from '../../core/models/tv2-segment-metadata'
@@ -143,13 +143,6 @@ export class TestEntityFactory {
       type: RundownEventType.RESET,
       ...rundownResetEvent,
     } as RundownResetEvent
-  }
-
-  public static createAutoNextStartedEvent(autoNextStartedEvent: Partial<AutoNextStartedEvent> = {}): AutoNextStartedEvent {
-    return {
-      type: RundownEventType.AUTO_NEXT_STARTED,
-      ...autoNextStartedEvent,
-    } as AutoNextStartedEvent
   }
 
   public static createPartSetAsNextEvent(partSetAsNextEvent: Partial<PartSetAsNextEvent> = {}): PartSetAsNextEvent {

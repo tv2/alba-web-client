@@ -1,5 +1,5 @@
 import { ZodRundownEventParser } from './zod-rundown-event-parser.service'
-import { IngestEventType, RundownEventType } from '../models/rundown-event-type'
+import { RundownEventType } from '../models/rundown-event-type'
 import { anything, instance, mock, when } from '@typestrong/ts-mockito'
 import {
   PartSetAsNextEvent,
@@ -354,7 +354,7 @@ describe(ZodRundownEventParser.name, () => {
         },
       }
       const event: RundownCreatedEvent = {
-        type: IngestEventType.RUNDOWN_CREATED,
+        type: RundownEventType.RUNDOWN_CREATED,
         timestamp: Date.now(),
         rundownId: 'some-rundown-id',
         rundown: {
@@ -373,7 +373,7 @@ describe(ZodRundownEventParser.name, () => {
       const mockedEntityParser = createMockOfEntityParser()
       const testee = new ZodRundownEventParser(instance(mockedEntityParser))
       const event: Partial<RundownCreatedEvent> = {
-        type: IngestEventType.RUNDOWN_CREATED,
+        type: RundownEventType.RUNDOWN_CREATED,
       }
 
       const result = (): RundownCreatedEvent => testee.parseRundownCreatedEvent(event)
@@ -387,7 +387,7 @@ describe(ZodRundownEventParser.name, () => {
       const mockedEntityParser = createMockOfEntityParser()
       const testee = new ZodRundownEventParser(instance(mockedEntityParser))
       const event: RundownUpdatedEvent = {
-        type: IngestEventType.RUNDOWN_UPDATED,
+        type: RundownEventType.RUNDOWN_UPDATED,
         timestamp: Date.now(),
         rundownId: 'some-rundown-id',
         basicRundown: {
@@ -410,7 +410,7 @@ describe(ZodRundownEventParser.name, () => {
       const mockedEntityParser = createMockOfEntityParser()
       const testee = new ZodRundownEventParser(instance(mockedEntityParser))
       const event: Partial<RundownUpdatedEvent> = {
-        type: IngestEventType.RUNDOWN_UPDATED,
+        type: RundownEventType.RUNDOWN_UPDATED,
       }
 
       const result = (): RundownUpdatedEvent => testee.parseRundownUpdatedEvent(event)
@@ -424,7 +424,7 @@ describe(ZodRundownEventParser.name, () => {
       const mockedEntityParser = createMockOfEntityParser()
       const testee = new ZodRundownEventParser(instance(mockedEntityParser))
       const event: RundownDeletedEvent = {
-        type: IngestEventType.RUNDOWN_DELETED,
+        type: RundownEventType.RUNDOWN_DELETED,
         timestamp: Date.now(),
         rundownId: 'some-rundown-id',
       }
@@ -438,7 +438,7 @@ describe(ZodRundownEventParser.name, () => {
       const mockedEntityParser = createMockOfEntityParser()
       const testee = new ZodRundownEventParser(instance(mockedEntityParser))
       const event: Partial<RundownDeletedEvent> = {
-        type: IngestEventType.RUNDOWN_DELETED,
+        type: RundownEventType.RUNDOWN_DELETED,
       }
 
       const result = (): RundownDeletedEvent => testee.parseRundownDeletedEvent(event)

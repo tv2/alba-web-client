@@ -1,4 +1,4 @@
-import { IngestEventType, RundownEventType } from './rundown-event-type'
+import { RundownEventType } from './rundown-event-type'
 import { Piece } from './piece'
 import { TypedEvent } from '../../event-system/abstractions/event-observer.service'
 import { Part } from './part'
@@ -8,11 +8,6 @@ import { Rundown } from './rundown'
 
 export interface RundownEvent extends TypedEvent {
   type: RundownEventType
-  rundownId: string
-}
-
-export interface IngestEvent<Type extends IngestEventType> extends TypedEvent {
-  type: Type
   rundownId: string
 }
 
@@ -39,10 +34,6 @@ export interface RundownResetEvent extends RundownEvent {
 
 export interface PartTakenEvent extends PartEvent {
   type: RundownEventType.TAKEN
-}
-
-export interface AutoNextStartedEvent extends RundownEvent {
-  type: RundownEventType.AUTO_NEXT_STARTED
 }
 
 export interface PartSetAsNextEvent extends PartEvent {
@@ -75,50 +66,58 @@ export interface RundownPieceReplacedEvent extends PartEvent {
   newPiece: Piece
 }
 
-export interface RundownCreatedEvent extends IngestEvent<IngestEventType.RUNDOWN_CREATED> {
+export interface RundownCreatedEvent extends RundownEvent {
+  type: RundownEventType.RUNDOWN_CREATED
   rundown: Rundown
 }
 
-export interface RundownUpdatedEvent extends IngestEvent<IngestEventType.RUNDOWN_UPDATED> {
+export interface RundownUpdatedEvent extends RundownEvent {
+  type: RundownEventType.RUNDOWN_UPDATED
   basicRundown: BasicRundown
 }
 
-export interface RundownDeletedEvent extends IngestEvent<IngestEventType.RUNDOWN_DELETED> {}
+export interface RundownDeletedEvent extends RundownEvent {
+  type: RundownEventType.RUNDOWN_DELETED
+}
 
-export interface SegmentCreatedEvent extends IngestEvent<IngestEventType.SEGMENT_CREATED> {
+export interface SegmentCreatedEvent extends RundownEvent {
+  type: RundownEventType.SEGMENT_CREATED
   segment: Segment
 }
 
-export interface SegmentUpdatedEvent extends IngestEvent<IngestEventType.SEGMENT_UPDATED> {
+export interface SegmentUpdatedEvent extends RundownEvent {
+  type: RundownEventType.SEGMENT_UPDATED
   segment: Segment
 }
 
-export interface SegmentDeletedEvent extends IngestEvent<IngestEventType.SEGMENT_DELETED> {
+export interface SegmentDeletedEvent extends RundownEvent {
+  type: RundownEventType.SEGMENT_DELETED
   segmentId: string
 }
 
-export interface SegmentUnsyncedEvent extends IngestEvent<IngestEventType.SEGMENT_UNSYNCED> {
+export interface SegmentUnsyncedEvent extends RundownEvent {
+  type: RundownEventType.SEGMENT_UNSYNCED
   unsyncedSegment: Segment
   originalSegmentId: string
 }
 
-export interface PartCreatedEvent extends IngestEvent<IngestEventType.PART_CREATED> {
+export interface PartCreatedEvent extends RundownEvent {
+  type: RundownEventType.PART_CREATED
   part: Part
 }
 
-export interface PartUpdatedEvent extends IngestEvent<IngestEventType.PART_UPDATED> {
+export interface PartUpdatedEvent extends RundownEvent {
+  type: RundownEventType.PART_UPDATED
   part: Part
 }
 
-export interface PartDeletedEvent extends IngestEvent<IngestEventType.PART_DELETED> {
+export interface PartDeletedEvent extends RundownEvent {
+  type: RundownEventType.PART_DELETED
   segmentId: string
   partId: string
 }
 
-export interface PartUnsyncedEvent extends IngestEvent<IngestEventType.PART_UNSYNCED> {
+export interface PartUnsyncedEvent extends RundownEvent {
+  type: RundownEventType.PART_UNSYNCED
   part: Part
-}
-
-export interface BulkIngestEvent extends IngestEvent<IngestEventType.BULK_INGEST_UPDATES> {
-  ingestEvents: IngestEvent<IngestEventType>[]
 }
