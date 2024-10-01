@@ -98,9 +98,6 @@
       <trans-unit id="1016737278364313295" datatype="html">
         <source>piece.lifespan.unknown</source>
       </trans-unit>
-      <trans-unit id="5384713853490936899" datatype="html">
-        <source>clear-cache.title</source>
-      </trans-unit>
       <trans-unit id="7955116266682092985" datatype="html">
         <source>clear-cache.button.label</source>
       </trans-unit>
@@ -121,9 +118,6 @@
       </trans-unit>
       <trans-unit id="4302180445374821108" datatype="html">
         <source>settings.shelf.action-panels.title</source>
-      </trans-unit>
-      <trans-unit id="4380077604653787346" datatype="html">
-        <source>settings.clear-cache.label</source>
       </trans-unit>
       <trans-unit id="8250191741920581081" datatype="html">
         <source>action-selector.select-action</source>
@@ -388,6 +382,12 @@
       </trans-unit>
       <trans-unit id="6122372718616566008" datatype="html">
         <source>global.focus.out-of-focus</source>
+      </trans-unit>
+      <trans-unit id="4012848846450293156" datatype="html">
+        <source>settings.sofie-settings.label</source>
+      </trans-unit>
+      <trans-unit id="4781558351650603481" datatype="html">
+        <source>settings.sofie-settings.description</source>
       </trans-unit>
     </body>
   </file>

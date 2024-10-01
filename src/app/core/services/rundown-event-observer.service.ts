@@ -1,8 +1,10 @@
 import { EventConsumer, EventObserver, EventSubscription, TypedEvent } from '../../event-system/abstractions/event-observer.service'
 import { Injectable } from '@angular/core'
 import { RundownEventParser } from '../abstractions/rundown-event.parser'
-import { RundownEventType } from '../models/rundown-event-type'
+import { IngestEventType, RundownEventType } from '../models/rundown-event-type'
 import {
+  AutoNextStartedEvent,
+  BulkIngestEvent,
   PartCreatedEvent,
   PartDeletedEvent,
   PartSetAsNextEvent,
@@ -14,18 +16,17 @@ import {
   RundownDeactivatedEvent,
   RundownDeletedEvent,
   RundownInfinitePiecesUpdatedEvent,
-  RundownResetEvent,
-  RundownPartInsertedAsOnAirEvent,
   RundownPartInsertedAsNextEvent,
+  RundownPartInsertedAsOnAirEvent,
   RundownPieceInsertedEvent,
+  RundownPieceReplacedEvent,
+  RundownRehearseEvent,
+  RundownResetEvent,
   RundownUpdatedEvent,
   SegmentCreatedEvent,
   SegmentDeletedEvent,
   SegmentUnsyncedEvent,
-  AutoNextStartedEvent,
   SegmentUpdatedEvent,
-  RundownRehearseEvent,
-  RundownPieceReplacedEvent,
 } from '../models/rundown-event'
 import { Logger } from '../abstractions/logger.service'
 
@@ -112,66 +113,70 @@ export class RundownEventObserver {
 
   public subscribeToRundownCreation(onRundownCreated: (event: RundownCreatedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(
-      RundownEventType.RUNDOWN_CREATED,
+      IngestEventType.RUNDOWN_CREATED,
       this.createEventValidatingConsumer(onRundownCreated, this.rundownEventParser.parseRundownCreatedEvent.bind(this.rundownEventParser))
     )
   }
 
   public subscribeToRundownUpdates(onRundownCreated: (event: RundownUpdatedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(
-      RundownEventType.RUNDOWN_UPDATED,
+      IngestEventType.RUNDOWN_UPDATED,
       this.createEventValidatingConsumer(onRundownCreated, this.rundownEventParser.parseRundownUpdatedEvent.bind(this.rundownEventParser))
     )
   }
 
   public subscribeToRundownDeletion(onDeleted: (event: RundownDeletedEvent) => void): EventSubscription {
-    return this.eventObserver.subscribe(RundownEventType.RUNDOWN_DELETED, this.createEventValidatingConsumer(onDeleted, this.rundownEventParser.parseRundownDeletedEvent.bind(this.rundownEventParser)))
+    return this.eventObserver.subscribe(IngestEventType.RUNDOWN_DELETED, this.createEventValidatingConsumer(onDeleted, this.rundownEventParser.parseRundownDeletedEvent.bind(this.rundownEventParser)))
   }
 
   public subscribeToSegmentCreation(onSegmentCreated: (event: SegmentCreatedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(
-      RundownEventType.SEGMENT_CREATED,
+      IngestEventType.SEGMENT_CREATED,
       this.createEventValidatingConsumer(onSegmentCreated, this.rundownEventParser.parseSegmentCreatedEvent.bind(this.rundownEventParser))
     )
   }
 
   public subscribeToSegmentUpdates(onSegmentUpdated: (event: SegmentUpdatedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(
-      RundownEventType.SEGMENT_UPDATED,
+      IngestEventType.SEGMENT_UPDATED,
       this.createEventValidatingConsumer(onSegmentUpdated, this.rundownEventParser.parseSegmentUpdatedEvent.bind(this.rundownEventParser))
     )
   }
 
   public subscribeToSegmentDeletion(onSegmentDeleted: (event: SegmentDeletedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(
-      RundownEventType.SEGMENT_DELETED,
+      IngestEventType.SEGMENT_DELETED,
       this.createEventValidatingConsumer(onSegmentDeleted, this.rundownEventParser.parseSegmentDeletedEvent.bind(this.rundownEventParser))
     )
   }
 
   public subscribeToSegmentUnsync(onSegmentUnsync: (event: SegmentUnsyncedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(
-      RundownEventType.SEGMENT_UNSYNCED,
+      IngestEventType.SEGMENT_UNSYNCED,
       this.createEventValidatingConsumer(onSegmentUnsync, this.rundownEventParser.parseSegmentUnsyncedEvent.bind(this.rundownEventParser))
     )
   }
 
   public subscribeToPartCreation(onPartCreated: (event: PartCreatedEvent) => void): EventSubscription {
-    return this.eventObserver.subscribe(RundownEventType.PART_CREATED, this.createEventValidatingConsumer(onPartCreated, this.rundownEventParser.parsePartCreatedEvent.bind(this.rundownEventParser)))
+    return this.eventObserver.subscribe(IngestEventType.PART_CREATED, this.createEventValidatingConsumer(onPartCreated, this.rundownEventParser.parsePartCreatedEvent.bind(this.rundownEventParser)))
   }
 
   public subscribeToPartUpdates(onPartUpdated: (event: PartUpdatedEvent) => void): EventSubscription {
-    return this.eventObserver.subscribe(RundownEventType.PART_UPDATED, this.createEventValidatingConsumer(onPartUpdated, this.rundownEventParser.parsePartUpdatedEvent.bind(this.rundownEventParser)))
+    return this.eventObserver.subscribe(IngestEventType.PART_UPDATED, this.createEventValidatingConsumer(onPartUpdated, this.rundownEventParser.parsePartUpdatedEvent.bind(this.rundownEventParser)))
   }
 
   public subscribeToPartDeletion(onPartDeleted: (event: PartDeletedEvent) => void): EventSubscription {
-    return this.eventObserver.subscribe(RundownEventType.PART_DELETED, this.createEventValidatingConsumer(onPartDeleted, this.rundownEventParser.parsePartDeletedEvent.bind(this.rundownEventParser)))
+    return this.eventObserver.subscribe(IngestEventType.PART_DELETED, this.createEventValidatingConsumer(onPartDeleted, this.rundownEventParser.parsePartDeletedEvent.bind(this.rundownEventParser)))
   }
 
   public subscribeToPartUnsynced(onPartUnsynced: (event: PartUnsyncedEvent) => void): EventSubscription {
+    return this.eventObserver.subscribe(IngestEventType.PART_UNSYNCED, this.createEventValidatingConsumer(onPartUnsynced, this.rundownEventParser.parsePartUnsyncedEvent.bind(this.rundownEventParser)))
+  }
+
+  public subscribeToBulkIngestEvents(onBulkIngest: (event: BulkIngestEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(
-      RundownEventType.PART_UNSYNCED,
-      this.createEventValidatingConsumer(onPartUnsynced, this.rundownEventParser.parsePartUnsyncedEvent.bind(this.rundownEventParser))
+      IngestEventType.BULK_INGEST_UPDATES,
+      this.createEventValidatingConsumer(onBulkIngest, this.rundownEventParser.parseBulkIngestEvent.bind(this.rundownEventParser))
     )
   }
 

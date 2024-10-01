@@ -35,6 +35,13 @@ export interface Tv2VideoClipAction extends Tv2PartAction {
   }
 }
 
+export interface Tv2GraphicsAction extends Tv2PartAction {
+  metadata: {
+    contentType: Tv2ActionContentType.GRAPHICS
+    sourceName?: string
+  }
+}
+
 export interface Tv2InsertIntoSplitScreenAction extends Tv2PieceAction {
   metadata: {
     contentType: Tv2ActionContentType.SPLIT_SCREEN

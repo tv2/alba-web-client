@@ -58,10 +58,6 @@
         <source>rundown-overview.settings.title</source>
         <target>Settings</target>
       </trans-unit>
-      <trans-unit id="4380077604653787346" datatype="html">
-        <source>settings.clear-cache.label</source>
-        <target>Clear cache</target>
-      </trans-unit>
       <trans-unit id="7618983089240067205" datatype="html">
         <source>action-triggers.shortcut.label</source>
         <target>Shortcut</target>
@@ -93,10 +89,6 @@
       <trans-unit id="5943393457796095490" datatype="html">
         <source>action-triggers.physical-mapping.label</source>
         <target>Physical mapping</target>
-      </trans-unit>
-      <trans-unit id="5384713853490936899" datatype="html">
-        <source>clear-cache.title</source>
-        <target>Clear cache</target>
       </trans-unit>
       <trans-unit id="7955116266682092985" datatype="html">
         <source>clear-cache.button.label</source>
@@ -517,6 +509,14 @@
       <trans-unit id="6122372718616566008" datatype="html">
         <source>global.focus.out-of-focus</source>
         <target state="new">Window is out of focus</target>
+      </trans-unit>
+      <trans-unit id="4012848846450293156" datatype="html">
+        <source>settings.sofie-settings.label</source>
+        <target>Sofie settings</target>
+      </trans-unit>
+      <trans-unit id="4781558351650603481" datatype="html">
+        <source>settings.sofie-settings.description</source>
+        <target>Changes made for the Sofie settings will first be applied after the cached configuration has been cleared. Use the button on the right for clearing the configuration cache.</target>
       </trans-unit>
     </body>
   </file>

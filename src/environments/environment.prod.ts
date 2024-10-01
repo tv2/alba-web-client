@@ -8,5 +8,5 @@ export const environment: Environment = {
   apiBaseUrl: `${window.location.origin}/api`,
   logLevel: LogLevel.INFO,
   eventStreamUrl: `ws://${window.location.hostname}/events`,
-  oldSofieBaseUrl: `http://${SOFIE_CORE_SUBDOMAIN}.${window.location.hostname}`,
+  sofieBaseUrl: `http://${SOFIE_CORE_SUBDOMAIN}.${window.location.hostname}`,
 }
