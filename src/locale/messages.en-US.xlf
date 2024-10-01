@@ -508,7 +508,7 @@
       </trans-unit>
       <trans-unit id="6122372718616566008" datatype="html">
         <source>global.focus.out-of-focus</source>
-        <target state="new">Window is out of focus</target>
+        <target>Window is out of focus</target>
       </trans-unit>
       <trans-unit id="4012848846450293156" datatype="html">
         <source>settings.sofie-settings.label</source>

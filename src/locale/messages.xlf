@@ -29,14 +29,26 @@
       <trans-unit id="5314808199366684814" datatype="html">
         <source>rundown-overview-component.deletion-dialog.delete-button</source>
       </trans-unit>
+      <trans-unit id="2366487849326287203" datatype="html">
+        <source>invalid-segment.invalid.label</source>
+      </trans-unit>
       <trans-unit id="5184481909550121889" datatype="html">
         <source>global.auto.label</source>
       </trans-unit>
       <trans-unit id="9012317992372082365" datatype="html">
         <source>global.next.label</source>
       </trans-unit>
+      <trans-unit id="1585014730962068045" datatype="html">
+        <source>invalid-part-tooltip.invalid-part.label</source>
+      </trans-unit>
       <trans-unit id="3623062952070884482" datatype="html">
         <source>piece-tooltip.source-unavailable.label</source>
+      </trans-unit>
+      <trans-unit id="1956737595735469040" datatype="html">
+        <source>segment.unsynced.label</source>
+      </trans-unit>
+      <trans-unit id="6122372718616566008" datatype="html">
+        <source>global.focus.out-of-focus</source>
       </trans-unit>
       <trans-unit id="1146669822886669522" datatype="html">
         <source>piece-tooltip-content.name.label</source>
@@ -98,6 +110,21 @@
       <trans-unit id="1016737278364313295" datatype="html">
         <source>piece.lifespan.unknown</source>
       </trans-unit>
+      <trans-unit id="9191550720479888548" datatype="html">
+        <source>settings.keyboard-mappings.title</source>
+      </trans-unit>
+      <trans-unit id="4384831734174772961" datatype="html">
+        <source>settings.shelf.label</source>
+      </trans-unit>
+      <trans-unit id="4302180445374821108" datatype="html">
+        <source>settings.shelf.action-panels.title</source>
+      </trans-unit>
+      <trans-unit id="4012848846450293156" datatype="html">
+        <source>settings.sofie-settings.label</source>
+      </trans-unit>
+      <trans-unit id="4781558351650603481" datatype="html">
+        <source>settings.sofie-settings.description</source>
+      </trans-unit>
       <trans-unit id="7955116266682092985" datatype="html">
         <source>clear-cache.button.label</source>
       </trans-unit>
@@ -109,21 +136,6 @@
       </trans-unit>
       <trans-unit id="1544567860044151272" datatype="html">
         <source>global.clear.label</source>
-      </trans-unit>
-      <trans-unit id="9191550720479888548" datatype="html">
-        <source>settings.keyboard-mappings.title</source>
-      </trans-unit>
-      <trans-unit id="4384831734174772961" datatype="html">
-        <source>settings.shelf.label</source>
-      </trans-unit>
-      <trans-unit id="4302180445374821108" datatype="html">
-        <source>settings.shelf.action-panels.title</source>
-      </trans-unit>
-      <trans-unit id="8250191741920581081" datatype="html">
-        <source>action-selector.select-action</source>
-      </trans-unit>
-      <trans-unit id="1039010698457393444" datatype="html">
-        <source>action-selector.search-action</source>
       </trans-unit>
       <trans-unit id="1426591653041922259" datatype="html">
         <source>edit-keyboard-mapping.edit</source>
@@ -137,20 +149,53 @@
       <trans-unit id="7618983089240067205" datatype="html">
         <source>action-triggers.shortcut.label</source>
       </trans-unit>
+      <trans-unit id="5742386463554387927" datatype="html">
+        <source>action-triggers.shortcut.error</source>
+      </trans-unit>
       <trans-unit id="5943393457796095490" datatype="html">
         <source>action-triggers.physical-mapping.label</source>
       </trans-unit>
       <trans-unit id="4177582797246824978" datatype="html">
         <source>action-triggers.physical-mapping-help.tooltip</source>
       </trans-unit>
+      <trans-unit id="8483503986037571867" datatype="html">
+        <source>action-triggers.override-color.label</source>
+      </trans-unit>
+      <trans-unit id="2313705565869821168" datatype="html">
+        <source>color-picker.choose-color.placeholder</source>
+      </trans-unit>
+      <trans-unit id="4439615397476866844" datatype="html">
+        <source>action-triggers.override-color.help-text</source>
+      </trans-unit>
       <trans-unit id="9158000000301348817" datatype="html">
         <source>action-triggers.trigger-on.label</source>
+      </trans-unit>
+      <trans-unit id="6359779760013296434" datatype="html">
+        <source>action-triggers.trigger-on.error</source>
+      </trans-unit>
+      <trans-unit id="6191074751909534346" datatype="html">
+        <source>action-triggers.selected-action.label</source>
       </trans-unit>
       <trans-unit id="9004520789605873710" datatype="html">
         <source>global.close.button</source>
       </trans-unit>
+      <trans-unit id="9099550788779670007" datatype="html">
+        <source>common.save-and-create-new</source>
+      </trans-unit>
       <trans-unit id="5114970090218136617" datatype="html">
         <source>common.save</source>
+      </trans-unit>
+      <trans-unit id="5115532688749023793" datatype="html">
+        <source>action-triggers.no-selected-action.label</source>
+      </trans-unit>
+      <trans-unit id="719177318571875364" datatype="html">
+        <source>common.form-required-field.button-tooltip</source>
+      </trans-unit>
+      <trans-unit id="3299373246271290710" datatype="html">
+        <source>action-triggers.action.label</source>
+      </trans-unit>
+      <trans-unit id="6127544094154745108" datatype="html">
+        <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-triggers.action-arguments.error</source>
       </trans-unit>
       <trans-unit id="265486137243693578" datatype="html">
         <source>common-search</source>
@@ -188,6 +233,9 @@
       <trans-unit id="4004671805035160284" datatype="html">
         <source>keyboard-mapping-settings-page.update-keyboard-mapping.success</source>
       </trans-unit>
+      <trans-unit id="5805882241277564116" datatype="html">
+        <source>keyboard-mapping-settings-page-import-keyboard-mappings.actions-missing</source>
+      </trans-unit>
       <trans-unit id="6679898506590591687" datatype="html">
         <source>keyboard-mapping-settings-page.import-keyboard-mappings.success</source>
       </trans-unit>
@@ -197,23 +245,41 @@
       <trans-unit id="386627600927064568" datatype="html">
         <source>keyboard-mapping.delete-selected.confirmation</source>
       </trans-unit>
+      <trans-unit id="3477258835430959446" datatype="html">
+        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/></source>
+      </trans-unit>
       <trans-unit id="2265780212602106942" datatype="html">
         <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.fail</source>
       </trans-unit>
       <trans-unit id="249423270498322985" datatype="html">
         <source>action-panel.panel-name.label</source>
       </trans-unit>
+      <trans-unit id="979335411678822239" datatype="html">
+        <source>action-panel.name.error</source>
+      </trans-unit>
       <trans-unit id="5944821486251382171" datatype="html">
         <source>global.filters.label</source>
       </trans-unit>
+      <trans-unit id="5202318571157878044" datatype="html">
+        <source>action-panel.action-filter.error</source>
+      </trans-unit>
       <trans-unit id="3495993720885162413" datatype="html">
         <source>action-panel.rank.label</source>
+      </trans-unit>
+      <trans-unit id="770599904666863258" datatype="html">
+        <source>action-panel.rank.error</source>
       </trans-unit>
       <trans-unit id="3570927086139625658" datatype="html">
         <source>edit-shelf-action-panel-configuration.edit</source>
       </trans-unit>
       <trans-unit id="7388536117729067" datatype="html">
         <source>edit-shelf-action-panel-configuration.create</source>
+      </trans-unit>
+      <trans-unit id="6692919644654752745" datatype="html">
+        <source>edit-static-buttons-dialog.header</source>
+      </trans-unit>
+      <trans-unit id="4296700921833037953" datatype="html">
+        <source>edit-static-buttons.remove-static-button.tooltip</source>
       </trans-unit>
       <trans-unit id="125592769491380843" datatype="html">
         <source>action-panel.delete.confirmation</source>
@@ -226,6 +292,18 @@
       </trans-unit>
       <trans-unit id="2441219618501183432" datatype="html">
         <source>shelf-action-panel-settings-page.selected-action-panels.deleted</source>
+      </trans-unit>
+      <trans-unit id="3407985762844707521" datatype="html">
+        <source>static-buttons-configuration.card-header</source>
+      </trans-unit>
+      <trans-unit id="5375689081015240470" datatype="html">
+        <source>static-buttons-configuration.edit-configuration.success</source>
+      </trans-unit>
+      <trans-unit id="8250191741920581081" datatype="html">
+        <source>action-selector.select-action</source>
+      </trans-unit>
+      <trans-unit id="1039010698457393444" datatype="html">
+        <source>action-selector.search-action</source>
       </trans-unit>
       <trans-unit id="770901610469150867" datatype="html">
         <source>confirmation-dialog.are-you-sure.title</source>
@@ -256,36 +334,6 @@
       </trans-unit>
       <trans-unit id="8291594485469554782" datatype="html">
         <source>notification-icon.toggle-panel.tooltip</source>
-      </trans-unit>
-      <trans-unit id="3299373246271290710" datatype="html">
-        <source>action-triggers.action.label</source>
-      </trans-unit>
-      <trans-unit id="719177318571875364" datatype="html">
-        <source>common.form-required-field.button-tooltip</source>
-      </trans-unit>
-      <trans-unit id="5742386463554387927" datatype="html">
-        <source>action-triggers.shortcut.error</source>
-      </trans-unit>
-      <trans-unit id="6359779760013296434" datatype="html">
-        <source>action-triggers.trigger-on.error</source>
-      </trans-unit>
-      <trans-unit id="6127544094154745108" datatype="html">
-        <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-triggers.action-arguments.error</source>
-      </trans-unit>
-      <trans-unit id="5202318571157878044" datatype="html">
-        <source>action-panel.action-filter.error</source>
-      </trans-unit>
-      <trans-unit id="770599904666863258" datatype="html">
-        <source>action-panel.rank.error</source>
-      </trans-unit>
-      <trans-unit id="979335411678822239" datatype="html">
-        <source>action-panel.name.error</source>
-      </trans-unit>
-      <trans-unit id="6191074751909534346" datatype="html">
-        <source>action-triggers.selected-action.label</source>
-      </trans-unit>
-      <trans-unit id="5115532688749023793" datatype="html">
-        <source>action-triggers.no-selected-action.label</source>
       </trans-unit>
       <trans-unit id="1842982718967386055" datatype="html">
         <source>global.audio.label</source>
@@ -320,74 +368,26 @@
       <trans-unit id="1079134994533846284" datatype="html">
         <source>Lost connection to backend. Attempting to reconnect...</source>
       </trans-unit>
-      <trans-unit id="672684067026346719" datatype="html">
-        <source>dialog.cancel-button:Cancel</source>
-      </trans-unit>
-      <trans-unit id="6184838723314474094" datatype="html">
-        <source>dialog.button.rehearse</source>
-      </trans-unit>
       <trans-unit id="4104115551404451182" datatype="html">
         <source>dialog.button.activate</source>
-      </trans-unit>
-      <trans-unit id="2994423491366084246" datatype="html">
-        <source>dialog.message.rehearse.warning</source>
-      </trans-unit>
-      <trans-unit id="3626510894964414637" datatype="html">
-        <source>dialog.message.activation.warning</source>
       </trans-unit>
       <trans-unit id="5333590585565329092" datatype="html">
         <source>dialog.message.activation</source>
       </trans-unit>
+      <trans-unit id="3626510894964414637" datatype="html">
+        <source>dialog.message.activation.warning</source>
+      </trans-unit>
+      <trans-unit id="6184838723314474094" datatype="html">
+        <source>dialog.button.rehearse</source>
+      </trans-unit>
       <trans-unit id="6370990329720066506" datatype="html">
         <source>dialog.message.rehearse</source>
       </trans-unit>
-      <trans-unit id="3407985762844707521" datatype="html">
-        <source>static-buttons-configuration.card-header</source>
+      <trans-unit id="2994423491366084246" datatype="html">
+        <source>dialog.message.rehearse.warning</source>
       </trans-unit>
-      <trans-unit id="6692919644654752745" datatype="html">
-        <source>edit-static-buttons-dialog.header</source>
-      </trans-unit>
-      <trans-unit id="5375689081015240470" datatype="html">
-        <source>static-buttons-configuration.edit-configuration.success</source>
-      </trans-unit>
-      <trans-unit id="4296700921833037953" datatype="html">
-        <source>edit-static-buttons.remove-static-button.tooltip</source>
-      </trans-unit>
-      <trans-unit id="9099550788779670007" datatype="html">
-        <source>common.save-and-create-new</source>
-      </trans-unit>
-      <trans-unit id="3477258835430959446" datatype="html">
-        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/></source>
-      </trans-unit>
-      <trans-unit id="5805882241277564116" datatype="html">
-        <source>keyboard-mapping-settings-page-import-keyboard-mappings.actions-missing</source>
-      </trans-unit>
-      <trans-unit id="2313705565869821168" datatype="html">
-        <source>color-picker.choose-color.placeholder</source>
-      </trans-unit>
-      <trans-unit id="4439615397476866844" datatype="html">
-        <source>action-triggers.override-color.help-text</source>
-      </trans-unit>
-      <trans-unit id="8483503986037571867" datatype="html">
-        <source>action-triggers.override-color.label</source>
-      </trans-unit>
-      <trans-unit id="1585014730962068045" datatype="html">
-        <source>invalid-part-tooltip.invalid-part.label</source>
-      </trans-unit>
-      <trans-unit id="2366487849326287203" datatype="html">
-        <source>invalid-segment.invalid.label</source>
-      </trans-unit>
-      <trans-unit id="1956737595735469040" datatype="html">
-        <source>segment.unsynced.label</source>
-      </trans-unit>
-      <trans-unit id="6122372718616566008" datatype="html">
-        <source>global.focus.out-of-focus</source>
-      </trans-unit>
-      <trans-unit id="4012848846450293156" datatype="html">
-        <source>settings.sofie-settings.label</source>
-      </trans-unit>
-      <trans-unit id="4781558351650603481" datatype="html">
-        <source>settings.sofie-settings.description</source>
+      <trans-unit id="672684067026346719" datatype="html">
+        <source>dialog.cancel-button:Cancel</source>
       </trans-unit>
     </body>
   </file>

@@ -30,10 +30,6 @@
         <source>header-component.rundowns.label</source>
         <target>Rundowns</target>
       </trans-unit>
-      <trans-unit id="1079134994533846284" datatype="html">
-        <source>Lost connection to backend. Attempting to reconnect...</source>
-        <target>Mistet forbindelse til server. Forsøger at genoprette forbindelse...</target>
-      </trans-unit>
       <trans-unit id="3796920100771349539" datatype="html">
         <source>rundown-overview-component.deletion-dialog-question &quot;<x id="PH" equiv-text="basicRundown.name"/>&quot;</source>
         <target>Er du sikker på at du vil slette Rundown &quot;<x id="PH" equiv-text="basicRundown.name"/>&quot;?Vær opmærksom på: Denne handling er uoprettelig!</target>
@@ -508,7 +504,7 @@
       </trans-unit>
       <trans-unit id="6122372718616566008" datatype="html">
         <source>global.focus.out-of-focus</source>
-        <target state="new">Fokus fjernet fra vinduet</target>
+        <target>Fokus fjernet fra vinduet</target>
       </trans-unit>
       <trans-unit id="4012848846450293156" datatype="html">
         <source>settings.sofie-settings.label</source>
@@ -516,7 +512,11 @@
       </trans-unit>
       <trans-unit id="4781558351650603481" datatype="html">
         <source>settings.sofie-settings.description</source>
-        <target>Ændringer lavet til Sofie indstillinger bliver først brugt når konfigurations cache'en er blevet renset. Klik på knappen til højre for at rense konfigurations cache'en.</target>
+        <target>Ændringer lavet til Sofie indstillinger bliver først brugt når konfigurations cache&apos;en er blevet renset. Klik på knappen til højre for at rense konfigurations cache&apos;en.</target>
+      </trans-unit>
+      <trans-unit id="1079134994533846284" datatype="html">
+        <source>Lost connection to backend. Attempting to reconnect...</source>
+        <target state="new">Mistede forbindelsen til server. Forsøger at forbinde igen...</target>
       </trans-unit>
     </body>
   </file>
