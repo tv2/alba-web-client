@@ -15,7 +15,7 @@ export class JsonImportButtonComponent<T> {
   public onFileSelected(inputElement: HTMLInputElement): void {
     const files: FileList | null = inputElement.files
     if (!files || files.length <= 0) {
-      this.notificationService.createWarningNotification('Unable to import file.', 'No file found!')
+      this.notificationService.createWarningNotification($localize`json-import-button.import-warning`, $localize`json-import-button.import-warning.no-file.message`)
       return
     }
 
@@ -28,7 +28,7 @@ export class JsonImportButtonComponent<T> {
 
       const jsonData: T = JSON.parse(new TextDecoder().decode(arrayBuffer))
       if (!!this.validator && !this.validator(jsonData)) {
-        this.notificationService.createErrorNotification('Unable to import file.', 'Imported file does not parse validation!')
+        this.notificationService.createErrorNotification($localize`json-import-button.import-warning`, $localize`json-import-button.import-warning.validation.message`)
         return
       }
       this.onUpload.emit(jsonData)

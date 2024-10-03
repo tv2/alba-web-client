@@ -20,6 +20,11 @@
   &.warning, &.unknown {
     --status-code-color: var(--attention-color);
   }
+
+}
+
+.text {
+  word-break: break-word;
 }
 
 .input-text {

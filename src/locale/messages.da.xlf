@@ -320,7 +320,7 @@
       </trans-unit>
       <trans-unit id="976917377731196434" datatype="html">
         <source>shelf-action-panel-settings-page.create-action-panel.success <x id="PH" equiv-text="createdActionPanel.name"/></source>
-        <target>Action panelet: <x id="PH" equiv-text="result.name"/> blev oprettet</target>
+        <target state="new">Action panelet: <x id="PH" equiv-text="result.name"/> blev oprettet</target>
       </trans-unit>
       <trans-unit id="4084730079945397668" datatype="html">
         <source>shelf-action-panel-settings.page.update-action-panel.success <x id="PH" equiv-text="updatedActionPanel.name"/></source>
@@ -514,9 +514,61 @@
         <source>settings.sofie-settings.description</source>
         <target>Ændringer lavet til Sofie indstillinger bliver først brugt når konfigurations cache&apos;en er blevet renset. Klik på knappen til højre for at rense konfigurations cache&apos;en.</target>
       </trans-unit>
-      <trans-unit id="1079134994533846284" datatype="html">
-        <source>Lost connection to backend. Attempting to reconnect...</source>
-        <target state="new">Mistede forbindelsen til server. Forsøger at forbinde igen...</target>
+      <trans-unit id="4239248605881827777" datatype="html">
+        <source>shelf-action-panel-settings-page.delete-action-panel.success <x id="PH" equiv-text="actionPanel.name"/></source>
+        <target>Slettede Action Panel: <x id="PH" equiv-text="actionPanel.name"/></target>
+      </trans-unit>
+      <trans-unit id="8419641397652729096" datatype="html">
+        <source>sofie-settings-buttons.clear-cache.success</source>
+        <target>Konfigurations-cache blev renset</target>
+      </trans-unit>
+      <trans-unit id="8571391836737752897" datatype="html">
+        <source>connection-error.lost-connection</source>
+        <target>Mistede forbindelsen til server.</target>
+      </trans-unit>
+      <trans-unit id="9058902489131109704" datatype="html">
+        <source>connection-error.lost-connection.message</source>
+        <target>Forsøger at forbinde igen...</target>
+      </trans-unit>
+      <trans-unit id="8795252931268306324" datatype="html">
+        <source>connection-error.reconnect-success</source>
+        <target>Forbundet til server.</target>
+      </trans-unit>
+      <trans-unit id="4560056047999898108" datatype="html">
+        <source>json-import-button.import-warning</source>
+        <target>Filen kunne ikke importeres.</target>
+      </trans-unit>
+      <trans-unit id="4305218913701476331" datatype="html">
+        <source>json-import-button.import-warning.no-file.message</source>
+        <target>Filen blev ikke fundet.</target>
+      </trans-unit>
+      <trans-unit id="1567121164100968024" datatype="html">
+        <source>json-import-button.import-warning.validation.message</source>
+        <target>Filen bestod ikke valideringen.</target>
+      </trans-unit>
+      <trans-unit id="866194785441556734" datatype="html">
+        <source>mini-shelf-cycle.error.forwards-cycle</source>
+        <target>Det var ikke muligt at vælge mini-shelfen efter nuværende.</target>
+      </trans-unit>
+      <trans-unit id="2052531310441033337" datatype="html">
+        <source>mini-shelf-cycle.error.backwards-cycle</source>
+        <target>Det var ikke muligt at vælge mini-shelfen før nuværende.</target>
+      </trans-unit>
+      <trans-unit id="6972672325717995064" datatype="html">
+        <source>action-triggers.update-shortcut.error</source>
+        <target>Opdaterede mapping.</target>
+      </trans-unit>
+      <trans-unit id="5712347425064247851" datatype="html">
+        <source>json-export-button.export-file.warning</source>
+        <target>Det var ikke muligt at eksportere.</target>
+      </trans-unit>
+      <trans-unit id="1697198010402348064" datatype="html">
+        <source>json-export-button.export-file.warning.no-data-provided.message</source>
+        <target>Ingen data blev fundet.</target>
+      </trans-unit>
+      <trans-unit id="7408455887870470815" datatype="html">
+        <source>json-export-button.export-file.warning.no-filename-provided.message</source>
+        <target>Filnavn manglede.</target>
       </trans-unit>
     </body>
   </file>
