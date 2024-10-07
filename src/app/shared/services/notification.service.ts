@@ -20,11 +20,11 @@ export class NotificationService {
   }
 
   public createNotificationFromStatusMessage(statusMessage: StatusMessage): void {
-    const message: string = `${statusMessage.message}${statusMessage.statusCode === StatusCode.GOOD ? ` Okay` : ''}`
+    const message: string = `${statusMessage.message}`
     const notification: Notification = {
       id: statusMessage.id,
       title: statusMessage.title,
-      message: message,
+      message,
       statusCode: statusMessage.statusCode,
       isPersistent: statusMessage.statusCode !== StatusCode.GOOD,
     }

@@ -25,6 +25,11 @@
 
 .text {
   word-break: break-word;
+
+  .title {
+    display: block;
+    font-weight: 500;
+  }
 }
 
 .input-text {
