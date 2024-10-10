@@ -20,9 +20,10 @@ export class NotificationService {
   }
 
   public createNotificationFromStatusMessage(statusMessage: StatusMessage): void {
-    const message: string = `${statusMessage.title}: ${statusMessage.message}` + (statusMessage.statusCode === StatusCode.GOOD ? ` Okay` : '')
+    const message: string = `${statusMessage.message}`
     const notification: Notification = {
       id: statusMessage.id,
+      title: statusMessage.title,
       message,
       statusCode: statusMessage.statusCode,
       isPersistent: statusMessage.statusCode !== StatusCode.GOOD,
@@ -30,27 +31,28 @@ export class NotificationService {
     this.newNotificationSubject.next(notification)
   }
 
-  public createInfoNotification(message: string, id?: string): void {
-    const notification: Notification = this.createNotification(message, StatusCode.GOOD, id)
+  public createInfoNotification(title: string, message?: string, id?: string): void {
+    const notification: Notification = this.createNotification(title, StatusCode.GOOD, message, id)
     this.newNotificationSubject.next(notification)
   }
 
-  private createNotification(message: string, statusCode: StatusCode, id?: string): Notification {
+  private createNotification(title: string, statusCode: StatusCode, message?: string, id?: string): Notification {
     return {
       id: id ?? generateUuid(),
+      title,
       message,
       statusCode,
       isPersistent: false,
     }
   }
 
-  public createErrorNotification(message: string, id?: string): void {
-    const notification: Notification = this.createNotification(message, StatusCode.BAD, id)
+  public createErrorNotification(title: string, message?: string, id?: string): void {
+    const notification: Notification = this.createNotification(title, StatusCode.BAD, message, id)
     this.newNotificationSubject.next(notification)
   }
 
-  public createWarningNotification(message: string, id?: string): void {
-    const notification: Notification = this.createNotification(message, StatusCode.WARNING, id)
+  public createWarningNotification(title: string, message?: string, id?: string): void {
+    const notification: Notification = this.createNotification(title, StatusCode.WARNING, message, id)
     this.newNotificationSubject.next(notification)
   }
 

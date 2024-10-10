@@ -45,7 +45,7 @@ export class ActionTriggerStateService {
     const actionTriggers: ActionTrigger[] = this.actionTriggersSubject.value
     const index: number = actionTriggers.findIndex(actionTrigger => actionTrigger.id === actionTriggerUpdatedEvent.actionTrigger.id)
     if (index === -1) {
-      this.notificationService.createErrorNotification('Failed to updated shortcut')
+      this.notificationService.createErrorNotification($localize`action-triggers.update-shortcut.error`)
       return
     }
     actionTriggers[index] = actionTriggerUpdatedEvent.actionTrigger

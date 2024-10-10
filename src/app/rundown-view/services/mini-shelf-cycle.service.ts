@@ -29,8 +29,8 @@ export class MiniShelfCycleService {
       const nextMiniShelfAction: Action = this.getActionForMiniShelfSegment(nextMiniShelfSegment, rundownActions)
       this.actionService.executeAction(nextMiniShelfAction.id, rundown.id).subscribe()
     } catch (error) {
-      this.logger.data(error).error('Failed cycling forward in mini shelves.')
-      this.notificationService.createErrorNotification('Unable to cycle forward in mini shelves.')
+      this.logger.data(error).error('Failed cycling forwards in mini shelves.')
+      this.notificationService.createErrorNotification($localize`mini-shelf-cycle.error.forwards-cycle`)
     }
   }
 
@@ -55,8 +55,8 @@ export class MiniShelfCycleService {
       const nextMiniShelfAction: Action = this.getActionForMiniShelfSegment(nextMiniShelfSegment, rundownActions)
       this.actionService.executeAction(nextMiniShelfAction.id, rundown.id).subscribe()
     } catch (error) {
-      this.logger.data(error).error('Failed cycling backward in mini shelves.')
-      this.notificationService.createErrorNotification('Unable to cycle backward in mini shelves.')
+      this.logger.data(error).error('Failed cycling backwards in mini shelves.')
+      this.notificationService.createErrorNotification($localize`mini-shelf-cycle.error.backwards-cycle`)
     }
   }
 }

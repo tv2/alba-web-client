@@ -17,12 +17,12 @@ export class JsonExportButtonComponent {
 
   public exportFile(): void {
     if (!this.data) {
-      this.notificationService.createWarningNotification("Can't export to file. No data provided")
+      this.notificationService.createWarningNotification($localize`json-export-button.export-file.warning`, $localize`json-export-button.export-file.warning.no-data-provided.message`)
       return
     }
 
     if (!this.fileName) {
-      this.notificationService.createWarningNotification("Can't export to file. No filename provided")
+      this.notificationService.createWarningNotification($localize`json-export-button.export-file.warning`, $localize`json-export-button.export-file.warning.no-filename-provided.message`)
       return
     }
 

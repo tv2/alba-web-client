@@ -26,10 +26,6 @@
         <source>header-component.rundowns.label</source>
         <target>Rundowns</target>
       </trans-unit>
-      <trans-unit id="1079134994533846284" datatype="html">
-        <source>Lost connection to backend. Attempting to reconnect...</source>
-        <target>Lost connection to backend. Attempting to reconnect...</target>
-      </trans-unit>
       <trans-unit id="172210689759305381" datatype="html">
         <source>rundown-overview-component.rundown-label</source>
         <target>Rundown</target>
@@ -364,7 +360,7 @@
       </trans-unit>
       <trans-unit id="976917377731196434" datatype="html">
         <source>shelf-action-panel-settings-page.create-action-panel.success <x id="PH" equiv-text="createdActionPanel.name"/></source>
-        <target>Successfully created Action Panel: <x id="PH" equiv-text="result.name"/></target>
+        <target state="new">Successfully created Action Panel: <x id="PH" equiv-text="result.name"/></target>
       </trans-unit>
       <trans-unit id="4084730079945397668" datatype="html">
         <source>shelf-action-panel-settings.page.update-action-panel.success <x id="PH" equiv-text="updatedActionPanel.name"/></source>
@@ -508,7 +504,7 @@
       </trans-unit>
       <trans-unit id="6122372718616566008" datatype="html">
         <source>global.focus.out-of-focus</source>
-        <target state="new">Window is out of focus</target>
+        <target>Window is out of focus</target>
       </trans-unit>
       <trans-unit id="4012848846450293156" datatype="html">
         <source>settings.sofie-settings.label</source>
@@ -517,6 +513,62 @@
       <trans-unit id="4781558351650603481" datatype="html">
         <source>settings.sofie-settings.description</source>
         <target>Changes made for the Sofie settings will first be applied after the cached configuration has been cleared. Use the button on the right for clearing the configuration cache.</target>
+      </trans-unit>
+      <trans-unit id="4239248605881827777" datatype="html">
+        <source>shelf-action-panel-settings-page.delete-action-panel.success <x id="PH" equiv-text="actionPanel.name"/></source>
+        <target>Successfully deleted Action Panel: <x id="PH" equiv-text="actionPanel.name"/></target>
+      </trans-unit>
+      <trans-unit id="8419641397652729096" datatype="html">
+        <source>sofie-settings-buttons.clear-cache.success</source>
+        <target>The configuration cache was cleared</target>
+      </trans-unit>
+      <trans-unit id="8571391836737752897" datatype="html">
+        <source>connection-error.lost-connection</source>
+        <target>Lost connection to backend.</target>
+      </trans-unit>
+      <trans-unit id="9058902489131109704" datatype="html">
+        <source>connection-error.lost-connection.message</source>
+        <target>Attempting to reconnect...</target>
+      </trans-unit>
+      <trans-unit id="8795252931268306324" datatype="html">
+        <source>connection-error.reconnect-success</source>
+        <target>Reconnected to backend.</target>
+      </trans-unit>
+      <trans-unit id="4560056047999898108" datatype="html">
+        <source>json-import-button.import-warning</source>
+        <target state="new">Unable to import file.</target>
+      </trans-unit>
+      <trans-unit id="4305218913701476331" datatype="html">
+        <source>json-import-button.import-warning.no-file.message</source>
+        <target state="new">No file found!</target>
+      </trans-unit>
+      <trans-unit id="1567121164100968024" datatype="html">
+        <source>json-import-button.import-warning.validation.message</source>
+        <target state="new">Imported file does not parse validation!</target>
+      </trans-unit>
+      <trans-unit id="866194785441556734" datatype="html">
+        <source>mini-shelf-cycle.error.forwards-cycle</source>
+        <target>Unable to cycle forwards in mini shelves.</target>
+      </trans-unit>
+      <trans-unit id="2052531310441033337" datatype="html">
+        <source>mini-shelf-cycle.error.backwards-cycle</source>
+        <target>Unable to cycle backwards in mini shelves.</target>
+      </trans-unit>
+      <trans-unit id="6972672325717995064" datatype="html">
+        <source>action-triggers.update-shortcut.error</source>
+        <target>Failed to update mapping.</target>
+      </trans-unit>
+      <trans-unit id="5712347425064247851" datatype="html">
+        <source>json-export-button.export-file.warning</source>
+        <target>Can&apos;t export to file.</target>
+      </trans-unit>
+      <trans-unit id="1697198010402348064" datatype="html">
+        <source>json-export-button.export-file.warning.no-data-provided.message</source>
+        <target>No data provided.</target>
+      </trans-unit>
+      <trans-unit id="7408455887870470815" datatype="html">
+        <source>json-export-button.export-file.warning.no-filename-provided.message</source>
+        <target>No filename provided.</target>
       </trans-unit>
     </body>
   </file>
