@@ -1,5 +1,6 @@
 :host {
   display: none;
+  pointer-events: none;
 
   &.unfocused {
     display: flex;
