@@ -208,7 +208,7 @@ export class RundownEntityService {
     }
   }
 
-  public unsyncPartInSegment(rundown: Rundown, unsyncdPart: Part): Rundown {
-    return this.updatePartInSegment(rundown, unsyncdPart)
+  public unsyncPartInSegment(rundown: Rundown, unsyncedPart: Part, originalPartId: string): Rundown {
+    return this.insertPartInSegment(this.removePartFromSegment(rundown, unsyncedPart.segmentId, originalPartId), unsyncedPart)
   }
 }
