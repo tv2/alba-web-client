@@ -226,6 +226,7 @@ export class ZodRundownEventParser implements RundownEventParser {
       .object({})
       .passthrough()
       .transform((part: unknown) => this.entityParser.parsePart(part)),
+    originalPartId: zod.string(),
   })
 
   constructor(private readonly entityParser: EntityParser) {}

@@ -249,7 +249,7 @@ export class RundownStateService implements OnDestroy {
     if (!rundownSubject || !rundownSubject.value) {
       return
     }
-    const updatedRundown: Rundown = this.rundownEntityService.unsyncPartInSegment(rundownSubject.value, event.part)
+    const updatedRundown: Rundown = this.rundownEntityService.unsyncPartInSegment(rundownSubject.value, event.part, event.originalPartId)
     rundownSubject.next(updatedRundown)
   }
 
