@@ -35,8 +35,7 @@ export class SofieSettingsComponent {
 
   protected clearConfigurationCache(): void {
     this.configurationService.clearConfigurationCache().subscribe(() => {
-      // Note: This functionality is only until we control the entire settings page, so there should be no need for translation.
-      this.notificationService.createInfoNotification('The configuration cache was cleared')
+      this.notificationService.createInfoNotification($localize`sofie-settings-buttons.clear-cache.success`)
     })
   }
 }

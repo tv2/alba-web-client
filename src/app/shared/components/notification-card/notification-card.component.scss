@@ -20,6 +20,16 @@
   &.warning, &.unknown {
     --status-code-color: var(--attention-color);
   }
+
+}
+
+.text {
+  word-break: break-word;
+
+  .title {
+    display: block;
+    font-weight: 500;
+  }
 }
 
 .input-text {

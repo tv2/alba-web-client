@@ -15,9 +15,9 @@ export class ConnectionErrorService implements OnDestroy {
   ) {
     this.subscriptions = [
       this.connectionStatusObserver.subscribeToClosed(() =>
-        this.notificationService.createErrorNotification($localize`:connection-error:Lost connection to backend. Attempting to reconnect...`, CONNECTION_NOTIFICATION_ID)
+        this.notificationService.createErrorNotification($localize`connection-error.lost-connection`, $localize`connection-error.lost-connection.message`, CONNECTION_NOTIFICATION_ID)
       ),
-      this.connectionStatusObserver.subscribeToReconnect(() => this.notificationService.createInfoNotification('Reconnected to backend.', CONNECTION_NOTIFICATION_ID)),
+      this.connectionStatusObserver.subscribeToReconnect(() => this.notificationService.createInfoNotification($localize`connection-error.reconnect-success`, '', CONNECTION_NOTIFICATION_ID)),
     ]
   }
 

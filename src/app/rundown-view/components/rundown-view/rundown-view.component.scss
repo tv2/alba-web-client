@@ -14,15 +14,8 @@
   outline: none;
 
   .loading-rundown {
-    text-align: center;
-    background-color: var(--background-color);
-    height: 100%;
-    width: 100%;
-    padding: 100px;
-    color: var(--text-color);
-  }
-
-  .removed-rundown {
+    display: flex;
+    flex-direction: column;
     text-align: center;
     background-color: var(--background-color);
     height: 100%;

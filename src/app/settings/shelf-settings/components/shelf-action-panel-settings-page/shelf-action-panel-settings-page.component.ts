@@ -93,7 +93,7 @@ export class ShelfActionPanelSettingsPageComponent implements OnInit, OnDestroy 
         this.shelfConfiguration.actionPanelConfigurations.splice(index, 1)
         this.configurationService.updateShelfConfiguration(this.shelfConfiguration).subscribe()
 
-        this.notificationService.createInfoNotification(`Successfully deleted Action Panel: ${actionPanel.name}`)
+        this.notificationService.createInfoNotification($localize`shelf-action-panel-settings-page.delete-action-panel.success ${actionPanel.name}`)
       },
       DialogColorScheme.LIGHT,
       DialogSeverity.DANGER

@@ -1,6 +1,9 @@
 <ng-container *ngIf="isLoadingRundown; else rundownLoaded">
-    <div class="removed-rundown">
-        <mat-card-title class="c-loading-rundown">Loading the rundown...</mat-card-title>
+    <div class="loading-rundown">
+        <mat-card-title class="mb-4">Loading the rundown...</mat-card-title>
+        <a href="/">
+            <sofie-button>Go back to rundown overview</sofie-button>
+        </a>
     </div>
 </ng-container>
 
@@ -26,18 +29,18 @@
 
 <ng-template #rundownRemoved>
     <div class="loading-rundown" *ngIf="rundownWasRemoved; else rundownDoesNotExist">
-        <mat-card-title class="c-loading-rundown">Rundown was removed.</mat-card-title><br/><br/>
+        <mat-card-title class="mb-4">Rundown was removed.</mat-card-title>
         <a href="/">
-            <button mat-raised-button>Go to rundowns</button>
+            <sofie-button>Go to rundowns</sofie-button>
         </a>
     </div>
 </ng-template>
 
 <ng-template #rundownDoesNotExist>
     <div class="loading-rundown">
-        <mat-card-title class="c-loading-rundown">Rundown does not exist.</mat-card-title><br/><br/>
+        <mat-card-title class="mb-4">Rundown does not exist.</mat-card-title>
         <a href="/">
-            <button mat-raised-button>Go to rundowns</button>
+            <sofie-button>Go to rundowns</sofie-button>
         </a>
     </div>
 </ng-template>
