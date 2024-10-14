@@ -120,4 +120,5 @@ export interface PartDeletedEvent extends RundownEvent {
 export interface PartUnsyncedEvent extends RundownEvent {
   type: RundownEventType.PART_UNSYNCED
   part: Part
+  originalPartId: string
 }

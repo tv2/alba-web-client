@@ -71,6 +71,10 @@ export class RundownEntityService {
   }
 
   public setNext(rundown: Rundown, rundownCursor: RundownCursor): Rundown {
+    const nextPart: Part | undefined = rundown.segments.find(segment => segment.isNext)?.parts.find(part => part.isNext)
+    if (nextPart?.id === rundownCursor.partId) {
+      return rundown
+    }
     const segmentsWithNextSegmentPossiblyReset: Segment[] = this.resetSegmentIfOffAir(rundown.segments, rundownCursor.segmentId)
     const segmentsWithoutUnplannedUnplayedParts: Segment[] = segmentsWithNextSegmentPossiblyReset.map(segment =>
       segment.isNext ? this.segmentEntityService.removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment) : segment
@@ -208,7 +212,7 @@ export class RundownEntityService {
     }
   }
 
-  public unsyncPartInSegment(rundown: Rundown, unsyncdPart: Part): Rundown {
-    return this.updatePartInSegment(rundown, unsyncdPart)
+  public unsyncPartInSegment(rundown: Rundown, unsyncedPart: Part, originalPartId: string): Rundown {
+    return this.insertPartInSegment(this.removePartFromSegment(rundown, unsyncedPart.segmentId, originalPartId), unsyncedPart)
   }
 }
