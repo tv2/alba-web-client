@@ -150,6 +150,48 @@ describe(RundownNavigationService.name, () => {
         })
       })
     })
+
+    describe('when the nearest valid segment starts with an unplanned part', () => {
+      it('skips the unplanned part', () => {
+        const unplannedPart: Part = TestEntityFactory.createPart({
+          id: 'first-part-in-valid-segment-id',
+          segmentId: 'valid-segment-above-id',
+          isPlanned: false,
+          pieces: [TestEntityFactory.createPiece()],
+        })
+        const validPart: Part = TestEntityFactory.createPart({
+          id: 'second-part-in-valid-segment-id',
+          segmentId: 'valid-segment-above-id',
+          pieces: [TestEntityFactory.createPiece()],
+        })
+        const validSegment: Segment = TestEntityFactory.createSegment({
+          id: 'valid-segment-above-id',
+          parts: [unplannedPart, validPart],
+        })
+        const onAirPart: Part = TestEntityFactory.createPart({
+          id: 'on-air-part-in-valid-segment-id',
+          isOnAir: true,
+          segmentId: 'valid-on-air-segment-above-id',
+          pieces: [TestEntityFactory.createPiece()],
+        })
+        const onAirSegment: Segment = TestEntityFactory.createSegment({
+          id: 'valid-on-air-segment-above-id',
+          isOnAir: true,
+          parts: [onAirPart],
+        })
+        const segments: Segment[] = [validSegment, onAirSegment, TestEntityFactory.createSegment({ id: 'first-segment-id' }), TestEntityFactory.createSegment({ id: 'next-segment-id', isNext: true })]
+        const rundown: Rundown = TestEntityFactory.createRundown({ segments })
+        const expectedRundownCursor: RundownCursor = {
+          segmentId: validPart.segmentId,
+          partId: validPart.id,
+        }
+        const testee: RundownNavigationService = createTestee()
+
+        const result: RundownCursor = testee.getRundownCursorForNearestValidSegmentBeforeSegmentMarkedAsNext(rundown)
+
+        expect(result).toEqual(expectedRundownCursor)
+      })
+    })
   })
 
   describe(RundownNavigationService.prototype.getRundownCursorForNearestValidSegmentAfterSegmentMarkedAsNext.name, () => {
@@ -294,6 +336,48 @@ describe(RundownNavigationService.name, () => {
 
           expect(result).toEqual(expectedRundownCursor)
         })
+      })
+    })
+
+    describe('when the nearest valid segment starts with an unplanned part', () => {
+      it('skips the unplanned part', () => {
+        const unplannedPart: Part = TestEntityFactory.createPart({
+          id: 'first-part-in-valid-segment-id',
+          segmentId: 'valid-segment-above-id',
+          isPlanned: false,
+          pieces: [TestEntityFactory.createPiece()],
+        })
+        const validPart: Part = TestEntityFactory.createPart({
+          id: 'second-part-in-valid-segment-id',
+          segmentId: 'valid-segment-above-id',
+          pieces: [TestEntityFactory.createPiece()],
+        })
+        const validSegment: Segment = TestEntityFactory.createSegment({
+          id: 'valid-segment-above-id',
+          parts: [unplannedPart, validPart],
+        })
+        const onAirPart: Part = TestEntityFactory.createPart({
+          id: 'on-air-part-in-valid-segment-id',
+          isOnAir: true,
+          segmentId: 'valid-on-air-segment-above-id',
+          pieces: [TestEntityFactory.createPiece()],
+        })
+        const onAirSegment: Segment = TestEntityFactory.createSegment({
+          id: 'valid-on-air-segment-above-id',
+          isOnAir: true,
+          parts: [onAirPart],
+        })
+        const segments: Segment[] = [TestEntityFactory.createSegment({ id: 'first-segment-id' }), TestEntityFactory.createSegment({ id: 'next-segment-id', isNext: true }), onAirSegment, validSegment]
+        const rundown: Rundown = TestEntityFactory.createRundown({ segments })
+        const expectedRundownCursor: RundownCursor = {
+          segmentId: validPart.segmentId,
+          partId: validPart.id,
+        }
+        const testee: RundownNavigationService = createTestee()
+
+        const result: RundownCursor = testee.getRundownCursorForNearestValidSegmentAfterSegmentMarkedAsNext(rundown)
+
+        expect(result).toEqual(expectedRundownCursor)
       })
     })
   })
