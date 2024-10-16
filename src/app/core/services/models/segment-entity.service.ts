@@ -80,8 +80,12 @@ export class SegmentEntityService {
     return {
       ...segment,
       isOnAir: true,
-      parts: this.insertElementAtIndex(onlyOffAirParts, part, onAirPartIndex + 1),
+      parts: this.removeUnsyncedParts(this.insertElementAtIndex(onlyOffAirParts, part, onAirPartIndex + 1)),
     }
+  }
+
+  private removeUnsyncedParts(parts: readonly Part[]): readonly Part[] {
+    return parts.filter(part => !part.isUnsynced)
   }
 
   public insertPartAsNext(segment: Segment, part: Part): Segment {
