@@ -2,7 +2,7 @@ import { SegmentEntityService } from './segment-entity.service'
 import { TestEntityFactory } from '../../../test/factories/test-entity.factory'
 import { Segment } from '../../models/segment'
 import { PartEntityService } from './part-entity.service'
-import { anyNumber, anything, instance, mock, verify, when } from '@typestrong/ts-mockito'
+import { anyNumber, spy, verify } from '@typestrong/ts-mockito'
 import { Part } from '../../models/part'
 
 describe(SegmentEntityService.name, () => {
@@ -23,13 +23,14 @@ describe(SegmentEntityService.name, () => {
         const partId: string = 'part2'
         const parts: Part[] = [TestEntityFactory.createPart({ id: 'part1' }), TestEntityFactory.createPart({ id: partId }), TestEntityFactory.createPart({ id: 'part3' })]
         const segment: Segment = TestEntityFactory.createSegment({ parts })
-        const mockedPartService: PartEntityService = mock<PartEntityService>()
-        const testee: SegmentEntityService = createTestee(instance(mockedPartService))
+        const partEntityService: PartEntityService = new PartEntityService()
+        const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+        const testee: SegmentEntityService = createTestee(partEntityService)
         const timestamp: number = Date.now()
 
         testee.putOnAir(segment, partId, timestamp)
 
-        verify(mockedPartService.putOnAir(parts[1], timestamp)).once()
+        verify(partEntityServiceSpy.putOnAir(parts[1], timestamp)).once()
       })
     })
   })
@@ -49,13 +50,14 @@ describe(SegmentEntityService.name, () => {
       it('marks on-air part as off-air', () => {
         const parts: Part[] = [TestEntityFactory.createPart({ id: 'part1' }), TestEntityFactory.createPart({ id: 'part2', isOnAir: true }), TestEntityFactory.createPart({ id: 'part3' })]
         const segment: Segment = TestEntityFactory.createSegment({ isOnAir: true, parts })
-        const mockedPartService: PartEntityService = mock<PartEntityService>()
-        const testee: SegmentEntityService = createTestee(instance(mockedPartService))
+        const partEntityService: PartEntityService = new PartEntityService()
+        const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+        const testee: SegmentEntityService = createTestee(partEntityService)
         const timestamp: number = Date.now()
 
         testee.takeOffAir(segment, timestamp)
 
-        verify(mockedPartService.takeOffAir(parts[1], timestamp)).once()
+        verify(partEntityServiceSpy.takeOffAir(parts[1], timestamp)).once()
       })
     })
   })
@@ -76,12 +78,13 @@ describe(SegmentEntityService.name, () => {
       const partId: string = 'part2'
       const parts: Part[] = [TestEntityFactory.createPart({ id: 'part1' }), TestEntityFactory.createPart({ id: partId }), TestEntityFactory.createPart({ id: 'part3' })]
       const segment: Segment = TestEntityFactory.createSegment({ parts })
-      const mockedPartService: PartEntityService = mock<PartEntityService>()
-      const testee: SegmentEntityService = createTestee(instance(mockedPartService))
+      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+      const testee: SegmentEntityService = createTestee(partEntityService)
 
       testee.setAsNextSegment(segment, partId)
 
-      verify(mockedPartService.setAsNextPart(parts[1])).once()
+      verify(partEntityServiceSpy.setAsNextPart(parts[1])).once()
     })
   })
 
@@ -99,12 +102,13 @@ describe(SegmentEntityService.name, () => {
     it('unmarks part as next', () => {
       const parts: Part[] = [TestEntityFactory.createPart({ id: 'part1' }), TestEntityFactory.createPart({ id: 'part2', isNext: true }), TestEntityFactory.createPart({ id: 'part3' })]
       const segment: Segment = TestEntityFactory.createSegment({ parts })
-      const mockedPartService: PartEntityService = mock<PartEntityService>()
-      const testee: SegmentEntityService = createTestee(instance(mockedPartService))
+      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+      const testee: SegmentEntityService = createTestee(partEntityService)
 
       testee.unmarkSegmentAsNext(segment)
 
-      verify(mockedPartService.unmarkPartAsNext(parts[1])).once()
+      verify(partEntityServiceSpy.unmarkPartAsNext(parts[1])).once()
     })
   })
 
@@ -112,12 +116,13 @@ describe(SegmentEntityService.name, () => {
     it('resets all parts', () => {
       const parts: Part[] = [TestEntityFactory.createPart(), TestEntityFactory.createPart(), TestEntityFactory.createPart()]
       const segment: Segment = TestEntityFactory.createSegment({ parts })
-      const mockedPartService: PartEntityService = mock<PartEntityService>()
-      const testee: SegmentEntityService = createTestee(instance(mockedPartService))
+      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+      const testee: SegmentEntityService = createTestee(partEntityService)
 
       testee.reset(segment)
 
-      parts.forEach(part => verify(mockedPartService.reset(part)).once())
+      parts.forEach(part => verify(partEntityServiceSpy.reset(part)).once())
     })
   })
 
@@ -139,12 +144,14 @@ describe(SegmentEntityService.name, () => {
           const plannedOnAirPart: Part = TestEntityFactory.createPart({ isOnAir: true, isPlanned: true })
           const newPart: Part = TestEntityFactory.createPart({ isPlanned: false })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [plannedOnAirPart] })
-          const mockedPartEntityService: PartEntityService = mock<PartEntityService>()
-          const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+
+          const partEntityService: PartEntityService = new PartEntityService()
+          const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+          const testee: SegmentEntityService = createTestee(partEntityService)
 
           testee.insertPartAsOnAir(segment, newPart, Date.now())
 
-          verify(mockedPartEntityService.takeOffAir(plannedOnAirPart, anyNumber())).once()
+          verify(partEntityServiceSpy.takeOffAir(plannedOnAirPart, anyNumber())).once()
         })
       })
 
@@ -166,12 +173,27 @@ describe(SegmentEntityService.name, () => {
           const newPart: Part = TestEntityFactory.createPart({ isPlanned: false })
           const anotherPart: Part = TestEntityFactory.createPart()
           const segment: Segment = TestEntityFactory.createSegment({ parts: [plannedOnAirPart, anotherPart] })
-          const mockedPartEntityService: PartEntityService = mock<PartEntityService>()
-          const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+          const partEntityService: PartEntityService = new PartEntityService()
+          const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+          const testee: SegmentEntityService = createTestee(partEntityService)
 
           testee.insertPartAsOnAir(segment, newPart, Date.now())
 
-          verify(mockedPartEntityService.takeOffAir(plannedOnAirPart, anyNumber())).once()
+          verify(partEntityServiceSpy.takeOffAir(plannedOnAirPart, anyNumber())).once()
+        })
+      })
+
+      describe('when on air part is unsynced', () => {
+        it('removes the unsynced on air part', () => {
+          const unsyncedOnAirPart: Part = TestEntityFactory.createPart({ id: 'unsynced-on-air-part-id', isOnAir: true, isPlanned: true, isUnsynced: true })
+          const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isPlanned: false })
+          const anotherPart: Part = TestEntityFactory.createPart()
+          const segment: Segment = TestEntityFactory.createSegment({ parts: [unsyncedOnAirPart, anotherPart] })
+          const testee: SegmentEntityService = createTestee()
+
+          const result: Segment = testee.insertPartAsOnAir(segment, newPart, Date.now())
+
+          expect(result.parts.find(part => part.id === unsyncedOnAirPart.id)).toBeUndefined()
         })
       })
     })
@@ -193,12 +215,13 @@ describe(SegmentEntityService.name, () => {
           const unplannedOnAirPart: Part = TestEntityFactory.createPart({ isOnAir: true, isPlanned: false })
           const newPart: Part = TestEntityFactory.createPart({ isPlanned: false })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [unplannedOnAirPart] })
-          const mockedPartEntityService: PartEntityService = mock<PartEntityService>()
-          const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+          const partEntityService: PartEntityService = new PartEntityService()
+          const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+          const testee: SegmentEntityService = createTestee(partEntityService)
 
           testee.insertPartAsOnAir(segment, newPart, Date.now())
 
-          verify(mockedPartEntityService.takeOffAir(unplannedOnAirPart, anyNumber())).once()
+          verify(partEntityServiceSpy.takeOffAir(unplannedOnAirPart, anyNumber())).once()
         })
       })
 
@@ -220,12 +243,13 @@ describe(SegmentEntityService.name, () => {
           const newPart: Part = TestEntityFactory.createPart({ isPlanned: false })
           const anotherPart: Part = TestEntityFactory.createPart()
           const segment: Segment = TestEntityFactory.createSegment({ parts: [unplannedOnAirPart, anotherPart] })
-          const mockedPartEntityService: PartEntityService = mock<PartEntityService>()
-          const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+          const partEntityService: PartEntityService = new PartEntityService()
+          const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+          const testee: SegmentEntityService = createTestee(partEntityService)
 
           testee.insertPartAsOnAir(segment, newPart, Date.now())
 
-          verify(mockedPartEntityService.takeOffAir(unplannedOnAirPart, anyNumber())).once()
+          verify(partEntityServiceSpy.takeOffAir(unplannedOnAirPart, anyNumber())).once()
         })
       })
     })
@@ -251,12 +275,11 @@ describe(SegmentEntityService.name, () => {
           const nextPart: Part = TestEntityFactory.createPart({ id: 'next-part-id', isNext: true })
           const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isNext: true })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
-          const mockedPartEntityService: PartEntityService = createMockOfPartEntityService()
-          const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+          const testee: SegmentEntityService = createTestee()
 
-          testee.insertPartAsNext(segment, newPart)
+          const result: Segment = testee.insertPartAsNext(segment, newPart)
 
-          verify(mockedPartEntityService.unmarkPartAsNext(nextPart)).once()
+          expect(result.parts.find(part => part.id === nextPart.id)?.isNext).toBe(false)
         })
       })
     })
@@ -268,13 +291,12 @@ describe(SegmentEntityService.name, () => {
           const nextPart: Part = TestEntityFactory.createPart({ id: 'next-part-id', isNext: true, isPlanned: true })
           const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isNext: true })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
-          const mockedPartEntityService: PartEntityService = createMockOfPartEntityService()
-          const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+          const testee: SegmentEntityService = createTestee()
 
           const result: Segment = testee.insertPartAsNext(segment, newPart)
 
           expect(result.parts[1]).toEqual(newPart)
-          expect(result.parts[2]).toEqual(nextPart)
+          expect(result.parts[2]).toEqual({ ...nextPart, isNext: false })
         })
 
         it('unmarks the adjacent next part as next', () => {
@@ -282,12 +304,11 @@ describe(SegmentEntityService.name, () => {
           const nextPart: Part = TestEntityFactory.createPart({ id: 'next-part-id', isNext: true, isPlanned: true })
           const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isNext: true })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
-          const mockedPartEntityService: PartEntityService = createMockOfPartEntityService()
-          const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+          const testee: SegmentEntityService = createTestee()
 
-          testee.insertPartAsNext(segment, newPart)
+          const result: Segment = testee.insertPartAsNext(segment, newPart)
 
-          verify(mockedPartEntityService.unmarkPartAsNext(nextPart)).once()
+          expect(result.parts.find(part => part.id === nextPart.id)?.isNext).toBe(false)
         })
       })
 
@@ -297,8 +318,7 @@ describe(SegmentEntityService.name, () => {
           const nextPart: Part = TestEntityFactory.createPart({ id: 'next-part-id', isNext: true, isPlanned: false })
           const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isNext: true })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
-          const mockedPartEntityService: PartEntityService = createMockOfPartEntityService()
-          const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+          const testee: SegmentEntityService = createTestee()
 
           const result: Segment = testee.insertPartAsNext(segment, newPart)
 
@@ -331,13 +351,14 @@ describe(SegmentEntityService.name, () => {
       const onAirPart: Part = TestEntityFactory.createPart({ isOnAir: true })
       const nextPart: Part = TestEntityFactory.createPart({ isNext: true })
       const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
-      const mockedPartEntityService: PartEntityService = createMockOfPartEntityService()
-      const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+      const testee: SegmentEntityService = createTestee(partEntityService)
 
       testee.removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment)
 
-      verify(mockedPartEntityService.reset(onAirPart)).never()
-      verify(mockedPartEntityService.reset(nextPart)).once()
+      verify(partEntityServiceSpy.reset(onAirPart)).never()
+      verify(partEntityServiceSpy.reset(nextPart)).once()
     })
   })
 
@@ -358,24 +379,18 @@ describe(SegmentEntityService.name, () => {
       const nextPart: Part = TestEntityFactory.createPart({ isNext: true, isPlanned: false })
       const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
 
-      const mockedPartEntityService: PartEntityService = createMockOfPartEntityService()
-      const testee: SegmentEntityService = createTestee(instance(mockedPartEntityService))
+      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityServiceSpy: PartEntityService = spy(partEntityService)
+      const testee: SegmentEntityService = createTestee(partEntityService)
 
       testee.removeUnplannedUnplayedPartsAndPiecesExceptNextPart(segment)
 
-      verify(mockedPartEntityService.reset(nextPart)).never()
+      verify(partEntityServiceSpy.reset(nextPart)).never()
     })
   })
 })
 
 function createTestee(maybePartEntityService?: PartEntityService): SegmentEntityService {
-  const partService: PartEntityService = maybePartEntityService ?? instance(createMockOfPartEntityService())
+  const partService: PartEntityService = maybePartEntityService ?? new PartEntityService()
   return new SegmentEntityService(partService)
-}
-
-function createMockOfPartEntityService(): PartEntityService {
-  const mockedPartEntityService: PartEntityService = mock<PartEntityService>()
-  when(mockedPartEntityService.unmarkPartAsNext(anything())).thenCall(part => part)
-  when(mockedPartEntityService.reset(anything())).thenCall(part => part)
-  return mockedPartEntityService
 }
