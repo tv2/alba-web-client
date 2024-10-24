@@ -4,8 +4,8 @@
     <sofie-action-playhead *ngIf="action.id === actionIdNearestToOnAirPart"></sofie-action-playhead>
     <sofie-tv2-action-card
       [attr.data-action-id]="action.id"
-      [class.isFromOnAirPart]="actionRankForOnAirPart && action.rank >= actionRankForOnAirPart && action.rank < actionRankForPartAfterOnAirPart"
-      [class.isInPast]="actionRankForOnAirPart && action.rank < actionRankForOnAirPart"
+      [class.is-from-on-air-part]="actionRankForOnAirPart && action.rank >= actionRankForOnAirPart && action.rank < actionRankForPartAfterOnAirPart"
+      [class.is-in-past]="actionRankForOnAirPart && action.rank < actionRankForOnAirPart"
       [action]="action"
       (click)="onExecuteAction(action)"
     ></sofie-tv2-action-card>

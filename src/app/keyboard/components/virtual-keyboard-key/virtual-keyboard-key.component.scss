@@ -6,7 +6,7 @@
 
   width: calc(var(--key-weight) * var(--key-size));
   height: var(--key-size);
-  padding: calc(var(--key-size) / 10);
+  padding: calc(var(--key-size) / 20);
 
   background-color: var(--rundown-key-background-color);
   color: var(--text-color);
@@ -40,6 +40,7 @@
 
   .label {
     text-align: center;
+    overflow-wrap: break-word;
   }
 
   :after {

@@ -21,7 +21,7 @@
 }
 
 label {
-  font-weight: lighter;
+  font-weight: 300;
 }
 
 .multi-select {
@@ -60,7 +60,7 @@ label {
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
-  font-weight: lighter;
+  font-weight: 300;
   color: var(--dark-color);
   font-size: 0.85rem;
   font-family: Roboto, Arial, sans-serif;
