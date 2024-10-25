@@ -13,9 +13,9 @@ describe(Tv2PieceTooltipContentFieldService.name, () => {
     const testee: Tv2PieceTooltipContentFieldService = createTestee()
     const piece: Tv2Piece = createTv2Piece(Tv2PieceType.UNKNOWN)
     const mediaForPiece: Media | undefined = undefined
-    const partDuration: number = 0
+    const pieceDurationInMs: number = 0
 
-    const result: TooltipContentField[] = testee.getTooltipContentForPiece(piece, mediaForPiece, partDuration)
+    const result: TooltipContentField[] = testee.getTooltipContentForPiece(piece, mediaForPiece, pieceDurationInMs)
 
     expect(result).toEqual([])
   })
@@ -23,14 +23,14 @@ describe(Tv2PieceTooltipContentFieldService.name, () => {
   it('should return content fields for Tv2Pieces with valid PieceTypes', () => {
     const testee: Tv2PieceTooltipContentFieldService = createTestee()
     const mediaForAllPieces: Media | undefined = undefined
-    const partDuration: number = 0
+    const pieceDurationInMs: number = 0
 
     const validTooltipPieceTypes: Tv2PieceType[] = [Tv2PieceType.VIDEO_CLIP, Tv2PieceType.JINGLE, Tv2PieceType.AUDIO, Tv2PieceType.COMMAND, Tv2PieceType.GRAPHICS, Tv2PieceType.OVERLAY_GRAPHICS]
 
     const validTooltipPieces: Tv2Piece[] = validTooltipPieceTypes.map(type => createTv2Piece(type))
 
     validTooltipPieces.forEach(piece => {
-      const result: TooltipContentField[] = testee.getTooltipContentForPiece(piece, mediaForAllPieces, partDuration)
+      const result: TooltipContentField[] = testee.getTooltipContentForPiece(piece, mediaForAllPieces, pieceDurationInMs)
       expect(result.length).toBeGreaterThan(0)
     })
   })
@@ -38,10 +38,10 @@ describe(Tv2PieceTooltipContentFieldService.name, () => {
   it('returns three content fields for a Tv2Piece of type VIDEO_CLIP', () => {
     const testee: Tv2PieceTooltipContentFieldService = createTestee()
     const mediaForAllPieces: Media | undefined = undefined
-    const partDuration: number = 0
+    const pieceDurationInMs: number = 0
     const videoClipPiece: Tv2Piece = createTv2Piece(Tv2PieceType.VIDEO_CLIP)
 
-    const result: TooltipContentField[] = testee.getTooltipContentForPiece(videoClipPiece, mediaForAllPieces, partDuration)
+    const result: TooltipContentField[] = testee.getTooltipContentForPiece(videoClipPiece, mediaForAllPieces, pieceDurationInMs)
 
     expect(result.length).toEqual(3)
   })

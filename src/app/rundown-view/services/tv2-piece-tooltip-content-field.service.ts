@@ -31,19 +31,19 @@ const TOOLTIP_TIME_FORMAT: string = 'HH?:mm:ss'
 export class Tv2PieceTooltipContentFieldService {
   constructor(private readonly timerPipe: TimerPipe) {}
 
-  public getTooltipContentForPiece(piece: Piece, media: Media | undefined, partDuration: number): TooltipContentField[] {
+  public getTooltipContentForPiece(piece: Piece, media: Media | undefined, pieceDurationInMs: number): TooltipContentField[] {
     const tv2Piece: Tv2Piece = piece as Tv2Piece
     switch (tv2Piece.metadata.type) {
       case Tv2PieceType.VIDEO_CLIP:
         return [
           { label: NAME_OF_CLIP_LABEL, value: tv2Piece.name },
-          { label: DURATION_LABEL, value: '' + this.timerPipe.transform(partDuration, TOOLTIP_TIME_FORMAT) ?? UNKNOWN_DATA },
+          { label: DURATION_LABEL, value: '' + this.timerPipe.transform(pieceDurationInMs, TOOLTIP_TIME_FORMAT) ?? UNKNOWN_DATA },
           { label: AVAILABLE_FOR_PLAYOUT_LABEL, value: media ? YES_LABEL : NO_LABEL },
         ]
       case Tv2PieceType.JINGLE:
         return [
           { label: NAME_OF_CLIP_LABEL, value: tv2Piece.name },
-          { label: DURATION_LABEL, value: '' + this.timerPipe.transform(partDuration, TOOLTIP_TIME_FORMAT) ?? UNKNOWN_DATA },
+          { label: DURATION_LABEL, value: '' + this.timerPipe.transform(pieceDurationInMs, TOOLTIP_TIME_FORMAT) ?? UNKNOWN_DATA },
           { label: AVAILABLE_FOR_PLAYOUT_LABEL, value: media ? YES_LABEL : NO_LABEL },
         ]
       case Tv2PieceType.AUDIO:
