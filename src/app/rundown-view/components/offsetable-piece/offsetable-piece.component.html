@@ -12,5 +12,5 @@
 </div>
 
 <ng-template #pieceTooltip>
-  <sofie-piece-tooltip [piece]="piece" [durationInMs]="partDuration" [media]="media" [positionInVideoInMs]="positionInVideoInMs"> </sofie-piece-tooltip>
+  <sofie-piece-tooltip [piece]="piece" [durationInMs]="piece.duration ?? (partDuration - piece.start)" [media]="media" [positionInVideoInMs]="positionInVideoInMs"> </sofie-piece-tooltip>
 </ng-template>

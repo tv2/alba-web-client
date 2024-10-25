@@ -100,7 +100,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   private getDisplayDurationInMs(): number {
     const durationInMs: number = this.piece.duration || this.getDurationForPieceWithNoEnding()
     const playedDurationForPieceInMs: number = Math.max(0, this.playedDurationForPartInMs - this.piece.start - this.prePlayheadDurationInMs)
-    return durationInMs - playedDurationForPieceInMs
+    return Math.max(0, durationInMs - playedDurationForPieceInMs)
   }
 
   private getDurationForPieceWithNoEnding(): number {
