@@ -71,7 +71,7 @@ export class SegmentEntityService {
   }
 
   private resetParts(segment: Segment): Part[] {
-    return segment.parts.filter(part => part.isPlanned).map(part => this.partEntityService.reset(part))
+    return segment.parts.filter(part => part.isPlanned && !part.isUnsynced).map(part => this.partEntityService.reset(part))
   }
 
   public insertPartAsOnAir(segment: Segment, part: Part, insertedAt: number): Segment {
