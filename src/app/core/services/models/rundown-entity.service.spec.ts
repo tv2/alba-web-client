@@ -8,6 +8,7 @@ import { Piece } from '../../models/piece'
 import { RundownCursor } from '../../models/rundown-cursor'
 import { Part } from '../../models/part'
 import { RundownMode } from '../../enums/rundown-mode'
+import { PartEntityService } from './part-entity.service'
 
 describe(RundownEntityService.name, () => {
   describe(RundownEntityService.prototype.activate.name, () => {
@@ -88,16 +89,14 @@ describe(RundownEntityService.name, () => {
     })
 
     it('unmarks segments set as next', () => {
-      const segments: Segment[] = [TestEntityFactory.createSegment(), TestEntityFactory.createSegment({ isNext: true }), TestEntityFactory.createSegment()]
+      const nextSegmentId: string = 'next-segment-id'
+      const segments: Segment[] = [TestEntityFactory.createSegment(), TestEntityFactory.createSegment({ id: nextSegmentId, isNext: true }), TestEntityFactory.createSegment()]
       const rundown: Rundown = TestEntityFactory.createRundown({ segments })
-      const mockedSegmentEntityService: SegmentEntityService = mock<SegmentEntityService>()
-      when(mockedSegmentEntityService.takeOffAir(anything(), anyNumber())).thenCall(segment => segment)
-      when(mockedSegmentEntityService.reset(anything())).thenCall(segment => segment)
-      const testee: RundownEntityService = createTestee(instance(mockedSegmentEntityService))
+      const testee: RundownEntityService = createTestee(new SegmentEntityService(new PartEntityService()))
 
-      testee.deactivate(rundown, Date.now())
+      const result: Rundown = testee.deactivate(rundown, Date.now())
 
-      verify(mockedSegmentEntityService.unmarkSegmentAsNext(segments[1])).once()
+      expect(result.segments.find(segment => segment.id === nextSegmentId)?.isNext).toBeFalse()
     })
 
     it('clears infinite pieces', () => {
