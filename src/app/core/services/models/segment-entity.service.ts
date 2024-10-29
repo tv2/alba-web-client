@@ -107,7 +107,7 @@ export class SegmentEntityService {
   private removePartsNotMatchingFilter(segment: Segment, partFilter: (part: Part) => boolean): Segment {
     return {
       ...segment,
-      parts: segment.parts.filter(partFilter).map(part => (part.isNext && part.isPlanned ? this.partEntityService.reset(part) : part)),
+      parts: segment.parts.filter(partFilter).map(part => (part.isNext && part.isPlanned && !part.isOnAir ? this.partEntityService.reset(part) : part)),
     }
   }
 
