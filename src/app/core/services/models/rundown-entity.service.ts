@@ -31,18 +31,17 @@ export class RundownEntityService {
   private reset(rundown: Rundown): Rundown {
     return {
       ...rundown,
-      segments: rundown.segments.map(segment => this.segmentEntityService.reset(segment)),
+      segments: rundown.segments.filter(segment => !segment.isUnsynced).map(segment => this.segmentEntityService.reset(segment)),
     }
   }
 
   public deactivate(rundown: Rundown, deactivatedAt: number): Rundown {
-    const resetRundown: Rundown = this.reset(rundown)
-    return {
-      ...resetRundown,
+    return this.reset({
+      ...rundown,
       mode: RundownMode.INACTIVE,
-      segments: this.unmarkSegmentsSetAsNext(this.takeAllSegmentsOffAir(resetRundown, deactivatedAt)),
+      segments: this.unmarkSegmentsSetAsNext(this.takeAllSegmentsOffAir(rundown, deactivatedAt)),
       infinitePieces: [],
-    }
+    })
   }
 
   private takeAllSegmentsOffAir(rundown: Rundown, takenOffAirAt: number): Segment[] {

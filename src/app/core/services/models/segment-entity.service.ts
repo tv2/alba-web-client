@@ -71,7 +71,7 @@ export class SegmentEntityService {
   }
 
   private resetParts(segment: Segment): Part[] {
-    return segment.parts.filter(part => part.isPlanned).map(part => this.partEntityService.reset(part))
+    return segment.parts.filter(part => part.isPlanned && !part.isUnsynced).map(part => this.partEntityService.reset(part))
   }
 
   public insertPartAsOnAir(segment: Segment, part: Part, insertedAt: number): Segment {
@@ -107,7 +107,7 @@ export class SegmentEntityService {
   private removePartsNotMatchingFilter(segment: Segment, partFilter: (part: Part) => boolean): Segment {
     return {
       ...segment,
-      parts: segment.parts.filter(partFilter).map(part => (part.isNext && part.isPlanned ? this.partEntityService.reset(part) : part)),
+      parts: segment.parts.filter(partFilter).map(part => (part.isNext && part.isPlanned && !part.isOnAir ? this.partEntityService.reset(part) : part)),
     }
   }
 

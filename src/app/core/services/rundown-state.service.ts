@@ -297,7 +297,7 @@ export class RundownStateService implements OnDestroy {
 
   private setNextPartInRundownFromEvent(event: PartSetAsNextEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     const progressedRundown: Rundown = this.rundownEntityService.setNext(rundownSubject.value, event)

@@ -4,7 +4,7 @@
 }
 
 .selected-action {
-  font-weight: lighter;
+  font-weight: 300;
 }
 
 .keyboard-toggle-container {
@@ -35,7 +35,7 @@
 
 .triangle {
     position: absolute;
-    right: -15px; 
+    right: -15px;
     top: 35px;
     margin-top: 80px;
     width: 0;
@@ -50,9 +50,9 @@
   .relative {
     position: relative;
   }
-  
+
   .keyboard-icon {
-    position: absolute; 
-    right: 0; 
+    position: absolute;
+    right: 0;
     margin-top: 8px;
   }
