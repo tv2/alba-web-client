@@ -3,7 +3,7 @@ import { Logger } from '../abstractions/logger.service'
 import { EventConsumer, EventObserver, EventSubscription, TypedEvent } from '../../event-system/abstractions/event-observer.service'
 import { MediaEventParser } from '../abstractions/media-event-parser'
 import { MediaCreatedEvent, MediaDeletedEvent, MediaUpdatedEvent } from '../models/media-event'
-import { MediaEventType } from '../models/media-event-type'
+import { MediaEventType } from '../enums/media-event-type'
 
 @Injectable()
 export class MediaEventObserver {

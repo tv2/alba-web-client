@@ -11,6 +11,7 @@ import { SharedModule } from '../../../shared/shared.module'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { TestLoggerFactory } from '../../../test/factories/test-logger.factory'
 import { IconService } from 'src/app/core/abstractions/icon.service'
+import { TimeService } from '../../../core/abstractions/time-service'
 
 describe('SegmentComponent', () => {
   it('should create', async () => {
@@ -35,19 +36,15 @@ function getMockedSegment(): Segment {
 }
 
 async function configureTestBed(): Promise<void> {
-  const mockedOutputLayerService: Tv2OutputLayerService = mock<Tv2OutputLayerService>()
-  const mockedSegmentEntityService: SegmentEntityService = mock<SegmentEntityService>()
-  const mockedPartEntityService: PartEntityService = mock<PartEntityService>()
-  const mockedRundownService: RundownService = mock<RundownService>()
-  const mockIconService: IconService = mock<IconService>()
   await TestBed.configureTestingModule({
     declarations: [SegmentComponent],
     providers: [
-      { provide: Tv2OutputLayerService, useValue: instance(mockedOutputLayerService) },
-      { provide: SegmentEntityService, useValue: instance(mockedSegmentEntityService) },
-      { provide: PartEntityService, useValue: instance(mockedPartEntityService) },
-      { provide: RundownService, useValue: instance(mockedRundownService) },
-      { provide: IconService, useValue: instance(mockIconService) },
+      { provide: Tv2OutputLayerService, useValue: instance(mock()) },
+      { provide: SegmentEntityService, useValue: instance(mock()) },
+      { provide: PartEntityService, useValue: instance(mock()) },
+      { provide: RundownService, useValue: instance(mock()) },
+      { provide: IconService, useValue: instance(mock()) },
+      { provide: TimeService, useValue: instance(mock()) },
       { provide: Logger, useValue: createLogger() },
     ],
     imports: [SharedModule],

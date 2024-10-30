@@ -5,6 +5,7 @@ import { PieceLifespan } from '../../../core/models/piece-lifespan'
 import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
+import { TimeService } from '../../../core/abstractions/time-service'
 
 const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
 
@@ -33,7 +34,10 @@ export class ScrollableTimelineComponent {
 
   private horizontalDragStartPoint?: number
 
-  constructor(private readonly partEntityService: PartEntityService) {}
+  constructor(
+    private readonly partEntityService: PartEntityService,
+    private readonly timeService: TimeService
+  ) {}
 
   @HostListener('mousedown', ['$event'])
   public onDragStart(event: MouseEvent): void {
@@ -79,7 +83,7 @@ export class ScrollableTimelineComponent {
     const newHorizontalPoint: number = event.clientX
     const horizontalDeltaInPixels: number = this.horizontalDragStartPoint - newHorizontalPoint
     this.horizontalDragStartPoint = newHorizontalPoint
-    const currentEpochTime: number = Date.now()
+    const currentEpochTime: number = this.timeService.getTime()
     const segmentDurationInMs: number = this.segment.parts.reduce((duration, part) => duration + this.partEntityService.getDuration(part, currentEpochTime), 0)
     const horizontalDeltaInMs: number = (1000 * horizontalDeltaInPixels) / this.pixelsPerSecond
     const expectedDurationInMs: number = this.segment.expectedDurationInMs ?? 0

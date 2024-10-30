@@ -8,6 +8,7 @@ import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { Tv2PieceMetadata } from '../../../core/models/tv2-piece'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
+import { TimeService } from '../../../core/abstractions/time-service'
 
 const PRE_PLAYHEAD_INSET_IN_PIXELS: number = 40
 const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
@@ -63,7 +64,8 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
 
   constructor(
     private readonly partEntityService: PartEntityService,
-    private readonly rundownService: RundownService
+    private readonly rundownService: RundownService,
+    private readonly timeService: TimeService
   ) {}
 
   public setPartAsNext(part: Part): void {
@@ -100,7 +102,7 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
   }
 
   private getPreviousParts(onAirPartIndex: number): Part[] {
-    const currentEpochTime: number = Date.now()
+    const currentEpochTime: number = this.timeService.getTime()
     const previousParts: Part[] = this.segment.parts.slice(0, onAirPartIndex).filter(part => this.getDisplayDurationInMs(part, currentEpochTime) > 0)
 
     // TODO: Take into account more than the closest previous part and not only if none was found in the first step.
@@ -130,12 +132,12 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
     if (!this.onAirPart) {
       return 0
     }
-    const playedDurationInMsForPart: number = Date.now() - this.onAirPart.executedAt
+    const playedDurationInMsForPart: number = this.timeService.getTime() - this.onAirPart.executedAt
     return playedDurationInMsForPart - this.prePlayheadDurationInMs
   }
 
   public getPreviousPartOffsetInMs(part: Part): number {
-    const currentEpochTime: number = Date.now()
+    const currentEpochTime: number = this.timeService.getTime()
     if (this.isUnplayedPart(part)) {
       return this.getUnplayedPreviousPartOffsetInMs(part)
     }
@@ -151,9 +153,9 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
     if (!this.onAirPart) {
       return 0
     }
-    const currentEpochTime: number = Date.now()
+    const currentEpochTime: number = this.timeService.getTime()
     const expectedPartDuration: number = this.partEntityService.getDuration(part, currentEpochTime)
-    const playedDurationInOnAirPart: number = Date.now() - this.onAirPart.executedAt
+    const playedDurationInOnAirPart: number = this.timeService.getTime() - this.onAirPart.executedAt
     return expectedPartDuration - (this.prePlayheadDurationInMs - playedDurationInOnAirPart)
   }
 

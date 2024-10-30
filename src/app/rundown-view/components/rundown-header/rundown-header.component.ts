@@ -36,7 +36,7 @@ export class RundownHeaderComponent implements OnInit, OnDestroy, OnChanges {
   public schema: string = ''
   public design: string = ''
   public plannedStart?: number
-  public plannedEnd: number = Date.now()
+  public plannedEnd: number = 0
   public diff: number = 0
 
   private showStyleVariantSubscription?: Subscription

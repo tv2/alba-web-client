@@ -6,6 +6,7 @@ import { RundownTimingContext } from '../models/rundown-timing-context'
 import { Injectable } from '@angular/core'
 import { Segment } from '../models/segment'
 import { RundownMode } from '../enums/rundown-mode'
+import { TimeService } from '../abstractions/time-service'
 
 const HIGH_RESOLUTION_INTERVAL_DURATION_IN_MS: number = Math.floor(1000 / 30)
 const LOW_RESOLUTION_INTERVAL_DURATION_IN_MS: number = Math.floor(1000 / 4)
@@ -19,13 +20,14 @@ export class RundownTimingContextStateService {
 
   constructor(
     private readonly rundownStateService: RundownStateService,
-    private readonly rundownTimingService: RundownTimingService
+    private readonly rundownTimingService: RundownTimingService,
+    private readonly timeService: TimeService
   ) {
     this.onTimeTick()
   }
 
   private onTimeTick(): void {
-    const currentEpochTime: number = Date.now()
+    const currentEpochTime: number = this.timeService.getTime()
     this.rundowns.forEach(rundown => this.updateRundownTimingContextWithEpochTime(rundown, currentEpochTime))
     this.rescheduleTimeTick()
   }
@@ -125,7 +127,7 @@ export class RundownTimingContextStateService {
 
   private createEmptyRundownTimingContext(): RundownTimingContext {
     return {
-      currentEpochTime: Date.now(),
+      currentEpochTime: this.timeService.getTime(),
       durationInMsSpentInOnAirSegment: 0,
       expectedDurationInMsForRundown: 0,
       expectedEndEpochTimeForRundown: 0,
@@ -148,7 +150,7 @@ export class RundownTimingContextStateService {
       return
     }
     const onAirSegment: Segment | undefined = rundown.segments.find(segment => segment.isOnAir)
-    const currentEpochTime: number = Date.now()
+    const currentEpochTime: number = this.timeService.getTime()
     const expectedDurationsInMsForSegments: Record<string, number> = this.rundownTimingService.getExpectedDurationInMsForSegments(rundown)
     const expectedDurationInMsForRundown: number = this.rundownTimingService.getExpectedDurationInMsForRundown(rundown, expectedDurationsInMsForSegments)
     const expectedStartEpochTimeForRundown: number = this.rundownTimingService.getExpectedStartEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)

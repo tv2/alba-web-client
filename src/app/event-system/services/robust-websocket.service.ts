@@ -7,12 +7,12 @@ type OpenConsumer = (event: Event) => void
 type CloseConsumer = (event: CloseEvent) => void
 
 export class RobustWebSocket {
-  private readonly logger: Logger
-  private readonly socket: WebSocket
   private messageConsumer?: MessageConsumer
   private errorConsumer?: ErrorConsumer
   private openConsumer?: OpenConsumer
   private closeConsumer?: CloseConsumer
+  private socket: WebSocket
+  private readonly logger: Logger
 
   constructor(
     private readonly url: string,
@@ -55,7 +55,9 @@ export class RobustWebSocket {
 
   private closeEventHandler(event: CloseEvent): void {
     this.logger.data(event).warn('WebSocket connection is closed.')
-    this.reconnectStrategy.disconnected(this.connect.bind(this))
+    this.reconnectStrategy.disconnected(() => {
+      this.socket = this.connect()
+    })
     this.closeConsumer?.(event)
   }
 
@@ -73,5 +75,9 @@ export class RobustWebSocket {
 
   public onClose(consumer: CloseConsumer): void {
     this.closeConsumer = consumer
+  }
+
+  public send(message: string): void {
+    this.socket.send(message)
   }
 }

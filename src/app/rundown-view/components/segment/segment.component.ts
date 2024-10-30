@@ -8,6 +8,7 @@ import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { Tv2Piece } from '../../../core/models/tv2-piece'
 import { Tv2PieceType } from '../../../core/enums/tv2-piece-type'
 import { Icon, IconSize } from '../../../shared/enums/icon'
+import { TimeService } from '../../../core/abstractions/time-service'
 
 const MINIMUM_PIXELS_PER_SECOND: number = 20
 const PIXELS_PER_SECOND_STEP_FACTOR: number = 1.5
@@ -59,6 +60,7 @@ export class SegmentComponent implements OnChanges, OnDestroy {
   constructor(
     private readonly outputLayerService: Tv2OutputLayerService,
     private readonly partEntityService: PartEntityService,
+    private readonly timeService: TimeService,
     logger: Logger
   ) {
     this.logger = logger.tag('SegmentComponent')
@@ -129,7 +131,7 @@ export class SegmentComponent implements OnChanges, OnDestroy {
     }
     const activePart: Part = this.segment.parts[activePartIndex]
     const partsUntilActivePart: Part[] = this.segment.parts.slice(0, activePartIndex)
-    const currentEpochTime: number = Date.now()
+    const currentEpochTime: number = this.timeService.getTime()
     const timeSpendUntilActivePart: number = partsUntilActivePart.reduce((duration, part) => duration + this.partEntityService.getDuration(part, currentEpochTime), 0)
     const timeSpendInActivePart: number = this.partEntityService.getPlayedDuration(activePart, currentEpochTime)
     this.timeReference = timeSpendUntilActivePart + timeSpendInActivePart

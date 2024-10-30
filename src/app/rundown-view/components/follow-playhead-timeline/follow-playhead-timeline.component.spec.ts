@@ -5,21 +5,20 @@ import { PartEntityService } from '../../../core/services/models/part-entity.ser
 import { RundownService } from '../../../core/abstractions/rundown.service'
 import { instance, mock } from '@typestrong/ts-mockito'
 import { SharedModule } from '../../../shared/shared.module'
+import { TimeService } from '../../../core/abstractions/time-service'
 
 describe(FollowPlayheadTimelineComponent.name, () => {
   let component: FollowPlayheadTimelineComponent
   let fixture: ComponentFixture<FollowPlayheadTimelineComponent>
 
   beforeEach(async () => {
-    const mockedPartEntityService: PartEntityService = mock<PartEntityService>()
-    const mockedRundownService: RundownService = mock<RundownService>()
-
     await TestBed.configureTestingModule({
       declarations: [FollowPlayheadTimelineComponent],
       imports: [SharedModule],
       providers: [
-        { provide: PartEntityService, useValue: instance(mockedPartEntityService) },
-        { provide: RundownService, useValue: instance(mockedRundownService) },
+        { provide: PartEntityService, useValue: instance(mock()) },
+        { provide: RundownService, useValue: instance(mock()) },
+        { provide: TimeService, useValue: instance(mock()) },
       ],
     }).compileComponents()
 

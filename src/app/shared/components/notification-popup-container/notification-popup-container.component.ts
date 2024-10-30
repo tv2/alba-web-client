@@ -3,6 +3,7 @@ import { NotificationService } from '../../services/notification.service'
 import { Subject, takeUntil } from 'rxjs'
 import { Notification } from '../../models/notification'
 import { animate, state, style, transition, trigger } from '@angular/animations'
+import { TimeService } from '../../../core/abstractions/time-service'
 
 const NOTIFICATION_DURATION_MS: number = 7000
 const NOTIFICATION_STARTUP_REGISTRATION_DURATION_IN_MS: number = 200
@@ -24,19 +25,22 @@ export class NotificationPopupContainerComponent implements OnInit, OnDestroy {
   private expirationTimer?: NodeJS.Timeout
   private readonly destroySubject: Subject<void> = new Subject()
 
-  constructor(private readonly notificationService: NotificationService) {}
+  constructor(
+    private readonly notificationService: NotificationService,
+    private readonly timeService: TimeService
+  ) {}
 
   protected removeNotification = (notificationToRemove: Notification): void => {
     this.notificationContexts = this.notificationContexts.filter(notificationContext => notificationContext.notification.id !== notificationToRemove.id)
   }
 
   public ngOnInit(): void {
-    const initEpochTime: number = Date.now()
+    const initEpochTime: number = this.timeService.getTime()
     this.notificationService
       .subscribeToNewNotifications()
       .pipe(takeUntil(this.destroySubject))
       .subscribe((notification: Notification) => {
-        if (Date.now() <= initEpochTime + NOTIFICATION_STARTUP_REGISTRATION_DURATION_IN_MS) {
+        if (this.timeService.getTime() <= initEpochTime + NOTIFICATION_STARTUP_REGISTRATION_DURATION_IN_MS) {
           return
         }
         this.registerNotification(notification)
@@ -45,7 +49,7 @@ export class NotificationPopupContainerComponent implements OnInit, OnDestroy {
 
   private registerNotification(notification: Notification): void {
     this.removeNotification(notification)
-    this.notificationContexts = [{ notification, expirationEpochTime: Date.now() + NOTIFICATION_DURATION_MS }, ...this.notificationContexts]
+    this.notificationContexts = [{ notification, expirationEpochTime: this.timeService.getTime() + NOTIFICATION_DURATION_MS }, ...this.notificationContexts]
     if (!this.expirationTimer) {
       this.scheduleNotificationExpirationCheck()
     }
@@ -61,7 +65,7 @@ export class NotificationPopupContainerComponent implements OnInit, OnDestroy {
   }
 
   private checkNotificationExpiration(): void {
-    this.notificationContexts = this.notificationContexts.filter(notificationContext => notificationContext.expirationEpochTime > Date.now())
+    this.notificationContexts = this.notificationContexts.filter(notificationContext => notificationContext.expirationEpochTime > this.timeService.getTime())
   }
 
   private clearExpirationTimer(): void {
