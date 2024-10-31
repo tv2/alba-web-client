@@ -17,7 +17,7 @@ export class NtpTimeService implements TimeService {
 
   constructor(
     private readonly ntpEventObserver: NtpEventObserver,
-    private readonly connectionStatusObserver: ConnectionStatusObserver,
+    private readonly connectionStatusObserver: ConnectionStatusObserver
   ) {
     this.ntpEventObserver.subscribeToNtpEvents(ntpEvent => {
       const timeOffsetInMs: number = this.calculateTimeOffset(ntpEvent)
