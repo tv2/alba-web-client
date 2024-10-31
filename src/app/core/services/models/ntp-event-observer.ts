@@ -27,7 +27,7 @@ export class NtpEventObserver {
         const activationEvent: T = parser(event)
         consumer(activationEvent)
       } catch (error) {
-        this.logger.data({ error, event }).error('Failed to parse Rundown event.')
+        this.logger.data({ error, event }).error('Failed to parse NTP event.')
       }
     }
   }
