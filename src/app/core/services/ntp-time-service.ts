@@ -2,6 +2,7 @@ import { TimeService } from '../abstractions/time-service'
 import { Injectable } from '@angular/core'
 import { NtpEventObserver } from './models/ntp-event-observer'
 import { NtpEvent } from '../models/ntp-event'
+import { ConnectionStatusObserver } from './connection-status-observer.service'
 
 const NTP_REQUEST_INTERVAL_IN_MS: number = 10_000
 const MAX_NTP_TIME_OFFSET_SAMPLE_SIZE: number = 15
@@ -14,11 +15,17 @@ export class NtpTimeService implements TimeService {
   private timeOffsetsInMs: number[] = []
   private timeDriftInMs: number = 0
 
-  constructor(private readonly ntpEventObserver: NtpEventObserver) {
+  constructor(
+    private readonly ntpEventObserver: NtpEventObserver,
+    private readonly connectionStatusObserver: ConnectionStatusObserver,
+  ) {
     this.ntpEventObserver.subscribeToNtpEvents(ntpEvent => {
       const timeOffsetInMs: number = this.calculateTimeOffset(ntpEvent)
       this.updateTimeOffsetsAndTimeDrift(timeOffsetInMs)
     })
+
+    this.connectionStatusObserver.subscribeToReconnect(() => this.requestNtpSamples(MAX_NTP_TIME_OFFSET_SAMPLE_SIZE))
+
     setInterval(() => this.requestNtpSamples(NTP_TIME_OFFSET_SAMPLE_SIZE), NTP_REQUEST_INTERVAL_IN_MS)
     this.requestNtpSamples(MAX_NTP_TIME_OFFSET_SAMPLE_SIZE)
   }
