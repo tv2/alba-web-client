@@ -33,8 +33,10 @@ export class RundownHeaderComponent implements OnInit, OnDestroy, OnChanges {
 
   public rundownName: string = ''
   public rundownPath: string = ''
-  public schema: string = ''
-  public design: string = ''
+  public schema?: string
+  public defaultSchema: string = ''
+  public design?: string
+  public defaultDesign: string = ''
   public plannedStart?: number
   public plannedEnd: number = Date.now()
   public diff: number = 0
@@ -92,7 +94,7 @@ export class RundownHeaderComponent implements OnInit, OnDestroy, OnChanges {
 
   public ngOnChanges(changes: SimpleChanges): void {
     const rundownChange: SimpleChange = changes['rundown']
-    if (rundownChange.currentValue.infinitePieces.length > 0 && rundownChange.currentValue.infinitePieces !== rundownChange.previousValue?.infinitePieces) {
+    if (rundownChange.currentValue.infinitePieces !== rundownChange.previousValue?.infinitePieces) {
       this.setDesignFromInfinitePieces()
       this.setSchemaFromInfinitePieces()
     }
@@ -103,26 +105,22 @@ export class RundownHeaderComponent implements OnInit, OnDestroy, OnChanges {
       return
     }
     const gfxDefaults = this.showStyleVariant.blueprintConfiguration.GfxDefaults[0]
-    this.design = this.getGfxNameFromTemplate(gfxDefaults.DefaultDesign.label)
-    this.schema = this.getGfxNameFromTemplate(gfxDefaults.DefaultSchema.label)
+    this.defaultDesign = gfxDefaults.DefaultDesign.label
+    this.defaultSchema = gfxDefaults.DefaultSchema.label
   }
 
   private setDesignFromInfinitePieces(): void {
     const infinitePieces: Piece[] = this.rundown.infinitePieces
 
     const designPiece: Piece | undefined = infinitePieces.find(piece => this.isDesignInfinitePiece(piece))
-    if (designPiece) {
-      this.design = designPiece.name
-    }
+    this.design = designPiece?.name
   }
 
   private setSchemaFromInfinitePieces(): void {
     const infinitePieces: Piece[] = this.rundown.infinitePieces
 
     const schemaPiece: Piece | undefined = infinitePieces.find(piece => this.isSkemaInfinitePiece(piece))
-    if (schemaPiece) {
-      this.schema = schemaPiece.name
-    }
+    this.schema = schemaPiece?.name
   }
 
   private isDesignInfinitePiece(piece: Piece): boolean {
@@ -131,12 +129,6 @@ export class RundownHeaderComponent implements OnInit, OnDestroy, OnChanges {
 
   private isSkemaInfinitePiece(piece: Piece): boolean {
     return piece.name.startsWith(SCHEMA_TEMPLATE_IDENTIFIER)
-  }
-
-  private getGfxNameFromTemplate(template: string): string {
-    const pattern: RegExp = /^.+_(?<gfxName>\w+)$/
-    const { gfxName } = template.match(pattern)?.groups ?? {}
-    return gfxName ?? template
   }
 
   private onRundownTimingContextChanged(rundownTimingContext: RundownTimingContext): void {
