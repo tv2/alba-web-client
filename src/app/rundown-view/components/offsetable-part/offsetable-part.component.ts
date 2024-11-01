@@ -5,8 +5,7 @@ import { Tv2PieceGroupService } from '../../services/tv2-piece-group.service'
 import { Piece } from '../../../core/models/piece'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { Tv2Piece } from '../../../core/models/tv2-piece'
-
-const KEEP_VISIBLE_DURATION_IN_MS: number = 20_000
+import { TimeService } from '../../../core/abstractions/time-service'
 
 @Component({
   selector: 'sofie-offsetable-part',
@@ -48,7 +47,8 @@ export class OffsetablePartComponent implements OnChanges {
 
   constructor(
     private readonly partEntityService: PartEntityService,
-    private readonly pieceGroupService: Tv2PieceGroupService
+    private readonly pieceGroupService: Tv2PieceGroupService,
+    private readonly timeService: TimeService
   ) {}
 
   @HostBinding('style.width.px')
@@ -68,11 +68,11 @@ export class OffsetablePartComponent implements OnChanges {
     if (!this.part.isOnAir) {
       return 0
     }
-    return Date.now() - this.part.executedAt
+    return this.timeService.getTime() - this.part.executedAt
   }
 
   public partDurationInMs(): number {
-    return this.partEntityService.getDuration(this.part, Date.now())
+    return this.partEntityService.getDuration(this.part, this.timeService.getTime())
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -81,9 +81,8 @@ export class OffsetablePartComponent implements OnChanges {
       if (partChange.previousValue?.pieces === partChange.currentValue?.pieces) {
         return
       }
-      const visiblePieces: Piece[] = this.getVisiblePieces()
       // TODO: How do we convert this correctly from Piece to Tv2Piece?
-      const piecesGroupedByOutputLayer: Record<Tv2OutputLayer, Tv2Piece[]> = this.pieceGroupService.groupByOutputLayer(visiblePieces as Tv2Piece[])
+      const piecesGroupedByOutputLayer: Record<Tv2OutputLayer, Tv2Piece[]> = this.pieceGroupService.groupByOutputLayer(this.part.pieces as Tv2Piece[])
 
       const outputLayerPieceEntries: [string, Tv2Piece[]][] = Object.entries(piecesGroupedByOutputLayer).reduce(
         (reducedPieces, [outputLayer, pieces]) => {
@@ -94,20 +93,6 @@ export class OffsetablePartComponent implements OnChanges {
 
       this.piecesGroupedByOutputLayer = Object.fromEntries(outputLayerPieceEntries) as Record<Tv2OutputLayer, Tv2Piece[]>
     }
-  }
-
-  private getVisiblePieces(): Piece[] {
-    const displayDurationInMs = this.getDisplayDurationInMs()
-    return this.part.pieces.filter(piece => this.isPieceVisible(piece, displayDurationInMs))
-  }
-
-  private isPieceVisible(piece: Piece, displayDurationInMs: number): boolean {
-    const partDurationInMsAtEndOfPartViewport: number = this.offsetDurationInMs + displayDurationInMs
-    if (!piece.duration) {
-      return piece.start <= partDurationInMsAtEndOfPartViewport
-    }
-    const pieceEndTimeInMs: number = piece.start + piece.duration
-    return piece.start - KEEP_VISIBLE_DURATION_IN_MS <= partDurationInMsAtEndOfPartViewport && pieceEndTimeInMs + KEEP_VISIBLE_DURATION_IN_MS >= this.offsetDurationInMs
   }
 
   public trackPiece(_: number, piece: Piece): string {

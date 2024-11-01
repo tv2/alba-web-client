@@ -32,7 +32,6 @@ export class WebSocketEventObserver implements EventObserver {
   private parseAndPublishEvent(message: MessageEvent): void {
     try {
       const event: TypedEvent = this.parseEvent(message.data)
-      this.logger.data(event).debug('Received an event:')
       this.publishEvent(event)
     } catch (error) {
       this.logger.data(error).error('Failed to parse event.')
@@ -96,5 +95,9 @@ export class WebSocketEventObserver implements EventObserver {
     if (this.subscriptions[subject].size === 0) {
       delete this.subscriptions[subject]
     }
+  }
+
+  public emitEvent(event: TypedEvent): void {
+    this.socket.send(JSON.stringify(event))
   }
 }
