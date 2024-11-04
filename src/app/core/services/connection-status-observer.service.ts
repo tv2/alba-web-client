@@ -10,16 +10,26 @@ enum ConnectionEventType {
 export class ConnectionStatusObserver implements OnDestroy {
   private readonly closedEventSubscription: EventSubscription
   private hasHadOpenConnection: boolean = false
+  private isConnected: boolean = false
 
   constructor(private readonly eventObserver: EventObserver) {
     this.closedEventSubscription = eventObserver.subscribe(ConnectionEventType.CLOSED, () => (this.hasHadOpenConnection = true))
   }
 
   public subscribeToConnect(onConnected: () => void): EventSubscription {
-    return this.eventObserver.subscribe(ConnectionEventType.OPENED, () => onConnected())
+    if (this.isConnected) {
+      onConnected()
+    }
+    return this.eventObserver.subscribe(ConnectionEventType.OPENED, () => {
+      this.isConnected = true
+      onConnected()
+    })
   }
 
   public subscribeToReconnect(onReconnected: () => void): EventSubscription {
+    if (this.hasHadOpenConnection && this.isConnected) {
+      onReconnected()
+    }
     return this.eventObserver.subscribe(ConnectionEventType.OPENED, () => {
       if (!this.hasHadOpenConnection) {
         this.hasHadOpenConnection = true
@@ -30,7 +40,13 @@ export class ConnectionStatusObserver implements OnDestroy {
   }
 
   public subscribeToClosed(onClosed: () => void): EventSubscription {
-    return this.eventObserver.subscribe(ConnectionEventType.CLOSED, onClosed)
+    if (this.hasHadOpenConnection && !this.isConnected) {
+      onClosed()
+    }
+    return this.eventObserver.subscribe(ConnectionEventType.CLOSED, () => {
+      this.isConnected = false
+      onClosed()
+    })
   }
 
   public ngOnDestroy(): void {
