@@ -10,6 +10,7 @@ enum ConnectionEventType {
 export class ConnectionStatusObserver implements OnDestroy {
   private readonly closedEventSubscription: EventSubscription
   private hasHadOpenConnection: boolean = false
+  private hasBeenClosed: boolean = false
   private isConnected: boolean = false
 
   constructor(private readonly eventObserver: EventObserver) {
@@ -27,7 +28,7 @@ export class ConnectionStatusObserver implements OnDestroy {
   }
 
   public subscribeToReconnect(onReconnected: () => void): EventSubscription {
-    if (this.hasHadOpenConnection && this.isConnected) {
+    if (this.hasHadOpenConnection && this.hasBeenClosed && this.isConnected) {
       onReconnected()
     }
     return this.eventObserver.subscribe(ConnectionEventType.OPENED, () => {
@@ -45,6 +46,7 @@ export class ConnectionStatusObserver implements OnDestroy {
     }
     return this.eventObserver.subscribe(ConnectionEventType.CLOSED, () => {
       this.isConnected = false
+      this.hasBeenClosed = true
       onClosed()
     })
   }
