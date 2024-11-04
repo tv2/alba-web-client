@@ -14,6 +14,7 @@ const NTP_TIME_OFFSET_SAMPLE_SIZE: number = 3
 export class NtpTimeService implements TimeService {
   private timeOffsetsInMs: number[] = []
   private timeDriftInMs: number = 0
+  private requestIntervalId?: NodeJS.Timeout
 
   constructor(
     private readonly ntpEventObserver: NtpEventObserver,
@@ -24,10 +25,18 @@ export class NtpTimeService implements TimeService {
       this.updateTimeOffsetsAndTimeDrift(timeOffsetInMs)
     })
 
-    this.connectionStatusObserver.subscribeToReconnect(() => this.requestNtpSamples(MAX_NTP_TIME_OFFSET_SAMPLE_SIZE))
+    this.connectionStatusObserver.subscribeToConnect(() => {
+      this.requestNtpSamples(MAX_NTP_TIME_OFFSET_SAMPLE_SIZE)
+      this.clearInterval()
+      this.requestIntervalId = setInterval(() => this.requestNtpSamples(NTP_TIME_OFFSET_SAMPLE_SIZE), NTP_REQUEST_INTERVAL_IN_MS)
+    })
 
-    setInterval(() => this.requestNtpSamples(NTP_TIME_OFFSET_SAMPLE_SIZE), NTP_REQUEST_INTERVAL_IN_MS)
-    this.requestNtpSamples(MAX_NTP_TIME_OFFSET_SAMPLE_SIZE)
+    this.connectionStatusObserver.subscribeToClosed(() => this.clearInterval())
+  }
+
+  private clearInterval(): void {
+    clearInterval(this.requestIntervalId)
+    delete this.requestIntervalId
   }
 
   private calculateTimeOffset(ntpEvent: NtpEvent): number {

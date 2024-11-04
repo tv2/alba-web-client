@@ -15,6 +15,10 @@ export class ConnectionStatusObserver implements OnDestroy {
     this.closedEventSubscription = eventObserver.subscribe(ConnectionEventType.CLOSED, () => (this.hasHadOpenConnection = true))
   }
 
+  public subscribeToConnect(onConnected: () => void): EventSubscription {
+    return this.eventObserver.subscribe(ConnectionEventType.OPENED, () => onConnected())
+  }
+
   public subscribeToReconnect(onReconnected: () => void): EventSubscription {
     return this.eventObserver.subscribe(ConnectionEventType.OPENED, () => {
       if (!this.hasHadOpenConnection) {
