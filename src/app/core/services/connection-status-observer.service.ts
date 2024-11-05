@@ -1,10 +1,6 @@
 import { EventObserver, EventSubscription } from '../../event-system/abstractions/event-observer.service'
 import { Injectable, OnDestroy } from '@angular/core'
-
-enum ConnectionEventType {
-  OPENED = 'CONNECTION_OPENED',
-  CLOSED = 'CONNECTION_CLOSED',
-}
+import { ConnectionEventType } from '../../event-system/enums/connection-event-type'
 
 @Injectable()
 export class ConnectionStatusObserver implements OnDestroy {

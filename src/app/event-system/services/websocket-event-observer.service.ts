@@ -3,6 +3,7 @@ import { RobustWebSocket } from './robust-websocket.service'
 import { Injectable } from '@angular/core'
 import { RobustWebSocketFactory } from '../factories/robust-websocket.factory'
 import { Logger } from '../../core/abstractions/logger.service'
+import { ConnectionEventType } from '../enums/connection-event-type'
 
 @Injectable()
 export class WebSocketEventObserver implements EventObserver {
@@ -62,18 +63,24 @@ export class WebSocketEventObserver implements EventObserver {
   }
 
   private publishOpenEvent(): void {
-    const event: TypedEvent = { type: 'CONNECTION_OPENED', timestamp: Date.now() }
-    this.publishEvent(event)
+    this.publishEvent(this.buildOpenConnectionEvent())
+  }
+
+  private buildOpenConnectionEvent(): TypedEvent {
+    return { type: ConnectionEventType.OPENED, timestamp: Date.now() }
   }
 
   private publishCloseEvent(): void {
-    const event: TypedEvent = { type: 'CONNECTION_CLOSED', timestamp: Date.now() }
+    const event: TypedEvent = { type: ConnectionEventType.CLOSED, timestamp: Date.now() }
     this.publishEvent(event)
   }
 
   public subscribe(subject: string, consumer: EventConsumer): EventSubscription {
     this.ensureSubject(subject)
     this.subscriptions[subject].add(consumer)
+    if (subject === ConnectionEventType.OPENED && this.socket.isOpen()) {
+      consumer(this.buildOpenConnectionEvent())
+    }
     return { unsubscribe: () => this.unsubscribe(subject, consumer) }
   }
 
