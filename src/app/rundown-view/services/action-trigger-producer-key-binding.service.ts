@@ -261,13 +261,13 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
 
     switch (this.rundown.mode) {
       case RundownMode.ACTIVE: {
-        return this.systemKeyBindingFactory.createActiveRundownKeyBindings(this.rundown)
+        return this.systemKeyBindingFactory.createActiveRundownKeyBindings(this.rundown.id)
       }
       case RundownMode.REHEARSAL: {
-        return this.systemKeyBindingFactory.createRehearsalRundownKeyBindings(this.rundown)
+        return this.systemKeyBindingFactory.createRehearsalRundownKeyBindings(this.rundown.id)
       }
       case RundownMode.INACTIVE: {
-        return this.systemKeyBindingFactory.createInactiveRundownKeyBindings(this.rundown)
+        return this.systemKeyBindingFactory.createInactiveRundownKeyBindings(this.rundown.id)
       }
     }
   }

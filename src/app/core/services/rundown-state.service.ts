@@ -226,7 +226,7 @@ export class RundownStateService implements OnDestroy {
     rundownSubject.next(updateRundown)
   }
 
-  public updatePartFromEvent(event: PartUpdatedEvent): void {
+  private updatePartFromEvent(event: PartUpdatedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
     if (!rundownSubject || !rundownSubject.value) {
       return
@@ -235,7 +235,7 @@ export class RundownStateService implements OnDestroy {
     rundownSubject.next(updatedRundown)
   }
 
-  public deletePartFromEvent(event: PartDeletedEvent): void {
+  private deletePartFromEvent(event: PartDeletedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
     if (!rundownSubject || !rundownSubject.value) {
       return
@@ -244,7 +244,7 @@ export class RundownStateService implements OnDestroy {
     rundownSubject.next(updatedRundown)
   }
 
-  public unsyncPartFromEvent(event: PartUnsyncedEvent): void {
+  private unsyncPartFromEvent(event: PartUnsyncedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
     if (!rundownSubject || !rundownSubject.value) {
       return
@@ -378,6 +378,10 @@ export class RundownStateService implements OnDestroy {
   public async subscribeToRundown(rundownId: string): Promise<Observable<Rundown | undefined>> {
     const rundownSubject: BehaviorSubject<Rundown | undefined> = await this.createRundownSubject(rundownId)
     return rundownSubject.asObservable()
+  }
+
+  public getRundown(rundownId: string): Rundown | undefined {
+    return this.getRundownSubject(rundownId)?.value
   }
 
   public subscribeToOnAirPart(rundownId: string): Observable<Part | undefined> {

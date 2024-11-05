@@ -11,6 +11,7 @@ import { Logger } from '../../core/abstractions/logger.service'
 import { MiniShelfCycleService } from '../services/mini-shelf-cycle.service'
 import { RundownMode } from '../../core/enums/rundown-mode'
 import { DialogConfirmationService } from '../../shared/services/dialog-confirmation.service'
+import { RundownStateService } from '../../core/services/rundown-state.service'
 
 @Injectable()
 export class SystemKeyBindingFactory {
@@ -18,6 +19,7 @@ export class SystemKeyBindingFactory {
 
   constructor(
     private readonly rundownService: RundownService,
+    private readonly rundownStateService: RundownStateService,
     private readonly dialogService: DialogService,
     private readonly dialogConfirmationService: DialogConfirmationService,
     private readonly rundownNavigationService: RundownNavigationService,
@@ -27,37 +29,59 @@ export class SystemKeyBindingFactory {
     this.logger = logger.tag('KeyBindingFactory')
   }
 
-  public createActiveRundownKeyBindings(rundown: Rundown): StyledKeyBinding[] {
+  public createActiveRundownKeyBindings(rundownId: string): StyledKeyBinding[] {
     return [
-      this.createRundownKeyBinding('Take', ['AnyEnter'], () => this.takeNext(rundown)),
-      this.createRundownKeyBinding('Reset Rundown', ['Escape'], () => this.resetRundown(rundown)),
-      this.createRundownKeyBinding('Deactivate Rundown', ['Control', 'Shift', 'Backquote'], () => this.deactivateRundown(rundown)),
-      this.createRundownKeyBinding('Set Segment above as next', ['Alt', 'ArrowUp'], () => this.setSegmentAboveNextAsNext(rundown)),
-      this.createRundownKeyBinding('Set Segment below as next', ['Alt', 'ArrowDown'], () => this.setSegmentBelowNextAsNext(rundown)),
-      this.createRundownKeyBinding('Set earlier Part as next', ['Alt', 'ArrowLeft'], () => this.setEarlierPartAsNext(rundown)),
-      this.createRundownKeyBinding('Set later Part as next', ['Alt', 'ArrowRight'], () => this.setLaterPartAsNext(rundown)),
-      this.createRundownKeyBinding('Cycle MiniShelf', ['Tab'], () => this.miniShelfCycleService.cycleMiniShelfForward(rundown)),
-      this.createRundownKeyBinding('Backward-cycle MiniShelf', ['Alt', 'Tab'], () => this.miniShelfCycleService.cycleMiniShelfBackward(rundown)),
-      this.createRundownKeyBinding('Backward-cycle MiniShelf', ['Control', 'Alt', 'Shift', 'Delete'], () => this.miniShelfCycleService.cycleMiniShelfBackward(rundown)),
+      this.createRundownKeyBinding('Take', ['AnyEnter'], () => this.takeNext(rundownId)),
+      this.createRundownKeyBinding('Reset Rundown', ['Escape'], () => this.resetRundown(rundownId)),
+      this.createRundownKeyBinding('Deactivate Rundown', ['Control', 'Shift', 'Backquote'], () => this.deactivateRundown(rundownId)),
+      this.createRundownKeyBinding('Set Segment above as next', ['Alt', 'ArrowUp'], () => this.setSegmentAboveNextAsNext(rundownId)),
+      this.createRundownKeyBinding('Set Segment below as next', ['Alt', 'ArrowDown'], () => this.setSegmentBelowNextAsNext(rundownId)),
+      this.createRundownKeyBinding('Set earlier Part as next', ['Alt', 'ArrowLeft'], () => this.setEarlierPartAsNext(rundownId)),
+      this.createRundownKeyBinding('Set later Part as next', ['Alt', 'ArrowRight'], () => this.setLaterPartAsNext(rundownId)),
+      this.createRundownKeyBinding('Cycle MiniShelf', ['Tab'], () => this.cycleMiniShelfForward(rundownId)),
+      this.createRundownKeyBinding('Backward-cycle MiniShelf', ['Alt', 'Tab'], () => this.cycleMiniShelfBackward(rundownId)),
+      this.createRundownKeyBinding('Backward-cycle MiniShelf', ['Control', 'Alt', 'Shift', 'Delete'], () => this.cycleMiniShelfBackward(rundownId)),
     ]
   }
 
-  public createRehearsalRundownKeyBindings(rundown: Rundown): StyledKeyBinding[] {
-    return [...this.createActiveRundownKeyBindings(rundown), this.createRundownKeyBinding('Activate Rundown', ['Backquote'], () => this.dialogConfirmationService.openActivateRundownDialog(rundown))]
+  public createRehearsalRundownKeyBindings(rundownId: string): StyledKeyBinding[] {
+    return [...this.createActiveRundownKeyBindings(rundownId), this.createRundownKeyBinding('Activate Rundown', ['Backquote'], () => this.activateRundown(rundownId))]
   }
 
-  public createInactiveRundownKeyBindings(rundown: Rundown): StyledKeyBinding[] {
-    return [this.createRundownKeyBinding('Activate Rundown', ['Backquote'], () => this.dialogConfirmationService.openActivateRundownDialog(rundown))]
+  private activateRundown(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to activate the rundown.`)
+      return
+    }
+    if (rundown.mode === RundownMode.ACTIVE) {
+      return
+    }
+    this.dialogConfirmationService.openActivateRundownDialog(rundown)
   }
 
-  private takeNext(rundown: Rundown): void {
+  public createInactiveRundownKeyBindings(rundownId: string): StyledKeyBinding[] {
+    return [this.createRundownKeyBinding('Activate Rundown', ['Backquote'], () => this.activateRundown(rundownId))]
+  }
+
+  private takeNext(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to do a take next.`)
+      return
+    }
     if (rundown.mode === RundownMode.INACTIVE) {
       return
     }
     this.rundownService.takeNext(rundown.id).subscribe()
   }
 
-  private resetRundown(rundown: Rundown): void {
+  private resetRundown(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to reset the rundown.`)
+      return
+    }
     this.dialogService.createConfirmDialog(
       rundown.name,
       'Are you sure you want to reset the Rundown?',
@@ -68,7 +92,12 @@ export class SystemKeyBindingFactory {
     )
   }
 
-  private deactivateRundown(rundown: Rundown): void {
+  private deactivateRundown(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to deactivate the rundown.`)
+      return
+    }
     if (rundown.mode === RundownMode.INACTIVE) {
       return
     }
@@ -82,7 +111,12 @@ export class SystemKeyBindingFactory {
     )
   }
 
-  private setSegmentAboveNextAsNext(rundown: Rundown): void {
+  private setSegmentAboveNextAsNext(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to set segment above as next.`)
+      return
+    }
     try {
       const cursor: RundownCursor = this.rundownNavigationService.getRundownCursorForNearestValidSegmentBeforeSegmentMarkedAsNext(rundown)
       this.rundownService.setNext(rundown.id, cursor.segmentId, cursor.partId).subscribe()
@@ -91,7 +125,12 @@ export class SystemKeyBindingFactory {
     }
   }
 
-  private setSegmentBelowNextAsNext(rundown: Rundown): void {
+  private setSegmentBelowNextAsNext(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to set segment below as next.`)
+      return
+    }
     if (rundown.mode === RundownMode.INACTIVE) {
       return
     }
@@ -103,7 +142,12 @@ export class SystemKeyBindingFactory {
     }
   }
 
-  private setEarlierPartAsNext(rundown: Rundown): void {
+  private setEarlierPartAsNext(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to set earlier part as next.`)
+      return
+    }
     if (rundown.mode === RundownMode.INACTIVE) {
       return
     }
@@ -115,7 +159,12 @@ export class SystemKeyBindingFactory {
     }
   }
 
-  private setLaterPartAsNext(rundown: Rundown): void {
+  private setLaterPartAsNext(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to set later part as next.`)
+      return
+    }
     if (rundown.mode === RundownMode.INACTIVE) {
       return
     }
@@ -125,6 +174,24 @@ export class SystemKeyBindingFactory {
     } catch (error) {
       this.logger.data(error).warn('Failed setting a later part as next.')
     }
+  }
+
+  private cycleMiniShelfForward(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to cycle mini shelf forward.`)
+      return
+    }
+    this.miniShelfCycleService.cycleMiniShelfForward(rundown)
+  }
+
+  private cycleMiniShelfBackward(rundownId: string): void {
+    const rundown: Rundown | undefined = this.rundownStateService.getRundown(rundownId)
+    if (!rundown) {
+      this.logger.error(`Failed finding rundown with '${rundownId}' when trying to cycle mini shelf backward.`)
+      return
+    }
+    this.miniShelfCycleService.cycleMiniShelfBackward(rundown)
   }
 
   public createRundownKeyBinding(label: string, keys: Keys, onMatched: () => void): StyledKeyBinding {
