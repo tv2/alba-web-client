@@ -77,6 +77,10 @@ export class RobustWebSocket {
     this.closeConsumer = consumer
   }
 
+  public isOpen(): boolean {
+    return this.socket.readyState === WebSocket.OPEN
+  }
+
   public send(message: string): void {
     this.socket.send(message)
   }
