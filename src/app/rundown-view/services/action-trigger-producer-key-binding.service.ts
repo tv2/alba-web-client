@@ -35,7 +35,7 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
   private rundown?: Rundown
   private systemKeyBindings: KeyBinding[] = []
   private actionTriggerKeyBindings: KeyBinding[] = []
-  private readonly keyBindingsSubject: Subject<KeyBinding[]>
+  private keyBindingsSubject: Subject<KeyBinding[]>
 
   private actionTriggers: ActionTrigger<KeyboardTriggerData>[] = []
   private readonly actionTriggersWithAction: Map<ActionTrigger<KeyboardTriggerData>, Tv2Action> = new Map()
@@ -60,6 +60,9 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
   }
 
   public init(rundownId: string): void {
+    if (this.actionSubscription) {
+      throw new Error('Already initialized ActionTriggerProducerKeyBindingService.')
+    }
     this.actionTriggerSubscription = this.actionTriggerStateService.getActionTriggerObservable().subscribe(actionTriggers => this.onActionTriggersChanged(actionTriggers))
 
     this.actionStateService
@@ -277,13 +280,18 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
   }
 
   public destroy(): void {
+    this.systemKeyBindings = []
     this.keyBindingsSubject.complete()
+    this.keyBindingsSubject = new BehaviorSubject(this.systemKeyBindings)
 
     this.actionTriggerStateService.destroy()
     this.actionStateService.destroy()
 
     this.actionTriggerSubscription?.unsubscribe()
+    delete this.actionTriggerSubscription
     this.actionSubscription?.unsubscribe()
+    delete this.actionSubscription
     this.rundownSubscription?.unsubscribe()
+    delete this.rundownSubscription
   }
 }
