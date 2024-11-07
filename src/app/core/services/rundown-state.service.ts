@@ -393,23 +393,22 @@ export class RundownStateService implements OnDestroy {
     if (rundownSubject) {
       return rundownSubject
     }
-    const cleanRundownSubject = await this.getCleanRundownSubject(rundownId)
-    this.rundownSubjects.set(rundownId, cleanRundownSubject)
-    return cleanRundownSubject
-  }
 
-  private async getCleanRundownSubject(rundownId: string): Promise<BehaviorSubject<Rundown | undefined>> {
-    try {
-      const rundown: Rundown = await this.fetchRundown(rundownId)
-      return new BehaviorSubject<Rundown | undefined>(rundown)
-    } catch (error) {
-      this.logger.data(error).warn(`Failed while fetching rundown with id '${rundownId}' from server:`)
-      return new BehaviorSubject<Rundown | undefined>(undefined)
+    const emptyRundownSubject: BehaviorSubject<Rundown | undefined> = new BehaviorSubject<Rundown | undefined>(undefined)
+    this.rundownSubjects.set(rundownId, emptyRundownSubject)
+    const rundown: Rundown | undefined = await this.fetchRundown(rundownId)
+    if (rundown) {
+      emptyRundownSubject.next(rundown)
     }
+    return emptyRundownSubject
   }
 
-  private fetchRundown(rundownId: string): Promise<Rundown> {
-    return lastValueFrom(this.rundownService.fetchRundown(rundownId))
+  private async fetchRundown(rundownId: string): Promise<Rundown | undefined> {
+    try {
+      return await lastValueFrom(this.rundownService.fetchRundown(rundownId))
+    } catch {
+      return undefined
+    }
   }
 
   public ngOnDestroy(): void {
