@@ -86,7 +86,7 @@ export class RundownViewComponent implements OnInit, OnDestroy {
 
   public ngOnDestroy(): void {
     this.rundownSubscription?.unsubscribe()
-    this.connectionStatusSubscription?.unsubscribe
+    this.connectionStatusSubscription?.unsubscribe()
     this.keyboardConfigurationService.destroy()
   }
 }

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { BehaviorSubject, Observable, Subject, SubscriptionLike } from 'rxjs'
+import { BehaviorSubject, Observable, SubscriptionLike } from 'rxjs'
 import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
 import { KeyBindingService } from '../abstractions/key-binding.service'
 import { ActionTriggerStateService } from '../../core/services/action-trigger-state.service'
@@ -35,7 +35,7 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
   private rundown?: Rundown
   private systemKeyBindings: KeyBinding[] = []
   private actionTriggerKeyBindings: KeyBinding[] = []
-  private readonly keyBindingsSubject: Subject<KeyBinding[]>
+  private keyBindingsSubject: BehaviorSubject<KeyBinding[]> = new BehaviorSubject(this.systemKeyBindings)
 
   private actionTriggers: ActionTrigger<KeyboardTriggerData>[] = []
   private readonly actionTriggersWithAction: Map<ActionTrigger<KeyboardTriggerData>, Tv2Action> = new Map()
@@ -56,10 +56,12 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
     logger: Logger
   ) {
     this.logger = logger.tag('ActionTriggerProducerKeyBindingService')
-    this.keyBindingsSubject = new BehaviorSubject(this.systemKeyBindings)
   }
 
   public init(rundownId: string): void {
+    if (this.actionSubscription) {
+      throw new Error('Already initialized ActionTriggerProducerKeyBindingService.')
+    }
     this.actionTriggerSubscription = this.actionTriggerStateService.getActionTriggerObservable().subscribe(actionTriggers => this.onActionTriggersChanged(actionTriggers))
 
     this.actionStateService
@@ -277,13 +279,18 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
   }
 
   public destroy(): void {
+    this.systemKeyBindings = []
     this.keyBindingsSubject.complete()
+    this.keyBindingsSubject = new BehaviorSubject(this.systemKeyBindings)
 
     this.actionTriggerStateService.destroy()
     this.actionStateService.destroy()
 
     this.actionTriggerSubscription?.unsubscribe()
+    delete this.actionTriggerSubscription
     this.actionSubscription?.unsubscribe()
+    delete this.actionSubscription
     this.rundownSubscription?.unsubscribe()
+    delete this.rundownSubscription
   }
 }
