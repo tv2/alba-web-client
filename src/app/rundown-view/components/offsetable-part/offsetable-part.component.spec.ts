@@ -7,6 +7,7 @@ import { Part } from '../../../core/models/part'
 import { RundownService } from '../../../core/abstractions/rundown.service'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
 import { Tv2PieceGroupService } from '../../services/tv2-piece-group.service'
+import { TimeService } from '../../../core/abstractions/time-service'
 
 describe(OffsetablePartComponent.name, () => {
   it('should create', async () => {
@@ -31,16 +32,14 @@ function getMockedPart(): Part {
 }
 
 async function configureTestBed(): Promise<void> {
-  const mockedRundownService: RundownService = mock<RundownService>()
-  const mockedPartEntityService: PartEntityService = mock<PartEntityService>()
-  const mockedPieceGroupService: Tv2PieceGroupService = mock<Tv2PieceGroupService>()
   await TestBed.configureTestingModule({
     declarations: [OffsetablePartComponent],
     imports: [BrowserAnimationsModule],
     providers: [
-      { provide: RundownService, useValue: instance(mockedRundownService) },
-      { provide: PartEntityService, useValue: instance(mockedPartEntityService) },
-      { provide: Tv2PieceGroupService, useValue: instance(mockedPieceGroupService) },
+      { provide: RundownService, useValue: instance(mock()) },
+      { provide: PartEntityService, useValue: instance(mock()) },
+      { provide: Tv2PieceGroupService, useValue: instance(mock()) },
+      { provide: TimeService, useValue: instance(mock()) },
     ],
   }).compileComponents()
 }

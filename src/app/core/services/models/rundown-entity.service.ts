@@ -31,6 +31,7 @@ export class RundownEntityService {
   private reset(rundown: Rundown): Rundown {
     return {
       ...rundown,
+      infinitePieces: [],
       segments: rundown.segments.filter(segment => !segment.isUnsynced).map(segment => this.segmentEntityService.reset(segment)),
     }
   }

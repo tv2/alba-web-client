@@ -1,5 +1,5 @@
 import { TypedEvent } from '../../event-system/abstractions/event-observer.service'
-import { MediaEventType } from './media-event-type'
+import { MediaEventType } from '../enums/media-event-type'
 import { Media } from '../../shared/services/media'
 
 export interface MediaEvent extends TypedEvent {

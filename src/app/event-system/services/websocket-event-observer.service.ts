@@ -3,6 +3,7 @@ import { RobustWebSocket } from './robust-websocket.service'
 import { Injectable } from '@angular/core'
 import { RobustWebSocketFactory } from '../factories/robust-websocket.factory'
 import { Logger } from '../../core/abstractions/logger.service'
+import { ConnectionEventType } from '../enums/connection-event-type'
 
 @Injectable()
 export class WebSocketEventObserver implements EventObserver {
@@ -32,7 +33,6 @@ export class WebSocketEventObserver implements EventObserver {
   private parseAndPublishEvent(message: MessageEvent): void {
     try {
       const event: TypedEvent = this.parseEvent(message.data)
-      this.logger.data(event).debug('Received an event:')
       this.publishEvent(event)
     } catch (error) {
       this.logger.data(error).error('Failed to parse event.')
@@ -63,18 +63,24 @@ export class WebSocketEventObserver implements EventObserver {
   }
 
   private publishOpenEvent(): void {
-    const event: TypedEvent = { type: 'CONNECTION_OPENED', timestamp: Date.now() }
-    this.publishEvent(event)
+    this.publishEvent(this.buildOpenConnectionEvent())
+  }
+
+  private buildOpenConnectionEvent(): TypedEvent {
+    return { type: ConnectionEventType.OPENED, timestamp: Date.now() }
   }
 
   private publishCloseEvent(): void {
-    const event: TypedEvent = { type: 'CONNECTION_CLOSED', timestamp: Date.now() }
+    const event: TypedEvent = { type: ConnectionEventType.CLOSED, timestamp: Date.now() }
     this.publishEvent(event)
   }
 
   public subscribe(subject: string, consumer: EventConsumer): EventSubscription {
     this.ensureSubject(subject)
     this.subscriptions[subject].add(consumer)
+    if (subject === ConnectionEventType.OPENED && this.socket.isOpen()) {
+      consumer(this.buildOpenConnectionEvent())
+    }
     return { unsubscribe: () => this.unsubscribe(subject, consumer) }
   }
 
@@ -96,5 +102,9 @@ export class WebSocketEventObserver implements EventObserver {
     if (this.subscriptions[subject].size === 0) {
       delete this.subscriptions[subject]
     }
+  }
+
+  public emitEvent(event: TypedEvent): void {
+    this.socket.send(JSON.stringify(event))
   }
 }

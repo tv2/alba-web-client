@@ -10,4 +10,5 @@ export interface EventSubscription {
 
 export abstract class EventObserver {
   public abstract subscribe(subject: string, consumer: EventConsumer): EventSubscription
+  public abstract emitEvent(event: TypedEvent): void
 }

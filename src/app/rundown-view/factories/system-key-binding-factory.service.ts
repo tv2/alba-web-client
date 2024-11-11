@@ -127,7 +127,7 @@ export class SystemKeyBindingFactory {
     }
   }
 
-  public createRundownKeyBinding(label: string, keys: Keys, onMatched: () => void): StyledKeyBinding {
+  private createRundownKeyBinding(label: string, keys: Keys, onMatched: () => void): StyledKeyBinding {
     return {
       keys,
       label,

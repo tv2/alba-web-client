@@ -48,5 +48,6 @@ export class ProducerKeyboardConfigurationService implements KeyboardConfigurati
 
   public destroy(): void {
     this.keyBindingEventService.unsubscribeFromKeystrokes()
+    this.producerKeyBindingService.destroy()
   }
 }

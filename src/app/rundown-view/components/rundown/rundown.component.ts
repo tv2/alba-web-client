@@ -29,7 +29,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   @Input()
   public rundown: Rundown
   public isAutoNextStarted: boolean = false
-  public currentEpochTime: number = Date.now()
+  public currentEpochTime: number = 0
   public remainingDurationInMsForOnAirPart?: number
   public startOffsetsInMsFromPlayheadForSegments: Record<string, number> = {}
   public isRundownActive: boolean

@@ -14,8 +14,8 @@
     <sofie-rundown-header-panel label="Planned end">{{ plannedEnd | date: 'HH:mm:ss' }}</sofie-rundown-header-panel>
     <sofie-spacer></sofie-spacer>
     <sofie-rundown-header-panel label="Show Style Variant">{{showStyleVariant?.name ?? ''}}</sofie-rundown-header-panel>
-    <sofie-rundown-header-panel label="Schema">{{schema}}</sofie-rundown-header-panel>
-    <sofie-rundown-header-panel label="Design">{{design}}</sofie-rundown-header-panel>
+    <sofie-rundown-header-panel label="Schema">{{schema ?? defaultSchema}}</sofie-rundown-header-panel>
+    <sofie-rundown-header-panel label="Design">{{design ?? defaultDesign}}</sofie-rundown-header-panel>
     <sofie-rundown-header-panel label="Local Time">{{currentLocalDate | date: 'HH:mm:ss'}}</sofie-rundown-header-panel>
 
     <a class="exit-button" [routerLink]="['/', Paths.RUNDOWNS]">

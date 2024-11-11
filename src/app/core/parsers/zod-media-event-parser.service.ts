@@ -1,7 +1,7 @@
 import { MediaEventParser } from '../abstractions/media-event-parser'
 import { MediaCreatedEvent, MediaDeletedEvent, MediaUpdatedEvent } from '../models/media-event'
 import * as zod from 'zod'
-import { MediaEventType } from '../models/media-event-type'
+import { MediaEventType } from '../enums/media-event-type'
 import { EntityParser } from '../abstractions/entity-parser.service'
 import { Injectable } from '@angular/core'
 

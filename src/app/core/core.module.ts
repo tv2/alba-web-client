@@ -42,6 +42,11 @@ import { ActionEventObserver } from './services/action-event-observer.service'
 import { ActionEventParser } from './abstractions/action-event-parser'
 import { ZodActionEventParser } from './parsers/zod-action-event-parser.service'
 import { TitleService } from './services/title-service'
+import { TimeService } from './abstractions/time-service'
+import { NtpTimeService } from './services/ntp-time-service'
+import { NtpEventParser } from './abstractions/ntp-event-parser'
+import { ZodNtpEventParser } from './parsers/zod-ntp-event-parser.service'
+import { NtpEventObserver } from './services/models/ntp-event-observer'
 
 @NgModule({
   declarations: [],
@@ -76,6 +81,9 @@ import { TitleService } from './services/title-service'
     StatusMessageEventObserver,
     { provide: StatusMessageEventParser, useClass: ZodStatusMessageEventParser },
     TitleService,
+    NtpEventObserver,
+    { provide: TimeService, useClass: NtpTimeService },
+    { provide: NtpEventParser, useClass: ZodNtpEventParser },
   ],
 })
 export class CoreModule extends EnsureLoadedOnceGuard {
