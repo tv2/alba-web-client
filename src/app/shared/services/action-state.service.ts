@@ -4,7 +4,6 @@ import { ActionService } from '../abstractions/action.service'
 import { Injectable } from '@angular/core'
 import { ConnectionStatusObserver } from '../../core/services/connection-status-observer.service'
 import { Logger } from '../../core/abstractions/logger.service'
-import { EventSubscription } from '../../event-system/abstractions/event-observer.service'
 import { Tv2ActionContentType, Tv2ContentPlaceholderAction } from '../models/tv2-action'
 import { PlaceholderActionScope, PlaceholderActionType } from '../models/action-type'
 import { ActionEventObserver } from '../../core/services/action-event-observer.service'
@@ -14,7 +13,6 @@ const SYSTEM_ACTIONS_ID: string = 'SYSTEM_ACTIONS_ID'
 @Injectable()
 export class ActionStateService {
   private readonly actionsSubjects: Map<string, BehaviorSubject<Action[]>> = new Map()
-  private readonly eventSubscriptions: EventSubscription[]
   private readonly logger: Logger
 
   constructor(
@@ -24,10 +22,8 @@ export class ActionStateService {
     logger: Logger
   ) {
     this.logger = logger.tag('ActionStateService')
-    this.eventSubscriptions = [
-      this.connectionStatusObserver.subscribeToReconnect(this.onReconnected.bind(this)),
-      this.actionEventObserver.subscribeToActionsUpdated(actionUpdatedEvent => this.updateActions(actionUpdatedEvent.actions, actionUpdatedEvent.rundownId)),
-    ]
+    this.connectionStatusObserver.subscribeToReconnect(this.onReconnected.bind(this))
+    this.actionEventObserver.subscribeToActionsUpdated(actionUpdatedEvent => this.updateActions(actionUpdatedEvent.actions, actionUpdatedEvent.rundownId))
   }
 
   private onReconnected(): void {
@@ -79,7 +75,6 @@ export class ActionStateService {
 
     const actionsSubject: BehaviorSubject<Action[]> | undefined = this.actionsSubjects.get(id)
     if (!actionsSubject) {
-      this.actionsSubjects.set(id, new BehaviorSubject(actions))
       return
     }
 
@@ -120,11 +115,6 @@ export class ActionStateService {
 
   public getRundownActions(rundownId: string): Action[] {
     return this.actionsSubjects.get(rundownId)?.value ?? []
-  }
-
-  public destroy(): void {
-    this.actionsSubjects.forEach(subject => subject.complete())
-    this.eventSubscriptions.forEach(eventSubscription => eventSubscription.unsubscribe())
   }
 
   private createGraphicsContentPlaceholderAction(): Tv2ContentPlaceholderAction {
