@@ -283,9 +283,6 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
     this.keyBindingsSubject.complete()
     this.keyBindingsSubject = new BehaviorSubject(this.systemKeyBindings)
 
-    this.actionTriggerStateService.destroy()
-    this.actionStateService.destroy()
-
     this.actionTriggerSubscription?.unsubscribe()
     delete this.actionTriggerSubscription
     this.actionSubscription?.unsubscribe()
