@@ -1,8 +1,13 @@
 import { Part } from '../../models/part'
 import { Piece } from '../../models/piece'
+import { PieceEntityService } from './piece-entity.service'
+import { Injectable } from '@angular/core'
 
+@Injectable()
 export class PartEntityService {
   public readonly defaultPartDurationInMs: number = 4000
+
+  constructor(private readonly pieceEntityService: PieceEntityService) {}
 
   public putOnAir(part: Part, executedAt: number): Part {
     return {
@@ -11,6 +16,7 @@ export class PartEntityService {
       isNext: false,
       executedAt,
       playedDuration: 0,
+      pieces: part.pieces.map(piece => this.pieceEntityService.setExecutedAt(piece, executedAt + piece.start)),
     }
   }
 
@@ -46,7 +52,7 @@ export class PartEntityService {
       ...part,
       playedDuration: 0,
       executedAt: 0,
-      pieces,
+      pieces: pieces.map(piece => this.pieceEntityService.resetPiece(piece)),
       replacedPlannedPieces: [],
     }
   }

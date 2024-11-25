@@ -22,6 +22,7 @@ import {
   PartUnsyncedEvent,
   RundownRehearseEvent,
   RundownPieceReplacedEvent,
+  RundownPieceStoppedEvent,
 } from '../models/rundown-event'
 
 @Injectable()
@@ -47,6 +48,8 @@ export abstract class RundownEventParser {
   public abstract parsePieceInsertedEvent(event: unknown): RundownPieceInsertedEvent
 
   public abstract parsePieceReplacedEvent(event: unknown): RundownPieceReplacedEvent
+
+  public abstract parsePieceStoppedEvent(event: unknown): RundownPieceStoppedEvent
 
   public abstract parseRundownCreatedEvent(event: unknown): RundownCreatedEvent
 

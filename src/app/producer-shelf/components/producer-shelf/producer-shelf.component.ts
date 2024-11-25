@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core'
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { KeyBinding } from '../../../keyboard/value-objects/key-binding'
 import { Rundown } from '../../../core/models/rundown'
 import { ActionStateService } from '../../../shared/services/action-state.service'
@@ -16,18 +16,25 @@ import { RundownEventObserver } from 'src/app/core/services/rundown-event-observ
 import { Segment } from 'src/app/core/models/segment'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
+import { Part } from '../../../core/models/part'
+import { PieceEntityService } from '../../../core/services/models/piece-entity.service'
+import { Tv2Piece } from '../../../core/models/tv2-piece'
+import { TimeService } from '../../../core/abstractions/time-service'
+import { RundownService } from '../../../core/abstractions/rundown.service'
 
 interface ActionPanel {
   name: string
   actions: Tv2Action[]
 }
 
+const CHECK_ON_AIR_PIECES_INTERVAL_IN_MS: number = 200
+
 @Component({
   selector: 'sofie-producer-shelf',
   templateUrl: './producer-shelf.component.html',
   styleUrls: ['./producer-shelf.component.scss'],
 })
-export class ProducerShelfComponent implements OnInit, OnDestroy {
+export class ProducerShelfComponent implements OnInit, OnChanges, OnDestroy {
   @Input()
   public keyBindings: KeyBinding[]
 
@@ -41,6 +48,8 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
 
   public staticButtonActions: Tv2Action[] = []
 
+  protected actionToPieceRelations: Record<string, Tv2Piece> = {}
+  protected actionIdsWithPiecesOnAir: string[] = []
   protected actionRankForOnAirPart?: number
 
   private shelfConfiguration?: ShelfConfiguration
@@ -59,7 +68,10 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
     private readonly configurationService: ConfigurationService,
     private readonly configurationEventObserver: ConfigurationEventObserver,
     private readonly rundownEventObserver: RundownEventObserver,
+    private readonly rundownService: RundownService,
     private readonly actionRankService: ActionRankService,
+    private readonly pieceEntityService: PieceEntityService,
+    private readonly timeService: TimeService,
     logger: Logger
   ) {
     this.logger = logger.tag('ProducerShelfComponent')
@@ -89,6 +101,39 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
       this.shelfConfiguration = event.shelfConfiguration
       this.updateActionPanels()
     })
+
+    setInterval(() => this.updateActionPieceRelations(), CHECK_ON_AIR_PIECES_INTERVAL_IN_MS)
+  }
+
+  private updateActionPieceRelations(): void {
+    const onAirPart: Part | undefined = this.rundown.segments.find(segment => segment.isOnAir)?.parts.find(part => part.isOnAir)
+    const now: number = this.timeService.getTime()
+    const pieces: readonly Tv2Piece[] = this.rundown.infinitePieces.concat(onAirPart?.pieces ?? []) as unknown as Tv2Piece[]
+    const onAirPieces: readonly Tv2Piece[] = pieces.filter(piece => this.pieceEntityService.isOnAir(piece, now))
+    const actionToPieceRelations: Record<string, Tv2Piece> = this.getActionToPieceRelations(onAirPieces)
+
+    if (!this.doActionToPieceRelationsRecordsDiffer(this.actionToPieceRelations, actionToPieceRelations)) {
+      return
+    }
+
+    this.actionToPieceRelations = actionToPieceRelations
+    this.actionIdsWithPiecesOnAir = Object.keys(this.actionToPieceRelations)
+  }
+
+  private getActionToPieceRelations(pieces: readonly Tv2Piece[]): Record<string, Tv2Piece> {
+    return pieces.reduce((actionIdsWithPiecesOnAir, piece) => {
+      const actionId: string | undefined = piece.createdFromActionId
+      return actionId ? { ...actionIdsWithPiecesOnAir, [actionId]: piece } : actionIdsWithPiecesOnAir
+    }, {})
+  }
+
+  private doActionToPieceRelationsRecordsDiffer(relationsA: Record<string, Tv2Piece>, relationsB: Record<string, Tv2Piece>): boolean {
+    const keysA: ReadonlySet<string> = new Set(Object.keys(relationsA))
+    const keysB: readonly string[] = Object.keys(relationsB)
+    if (keysA.size !== keysB.length || !keysB.every(key => keysA.has(key))) {
+      return true
+    }
+    return keysB.some(key => relationsB[key].id !== relationsA[key].id)
   }
 
   private updateActionRankForOnAirPart(segmentId: string, partId: string): void {
@@ -126,6 +171,7 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
     this.updateActionPanels()
     this.updateStaticButtonActions()
     this.updateActionRankForOnAirPartFromRundownState()
+    this.updateActionPieceRelations()
   }
 
   private updateActionRankForOnAirPartFromRundownState(): void {
@@ -158,8 +204,36 @@ export class ProducerShelfComponent implements OnInit, OnDestroy {
     }, [] as Tv2Action[])
   }
 
+  public executeOrStopActionBasedOnPiecesOnAir(action: Tv2Action): void {
+    const onAirPieceForAction: Tv2Piece | undefined = this.actionToPieceRelations[action.id]
+    if (onAirPieceForAction) {
+      this.rundownService.stopPiece(onAirPieceForAction.rundownId, onAirPieceForAction.id).subscribe()
+      return
+    }
+    this.executeAction(action)
+  }
+
   public executeAction(action: Tv2Action): void {
     this.actionService.executeAction(action.id, this.rundown.id).subscribe()
+  }
+
+  public ngOnChanges(changes: SimpleChanges): void {
+    const rundownChange: SimpleChange | undefined = changes['rundown']
+    if (!rundownChange) {
+      return
+    }
+
+    const previousRundown: Rundown | undefined = rundownChange.previousValue
+    const currentRundown: Rundown | undefined = rundownChange.currentValue
+
+    const previousOnAirPart: Part | undefined = previousRundown?.segments.find(segment => segment.isOnAir)?.parts.find(part => part.isOnAir)
+    const currentOnAirPart: Part | undefined = currentRundown?.segments.find(segment => segment.isOnAir)?.parts.find(part => part.isOnAir)
+
+    if (previousOnAirPart === currentOnAirPart) {
+      return
+    }
+
+    this.updateActionPieceRelations()
   }
 
   public ngOnDestroy(): void {

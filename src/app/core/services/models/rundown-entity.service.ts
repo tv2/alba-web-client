@@ -131,6 +131,7 @@ export class RundownEntityService {
     return {
       ...rundown,
       segments: rundown.segments.map(segment => (segment.id === rundownCursor.segmentId ? this.segmentEntityService.replacePiece(segment, rundownCursor.partId, replacedPieceId, newPiece) : segment)),
+      infinitePieces: rundown.infinitePieces.map(infinitePiece => (infinitePiece.id == replacedPieceId ? newPiece : infinitePiece)),
     }
   }
 

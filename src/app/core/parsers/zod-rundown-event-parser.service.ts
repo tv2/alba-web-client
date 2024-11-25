@@ -22,6 +22,7 @@ import {
   PartUnsyncedEvent,
   RundownRehearseEvent,
   RundownPieceReplacedEvent,
+  RundownPieceStoppedEvent,
 } from '../models/rundown-event'
 import * as zod from 'zod'
 import { RundownEventType } from '../models/rundown-event-type'
@@ -121,6 +122,18 @@ export class ZodRundownEventParser implements RundownEventParser {
     partId: zod.string().min(1),
     replacedPieceId: zod.string().min(1),
     newPiece: zod
+      .object({})
+      .passthrough()
+      .transform((piece: unknown) => this.entityParser.parsePiece(piece)),
+  })
+
+  private readonly rundownPieceStoppedEventParser = zod.object({
+    type: zod.literal(RundownEventType.PIECE_STOPPED),
+    timestamp: zod.number(),
+    rundownId: zod.string().min(1),
+    segmentId: zod.string().min(1),
+    partId: zod.string().min(1),
+    piece: zod
       .object({})
       .passthrough()
       .transform((piece: unknown) => this.entityParser.parsePiece(piece)),
@@ -273,6 +286,10 @@ export class ZodRundownEventParser implements RundownEventParser {
 
   public parsePieceReplacedEvent(event: unknown): RundownPieceReplacedEvent {
     return this.rundownPieceReplacedEventParser.parse(event)
+  }
+
+  public parsePieceStoppedEvent(event: unknown): RundownPieceStoppedEvent {
+    return this.rundownPieceStoppedEventParser.parse(event)
   }
 
   public parseRundownCreatedEvent(event: unknown): RundownCreatedEvent {

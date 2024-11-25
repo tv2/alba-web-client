@@ -15,6 +15,9 @@ import { ConfigurationEventObserver } from '../../../core/services/configuration
 import { ActionRankService } from 'src/app/shared/services/action-rank.service'
 import { RundownEventObserver } from 'src/app/core/services/rundown-event-observer.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
+import { RundownService } from '../../../core/abstractions/rundown.service'
+import { PieceEntityService } from '../../../core/services/models/piece-entity.service'
+import { TimeService } from '../../../core/abstractions/time-service'
 
 describe(ProducerShelfComponent.name, () => {
   let component: ProducerShelfComponent
@@ -49,11 +52,14 @@ describe(ProducerShelfComponent.name, () => {
       declarations: [ProducerShelfComponent],
       providers: [
         { provide: ActionStateService, useValue: instance(mockedActionStateService) },
-        { provide: Tv2ActionParser, useValue: instance(mock<Tv2ActionParser>()) },
-        { provide: ActionService, useValue: instance(mock<ActionService>()) },
+        { provide: Tv2ActionParser, useValue: instance(mock()) },
+        { provide: ActionService, useValue: instance(mock()) },
         { provide: ConfigurationService, useValue: instance(mockedConfigurationService) },
-        { provide: ConfigurationEventObserver, useValue: instance(mock<ConfigurationEventObserver>()) },
-        { provide: ActionRankService, useValue: instance(mock<ActionRankService>()) },
+        { provide: ConfigurationEventObserver, useValue: instance(mock()) },
+        { provide: RundownService, useValue: instance(mock()) },
+        { provide: PieceEntityService, useValue: instance(mock()) },
+        { provide: TimeService, useValue: instance(mock()) },
+        { provide: ActionRankService, useValue: instance(mock()) },
         { provide: RundownEventObserver, useValue: instance(mockedRundownEventObserver) },
         { provide: Logger, useValue: createLogger() },
       ],

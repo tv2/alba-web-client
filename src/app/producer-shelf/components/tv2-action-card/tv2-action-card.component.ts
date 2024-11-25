@@ -23,6 +23,10 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   @ViewChild('title')
   public titleRef: ElementRef
 
+  @Input()
+  @HostBinding('class.has-piece-on-air')
+  public hasPieceOnAir: boolean = false
+
   public videoClipThumbnailUrl: string = ''
   public positionInVideoInMs: number = 0
 

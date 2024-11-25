@@ -25,6 +25,7 @@ import {
   SegmentUpdatedEvent,
   RundownRehearseEvent,
   RundownPieceReplacedEvent,
+  RundownPieceStoppedEvent,
 } from '../models/rundown-event'
 import { Logger } from '../abstractions/logger.service'
 
@@ -99,6 +100,13 @@ export class RundownEventObserver {
     return this.eventObserver.subscribe(
       RundownEventType.PIECE_REPLACED,
       this.createEventValidatingConsumer(onPieceReplaced, this.rundownEventParser.parsePieceReplacedEvent.bind(this.rundownEventParser))
+    )
+  }
+
+  public subscribeToRundownPieceStopped(onPieceStopped: (event: RundownPieceStoppedEvent) => void): EventSubscription {
+    return this.eventObserver.subscribe(
+      RundownEventType.PIECE_STOPPED,
+      this.createEventValidatingConsumer(onPieceStopped, this.rundownEventParser.parsePieceStoppedEvent.bind(this.rundownEventParser))
     )
   }
 
