@@ -2,6 +2,7 @@ import { PartEntityService } from './part-entity.service'
 import { Part } from '../../models/part'
 import { TestEntityFactory } from '../../../test/factories/test-entity.factory'
 import { Piece } from '../../models/piece'
+import { PieceEntityService } from './piece-entity.service'
 
 describe(PartEntityService.name, () => {
   beforeEach(() => {
@@ -14,7 +15,7 @@ describe(PartEntityService.name, () => {
     describe('given an off-air part', () => {
       it('resets played duration', () => {
         const part: Part = TestEntityFactory.createPart({ playedDuration: 1234 })
-        const testee: PartEntityService = new PartEntityService()
+        const testee: PartEntityService = createTestee()
 
         const result: Part = testee.putOnAir(part, Date.now())
 
@@ -23,7 +24,7 @@ describe(PartEntityService.name, () => {
 
       it('marks part as on-air', () => {
         const part: Part = TestEntityFactory.createPart()
-        const testee: PartEntityService = new PartEntityService()
+        const testee: PartEntityService = createTestee()
 
         const result: Part = testee.putOnAir(part, Date.now())
 
@@ -32,7 +33,7 @@ describe(PartEntityService.name, () => {
 
       it('set when part was executed', () => {
         const part: Part = TestEntityFactory.createPart()
-        const testee: PartEntityService = new PartEntityService()
+        const testee: PartEntityService = createTestee()
         const executedAt: number = Date.now()
 
         const result: Part = testee.putOnAir(part, executedAt)
@@ -47,7 +48,7 @@ describe(PartEntityService.name, () => {
       it('marks part as off-air', () => {
         const executedAt: number = Date.now()
         const part: Part = TestEntityFactory.createPart({ isOnAir: true, executedAt })
-        const testee: PartEntityService = new PartEntityService()
+        const testee: PartEntityService = createTestee()
 
         const result: Part = testee.takeOffAir(part, Date.now())
 
@@ -57,7 +58,7 @@ describe(PartEntityService.name, () => {
       it('sets played duration', () => {
         const executedAt: number = Date.now()
         const part: Part = TestEntityFactory.createPart({ isOnAir: true, executedAt })
-        const testee: PartEntityService = new PartEntityService()
+        const testee: PartEntityService = createTestee()
         const expectedPlayedDuration: number = 6000
 
         jasmine.clock().tick(expectedPlayedDuration)
@@ -72,7 +73,7 @@ describe(PartEntityService.name, () => {
   describe(PartEntityService.prototype.setAsNextPart.name, () => {
     it('marks part as next', () => {
       const part: Part = TestEntityFactory.createPart()
-      const testee: PartEntityService = new PartEntityService()
+      const testee: PartEntityService = createTestee()
 
       const result: Part = testee.setAsNextPart(part)
 
@@ -83,7 +84,7 @@ describe(PartEntityService.name, () => {
   describe(PartEntityService.prototype.unmarkPartAsNext.name, () => {
     it('unmarks part as next', () => {
       const part: Part = TestEntityFactory.createPart({ isNext: true })
-      const testee: PartEntityService = new PartEntityService()
+      const testee: PartEntityService = createTestee()
 
       const result: Part = testee.unmarkPartAsNext(part)
 
@@ -94,7 +95,7 @@ describe(PartEntityService.name, () => {
   describe(PartEntityService.prototype.reset.name, () => {
     it('resets played duration', () => {
       const part: Part = TestEntityFactory.createPart({ playedDuration: 1234 })
-      const testee: PartEntityService = new PartEntityService()
+      const testee: PartEntityService = createTestee()
 
       const result: Part = testee.reset(part)
 
@@ -103,7 +104,7 @@ describe(PartEntityService.name, () => {
 
     it('resets when part was taken', () => {
       const part: Part = TestEntityFactory.createPart({ executedAt: 1234 })
-      const testee: PartEntityService = new PartEntityService()
+      const testee: PartEntityService = createTestee()
 
       const result: Part = testee.reset(part)
 
@@ -125,7 +126,7 @@ describe(PartEntityService.name, () => {
               expectedDuration: expectedPartDuration,
             })
             jasmine.clock().tick(100)
-            const testee: PartEntityService = new PartEntityService()
+            const testee: PartEntityService = createTestee()
             const expectedResult: number = expectedPartDuration - autoNextOverlapDuration
 
             const result: number = testee.getDuration(part, Date.now())
@@ -144,7 +145,7 @@ describe(PartEntityService.name, () => {
               executedAt: Date.now(),
             })
             jasmine.clock().tick(playedDuration)
-            const testee: PartEntityService = new PartEntityService()
+            const testee: PartEntityService = createTestee()
 
             const result: number = testee.getDuration(part, Date.now())
 
@@ -165,7 +166,7 @@ describe(PartEntityService.name, () => {
                 executedAt: Date.now(),
               })
               jasmine.clock().tick(playedDuration)
-              const testee: PartEntityService = new PartEntityService()
+              const testee: PartEntityService = createTestee()
 
               const result: number = testee.getDuration(part, Date.now())
 
@@ -183,7 +184,7 @@ describe(PartEntityService.name, () => {
                 executedAt: Date.now(),
               })
               jasmine.clock().tick(playedDuration)
-              const testee: PartEntityService = new PartEntityService()
+              const testee: PartEntityService = createTestee()
 
               const result: number = testee.getDuration(part, Date.now())
 
@@ -195,7 +196,7 @@ describe(PartEntityService.name, () => {
         describe('part has no expected duration', () => {
           describe('default part duration is longer than the time since part was taken', () => {
             it('returns the default part duration', () => {
-              const testee: PartEntityService = new PartEntityService()
+              const testee: PartEntityService = createTestee()
               const playedDuration: number = testee.defaultPartDurationInMs / 2
               const part: Part = TestEntityFactory.createPart({
                 isOnAir: true,
@@ -211,7 +212,7 @@ describe(PartEntityService.name, () => {
 
           describe('default part duration is shorter than the time since part was taken', () => {
             it('returns the time since part was taken', () => {
-              const testee: PartEntityService = new PartEntityService()
+              const testee: PartEntityService = createTestee()
               const playedDuration: number = testee.defaultPartDurationInMs + 5000
               const part: Part = TestEntityFactory.createPart({
                 isOnAir: true,
@@ -241,7 +242,7 @@ describe(PartEntityService.name, () => {
               executedAt: Date.now(),
             })
             jasmine.clock().tick(playedDuration)
-            const testee: PartEntityService = new PartEntityService()
+            const testee: PartEntityService = createTestee()
 
             const result: number = testee.getDuration(part, Date.now())
 
@@ -258,7 +259,7 @@ describe(PartEntityService.name, () => {
               autoNext: { overlap: autoNextOverlapDuration },
               expectedDuration: expectedPartDuration,
             })
-            const testee: PartEntityService = new PartEntityService()
+            const testee: PartEntityService = createTestee()
             const expectedResult: number = expectedPartDuration - autoNextOverlapDuration
 
             const result: number = testee.getDuration(part, Date.now())
@@ -277,7 +278,7 @@ describe(PartEntityService.name, () => {
               playedDuration,
             })
             jasmine.clock().tick(playedDuration)
-            const testee: PartEntityService = new PartEntityService()
+            const testee: PartEntityService = createTestee()
 
             const result: number = testee.getDuration(part, Date.now())
 
@@ -294,7 +295,7 @@ describe(PartEntityService.name, () => {
                 playedDuration: expectedDuration,
               })
               jasmine.clock().tick(expectedDuration)
-              const testee: PartEntityService = new PartEntityService()
+              const testee: PartEntityService = createTestee()
 
               const result: number = testee.getDuration(part, Date.now())
 
@@ -305,7 +306,7 @@ describe(PartEntityService.name, () => {
           describe('part has no expected duration', () => {
             it('returns the default part duration', () => {
               const part: Part = TestEntityFactory.createPart({ isOnAir: false })
-              const testee: PartEntityService = new PartEntityService()
+              const testee: PartEntityService = createTestee()
 
               const result: number = testee.getDuration(part, Date.now())
 
@@ -332,7 +333,7 @@ describe(PartEntityService.name, () => {
       ]
       const part = TestEntityFactory.createPart({ pieces })
       const expectedPieces: Piece[] = [plannedPiece1, plannedPiece2, plannedPiece3]
-      const testee: PartEntityService = new PartEntityService()
+      const testee: PartEntityService = createTestee()
 
       const result: Part = testee.reset(part)
 
@@ -340,3 +341,7 @@ describe(PartEntityService.name, () => {
     })
   })
 })
+
+function createTestee(params: { pieceEntityService?: PieceEntityService } = {}): PartEntityService {
+  return new PartEntityService(params.pieceEntityService ?? new PieceEntityService())
+}

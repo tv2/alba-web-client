@@ -9,6 +9,7 @@ import { RundownCursor } from '../../models/rundown-cursor'
 import { Part } from '../../models/part'
 import { RundownMode } from '../../enums/rundown-mode'
 import { PartEntityService } from './part-entity.service'
+import { PieceEntityService } from './piece-entity.service'
 
 describe(RundownEntityService.name, () => {
   describe(RundownEntityService.prototype.activate.name, () => {
@@ -92,7 +93,7 @@ describe(RundownEntityService.name, () => {
       const nextSegmentId: string = 'next-segment-id'
       const segments: Segment[] = [TestEntityFactory.createSegment(), TestEntityFactory.createSegment({ id: nextSegmentId, isNext: true }), TestEntityFactory.createSegment()]
       const rundown: Rundown = TestEntityFactory.createRundown({ segments })
-      const testee: RundownEntityService = createTestee(new SegmentEntityService(new PartEntityService()))
+      const testee: RundownEntityService = createTestee(new SegmentEntityService(new PartEntityService(new PieceEntityService())))
 
       const result: Rundown = testee.deactivate(rundown, Date.now())
 

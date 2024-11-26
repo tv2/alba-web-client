@@ -22,6 +22,7 @@ import {
   RundownDeletedEvent,
   RundownRehearseEvent,
   RundownPieceReplacedEvent,
+  RundownPieceStoppedEvent,
 } from '../models/rundown-event'
 import { BehaviorSubject, lastValueFrom, Observable } from 'rxjs'
 import { Rundown } from '../models/rundown'
@@ -95,6 +96,7 @@ export class RundownStateService implements OnDestroy {
       this.rundownEventObserver.subscribeToRundownPartInsertedAsNext(this.insertPartAsNextFromEvent.bind(this)),
       this.rundownEventObserver.subscribeToRundownPieceInserted(this.insertPieceFromEvent.bind(this)),
       this.rundownEventObserver.subscribeToRundownPieceReplaced(this.replacePieceFromEvent.bind(this)),
+      this.rundownEventObserver.subscribeToRundownPieceStopped(this.stopPieceFromEvent.bind(this)),
       this.rundownEventObserver.subscribeToSegmentCreation(this.insertSegmentFromEvent.bind(this)),
       this.rundownEventObserver.subscribeToSegmentUpdates(this.updateSegmentFromEvent.bind(this)),
       this.rundownEventObserver.subscribeToSegmentDeletion(this.deleteSegmentFromEvent.bind(this)),
@@ -117,7 +119,7 @@ export class RundownStateService implements OnDestroy {
 
   private rehearseRundownFromEvent(event: RundownRehearseEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     const activeRundown: Rundown = this.rundownEntityService.rehearse(rundownSubject.value)
@@ -146,7 +148,7 @@ export class RundownStateService implements OnDestroy {
 
   private deactivateRundownFromEvent(event: RundownDeactivatedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     const inactiveRundown: Rundown = this.rundownEntityService.deactivate(rundownSubject.value, event.timestamp)
@@ -166,7 +168,7 @@ export class RundownStateService implements OnDestroy {
 
   private updateRundownFromEvent(event: RundownUpdatedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     const updatedRundown: Rundown = this.rundownEntityService.updateRundownFromBasicRundown(rundownSubject.value, event.basicRundown)
@@ -175,7 +177,7 @@ export class RundownStateService implements OnDestroy {
 
   private deleteRundownFromEvent(event: RundownDeletedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     rundownSubject.next(undefined)
@@ -375,6 +377,15 @@ export class RundownStateService implements OnDestroy {
     rundownSubject.next(rundownWithPiece)
   }
 
+  private stopPieceFromEvent(event: RundownPieceStoppedEvent): void {
+    const rundownSubject = this.getRundownSubject(event.rundownId)
+    if (!rundownSubject || !rundownSubject.value) {
+      return
+    }
+    const rundownWithStoppedPiece: Rundown = this.rundownEntityService.replacePiece(rundownSubject.value, event, event.piece.id, event.piece)
+    rundownSubject.next(rundownWithStoppedPiece)
+  }
+
   public async subscribeToRundown(rundownId: string): Promise<Observable<Rundown | undefined>> {
     const rundownSubject: BehaviorSubject<Rundown | undefined> = await this.createRundownSubject(rundownId)
     return rundownSubject.asObservable()
@@ -405,8 +416,9 @@ export class RundownStateService implements OnDestroy {
 
   private async fetchRundown(rundownId: string): Promise<Rundown | undefined> {
     try {
-      return await lastValueFrom(this.rundownService.fetchRundown(rundownId))
-    } catch {
+      return await lastValueFrom(this.rundownService.get(rundownId))
+    } catch (error) {
+      this.logger.data(error).warn(`Failed getting rundown with id '${rundownId}'.`)
       return undefined
     }
   }

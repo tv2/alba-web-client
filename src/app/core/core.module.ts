@@ -12,6 +12,7 @@ import { ShowStyleVariantStateService } from './services/show-style-variant-stat
 import { RundownEntityService } from './services/models/rundown-entity.service'
 import { SegmentEntityService } from './services/models/segment-entity.service'
 import { PartEntityService } from './services/models/part-entity.service'
+import { PieceEntityService } from './services/models/piece-entity.service'
 import { BasicRundownEntityService } from './services/models/basic-rundown-entity.service'
 import { RundownTimingService } from './services/rundown-timing.service'
 import { RundownTimingContextStateService } from './services/rundown-timing-context-state.service'
@@ -67,6 +68,7 @@ import { NtpEventObserver } from './services/models/ntp-event-observer'
     BasicRundownEntityService,
     SegmentEntityService,
     PartEntityService,
+    PieceEntityService,
     RundownTimingService,
     RundownTimingContextStateService,
     ActionTriggerStateService,
