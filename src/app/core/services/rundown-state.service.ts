@@ -119,7 +119,7 @@ export class RundownStateService implements OnDestroy {
 
   private rehearseRundownFromEvent(event: RundownRehearseEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     const activeRundown: Rundown = this.rundownEntityService.rehearse(rundownSubject.value)
@@ -148,7 +148,7 @@ export class RundownStateService implements OnDestroy {
 
   private deactivateRundownFromEvent(event: RundownDeactivatedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     const inactiveRundown: Rundown = this.rundownEntityService.deactivate(rundownSubject.value, event.timestamp)
@@ -168,7 +168,7 @@ export class RundownStateService implements OnDestroy {
 
   private updateRundownFromEvent(event: RundownUpdatedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     const updatedRundown: Rundown = this.rundownEntityService.updateRundownFromBasicRundown(rundownSubject.value, event.basicRundown)
@@ -177,7 +177,7 @@ export class RundownStateService implements OnDestroy {
 
   private deleteRundownFromEvent(event: RundownDeletedEvent): void {
     const rundownSubject = this.getRundownSubject(event.rundownId)
-    if (!rundownSubject || !rundownSubject.value) {
+    if (!rundownSubject?.value) {
       return
     }
     rundownSubject.next(undefined)
