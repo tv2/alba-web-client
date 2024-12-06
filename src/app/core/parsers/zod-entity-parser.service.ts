@@ -50,11 +50,14 @@ export class ZodEntityParser implements EntityParser {
   private readonly pieceParser = zod.object({
     id: zod.string().min(1),
     partId: zod.string().min(1),
+    rundownId: zod.string().min(1),
     name: zod.string().min(1),
     layer: zod.string().min(1),
     start: zod.number(),
     duration: zod.number().optional(),
+    executedAt: zod.number(),
     isPlanned: zod.boolean(),
+    createdFromActionId: zod.string().optional(),
     lifespan: zod.nativeEnum(PieceLifespan),
     // TODO: Should this be less TV2 specific.
     metadata: zod.object({

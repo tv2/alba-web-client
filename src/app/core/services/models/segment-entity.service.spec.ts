@@ -4,6 +4,7 @@ import { Segment } from '../../models/segment'
 import { PartEntityService } from './part-entity.service'
 import { anyNumber, spy, verify } from '@typestrong/ts-mockito'
 import { Part } from '../../models/part'
+import { PieceEntityService } from './piece-entity.service'
 
 describe(SegmentEntityService.name, () => {
   describe(SegmentEntityService.prototype.putOnAir.name, () => {
@@ -23,7 +24,7 @@ describe(SegmentEntityService.name, () => {
         const partId: string = 'part2'
         const parts: Part[] = [TestEntityFactory.createPart({ id: 'part1' }), TestEntityFactory.createPart({ id: partId }), TestEntityFactory.createPart({ id: 'part3' })]
         const segment: Segment = TestEntityFactory.createSegment({ parts })
-        const partEntityService: PartEntityService = new PartEntityService()
+        const partEntityService: PartEntityService = createPartEntityService()
         const partEntityServiceSpy: PartEntityService = spy(partEntityService)
         const testee: SegmentEntityService = createTestee(partEntityService)
         const timestamp: number = Date.now()
@@ -50,7 +51,7 @@ describe(SegmentEntityService.name, () => {
       it('marks on-air part as off-air', () => {
         const parts: Part[] = [TestEntityFactory.createPart({ id: 'part1' }), TestEntityFactory.createPart({ id: 'part2', isOnAir: true }), TestEntityFactory.createPart({ id: 'part3' })]
         const segment: Segment = TestEntityFactory.createSegment({ isOnAir: true, parts })
-        const partEntityService: PartEntityService = new PartEntityService()
+        const partEntityService: PartEntityService = createPartEntityService()
         const partEntityServiceSpy: PartEntityService = spy(partEntityService)
         const testee: SegmentEntityService = createTestee(partEntityService)
         const timestamp: number = Date.now()
@@ -78,7 +79,7 @@ describe(SegmentEntityService.name, () => {
       const partId: string = 'part2'
       const parts: Part[] = [TestEntityFactory.createPart({ id: 'part1' }), TestEntityFactory.createPart({ id: partId }), TestEntityFactory.createPart({ id: 'part3' })]
       const segment: Segment = TestEntityFactory.createSegment({ parts })
-      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityService: PartEntityService = createPartEntityService()
       const partEntityServiceSpy: PartEntityService = spy(partEntityService)
       const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -102,7 +103,7 @@ describe(SegmentEntityService.name, () => {
     it('unmarks part as next', () => {
       const parts: Part[] = [TestEntityFactory.createPart({ id: 'part1' }), TestEntityFactory.createPart({ id: 'part2', isNext: true }), TestEntityFactory.createPart({ id: 'part3' })]
       const segment: Segment = TestEntityFactory.createSegment({ parts })
-      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityService: PartEntityService = createPartEntityService()
       const partEntityServiceSpy: PartEntityService = spy(partEntityService)
       const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -116,7 +117,7 @@ describe(SegmentEntityService.name, () => {
     it('resets all parts', () => {
       const parts: Part[] = [TestEntityFactory.createPart(), TestEntityFactory.createPart(), TestEntityFactory.createPart()]
       const segment: Segment = TestEntityFactory.createSegment({ parts })
-      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityService: PartEntityService = createPartEntityService()
       const partEntityServiceSpy: PartEntityService = spy(partEntityService)
       const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -145,7 +146,7 @@ describe(SegmentEntityService.name, () => {
           const newPart: Part = TestEntityFactory.createPart({ isPlanned: false })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [plannedOnAirPart] })
 
-          const partEntityService: PartEntityService = new PartEntityService()
+          const partEntityService: PartEntityService = createPartEntityService()
           const partEntityServiceSpy: PartEntityService = spy(partEntityService)
           const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -173,7 +174,7 @@ describe(SegmentEntityService.name, () => {
           const newPart: Part = TestEntityFactory.createPart({ isPlanned: false })
           const anotherPart: Part = TestEntityFactory.createPart()
           const segment: Segment = TestEntityFactory.createSegment({ parts: [plannedOnAirPart, anotherPart] })
-          const partEntityService: PartEntityService = new PartEntityService()
+          const partEntityService: PartEntityService = createPartEntityService()
           const partEntityServiceSpy: PartEntityService = spy(partEntityService)
           const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -215,7 +216,7 @@ describe(SegmentEntityService.name, () => {
           const unplannedOnAirPart: Part = TestEntityFactory.createPart({ isOnAir: true, isPlanned: false })
           const newPart: Part = TestEntityFactory.createPart({ isPlanned: false })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [unplannedOnAirPart] })
-          const partEntityService: PartEntityService = new PartEntityService()
+          const partEntityService: PartEntityService = createPartEntityService()
           const partEntityServiceSpy: PartEntityService = spy(partEntityService)
           const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -243,7 +244,7 @@ describe(SegmentEntityService.name, () => {
           const newPart: Part = TestEntityFactory.createPart({ isPlanned: false })
           const anotherPart: Part = TestEntityFactory.createPart()
           const segment: Segment = TestEntityFactory.createSegment({ parts: [unplannedOnAirPart, anotherPart] })
-          const partEntityService: PartEntityService = new PartEntityService()
+          const partEntityService: PartEntityService = createPartEntityService()
           const partEntityServiceSpy: PartEntityService = spy(partEntityService)
           const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -351,7 +352,7 @@ describe(SegmentEntityService.name, () => {
       const onAirPart: Part = TestEntityFactory.createPart({ isOnAir: true })
       const nextPart: Part = TestEntityFactory.createPart({ isNext: true })
       const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
-      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityService: PartEntityService = createPartEntityService()
       const partEntityServiceSpy: PartEntityService = spy(partEntityService)
       const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -379,7 +380,7 @@ describe(SegmentEntityService.name, () => {
       const nextPart: Part = TestEntityFactory.createPart({ isNext: true, isPlanned: false })
       const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
 
-      const partEntityService: PartEntityService = new PartEntityService()
+      const partEntityService: PartEntityService = createPartEntityService()
       const partEntityServiceSpy: PartEntityService = spy(partEntityService)
       const testee: SegmentEntityService = createTestee(partEntityService)
 
@@ -391,6 +392,10 @@ describe(SegmentEntityService.name, () => {
 })
 
 function createTestee(maybePartEntityService?: PartEntityService): SegmentEntityService {
-  const partService: PartEntityService = maybePartEntityService ?? new PartEntityService()
+  const partService: PartEntityService = maybePartEntityService ?? createPartEntityService()
   return new SegmentEntityService(partService)
+}
+
+function createPartEntityService(): PartEntityService {
+  return new PartEntityService(new PieceEntityService())
 }

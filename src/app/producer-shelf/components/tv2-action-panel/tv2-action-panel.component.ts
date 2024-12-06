@@ -21,7 +21,7 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   public actionRankForOnAirPart?: number
 
   @Input()
-  public onAirPartIndex?: number
+  public actionIdsWithPiecesOnAir: string[] = []
 
   @Input()
   @HostBinding('class.scrollable')

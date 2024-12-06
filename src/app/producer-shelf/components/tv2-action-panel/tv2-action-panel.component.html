@@ -7,6 +7,7 @@
       [class.is-from-on-air-part]="actionRankForOnAirPart && action.rank >= actionRankForOnAirPart && action.rank < actionRankForPartAfterOnAirPart"
       [class.is-in-past]="actionRankForOnAirPart && action.rank < actionRankForOnAirPart"
       [action]="action"
+      [hasPieceOnAir]="actionIdsWithPiecesOnAir.includes(action.id)"
       (click)="onExecuteAction(action)"
     ></sofie-tv2-action-card>
   </ng-container>

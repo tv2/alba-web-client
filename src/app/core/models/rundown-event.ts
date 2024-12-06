@@ -66,6 +66,11 @@ export interface RundownPieceReplacedEvent extends PartEvent {
   newPiece: Piece
 }
 
+export interface RundownPieceStoppedEvent extends PartEvent {
+  type: RundownEventType.PIECE_STOPPED
+  piece: Piece
+}
+
 export interface RundownCreatedEvent extends RundownEvent {
   type: RundownEventType.RUNDOWN_CREATED
   rundown: Rundown

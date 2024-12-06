@@ -73,10 +73,12 @@ export class TestEntityFactory {
   public static createPiece(piece: Partial<Piece> = {}): Piece {
     return {
       id: 'piece-id',
-      partId: 'partId',
+      partId: 'part-id',
+      rundownId: 'rundown-id',
       name: 'Piece',
       layer: 'layer-id',
       start: 0,
+      executedAt: 0,
       isPlanned: true,
       lifespan: PieceLifespan.WITHIN_PART,
       ...piece,

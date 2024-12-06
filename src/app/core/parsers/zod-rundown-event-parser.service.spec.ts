@@ -178,7 +178,7 @@ describe(ZodRundownEventParser.name, () => {
         timestamp: Date.now(),
         rundownId: 'some-rundown-id',
         infinitePieces: [
-          {
+          TestEntityFactory.createPiece({
             id: 'some-piece-id',
             name: 'some-piece',
             partId: 'some-part-id',
@@ -186,8 +186,8 @@ describe(ZodRundownEventParser.name, () => {
             start: 0,
             isPlanned: false,
             lifespan: PieceLifespan.WITHIN_PART,
-          },
-          {
+          }),
+          TestEntityFactory.createPiece({
             id: 'some-other-piece-id',
             name: 'some--other-piece',
             partId: 'some-other-part-id',
@@ -195,7 +195,7 @@ describe(ZodRundownEventParser.name, () => {
             start: 0,
             isPlanned: false,
             lifespan: PieceLifespan.WITHIN_PART,
-          },
+          }),
         ],
       }
 

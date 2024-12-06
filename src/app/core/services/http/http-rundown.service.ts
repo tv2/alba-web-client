@@ -18,7 +18,7 @@ export class HttpRundownService implements RundownService {
     private readonly entityParser: EntityParser
   ) {}
 
-  public fetchRundown(rundownId: string): Observable<Rundown> {
+  public get(rundownId: string): Observable<Rundown> {
     return this.http.get<HttpResponse<Rundown>>(`${RUNDOWN_URL}/${rundownId}`).pipe(
       catchError(error => this.httpErrorService.catchError(error)),
       map(response => this.entityParser.parseRundown(response.data))
@@ -47,6 +47,10 @@ export class HttpRundownService implements RundownService {
 
   public setNext(rundownId: string, segmentId: string, partId: string): Observable<void> {
     return this.http.put<void>(`${RUNDOWN_URL}/${rundownId}/segments/${segmentId}/parts/${partId}/setNext`, null).pipe(catchError(error => this.httpErrorService.catchError(error)))
+  }
+
+  public stopPiece(rundownId: string, pieceId: string): Observable<void> {
+    return this.http.put<void>(`${RUNDOWN_URL}/${rundownId}/pieces/${pieceId}/stop`, null).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
 
   public delete(rundownId: string): Observable<void> {
