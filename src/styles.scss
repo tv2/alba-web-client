@@ -1,0 +1,42 @@
+/* You can add global styles to this file, and also import other style files */
+@import './scss/fonts/roboto';
+@import './scss/fonts/material-icons';
+@import './scss/sofie-color-vars';
+@import './scss/sofie-utility-classes';
+@import './scss/sofie-colors';
+@import './scss/sofie-dialog';
+@import './palettes.scss';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+
+  & *::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+    background-color: var(--scrollbar-color);
+  }
+
+  & *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb-color);
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+  & *::-webkit-scrollbar-corner {
+    background-color: var(--scrollbar-thumb-color);
+  }
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

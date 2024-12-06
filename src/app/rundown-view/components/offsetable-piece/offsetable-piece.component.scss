@@ -1,0 +1,90 @@
+:host {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: var(--black-color);
+
+  .piece {
+    --local-background: var(--tv2-unknown-color);
+
+    background: var(--local-background);
+    overflow: visible;
+    border-left: 2px solid var(--background-color);
+
+    &.media-unavailable {
+      background: var(--transparent-and-red-stripes), var(--local-background);
+    }
+
+    &.overlay-graphics {
+      --local-background: var(--tv2-overlay-graphics-color);
+    }
+
+    &.jingle {
+      --local-background: var(--tv2-jingle-color);
+    }
+
+    &.camera {
+      --local-background: var(--tv2-camera-color);
+    }
+
+    &.lower-third {
+      --local-background: var(--tv2-graphics-color);
+    }
+
+    &.graphics {
+      --local-background: var(--tv2-graphics-color);
+    }
+
+    &.remote {
+      --local-background: var(--tv2-remote-color);
+    }
+
+    &.local {
+      --local-background: var(--tv2-replay-color);
+    }
+
+    &.manus {
+      font-style: italic;
+      --local-background: var(--tv2-manus-color);
+    }
+
+    &.split-screen {
+      --local-background: var(--split-screen-gradient);
+    }
+
+    &.voice-over {
+      --local-background: var(--tv2-camera-color);
+    }
+
+    &.replay {
+      --local-background: var(--tv2-replay-color);
+
+      &.voice-over {
+        --local-background: var(--replay-voice-over-gradient);
+      }
+    }
+
+    &.video-clip {
+      --local-background: var(--tv2-video-clip-color);
+
+      &.voice-over {
+        --local-background: var(--video-clip-voice-over-gradient);
+      }
+    }
+  }
+
+  .label {
+    position: relative;
+    display: block;
+
+    height: 22px;
+    padding: 2px 6px;
+
+    color: var(--text-color);
+
+    font-weight: normal;
+    text-shadow: var(--black-color) 0 0 3px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

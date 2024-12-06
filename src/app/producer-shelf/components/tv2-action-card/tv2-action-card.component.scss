@@ -1,0 +1,86 @@
+:host {
+  --border-radius: 8px;
+  display: inline-block;
+  background-color: var(--dark-gray-color);
+
+  width: 130px;
+  height: 100px;
+
+  border-radius: var(--border-radius);
+
+  color: var(--text-color);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px var(--black-color);
+  word-break: break-word;
+
+  cursor: pointer;
+  transition: opacity 0.1s;
+  overflow: hidden;
+
+  .title {
+    position: relative;
+    height: 25px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &.camera {
+    background-color: var(--tv2-camera-color);
+  }
+
+  &.video-clip {
+    background-color: var(--tv2-video-clip-color);
+
+    &.missing-source {
+      background: var(--transparent-and-red-stripes), var(--tv2-video-clip-color);
+    }
+  }
+
+  &.graphics {
+    background-color: var(--tv2-graphics-color);
+
+    &.missing-source {
+      background: var(--transparent-and-red-stripes), var(--tv2-graphics-color);
+    }
+  }
+
+  &.remote {
+    background-color: var(--tv2-remote-color);
+  }
+
+  &.split-screen {
+    background: linear-gradient(to bottom, var(--tv2-split-screen-upper) 0%, var(--tv2-split-screen-upper) 50%, var(--tv2-split-screen-lower) 50%, var(--tv2-split-screen-lower) 100%);
+  }
+
+  &:active {
+    opacity: 0.7;
+  }
+
+  &.has-piece-on-air {
+    position: relative;
+
+    &:before,
+    &:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    &:before {
+      background-color: var(--white-color);
+      opacity: 0.2;
+    }
+
+    &:after {
+      border: 3px solid var(--on-air-color);
+      border-radius: var(--border-radius);
+    }
+  }
+}

@@ -1,0 +1,39 @@
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  --sofie-header-height: 70px;
+  --settings-page-header-height: 160px;
+
+  .header {
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: end;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--settings-page-header-height);
+    padding: 20px;
+    background-color: var(--light-gray-color);
+
+    .clear-cache-button {
+      float: right;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 300;
+    }
+  }
+
+  iframe {
+    width: 100%;
+    border: none;
+    border-left: 4px solid var(--light-gray-color);
+    height: calc(100% - (var(--settings-page-header-height) - var(--sofie-header-height)));
+    margin-top: calc(var(--settings-page-header-height) - var(--sofie-header-height));
+  }
+}

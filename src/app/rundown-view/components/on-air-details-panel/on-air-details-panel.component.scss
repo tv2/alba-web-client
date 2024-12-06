@@ -1,0 +1,51 @@
+:host {
+  display: flex;
+  flex-direction: row;
+  min-height: 50px;
+  border-bottom: 1px solid var(--background-color);
+  background-color: var(--black-color);
+  color: var(--text-color);
+
+  .subpanel {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 8px 20px;
+
+    &__label {
+      display: inline-block;
+      font-size: .65rem;
+      text-transform: uppercase;
+      opacity: .7;
+    }
+
+    &__value {
+      display: inline-block;
+      font-size: 1.125rem;
+    }
+  }
+
+  .end-words {
+    width: 300px;
+
+    .subpanel__value {
+      text-overflow: ellipsis;
+      direction: rtl;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+  }
+
+  .timer {
+    transition: color .2s, font-weight .2s, text-shadow .2s;
+
+    &.overtime {
+      color: var(--on-air-color);
+      font-weight: bold;
+    }
+  }
+
+  sofie-notification-icon {
+    margin-right: 10px;
+  }
+}

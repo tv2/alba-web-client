@@ -1,0 +1,67 @@
+.mini-shelf {
+  position: relative;
+  min-width: 270px;
+  max-width: min-content;
+  padding: 0;
+  margin: 5px 0 5px 20px;
+  overflow: hidden;
+  background-color: var(--tv2-video-clip-color);
+  border-radius: 5px;
+  border: solid 2px var(--gray-color);
+  box-shadow: 0 0 2px 2px var(--gradient-black-rgba-with-02-opacity-color);
+
+  &:hover {
+    cursor: pointer;
+    box-shadow: 0 0 2px 2px var(--gradient-green-rgba-with-04-opacity-color);
+  }
+
+  &.on-air {
+    border: solid 2px var(--on-air-color);
+  }
+
+  &.next {
+    border: solid 2px var(--next-color);
+  }
+
+  &.on-air.next {
+    border: solid 2px var(--on-air-color);
+    border-right: solid 2px var(--next-color);
+  }
+
+  .media-unavailable {
+    background: var(--transparent-and-red-stripes);
+  }
+}
+
+.note {
+  display: flex;
+  padding: 2px;
+  height: 18px;
+  align-items: center;
+  justify-content: space-between;
+  text-shadow: var(--black-color) 0 0 2px;
+  font-weight: 450;
+  font-size: 0.75rem;
+
+  .title {
+    max-width: 212px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--white-color);
+  }
+
+  .duration {
+    color: var(--yellow-color);
+  }
+}
+
+.thumbnail {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 60px;
+  object-fit: cover;
+  object-position: 50% 60%;
+}

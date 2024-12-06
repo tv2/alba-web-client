@@ -1,0 +1,65 @@
+:host {
+  --key-size: 4.9cqw;
+  --key-gap: calc(var(--key-size) / 8);
+
+  display: flex;
+  background-color: var(--rundown-keyboard-background-color);
+  padding: 20px;
+  border-radius: 16px;
+  container-type: inline-size;
+
+  .key-row-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--key-gap);
+  }
+  .key-row {
+    display: flex;
+    height: var(--key-size);
+    gap: var(--key-gap);
+  }
+
+  .function-key-row {
+    padding-bottom: var(--key-gap);
+  }
+
+  .control-key-row {
+    padding-left: calc(4 * var(--key-gap));
+  }
+}
+
+.key {
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 10px;
+  background-color: var(--dark-gray-color);
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 2px 2px 4px var(--gradient-black-rgba-with-04-opacity-color);
+  min-width: 120px;
+
+  &-label {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  &-keys {
+    display: block;
+    text-align: center;
+    font-style: italic;
+  }
+
+  &:hover {
+    background-color: var(--gray-color);
+  }
+
+  &--matched,
+  &:active {
+    background-color: var(--green-color);
+  }
+}
+
+.keystrokes {
+  color: var(--white-color);
+}

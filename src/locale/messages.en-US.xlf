@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="608129622036865992" datatype="html">
+        <source>rundown-overview.rundown-overview.title</source>
+        <target>Rundowns</target>
+      </trans-unit>
+      <trans-unit id="4359206169774515973" datatype="html">
+        <source>rundown-overview-component.last-updated.label</source>
+        <target>Last updated:</target>
+      </trans-unit>
+      <trans-unit id="770901610469150867" datatype="html">
+        <source>confirmation-dialog.are-you-sure.title</source>
+        <target>Are you sure?</target>
+      </trans-unit>
+      <trans-unit id="2002860888965051390" datatype="html">
+        <source>confirmation-dialog.yes.button</source>
+        <target>Yes</target>
+      </trans-unit>
+      <trans-unit id="4527235810099606771" datatype="html">
+        <source>confirmation-dialog.cancel.button</source>
+        <target>Cancel</target>
+      </trans-unit>
+      <trans-unit id="2638363041233817949" datatype="html">
+        <source>header-component.rundowns.label</source>
+        <target>Rundowns</target>
+      </trans-unit>
+      <trans-unit id="172210689759305381" datatype="html">
+        <source>rundown-overview-component.rundown-label</source>
+        <target>Rundown</target>
+      </trans-unit>
+      <trans-unit id="3796920100771349539" datatype="html">
+        <source>rundown-overview-component.deletion-dialog-question &quot;<x id="PH" equiv-text="basicRundown.name"/>&quot;</source>
+        <target>Are you sure you want to delete the Rundown &quot;<x id="PH" equiv-text="basicRundown.name"/>&quot;?Please note: This action is irreversible!</target>
+      </trans-unit>
+      <trans-unit id="5314808199366684814" datatype="html">
+        <source>rundown-overview-component.deletion-dialog.delete-button</source>
+        <target>Delete</target>
+      </trans-unit>
+      <trans-unit id="672684067026346719" datatype="html">
+        <source>dialog.cancel-button:Cancel</source>
+        <target>Cancel</target>
+      </trans-unit>
+      <trans-unit id="6373029241912635510" datatype="html">
+        <source>rundown-overview-component.deletion-dialog-title</source>
+        <target>Delete rundown?</target>
+      </trans-unit>
+      <trans-unit id="9014307158606167673" datatype="html">
+        <source>header-component.status.label</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="7774679192134693239" datatype="html">
+        <source>rundown-overview.settings.title</source>
+        <target>Settings</target>
+      </trans-unit>
+      <trans-unit id="7618983089240067205" datatype="html">
+        <source>action-triggers.shortcut.label</source>
+        <target>Shortcut</target>
+      </trans-unit>
+      <trans-unit id="1532790028301204513" datatype="html">
+        <source>global.delete.label</source>
+        <target>Delete</target>
+      </trans-unit>
+      <trans-unit id="386627600927064568" datatype="html">
+        <source>keyboard-mapping.delete-selected.confirmation</source>
+        <target>Are you sure you want to delete all selected keyboard mappings?</target>
+      </trans-unit>
+      <trans-unit id="6285874749005785753" datatype="html">
+        <source>global.label</source>
+        <target>Label</target>
+      </trans-unit>
+      <trans-unit id="9004520789605873710" datatype="html">
+        <source>global.close.button</source>
+        <target>Close</target>
+      </trans-unit>
+      <trans-unit id="5199708374936679830" datatype="html">
+        <source>global.delete-selected.label</source>
+        <target>Delete selected</target>
+      </trans-unit>
+      <trans-unit id="9158000000301348817" datatype="html">
+        <source>action-triggers.trigger-on.label</source>
+        <target>Trigger on</target>
+      </trans-unit>
+      <trans-unit id="5943393457796095490" datatype="html">
+        <source>action-triggers.physical-mapping.label</source>
+        <target>Physical mapping</target>
+      </trans-unit>
+      <trans-unit id="7955116266682092985" datatype="html">
+        <source>clear-cache.button.label</source>
+        <target>Clear configuration cache</target>
+      </trans-unit>
+      <trans-unit id="7840343495376792564" datatype="html">
+        <source>global.confirmation.label</source>
+        <target>Confirmation</target>
+      </trans-unit>
+      <trans-unit id="6681316063292517711" datatype="html">
+        <source>clear-cache.clear.confirmation</source>
+        <target>Are you sure you want to clear your cache?</target>
+      </trans-unit>
+      <trans-unit id="1544567860044151272" datatype="html">
+        <source>global.clear.label</source>
+        <target>Clear</target>
+      </trans-unit>
+      <trans-unit id="9191550720479888548" datatype="html">
+        <source>settings.keyboard-mappings.title</source>
+        <target>Keyboard mappings</target>
+      </trans-unit>
+      <trans-unit id="4177582797246824978" datatype="html">
+        <source>action-triggers.physical-mapping-help.tooltip</source>
+        <target>The physical key combination that should be shown on the virtual keyboard in the rundown view. The field should only be used if the key combination is altered by a key mapping software like AutoHotKey.</target>
+      </trans-unit>
+      <trans-unit id="9012317992372082365" datatype="html">
+        <source>global.next.label</source>
+        <target>NEXT</target>
+      </trans-unit>
+      <trans-unit id="5184481909550121889" datatype="html">
+        <source>global.auto.label</source>
+        <target>AUTO</target>
+      </trans-unit>
+      <trans-unit id="4384831734174772961" datatype="html">
+        <source>settings.shelf.label</source>
+        <target>Shelf</target>
+      </trans-unit>
+      <trans-unit id="4302180445374821108" datatype="html">
+        <source>settings.shelf.action-panels.title</source>
+        <target>Shelf Action panels</target>
+      </trans-unit>
+      <trans-unit id="2803021013738697812" datatype="html">
+        <source>global.create.label</source>
+        <target>Create</target>
+      </trans-unit>
+      <trans-unit id="6050389772118678864" datatype="html">
+        <source>global.export.label</source>
+        <target>Export</target>
+      </trans-unit>
+      <trans-unit id="621872648794619093" datatype="html">
+        <source>piece.lifespan.within-part</source>
+        <target>Within part</target>
+      </trans-unit>
+      <trans-unit id="1624699664203091977" datatype="html">
+        <source>piece.lifespan.sticky-until-segment-change</source>
+        <target>Stays until segment changes</target>
+      </trans-unit>
+      <trans-unit id="8704971237918811774" datatype="html">
+        <source>piece.lifespan.sticky-until-segment-end</source>
+        <target>Stays until segment ends</target>
+      </trans-unit>
+      <trans-unit id="1512530649495667717" datatype="html">
+        <source>piece.lifespan.sticky-until-rundown-change</source>
+        <target>Stays until rundown changes</target>
+      </trans-unit>
+      <trans-unit id="7630473968632852036" datatype="html">
+        <source>piece.lifespan.spanning-until-rundown-end</source>
+        <target>Spanning until rundown ends</target>
+      </trans-unit>
+      <trans-unit id="558457345008559478" datatype="html">
+        <source>piece.lifespan.start-spanning-segment-then-sticky-rundown</source>
+        <target>Spanning segment the stays on rundown</target>
+      </trans-unit>
+      <trans-unit id="1016737278364313295" datatype="html">
+        <source>piece.lifespan.unknown</source>
+        <target>Unknown</target>
+      </trans-unit>
+      <trans-unit id="249423270498322985" datatype="html">
+        <source>action-panel.panel-name.label</source>
+        <target>Panel name</target>
+      </trans-unit>
+      <trans-unit id="1146669822886669522" datatype="html">
+        <source>piece-tooltip-content.name.label</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="4345807184627930663" datatype="html">
+        <source>piece-tooltip-content.name-of-clip.label</source>
+        <target>Name of clip</target>
+      </trans-unit>
+      <trans-unit id="6258196151878366535" datatype="html">
+        <source>piece-tooltip-content.name-of-pilot.label</source>
+        <target>Name of pilot</target>
+      </trans-unit>
+      <trans-unit id="247703202619960491" datatype="html">
+        <source>piece-tooltip-content.template-name.label</source>
+        <target>Template name</target>
+      </trans-unit>
+      <trans-unit id="2286645272575381009" datatype="html">
+        <source>piece-tooltip-content.content-of-all-fields.label</source>
+        <target>Content of all fields</target>
+      </trans-unit>
+      <trans-unit id="1962663410998124131" datatype="html">
+        <source>piece-tooltip-content.duration.label</source>
+        <target>Duration</target>
+      </trans-unit>
+      <trans-unit id="2911851896669162406" datatype="html">
+        <source>piece-tooltip-content.available-for-playout.label</source>
+        <target>Available for playout</target>
+      </trans-unit>
+      <trans-unit id="1044477716904098041" datatype="html">
+        <source>piece-tooltip-content.time-code-in-part.label</source>
+        <target>Time code in part</target>
+      </trans-unit>
+      <trans-unit id="3495993720885162413" datatype="html">
+        <source>action-panel.rank.label</source>
+        <target>Rank</target>
+      </trans-unit>
+      <trans-unit id="3000985957863398667" datatype="html">
+        <source>piece-tooltip-content.out-type.label</source>
+        <target>Out type</target>
+      </trans-unit>
+      <trans-unit id="1842982718967386055" datatype="html">
+        <source>global.audio.label</source>
+        <target>Audio</target>
+      </trans-unit>
+      <trans-unit id="8147260465029418817" datatype="html">
+        <source>piece-tooltip-content.unknown.data</source>
+        <target>Unknown</target>
+      </trans-unit>
+      <trans-unit id="389262478828731921" datatype="html">
+        <source>global.remote.label</source>
+        <target>Remote</target>
+      </trans-unit>
+      <trans-unit id="4174829375203668461" datatype="html">
+        <source>piece-tooltip-content.no-specific-time-code.data</source>
+        <target>(No specific time code)</target>
+      </trans-unit>
+      <trans-unit id="6046979654633268329" datatype="html">
+        <source>global.camera.label</source>
+        <target>Camera</target>
+      </trans-unit>
+      <trans-unit id="717945474169849731" datatype="html">
+        <source>global.yes</source>
+        <target>Yes</target>
+      </trans-unit>
+      <trans-unit id="2951845926043442554" datatype="html">
+        <source>global.graphics.label</source>
+        <target>Graphics</target>
+      </trans-unit>
+      <trans-unit id="8248235614614318568" datatype="html">
+        <source>global.no</source>
+        <target>No</target>
+      </trans-unit>
+      <trans-unit id="8361312030303141039" datatype="html">
+        <source>global.replay.label</source>
+        <target>Replay</target>
+      </trans-unit>
+      <trans-unit id="1887044897982242749" datatype="html">
+        <source>global.robot.label</source>
+        <target>Robot</target>
+      </trans-unit>
+      <trans-unit id="7053378516611820006" datatype="html">
+        <source>global.split-screen.label</source>
+        <target>Split screen</target>
+      </trans-unit>
+      <trans-unit id="8633433908703192113" datatype="html">
+        <source>global.transition.label</source>
+        <target>Transition</target>
+      </trans-unit>
+      <trans-unit id="8164633860480723989" datatype="html">
+        <source>global.unknown.label</source>
+        <target>Unknown</target>
+      </trans-unit>
+      <trans-unit id="3522238577113202288" datatype="html">
+        <source>global.video-clip.label</source>
+        <target>Video clip</target>
+      </trans-unit>
+      <trans-unit id="5944821486251382171" datatype="html">
+        <source>global.filters.label</source>
+        <target>Filters</target>
+      </trans-unit>
+      <trans-unit id="125592769491380843" datatype="html">
+        <source>action-panel.delete.confirmation</source>
+        <target>Are you sure you want to delete this action panel?</target>
+      </trans-unit>
+      <trans-unit id="4121868262213030663" datatype="html">
+        <source>global.import.button</source>
+        <target>Import</target>
+      </trans-unit>
+      <trans-unit id="1489043303962671570" datatype="html">
+        <source>keyboard-mapping.delete.confirmation</source>
+        <target>Are you sure you want to delete this Keyboard Mapping?</target>
+      </trans-unit>
+      <trans-unit id="1426591653041922259" datatype="html">
+        <source>edit-keyboard-mapping.edit</source>
+        <target>Edit Keyboard Mapping</target>
+      </trans-unit>
+      <trans-unit id="1469306793833284818" datatype="html">
+        <source>edit-keyboard-mapping.create</source>
+        <target>Create Keyboard Mapping</target>
+      </trans-unit>
+      <trans-unit id="3570927086139625658" datatype="html">
+        <source>edit-shelf-action-panel-configuration.edit</source>
+        <target>Edit Action Panel configuration</target>
+      </trans-unit>
+      <trans-unit id="7388536117729067" datatype="html">
+        <source>edit-shelf-action-panel-configuration.create</source>
+        <target>Create Action Panel configuration</target>
+      </trans-unit>
+      <trans-unit id="8113227000238039449" datatype="html">
+        <source>empty.table</source>
+        <target>No entries found</target>
+      </trans-unit>
+      <trans-unit id="377801051239310294" datatype="html">
+        <source>rundown-overview-component.planned-start</source>
+        <target>Planned start</target>
+      </trans-unit>
+      <trans-unit id="1759269174172455303" datatype="html">
+        <source>rundown-overview-component.duration</source>
+        <target>Duration</target>
+      </trans-unit>
+      <trans-unit id="5719401361944025947" datatype="html">
+        <source>rundown-overview-component.planned-end</source>
+        <target>Planned end</target>
+      </trans-unit>
+      <trans-unit id="265486137243693578" datatype="html">
+        <source>common-search</source>
+        <target>Search</target>
+      </trans-unit>
+      <trans-unit id="7507229359295852513" datatype="html">
+        <source>keyboard-mapping-settings-page.edit-action-panel</source>
+        <target>Edit Action panel</target>
+      </trans-unit>
+      <trans-unit id="4970317883878168308" datatype="html">
+        <source>keyboard-mapping-settings-page.copy-action-panel</source>
+        <target>Copy Action panel</target>
+      </trans-unit>
+      <trans-unit id="6885589310720431669" datatype="html">
+        <source>keyboard-mapping-settings-page.delete-action-panel</source>
+        <target>Delete Action panel</target>
+      </trans-unit>
+      <trans-unit id="8250191741920581081" datatype="html">
+        <source>action-selector.select-action</source>
+        <target>Select an Action</target>
+      </trans-unit>
+      <trans-unit id="1039010698457393444" datatype="html">
+        <source>action-selector.search-action</source>
+        <target>Search for an Action</target>
+      </trans-unit>
+      <trans-unit id="985670024801490264" datatype="html">
+        <source>keyboard-mapping-settings-page.delete-keyboard-mapping.success</source>
+        <target>Successfully deleted Keyboard Mapping</target>
+      </trans-unit>
+      <trans-unit id="3545744709165250098" datatype="html">
+        <source>keyboard-mapping-settings-page.duplicate-keyboard-mapping.success</source>
+        <target>Successfully duplicated Keyboard Mapping</target>
+      </trans-unit>
+      <trans-unit id="7491316453773946580" datatype="html">
+        <source>keyboard-mapping-settings-page.create-keyboard-mapping.success</source>
+        <target>Successfully created Keyboard Mapping</target>
+      </trans-unit>
+      <trans-unit id="4004671805035160284" datatype="html">
+        <source>keyboard-mapping-settings-page.update-keyboard-mapping.success</source>
+        <target>Successfully updated Keyboard Mapping</target>
+      </trans-unit>
+      <trans-unit id="6679898506590591687" datatype="html">
+        <source>keyboard-mapping-settings-page.import-keyboard-mappings.success</source>
+        <target>Successfully imported keyboard mappings</target>
+      </trans-unit>
+      <trans-unit id="2265780212602106942" datatype="html">
+        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.fail</source>
+        <target>Something went wrong deleting keyboard mappings</target>
+      </trans-unit>
+      <trans-unit id="976917377731196434" datatype="html">
+        <source>shelf-action-panel-settings-page.create-action-panel.success <x id="PH" equiv-text="createdActionPanel.name"/></source>
+        <target state="new">Successfully created Action Panel: <x id="PH" equiv-text="result.name"/></target>
+      </trans-unit>
+      <trans-unit id="4084730079945397668" datatype="html">
+        <source>shelf-action-panel-settings.page.update-action-panel.success <x id="PH" equiv-text="updatedActionPanel.name"/></source>
+        <target>Successfully updated Action Panel: <x id="PH" equiv-text="result.name"/></target>
+      </trans-unit>
+      <trans-unit id="2441219618501183432" datatype="html">
+        <source>shelf-action-panel-settings-page.selected-action-panels.deleted</source>
+        <target>Selected Action Panels were deleted</target>
+      </trans-unit>
+      <trans-unit id="5114970090218136617" datatype="html">
+        <source>common.save</source>
+        <target>Save</target>
+      </trans-unit>
+      <trans-unit id="3623062952070884482" datatype="html">
+        <source>piece-tooltip.source-unavailable.label</source>
+        <target>Source is unavailable!</target>
+      </trans-unit>
+      <trans-unit id="8873287033928471003" datatype="html">
+        <source>keyboard-mapping-settings-page.import-keyboard-mappings.failure</source>
+        <target>Something went wrong importing the keyboard shortcuts</target>
+      </trans-unit>
+      <trans-unit id="8291594485469554782" datatype="html">
+        <source>notification-icon.toggle-panel.tooltip</source>
+        <target>Click to toggle notification panel</target>
+      </trans-unit>
+      <trans-unit id="3299373246271290710" datatype="html">
+        <source>action-triggers.action.label</source>
+        <target>Action</target>
+      </trans-unit>
+      <trans-unit id="719177318571875364" datatype="html">
+        <source>common.form-required-field.button-tooltip</source>
+        <target>Please fill out the required field(s).</target>
+      </trans-unit>
+      <trans-unit id="5742386463554387927" datatype="html">
+        <source>action-triggers.shortcut.error</source>
+        <target>A shortcut is required.</target>
+      </trans-unit>
+      <trans-unit id="6359779760013296434" datatype="html">
+        <source>action-triggers.trigger-on.error</source>
+        <target>Please select how the shortcut should trigger.</target>
+      </trans-unit>
+      <trans-unit id="6127544094154745108" datatype="html">
+        <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-triggers.action-arguments.error</source>
+        <target><x id="PH" equiv-text="this.selectedAction?.argument?.name!"/> is required.</target>
+      </trans-unit>
+      <trans-unit id="979335411678822239" datatype="html">
+        <source>action-panel.name.error</source>
+        <target>Please fill out a name.</target>
+      </trans-unit>
+      <trans-unit id="5202318571157878044" datatype="html">
+        <source>action-panel.action-filter.error</source>
+        <target>Select at least one filter.</target>
+      </trans-unit>
+      <trans-unit id="770599904666863258" datatype="html">
+        <source>action-panel.rank.error</source>
+        <target>The panel must have a rank provided.</target>
+      </trans-unit>
+      <trans-unit id="6191074751909534346" datatype="html">
+        <source>action-triggers.selected-action.label</source>
+        <target>Selected action</target>
+      </trans-unit>
+      <trans-unit id="5115532688749023793" datatype="html">
+        <source>action-triggers.no-selected-action.label</source>
+        <target>No selected action</target>
+      </trans-unit>
+      <trans-unit id="4104115551404451182" datatype="html">
+        <source>dialog.button.activate</source>
+        <target>Activate</target>
+      </trans-unit>
+      <trans-unit id="6184838723314474094" datatype="html">
+        <source>dialog.button.rehearse</source>
+        <target>Rehearse</target>
+      </trans-unit>
+      <trans-unit id="5333590585565329092" datatype="html">
+        <source>dialog.message.activation</source>
+        <target>Are you sure you want to activate the Rundown?</target>
+      </trans-unit>
+      <trans-unit id="3626510894964414637" datatype="html">
+        <source>dialog.message.activation.warning</source>
+        <target>Are you sure you want to activate the Rundown? This will deactivate the Rundown</target>
+      </trans-unit>
+      <trans-unit id="6370990329720066506" datatype="html">
+        <source>dialog.message.rehearse</source>
+        <target>Are you sure you want to rehearse the Rundown?</target>
+      </trans-unit>
+      <trans-unit id="2994423491366084246" datatype="html">
+        <source>dialog.message.rehearse.warning</source>
+        <target>Are you sure you want to rehearse the Rundown? This will deactivate the Rundown</target>
+      </trans-unit>
+      <trans-unit id="3407985762844707521" datatype="html">
+        <source>static-buttons-configuration.card-header</source>
+        <target>Static Buttons</target>
+      </trans-unit>
+      <trans-unit id="6692919644654752745" datatype="html">
+        <source>edit-static-buttons-dialog.header</source>
+        <target>Add or Remove Static Buttons</target>
+      </trans-unit>
+      <trans-unit id="5375689081015240470" datatype="html">
+        <source>static-buttons-configuration.edit-configuration.success</source>
+        <target>Changed static buttons successfully!</target>
+      </trans-unit>
+      <trans-unit id="4296700921833037953" datatype="html">
+        <source>edit-static-buttons.remove-static-button.tooltip</source>
+        <target>Remove static button</target>
+      </trans-unit>
+      <trans-unit id="9099550788779670007" datatype="html">
+        <source>common.save-and-create-new</source>
+        <target>Save and create new</target>
+      </trans-unit>
+      <trans-unit id="3477258835430959446" datatype="html">
+        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/></source>
+        <target>The <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/> selected keyboard mappings have been deleted.</target>
+      </trans-unit>
+      <trans-unit id="5805882241277564116" datatype="html">
+        <source>keyboard-mapping-settings-page-import-keyboard-mappings.actions-missing</source>
+        <target>One or more keyboard mappings contained invalid actions and were not imported!</target>
+      </trans-unit>
+      <trans-unit id="8483503986037571867" datatype="html">
+        <source>action-triggers.override-color.label</source>
+        <target>Override key color</target>
+      </trans-unit>
+      <trans-unit id="2313705565869821168" datatype="html">
+        <source>color-picker.choose-color.placeholder</source>
+        <target>Choose a color</target>
+      </trans-unit>
+      <trans-unit id="4439615397476866844" datatype="html">
+        <source>action-triggers.override-color.help-text</source>
+        <target>Choose a color if you want to override the key color of the keyboard mapping.</target>
+      </trans-unit>
+      <trans-unit id="1585014730962068045" datatype="html">
+        <source>invalid-part-tooltip.invalid-part.label</source>
+        <target>The part is invalid.</target>
+      </trans-unit>
+      <trans-unit id="2366487849326287203" datatype="html">
+        <source>invalid-segment.invalid.label</source>
+        <target>INVALID</target>
+      </trans-unit>
+      <trans-unit id="1956737595735469040" datatype="html">
+        <source>segment.unsynced.label</source>
+        <target>UNSYNCED</target>
+      </trans-unit>
+      <trans-unit id="6122372718616566008" datatype="html">
+        <source>global.focus.out-of-focus</source>
+        <target>Window is out of focus</target>
+      </trans-unit>
+      <trans-unit id="4012848846450293156" datatype="html">
+        <source>settings.sofie-settings.label</source>
+        <target>Sofie settings</target>
+      </trans-unit>
+      <trans-unit id="4781558351650603481" datatype="html">
+        <source>settings.sofie-settings.description</source>
+        <target>Changes made for the Sofie settings will first be applied after the cached configuration has been cleared. Use the button on the right for clearing the configuration cache.</target>
+      </trans-unit>
+      <trans-unit id="4239248605881827777" datatype="html">
+        <source>shelf-action-panel-settings-page.delete-action-panel.success <x id="PH" equiv-text="actionPanel.name"/></source>
+        <target>Successfully deleted Action Panel: <x id="PH" equiv-text="actionPanel.name"/></target>
+      </trans-unit>
+      <trans-unit id="8419641397652729096" datatype="html">
+        <source>sofie-settings-buttons.clear-cache.success</source>
+        <target>The configuration cache was cleared</target>
+      </trans-unit>
+      <trans-unit id="8571391836737752897" datatype="html">
+        <source>connection-error.lost-connection</source>
+        <target>Lost connection to backend.</target>
+      </trans-unit>
+      <trans-unit id="9058902489131109704" datatype="html">
+        <source>connection-error.lost-connection.message</source>
+        <target>Attempting to reconnect...</target>
+      </trans-unit>
+      <trans-unit id="8795252931268306324" datatype="html">
+        <source>connection-error.reconnect-success</source>
+        <target>Reconnected to backend.</target>
+      </trans-unit>
+      <trans-unit id="4560056047999898108" datatype="html">
+        <source>json-import-button.import-warning</source>
+        <target state="new">Unable to import file.</target>
+      </trans-unit>
+      <trans-unit id="4305218913701476331" datatype="html">
+        <source>json-import-button.import-warning.no-file.message</source>
+        <target state="new">No file found!</target>
+      </trans-unit>
+      <trans-unit id="1567121164100968024" datatype="html">
+        <source>json-import-button.import-warning.validation.message</source>
+        <target state="new">Imported file does not parse validation!</target>
+      </trans-unit>
+      <trans-unit id="866194785441556734" datatype="html">
+        <source>mini-shelf-cycle.error.forwards-cycle</source>
+        <target>Unable to cycle forwards in mini shelves.</target>
+      </trans-unit>
+      <trans-unit id="2052531310441033337" datatype="html">
+        <source>mini-shelf-cycle.error.backwards-cycle</source>
+        <target>Unable to cycle backwards in mini shelves.</target>
+      </trans-unit>
+      <trans-unit id="6972672325717995064" datatype="html">
+        <source>action-triggers.update-shortcut.error</source>
+        <target>Failed to update mapping.</target>
+      </trans-unit>
+      <trans-unit id="5712347425064247851" datatype="html">
+        <source>json-export-button.export-file.warning</source>
+        <target>Can&apos;t export to file.</target>
+      </trans-unit>
+      <trans-unit id="1697198010402348064" datatype="html">
+        <source>json-export-button.export-file.warning.no-data-provided.message</source>
+        <target>No data provided.</target>
+      </trans-unit>
+      <trans-unit id="7408455887870470815" datatype="html">
+        <source>json-export-button.export-file.warning.no-filename-provided.message</source>
+        <target>No filename provided.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

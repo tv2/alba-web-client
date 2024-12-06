@@ -1,0 +1,15 @@
+<div class="title">{{ title }}</div>
+<div class="actions" #actionsContainer>
+  <ng-container *ngFor="let action of actions; trackBy: trackAction">
+    <sofie-action-playhead *ngIf="action.id === actionIdNearestToOnAirPart"></sofie-action-playhead>
+    <sofie-tv2-action-card
+      [attr.data-action-id]="action.id"
+      [class.is-from-on-air-part]="actionRankForOnAirPart && action.rank >= actionRankForOnAirPart && action.rank < actionRankForPartAfterOnAirPart"
+      [class.is-in-past]="actionRankForOnAirPart && action.rank < actionRankForOnAirPart"
+      [action]="action"
+      [hasPieceOnAir]="actionIdsWithPiecesOnAir.includes(action.id)"
+      (click)="onExecuteAction(action)"
+    ></sofie-tv2-action-card>
+  </ng-container>
+  <sofie-action-playhead *ngIf="isPastLastAction && actions.length > 0"></sofie-action-playhead>
+</div>

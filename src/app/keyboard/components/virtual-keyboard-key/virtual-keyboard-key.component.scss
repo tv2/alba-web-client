@@ -1,0 +1,69 @@
+:host {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-around;
+
+  width: calc(var(--key-weight) * var(--key-size));
+  height: var(--key-size);
+  padding: calc(var(--key-size) / 20);
+
+  background-color: var(--rundown-key-background-color);
+  color: var(--text-color);
+  border-radius: calc(var(--key-size) / 10);
+  border: 2px solid var(--dark-color);
+
+  overflow: hidden;
+
+  font-size: calc(var(--key-size) / 5.6);
+  font-weight: bold;
+
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    border-color 0.08s;
+
+  &.enter {
+    margin-top: calc(-1 * var(--key-size) - var(--key-gap));
+    height: calc(2 * var(--key-size) + var(--key-gap));
+  }
+
+  &.none {
+    visibility: hidden;
+  }
+
+  .key {
+    font-size: calc(var(--key-size) / 5);
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  .label {
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  :after {
+    position: absolute;
+    content: '';
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transition:
+      box-shadow 0.08s,
+      background-color 0.08s;
+  }
+
+  &:active,
+  &.matched {
+    position: relative;
+    transform: scale(0.98);
+    border-color: var(--rundown-keyboard-background-color);
+
+    :after {
+      background-color: var(--gradient-black-rgba-with-04-opacity-color);
+      box-shadow: inset 0 0 8px 1px var(--gradient-black-rgba-with-06-opacity-color);
+    }
+  }
+}

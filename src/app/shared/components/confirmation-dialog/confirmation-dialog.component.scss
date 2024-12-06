@@ -1,0 +1,58 @@
+::ng-deep .mat-dialog-container {
+    padding: 0px;
+}
+
+.mat-dialog-content {
+    white-space: pre-line;
+}
+
+.c-close-dialog-icon {
+    cursor: pointer;
+    user-select: none;
+}
+
+.c-dialog-header {
+    background-color: var(--tv2-video-clip-color);
+    color: var(--white-color);
+    padding: 8px 24px;
+}
+
+:host.danger {
+    .c-dialog-header {
+        background-color: var(--danger-color);
+    }
+}
+
+.c-dialog-body {
+    padding: 24px;
+    &.dark {
+        background-color: var(--dark-color);
+        color: var(--light-gray-color);
+        & .dialog-cancel-button {
+          border-color: var(--light-gray-color);
+        }
+    }
+}
+
+.mat-dialog-title {
+    margin: unset;
+}
+
+.mat-dialog-content {
+    white-space: pre-line;
+}
+
+.mat-dialog-actions {
+    margin-top: 12px;
+    margin-bottom: -12px;
+}
+
+.u-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.u-row__col--fill {
+    flex: 1;
+}

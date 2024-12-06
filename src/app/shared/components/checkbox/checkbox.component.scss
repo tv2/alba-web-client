@@ -1,0 +1,7 @@
+sofie-icon-button {
+  color: var(--gray-color);
+
+  &.selected {
+    color: var(--black-color);
+  }
+}

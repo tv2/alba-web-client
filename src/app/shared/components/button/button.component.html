@@ -1,0 +1,7 @@
+<button class="button p-2 pe-3 ps-3" sofieTooltip [sofieTooltipTemplate]="tooltipRef" [ngClass]="type.toLowerCase()" [disabled]="isDisabled">
+  <ng-content></ng-content>
+</button>
+
+<ng-template #tooltipRef>
+  <sofie-text-tooltip [text]="tooltip"></sofie-text-tooltip>
+</ng-template>

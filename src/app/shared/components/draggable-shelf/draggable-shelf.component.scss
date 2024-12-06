@@ -1,0 +1,48 @@
+:host {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  flex-grow: 0;
+  background-color: var(--background-color);
+  border-top: 2px solid var(--rundown-draggable-shelf-color);
+  --shadow-thickness: 10px;
+  box-shadow: 0 0 var(--shadow-thickness) --gradient-black-rgba-with-06-opacity-color;
+
+  .drag-handle {
+    position: absolute;
+
+    bottom: 100%;
+    left: calc(50% - 40px);
+    width: 80px;
+    height: 40px;
+    padding: 10px 20px;
+    z-index: 800;
+
+    border-radius: 40px 40px 0 0;
+    border-color: var(--rundown-draggable-shelf-color) var(--rundown-draggable-shelf-color) transparent var(--rundown-draggable-shelf-color);
+    border-style: solid;
+    border-width: 2px;
+    background-color: var(--background-color);
+    color: var(--rundown-draggable-shelf-color);
+    cursor: grab;
+
+    text-align: center;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+    pointer-events: all;
+    touch-action: none;
+    box-shadow: 0 0 var(--shadow-thickness) var(--black-color);
+    clip-path: inset(calc(-1 * var(--shadow-thickness)) calc(-1 * var(--shadow-thickness)) 0 calc(-1 * var(--shadow-thickness)));
+
+    &:hover,
+    &:active {
+      color: var(--rundown-draggable-shelf-hover-color);
+    }
+
+    &:active {
+      background-color: var(--rundown-draggable-shelf-color);
+      cursor: grabbing;
+    }
+  }
+}

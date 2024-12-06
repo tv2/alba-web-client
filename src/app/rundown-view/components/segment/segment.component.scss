@@ -1,0 +1,114 @@
+.segment {
+  display: flex;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 2px 2px 2px var(--gradient-black-rgba-with-02-opacity-color);
+  --toolbar-height: 30px;
+
+  .header {
+    flex: 0;
+    min-width: 270px;
+    background-color: var(--rundown-segment-header-background-color);
+    color: var(--text-color);
+    transition: background-color 0.2s;
+  }
+
+  &.remote-piece .header {
+    background-color: var(--tv2-remote-color);
+  }
+
+  &.is-next .header {
+    background-color: var(--next-color);
+  }
+
+  &.on-air .header {
+    background-color: var(--on-air-color);
+  }
+
+  .header-toolbar {
+    display: flex;
+    justify-content: space-between;
+    height: var(--toolbar-height);
+    background: var(--black-color);
+    padding: 6px;
+
+    .reference-tag {
+      flex: 1;
+    }
+
+    .expected-duration {
+      flex: 1;
+      text-align: center;
+    }
+
+    .countdown {
+      flex: 1;
+      text-align: right;
+      font-weight: bolder;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  .title {
+    padding: 7px;
+    color: var(--text-color);
+    font-size: 1.4em;
+    font-weight: normal;
+    word-break: break-word;
+  }
+
+  .controls {
+    flex: 0;
+    min-width: 160px;
+    background-color: var(--black-color);
+  }
+
+  .controls-toolbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 12px;
+    height: var(--toolbar-height);
+    padding: 0 20px;
+    color: var(--text-color);
+
+    sofie-icon-button {
+      aspect-ratio: 1 / 1;
+      height: 21px;
+      padding: 1px;
+      border-radius: 100%;
+      background-color: var(--background-color);
+      text-align: center;
+      transition:
+        opacity 0.2s,
+        background-color 0.2s;
+
+      &:hover {
+        background-color: var(--dark-gray-color);
+      }
+
+      &[disabled='true'] {
+        background-color: var(--background-color);
+        cursor: default;
+        opacity: 0.4;
+      }
+    }
+  }
+
+  .piece-layer {
+    color: var(--dark-gray-color);
+    padding: 2px 0 2px 20px;
+    font-weight: bold;
+    height: 24px;
+  }
+
+  .timeline {
+    overflow: hidden;
+  }
+}

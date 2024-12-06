@@ -1,0 +1,17 @@
+<mat-toolbar class="c-header">
+  <mat-toolbar-row>
+    <a class="logo-link" [routerLink]="[Paths.HOME]">
+      <sofie-logo [text]="title"></sofie-logo>
+    </a>
+  </mat-toolbar-row>
+
+  <mat-toolbar-row class="c-header__main-menu">
+    <mat-nav-list>
+      <a class="c-header__nav-item" [routerLink]="['/', Paths.RUNDOWNS]" i18n>header-component.rundowns.label</a>
+      <a class="c-header__nav-item" [routerLink]="['/', Paths.STATUS]" i18n>header-component.status.label</a>
+    </mat-nav-list>
+    <mat-nav-list>
+      <a class="c-header__nav-item" [routerLink]="['/', Paths.SETTINGS]" i18n>rundown-overview.settings.title</a>
+    </mat-nav-list>
+  </mat-toolbar-row>
+</mat-toolbar>

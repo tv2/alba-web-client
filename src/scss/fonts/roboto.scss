@@ -1,0 +1,24 @@
+$fontFaces: (
+  (900, normal, url(../../assets/fonts/roboto/Roboto-Black.woff2)),
+  (900, italic, url(../../assets/fonts/roboto/Roboto-BlackItalic.woff2)),
+  (700, normal, url(../../assets/fonts/roboto/Roboto-Bold.woff2)),
+  (700, italic, url(../../assets/fonts/roboto/Roboto-BoldItalic.woff2)),
+  (500, normal, url(../../assets/fonts/roboto/Roboto-Medium.woff2)),
+  (500, italic, url(../../assets/fonts/roboto/Roboto-MediumItalic.woff2)),
+  (400, normal, url(../../assets/fonts/roboto/Roboto-Regular.woff2)),
+  (400, italic, url(../../assets/fonts/roboto/Roboto-Italic.woff2)),
+  (300, normal, url(../../assets/fonts/roboto/Roboto-Light.woff2)),
+  (300, italic, url(../../assets/fonts/roboto/Roboto-LightItalic.woff2)),
+  (100, normal, url(../../assets/fonts/roboto/Roboto-Thin.woff2)),
+  (100, italic, url(../../assets/fonts/roboto/Roboto-ThinItalic.woff2)),
+);
+
+@each $fontFace in $fontFaces {
+  @font-face {
+    font-family: "Roboto";
+    font-weight: nth($fontFace, 1);
+    font-style: nth($fontFace, 2);
+    font-display: swap;
+    src: nth($fontFace, 3) format("woff2");
+  }
+}

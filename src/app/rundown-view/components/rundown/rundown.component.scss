@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-color);
+  height: 100%;
+  overflow: auto;
+
+  .segments {
+    margin: 20px 0 300px 0;
+    display: flex;
+    flex-direction: column;
+  }
+}
+

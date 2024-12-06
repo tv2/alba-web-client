@@ -1,0 +1,5 @@
+<fa-icon sofieTooltip [sofieTooltipTemplate]="tooltipRef" [icon]="iconProp" [size]="iconSizeProp" [ngClass]="{ disabled }"></fa-icon>
+
+<ng-template #tooltipRef>
+  <sofie-text-tooltip i18n-text [text]="tooltip"></sofie-text-tooltip>
+</ng-template>
