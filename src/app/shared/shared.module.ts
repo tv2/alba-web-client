@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core'
-import { MatToolbarModule } from '@angular/material/toolbar'
 import { MatIconModule } from '@angular/material/icon'
 import { MatLegacyButtonModule as MatButtonModule } from '@angular/material/legacy-button'
 import { HeaderComponent } from './components/header/header.component'
@@ -146,7 +145,6 @@ import { MatDialogModule } from '@angular/material/dialog'
   imports: [
     CommonModule,
     HttpClientModule,
-    MatToolbarModule,
     MatIconModule,
     MatButtonModule,
     MatGridListModule,

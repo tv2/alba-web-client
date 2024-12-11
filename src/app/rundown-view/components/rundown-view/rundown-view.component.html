@@ -1,6 +1,6 @@
 <ng-container *ngIf="isLoadingRundown; else rundownLoaded">
     <div class="loading-rundown">
-        <mat-card-title class="mb-4">Loading the rundown...</mat-card-title>
+        <span class="mb-4">Loading the rundown...</span>
         <a href="/">
             <sofie-button>Go back to rundown overview</sofie-button>
         </a>
@@ -38,7 +38,7 @@
 
 <ng-template #rundownDoesNotExist>
     <div class="loading-rundown">
-        <mat-card-title class="mb-4">Rundown does not exist.</mat-card-title>
+        <span class="mb-4">Rundown does not exist.</span>
         <a href="/">
             <sofie-button>Go to rundowns</sofie-button>
         </a>
