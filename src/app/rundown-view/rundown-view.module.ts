@@ -6,7 +6,6 @@ import { RundownViewRoutesModule } from './rundown-view-routes.module'
 import { TimelineMarkersComponent } from './components/timeline-markers/timeline-markers.component'
 import { TimelinePlayheadComponent } from './components/timeline-playhead/timeline-playhead.component'
 import { RundownHeaderComponent } from './components/rundown-header/rundown-header.component'
-import { MatLegacyButtonModule as MatButtonModule } from '@angular/material/legacy-button'
 import { RundownHeaderContextMenuComponent } from './components/rundown-header-context-menu/rundown-header-context-menu.component'
 import { CdkMenuModule } from '@angular/cdk/menu'
 import { SegmentEndIndicatorComponent } from './components/segment-end-indicator/segment-end-indicator.component'
@@ -17,7 +16,6 @@ import { OffsetablePartComponent } from './components/offsetable-part/offsetable
 import { Tv2PieceGroupService } from './services/tv2-piece-group.service'
 import { OffsetablePieceComponent } from './components/offsetable-piece/offsetable-piece.component'
 import { EditorialLineComponent } from './components/editorial-line/editorial-line.component'
-import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card'
 import { ProducerShelfModule } from '../producer-shelf/producer-shelf.module'
 import { RundownHeaderPanelComponent } from './components/rundown-header-panel/rundown-header-panel.component'
 import { RundownViewComponent } from './components/rundown-view/rundown-view.component'
@@ -80,6 +78,6 @@ import { UnfocusedComponent } from './components/unfocused/unfocused.component'
     MiniShelfNavigationService,
     SystemKeyBindingFactory,
   ],
-  imports: [SharedModule, RundownViewRoutesModule, MatCardModule, MatButtonModule, CdkMenuModule, ProducerShelfModule],
+  imports: [SharedModule, RundownViewRoutesModule, CdkMenuModule, ProducerShelfModule],
 })
 export class RundownViewModule {}

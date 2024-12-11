@@ -6,8 +6,8 @@
 <div class="dialog-body" [ngClass]="theme.toLowerCase()">
     <mat-dialog-content class="dialog-content">{{message}}</mat-dialog-content>
     <mat-dialog-actions class="dialog-actions">
-        <sofie-button (click)="cancelDialog()">{{cancelButtonText}}</sofie-button>
+        <sofie-button [type]="cancelButtonColor" (click)="cancelDialog()">{{cancelButtonText}}</sofie-button>
         <sofie-spacer></sofie-spacer>
-        <sofie-button [type]="buttonColor" (click)="confirmDialog()">{{okButtonText}}</sofie-button>
+        <sofie-button [type]="confirmButtonColor" (click)="confirmDialog()">{{okButtonText}}</sofie-button>
     </mat-dialog-actions>
 </div>

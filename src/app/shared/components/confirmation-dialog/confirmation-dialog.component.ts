@@ -37,19 +37,26 @@ export class ConfirmationDialogComponent extends StronglyTypedDialog<Confirmatio
   public theme: DialogColorScheme
   public severity: DialogSeverity
 
-  protected readonly DialogColorScheme = DialogColorScheme
-
   @HostBinding('class')
   public get severityClass(): string {
     return this.severity.toLowerCase()
   }
 
-  public get buttonColor(): 'PRIMARY' | 'DANGER' {
+  public get confirmButtonColor(): 'PRIMARY' | 'DANGER' {
     switch (this.severity) {
       case DialogSeverity.DANGER:
         return 'DANGER'
       default:
         return 'PRIMARY'
+    }
+  }
+
+  public get cancelButtonColor(): 'STANDARD' | 'DARK' {
+    switch (this.theme) {
+      case DialogColorScheme.DARK:
+        return 'DARK'
+      default:
+        return 'STANDARD'
     }
   }
 

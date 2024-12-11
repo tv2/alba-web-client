@@ -1,12 +1,6 @@
 import { NgModule } from '@angular/core'
-import { MatIconModule } from '@angular/material/icon'
-import { MatLegacyButtonModule as MatButtonModule } from '@angular/material/legacy-button'
 import { HeaderComponent } from './components/header/header.component'
 import { CommonModule } from '@angular/common'
-import { MatGridListModule } from '@angular/material/grid-list'
-import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card'
-import { MatButtonToggleModule } from '@angular/material/button-toggle'
-import { MatLegacyListModule as MatListModule } from '@angular/material/legacy-list'
 import { ConfirmationDialogComponent } from './components/confirmation-dialog/confirmation-dialog.component'
 import { DialogService } from './services/dialog.service'
 import { ConnectionErrorService } from './services/connection-error.service'
@@ -29,7 +23,6 @@ import { Tv2ActionParser } from './abstractions/tv2-action-parser.service'
 import { ZodTv2ActionParser } from './services/zod-tv2-action-parser.service'
 import { RundownNavigationService } from './services/rundown-navigation.service'
 import { TimerPipe } from './pipes/timer/timer.pipe'
-import { MatLegacySelectModule as MatSelectModule } from '@angular/material/legacy-select'
 import { ActionTriggerService } from './abstractions/action-trigger.service'
 import { HttpActionTriggerService } from './services/http/http-action-trigger.service'
 import { ActionTriggerParser } from './abstractions/action-trigger-parser.service'
@@ -44,7 +37,6 @@ import { MediaService } from './services/media.service'
 import { HttpMediaService } from './services/http/http-media.service'
 import { MediaStateService } from './services/media-state.service'
 import { LoadingComponent } from './components/loading/loading.component'
-import { MatLegacyMenuModule as MatMenuModule } from '@angular/material/legacy-menu'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { ButtonComponent } from './components/button/button.component'
 import { FormatKeyboardKeysPipe } from './pipes/format-keyboard-keys.pipe'
@@ -91,7 +83,6 @@ import { ColorPickerComponent } from './components/color-picker/color-picker.com
 import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
 import { MatDialogModule } from '@angular/material/dialog'
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'
 
 @NgModule({
   declarations: [
@@ -142,26 +133,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'
     VideoHoverScrubComponent,
     ColorPickerComponent,
   ],
-  imports: [
-    CommonModule,
-    HttpClientModule,
-    MatIconModule,
-    MatButtonModule,
-    MatGridListModule,
-    MatCardModule,
-    MatButtonToggleModule,
-    MatListModule,
-    MatDialogModule,
-    FontAwesomeModule,
-    CdkMenuModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatSelectModule,
-    MatProgressSpinnerModule,
-    MatMenuModule,
-    RouterModule,
-    NgxColorsModule,
-  ],
+  imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule],
   exports: [
     CommonModule,
     HeaderComponent,

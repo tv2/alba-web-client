@@ -30,7 +30,10 @@ sofie-icon-button {
     padding: 24px;
     &.dark {
         background-color: var(--dark-color);
-        color: var(--light-gray-color);
+
+        .dialog-content {
+            color: var(--light-gray-color);
+        }
     }
 
     .dialog-content {
