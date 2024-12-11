@@ -5,7 +5,7 @@
   box-shadow: 0 2px 2px 2px var(--gradient-black-rgba-with-02-opacity-color);
   --toolbar-height: 30px;
 
-  .header {
+  .dialog-header {
     flex: 0;
     min-width: 270px;
     background-color: var(--rundown-segment-header-background-color);
@@ -13,15 +13,15 @@
     transition: background-color 0.2s;
   }
 
-  &.remote-piece .header {
+  &.remote-piece .dialog-header {
     background-color: var(--tv2-remote-color);
   }
 
-  &.is-next .header {
+  &.is-next .dialog-header {
     background-color: var(--next-color);
   }
 
-  &.on-air .header {
+  &.on-air .dialog-header {
     background-color: var(--on-air-color);
   }
 

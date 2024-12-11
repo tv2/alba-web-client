@@ -9,7 +9,6 @@ import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-c
 import { MatButtonToggleModule } from '@angular/material/button-toggle'
 import { MatLegacyListModule as MatListModule } from '@angular/material/legacy-list'
 import { ConfirmationDialogComponent } from './components/confirmation-dialog/confirmation-dialog.component'
-import { MatLegacyDialogModule as MatDialogModule } from '@angular/material/legacy-dialog'
 import { DialogService } from './services/dialog.service'
 import { ConnectionErrorService } from './services/connection-error.service'
 import { Tv2OutputLayerService } from './services/tv2-output-layer.service'
@@ -93,6 +92,7 @@ import { VideoHoverScrubComponent } from './components/video-hover-scrub/video-h
 import { ColorPickerComponent } from './components/color-picker/color-picker.component'
 import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
+import { MatDialogModule } from '@angular/material/dialog'
 
 @NgModule({
   declarations: [
