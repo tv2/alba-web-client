@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core'
 
 @Component({
   selector: 'sofie-loading',
-  template: '<mat-spinner class="c-loader" [diameter]="40"></mat-spinner>',
+  templateUrl: 'loading.component.html',
   styleUrls: ['./loading.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

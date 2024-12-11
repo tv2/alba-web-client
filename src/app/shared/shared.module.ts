@@ -43,7 +43,6 @@ import { HttpConfigurationService } from './services/http/http-configuration-ser
 import { MediaService } from './services/media.service'
 import { HttpMediaService } from './services/http/http-media.service'
 import { MediaStateService } from './services/media-state.service'
-import { MatLegacyProgressSpinnerModule as MatProgressSpinnerModule } from '@angular/material/legacy-progress-spinner'
 import { LoadingComponent } from './components/loading/loading.component'
 import { MatLegacyMenuModule as MatMenuModule } from '@angular/material/legacy-menu'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
@@ -92,6 +91,7 @@ import { ColorPickerComponent } from './components/color-picker/color-picker.com
 import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
 import { MatDialogModule } from '@angular/material/dialog'
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'
 
 @NgModule({
   declarations: [
