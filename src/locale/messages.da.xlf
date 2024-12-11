@@ -570,6 +570,10 @@
         <source>json-export-button.export-file.warning.no-filename-provided.message</source>
         <target>Filnavn manglede.</target>
       </trans-unit>
+      <trans-unit id="2960513318516317555" datatype="html">
+        <source>settings.panel.label</source>
+        <target state="new">Panel</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

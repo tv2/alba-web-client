@@ -428,6 +428,9 @@
       <trans-unit id="4560056047999898108" datatype="html">
         <source>json-import-button.import-warning</source>
       </trans-unit>
+      <trans-unit id="2960513318516317555" datatype="html">
+        <source>settings.panel.label</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
