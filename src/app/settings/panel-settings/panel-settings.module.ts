@@ -2,11 +2,16 @@ import { NgModule } from '@angular/core'
 import { CommonModule } from '@angular/common'
 import { PanelSettingsPageComponent } from './components/panel-settings-page/panel-settings-page.component'
 import { RouterModule, Routes } from '@angular/router'
+import { SharedModule } from '../../shared/shared.module'
+import { PanelConfigurationsComponent } from './components/panel-configurations/panel-configurations.component'
+import { PanelConfigurationService } from './services/panel-configuration.service'
+import { PanelConfigurationParser } from './services/panel-configuration-parser.service'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
 @NgModule({
-  declarations: [PanelSettingsPageComponent],
-  imports: [CommonModule, RouterModule.forChild(routes)],
+  declarations: [PanelSettingsPageComponent, PanelConfigurationsComponent],
+  imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
+  providers: [PanelConfigurationService, PanelConfigurationParser],
 })
 export class PanelSettingsModule {}

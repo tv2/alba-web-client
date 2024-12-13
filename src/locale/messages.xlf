@@ -431,6 +431,9 @@
       <trans-unit id="2960513318516317555" datatype="html">
         <source>settings.panel.label</source>
       </trans-unit>
+      <trans-unit id="5588278383591111363" datatype="html">
+        <source>settings.panels.title</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

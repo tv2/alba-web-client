@@ -574,6 +574,10 @@
         <source>settings.panel.label</source>
         <target state="new">Panel</target>
       </trans-unit>
+      <trans-unit id="5588278383591111363" datatype="html">
+        <source>settings.panels.title</source>
+        <target state="new">Panels</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

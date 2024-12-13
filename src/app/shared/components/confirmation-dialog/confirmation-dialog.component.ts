@@ -37,6 +37,9 @@ export class ConfirmationDialogComponent extends StronglyTypedDialog<Confirmatio
   public theme: DialogColorScheme
   public severity: DialogSeverity
 
+  protected readonly Icon = Icon
+  protected readonly IconSize = IconSize
+
   @HostBinding('class')
   public get severityClass(): string {
     return this.severity.toLowerCase()
@@ -80,7 +83,4 @@ export class ConfirmationDialogComponent extends StronglyTypedDialog<Confirmatio
   public cancelDialog(): void {
     this.dialogRef.close(false)
   }
-
-  protected readonly Icon = Icon
-  protected readonly IconSize = IconSize
 }
