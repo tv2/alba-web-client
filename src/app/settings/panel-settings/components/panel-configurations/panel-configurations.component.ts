@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core'
-import { PanelConfigurationService } from '../../services/panel-configuration.service'
 import { PanelConfiguration } from '../../models/panel-configuration'
 import { SofieTableHeader } from '../../../../shared/components/table/table.component'
+import { PanelConfigurationStateService } from '../../services/panel-configuration-state.service'
 
 @Component({
   selector: 'sofie-panel-configurations',
@@ -22,9 +22,9 @@ export class PanelConfigurationsComponent implements OnInit {
 
   public panelConfigurations: PanelConfiguration[] = []
 
-  constructor(private readonly panelConfigurationService: PanelConfigurationService) {}
+  constructor(private readonly panelConfigurationStateService: PanelConfigurationStateService) {}
 
   public ngOnInit(): void {
-    this.panelConfigurationService.getPanelConfigurations().subscribe(panelConfigurations => (this.panelConfigurations = panelConfigurations))
+    this.panelConfigurationStateService.subscribeToPanelConfigurations().subscribe(panelConfigurations => (this.panelConfigurations = panelConfigurations))
   }
 }

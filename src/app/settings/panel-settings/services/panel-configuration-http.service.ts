@@ -10,7 +10,7 @@ import { environment } from '../../../../environments/environment'
 const PANEL_URL: string = `${environment.apiBaseUrl}/panels`
 
 @Injectable()
-export class PanelConfigurationService {
+export class PanelConfigurationHttpService {
   constructor(
     private readonly http: HttpClient,
     private readonly httpErrorService: HttpErrorService,
