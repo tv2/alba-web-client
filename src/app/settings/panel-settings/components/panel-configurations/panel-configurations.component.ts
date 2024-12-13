@@ -13,15 +13,15 @@ import { PanelLayoutConfiguration } from '../../models/panel-layout-configuratio
 export class PanelConfigurationsComponent implements OnInit {
   public readonly headers: SofieTableHeader<PanelConfiguration>[] = [
     {
-      name: 'Type - Model',
+      name: $localize`settings.panel-configuration.type-model`,
       sortCallback: (a: PanelConfiguration, b: PanelConfiguration): number => `${a.type}-${a.model}`.localeCompare(`${b.type}-${b.model}`),
     },
     {
-      name: 'Hostname',
+      name: $localize`settings.panel-configuration.hostname`,
       sortCallback: (a: PanelConfiguration, b: PanelConfiguration): number => a.hostname.localeCompare(b.hostname),
     },
     {
-      name: 'PanelLayout',
+      name: $localize`settings.panel-configuration.panel-layout-configuration`,
       sortCallback: (a: PanelConfiguration, b: PanelConfiguration): number =>
         this.getPanelLayoutConfigurationNameForPanelConfiguration(a).localeCompare(this.getPanelLayoutConfigurationNameForPanelConfiguration(b)),
     },

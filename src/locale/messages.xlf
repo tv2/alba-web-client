@@ -434,6 +434,15 @@
       <trans-unit id="5588278383591111363" datatype="html">
         <source>settings.panels.title</source>
       </trans-unit>
+      <trans-unit id="1169054157248364943" datatype="html">
+        <source>settings.panel-configuration.hostname</source>
+      </trans-unit>
+      <trans-unit id="1259335892828062745" datatype="html">
+        <source>settings.panel-configuration.type-model</source>
+      </trans-unit>
+      <trans-unit id="1522284228875825889" datatype="html">
+        <source>settings.panel-configuration.panel-layout-configuration</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
