@@ -4,6 +4,11 @@
             <td class="td-width">{{panelConfiguration.type}} - {{panelConfiguration.model}}</td>
             <td class="td-width">{{panelConfiguration.hostname}}</td>
             <td>{{getPanelLayoutConfigurationNameForPanelConfiguration(panelConfiguration)}}</td>
+            <td class="text-right">
+                <sofie-button-group>
+                    <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="deleteTooltipMessage" (click)="deletePanelConfiguration(panelConfiguration)"></sofie-icon-button>
+                </sofie-button-group>
+            </td>
         </ng-template>
     </sofie-table>
 </sofie-card>

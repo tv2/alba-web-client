@@ -578,6 +578,14 @@
         <source>settings.panels.title</source>
         <target state="new">Panels</target>
       </trans-unit>
+      <trans-unit id="5557177260558931242" datatype="html">
+        <source>panel-configuration.deleted.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
+        <target state="new">Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; was deleted</target>
+      </trans-unit>
+      <trans-unit id="2729261175025459241" datatype="html">
+        <source>panel-configuration.delete.tooltip</source>
+        <target state="new">Delete panel</target>
+      </trans-unit>
       <trans-unit id="1259335892828062745" datatype="html">
         <source>settings.panel-configuration.type-model</source>
         <target state="new">Type - Model</target>
@@ -589,6 +597,14 @@
       <trans-unit id="1522284228875825889" datatype="html">
         <source>settings.panel-configuration.panel-layout-configuration</source>
         <target state="new">Panel layout</target>
+      </trans-unit>
+      <trans-unit id="2060364215539761135" datatype="html">
+        <source>panel-configuration.confirm-delete.title</source>
+        <target state="new">Confirm delete</target>
+      </trans-unit>
+      <trans-unit id="8163291844674584631" datatype="html">
+        <source>panel-configuration.confirm-delete.message</source>
+        <target state="new">Are you sure you want to the delete the panel?</target>
       </trans-unit>
     </body>
   </file>

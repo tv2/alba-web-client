@@ -3,13 +3,18 @@ import { PanelHttpService } from './panel-http.service'
 import { PanelConfigurationEventObserver } from './panel-configuration-event-observer.service'
 import { PanelConfiguration } from '../models/panel-configuration'
 import { BehaviorSubject } from 'rxjs'
+import { NotificationService } from '../../../shared/services/notification.service'
 
 @Injectable()
 export class PanelConfigurationStateService {
   private panelConfigurations: PanelConfiguration[] = []
   private readonly panelConfigurationSubject: BehaviorSubject<PanelConfiguration[]> = new BehaviorSubject(this.panelConfigurations)
 
-  constructor(panelHttpService: PanelHttpService, panelConfigurationEventObserver: PanelConfigurationEventObserver) {
+  constructor(
+    private readonly panelHttpService: PanelHttpService,
+    panelConfigurationEventObserver: PanelConfigurationEventObserver,
+    private readonly notificationService: NotificationService
+  ) {
     panelHttpService.getPanelConfigurations().subscribe(panelConfigurations => {
       this.panelConfigurations = panelConfigurations
       this.updateSubject()
@@ -49,5 +54,13 @@ export class PanelConfigurationStateService {
 
   public subscribeToPanelConfigurations(callback: (panelConfigurations: PanelConfiguration[]) => void): void {
     this.panelConfigurationSubject.asObservable().subscribe(callback)
+  }
+
+  public deletePanelConfiguration(panelConfiguration: PanelConfiguration): void {
+    this.panelHttpService
+      .deletePanelConfiguration(panelConfiguration)
+      .subscribe(() =>
+        this.notificationService.createInfoNotification($localize`panel-configuration.deleted.message "${panelConfiguration.type} - ${panelConfiguration.model} ${panelConfiguration.hostname}"`)
+      )
   }
 }

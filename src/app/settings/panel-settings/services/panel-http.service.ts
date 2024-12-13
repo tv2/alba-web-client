@@ -27,6 +27,10 @@ export class PanelHttpService {
     )
   }
 
+  public deletePanelConfiguration(panelConfiguration: PanelConfiguration): Observable<void> {
+    return this.http.delete<void>(`${PANEL_URL}/panelConfigurations/${panelConfiguration.id}`)
+  }
+
   public getPanelLayoutConfigurations(): Observable<PanelLayoutConfiguration[]> {
     return this.http.get<HttpResponse<PanelLayoutConfiguration[]>>(`${PANEL_URL}/panelLayoutConfigurations`).pipe(
       catchError(error => this.httpErrorService.catchError(error)),

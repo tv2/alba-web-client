@@ -4,6 +4,9 @@ import { SofieTableHeader } from '../../../../shared/components/table/table.comp
 import { PanelConfigurationStateService } from '../../services/panel-configuration-state.service'
 import { PanelLayoutConfigurationStateService } from '../../services/panel-layout-configuration-state.service'
 import { PanelLayoutConfiguration } from '../../models/panel-layout-configuration'
+import { Icon, IconSize } from '../../../../shared/enums/icon'
+import { DialogService } from '../../../../shared/services/dialog.service'
+import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 
 @Component({
   selector: 'sofie-panel-configurations',
@@ -11,6 +14,11 @@ import { PanelLayoutConfiguration } from '../../models/panel-layout-configuratio
   styleUrls: ['./panel-configurations.component.scss'],
 })
 export class PanelConfigurationsComponent implements OnInit {
+  protected readonly Icon = Icon
+  protected readonly IconSize = IconSize
+
+  public readonly deleteTooltipMessage: string = $localize`panel-configuration.delete.tooltip`
+
   public readonly headers: SofieTableHeader<PanelConfiguration>[] = [
     {
       name: $localize`settings.panel-configuration.type-model`,
@@ -32,7 +40,8 @@ export class PanelConfigurationsComponent implements OnInit {
 
   constructor(
     private readonly panelConfigurationStateService: PanelConfigurationStateService,
-    private readonly panelLayoutConfigurationStateService: PanelLayoutConfigurationStateService
+    private readonly panelLayoutConfigurationStateService: PanelLayoutConfigurationStateService,
+    private readonly dialogService: DialogService
   ) {}
 
   public ngOnInit(): void {
@@ -48,5 +57,16 @@ export class PanelConfigurationsComponent implements OnInit {
       return '---'
     }
     return panelLayoutConfiguration.name
+  }
+
+  public deletePanelConfiguration(panelConfiguration: PanelConfiguration): void {
+    this.dialogService.createConfirmDialog(
+      $localize`panel-configuration.confirm-delete.title`,
+      $localize`panel-configuration.confirm-delete.message`,
+      $localize`global.delete.label`,
+      () => this.panelConfigurationStateService.deletePanelConfiguration(panelConfiguration),
+      DialogColorScheme.LIGHT,
+      DialogSeverity.DANGER
+    )
   }
 }
