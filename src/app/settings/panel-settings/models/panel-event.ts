@@ -1,6 +1,7 @@
 import { TypedEvent } from '../../../event-system/abstractions/event-observer.service'
 import { PanelEventType } from './panel-event-type'
 import { PanelConfiguration } from './panel-configuration'
+import { PanelLayoutConfiguration } from './panel-layout-configuration'
 
 export interface PanelEvent extends TypedEvent {
   type: PanelEventType
@@ -19,4 +20,19 @@ export interface PanelConfigurationUpdatedEvent extends PanelEvent {
 export interface PanelConfigurationDeletedEvent extends PanelEvent {
   type: PanelEventType.PANEL_CONFIGURATION_DELETED
   panelConfigurationId: string
+}
+
+export interface PanelLayoutConfigurationCreatedEvent extends PanelEvent {
+  type: PanelEventType.PANEL_LAYOUT_CONFIGURATION_CREATED
+  panelLayoutConfiguration: PanelLayoutConfiguration
+}
+
+export interface PanelLayoutConfigurationUpdatedEvent extends PanelEvent {
+  type: PanelEventType.PANEL_LAYOUT_CONFIGURATION_UPDATED
+  panelLayoutConfiguration: PanelLayoutConfiguration
+}
+
+export interface PanelLayoutConfigurationDeletedEvent extends PanelEvent {
+  type: PanelEventType.PANEL_LAYOUT_CONFIGURATION_DELETED
+  panelLayoutConfigurationId: string
 }

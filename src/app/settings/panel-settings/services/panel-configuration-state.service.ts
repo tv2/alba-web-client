@@ -1,16 +1,16 @@
 import { Injectable } from '@angular/core'
-import { PanelConfigurationHttpService } from './panel-configuration-http.service'
+import { PanelHttpService } from './panel-http.service'
 import { PanelConfigurationEventObserver } from './panel-configuration-event-observer.service'
 import { PanelConfiguration } from '../models/panel-configuration'
-import { BehaviorSubject, Observable } from 'rxjs'
+import { BehaviorSubject } from 'rxjs'
 
 @Injectable()
 export class PanelConfigurationStateService {
   private panelConfigurations: PanelConfiguration[] = []
   private readonly panelConfigurationSubject: BehaviorSubject<PanelConfiguration[]> = new BehaviorSubject(this.panelConfigurations)
 
-  constructor(panelConfigurationHttpService: PanelConfigurationHttpService, panelConfigurationEventObserver: PanelConfigurationEventObserver) {
-    panelConfigurationHttpService.getPanelConfigurations().subscribe(panelConfigurations => {
+  constructor(panelHttpService: PanelHttpService, panelConfigurationEventObserver: PanelConfigurationEventObserver) {
+    panelHttpService.getPanelConfigurations().subscribe(panelConfigurations => {
       this.panelConfigurations = panelConfigurations
       this.updateSubject()
     })
@@ -40,11 +40,14 @@ export class PanelConfigurationStateService {
 
   private removePanelConfiguration(panelConfigurationId: string): void {
     const indexToDelete: number = this.panelConfigurations.findIndex(configuration => configuration.id === panelConfigurationId)
+    if (indexToDelete === -1) {
+      return
+    }
     this.panelConfigurations.splice(indexToDelete, 1)
     this.updateSubject()
   }
 
-  public subscribeToPanelConfigurations(): Observable<PanelConfiguration[]> {
-    return this.panelConfigurationSubject.asObservable()
+  public subscribeToPanelConfigurations(callback: (panelConfigurations: PanelConfiguration[]) => void): void {
+    this.panelConfigurationSubject.asObservable().subscribe(callback)
   }
 }

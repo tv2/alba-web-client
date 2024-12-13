@@ -6,21 +6,31 @@ import { catchError, map, Observable } from 'rxjs'
 import { HttpErrorService } from '../../../shared/services/http/http-error.service'
 import { PanelConfigurationParser } from './panel-configuration-parser.service'
 import { environment } from '../../../../environments/environment'
+import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
+import { PanelLayoutConfigurationParser } from './panel-layout-configuration-parser.service'
 
 const PANEL_URL: string = `${environment.apiBaseUrl}/panels`
 
 @Injectable()
-export class PanelConfigurationHttpService {
+export class PanelHttpService {
   constructor(
     private readonly http: HttpClient,
     private readonly httpErrorService: HttpErrorService,
-    private readonly panelConfigurationParser: PanelConfigurationParser
+    private readonly panelConfigurationParser: PanelConfigurationParser,
+    private readonly panelLayoutConfigurationParser: PanelLayoutConfigurationParser
   ) {}
 
   public getPanelConfigurations(): Observable<PanelConfiguration[]> {
     return this.http.get<HttpResponse<PanelConfiguration[]>>(`${PANEL_URL}/panelConfigurations`).pipe(
       catchError(error => this.httpErrorService.catchError(error)),
       map(response => this.panelConfigurationParser.parsePanelConfigurations(response.data))
+    )
+  }
+
+  public getPanelLayoutConfigurations(): Observable<PanelLayoutConfiguration[]> {
+    return this.http.get<HttpResponse<PanelLayoutConfiguration[]>>(`${PANEL_URL}/panelLayoutConfigurations`).pipe(
+      catchError(error => this.httpErrorService.catchError(error)),
+      map(response => this.panelLayoutConfigurationParser.parsePanelLayoutConfigurations(response.data))
     )
   }
 }
