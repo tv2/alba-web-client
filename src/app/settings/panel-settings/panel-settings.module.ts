@@ -13,11 +13,14 @@ import { PanelLayoutConfigurationParser } from './services/panel-layout-configur
 import { PanelLayoutConfigurationEventParser } from './services/panel-layout-configuration-event-parser.service'
 import { PanelLayoutConfigurationStateService } from './services/panel-layout-configuration-state.service'
 import { PanelLayoutConfigurationEventObserver } from './services/panel-layout-configuration-event-observer.service'
+import { EditPanelConfigurationDialogComponent } from './components/edit-panel-configuration-dialog/edit-panel-configuration-dialog.component'
+import { EditPanelConfigurationComponent } from './components/edit-panel-configuration/edit-panel-configuration.component'
+import { PanelTypeAndModelValidatorService } from './services/panel-type-and-model-validator.service'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
 @NgModule({
-  declarations: [PanelSettingsPageComponent, PanelConfigurationsComponent],
+  declarations: [PanelSettingsPageComponent, PanelConfigurationsComponent, EditPanelConfigurationDialogComponent, EditPanelConfigurationComponent],
   imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
   providers: [
     PanelHttpService,
@@ -29,6 +32,7 @@ const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
     PanelLayoutConfigurationEventParser,
     PanelLayoutConfigurationStateService,
     PanelLayoutConfigurationEventObserver,
+    PanelTypeAndModelValidatorService,
   ],
 })
 export class PanelSettingsModule {}

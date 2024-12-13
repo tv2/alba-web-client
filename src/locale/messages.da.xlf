@@ -606,6 +606,34 @@
         <source>panel-configuration.confirm-delete.message</source>
         <target state="new">Er du sikker på at du vil slette panelet?</target>
       </trans-unit>
+      <trans-unit id="3397377135502436398" datatype="html">
+        <source>edit-panel-configuration.title.edit</source>
+        <target state="new">Opdater Panel</target>
+      </trans-unit>
+      <trans-unit id="20428623269451803" datatype="html">
+        <source>edit-panel-configuration.title.create</source>
+        <target state="new">Opret Panel</target>
+      </trans-unit>
+      <trans-unit id="9172667811820445315" datatype="html">
+        <source>edit-panel-configuration.type.label</source>
+        <target state="new">Type</target>
+      </trans-unit>
+      <trans-unit id="386049582932855852" datatype="html">
+        <source>edit-panel-configuration.model.label</source>
+        <target state="new">Model</target>
+      </trans-unit>
+      <trans-unit id="4768596882060209565" datatype="html">
+        <source>edit-panel-configuration.hostname.label</source>
+        <target state="new">Hostname</target>
+      </trans-unit>
+      <trans-unit id="3682458682312107518" datatype="html">
+        <source>edit-panel-configuration.panel-layout-configuration.label</source>
+        <target state="new">Panel layout</target>
+      </trans-unit>
+      <trans-unit id="3644642825615244892" datatype="html">
+        <source>panel-configuration.created.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
+        <target state="new">Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; blev oprettet</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

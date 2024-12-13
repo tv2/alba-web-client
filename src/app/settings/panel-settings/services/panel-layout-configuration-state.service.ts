@@ -50,4 +50,8 @@ export class PanelLayoutConfigurationStateService {
   public subscribeToPanelLayoutConfigurations(callback: (panelLayoutConfigurations: PanelLayoutConfiguration[]) => void): void {
     this.panelLayoutConfigurationsSubject.asObservable().subscribe(callback)
   }
+
+  public getPanelLayoutConfigurations(): PanelLayoutConfiguration[] {
+    return this.panelLayoutConfigurations
+  }
 }
