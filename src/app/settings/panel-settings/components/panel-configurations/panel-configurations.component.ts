@@ -18,6 +18,7 @@ export class PanelConfigurationsComponent implements OnInit {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
 
+  public readonly editTooltipMessage: string = $localize`panel-configuration.edit.tooltip`
   public readonly deleteTooltipMessage: string = $localize`panel-configuration.delete.tooltip`
 
   public readonly headers: SofieTableHeader<PanelConfiguration>[] = [
@@ -78,5 +79,18 @@ export class PanelConfigurationsComponent implements OnInit {
       }
       this.panelConfigurationStateService.createPanelConfiguration(panelConfiguration)
     })
+  }
+
+  public openEditPanelConfiguration(panelConfiguration: PanelConfiguration): void {
+    this.dialogService.openSidebarDialog(
+      EditPanelConfigurationDialogComponent,
+      (panelConfiguration?: PanelConfiguration) => {
+        if (!panelConfiguration) {
+          return
+        }
+        this.panelConfigurationStateService.updatePanelConfiguration(panelConfiguration)
+      },
+      panelConfiguration
+    )
   }
 }

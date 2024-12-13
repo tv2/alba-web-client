@@ -476,6 +476,12 @@
       <trans-unit id="9172667811820445315" datatype="html">
         <source>edit-panel-configuration.type.label</source>
       </trans-unit>
+      <trans-unit id="7127184495809969990" datatype="html">
+        <source>panel-configuration.updated.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
+      </trans-unit>
+      <trans-unit id="8241109126798015101" datatype="html">
+        <source>panel-configuration.edit.tooltip</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

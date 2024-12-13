@@ -11,6 +11,7 @@
             <td>{{getPanelLayoutConfigurationNameForPanelConfiguration(panelConfiguration)}}</td>
             <td class="text-right">
                 <sofie-button-group>
+                    <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.L" [tooltip]="editTooltipMessage" (click)="openEditPanelConfiguration(panelConfiguration)"></sofie-icon-button>
                     <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="deleteTooltipMessage" (click)="deletePanelConfiguration(panelConfiguration)"></sofie-icon-button>
                 </sofie-button-group>
             </td>

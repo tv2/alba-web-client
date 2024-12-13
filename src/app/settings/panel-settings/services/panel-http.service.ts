@@ -31,6 +31,10 @@ export class PanelHttpService {
     return this.http.post<void>(`${PANEL_URL}/panelConfigurations`, panelConfiguration).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
 
+  public updatePanelConfiguration(panelConfiguration: PanelConfiguration): Observable<void> {
+    return this.http.put<void>(`${PANEL_URL}/panelConfigurations`, panelConfiguration).pipe(catchError(error => this.httpErrorService.catchError(error)))
+  }
+
   public deletePanelConfiguration(panelConfiguration: PanelConfiguration): Observable<void> {
     return this.http.delete<void>(`${PANEL_URL}/panelConfigurations/${panelConfiguration.id}`)
   }
