@@ -494,6 +494,9 @@
       <trans-unit id="8746940701096782736" datatype="html">
         <source>edit-panel-input-modifier.title.create</source>
       </trans-unit>
+      <trans-unit id="1994353980707053585" datatype="html">
+        <source>edit-panel-input-modifier.name.label</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -658,6 +658,10 @@
         <source>edit-panel-input-modifier.title.create</source>
         <target state="new">Create modifier</target>
       </trans-unit>
+      <trans-unit id="1994353980707053585" datatype="html">
+        <source>edit-panel-input-modifier.name.label</source>
+        <target state="new">Name</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
