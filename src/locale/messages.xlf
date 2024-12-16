@@ -434,6 +434,9 @@
       <trans-unit id="5588278383591111363" datatype="html">
         <source>settings.panels.title</source>
       </trans-unit>
+      <trans-unit id="5557177260558931242" datatype="html">
+        <source>panel-configuration.deleted.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
+      </trans-unit>
       <trans-unit id="1169054157248364943" datatype="html">
         <source>settings.panel-configuration.hostname</source>
       </trans-unit>
@@ -442,6 +445,15 @@
       </trans-unit>
       <trans-unit id="1522284228875825889" datatype="html">
         <source>settings.panel-configuration.panel-layout-configuration</source>
+      </trans-unit>
+      <trans-unit id="2060364215539761135" datatype="html">
+        <source>panel-configuration.confirm-delete.title</source>
+      </trans-unit>
+      <trans-unit id="2729261175025459241" datatype="html">
+        <source>panel-configuration.delete.tooltip</source>
+      </trans-unit>
+      <trans-unit id="8163291844674584631" datatype="html">
+        <source>panel-configuration.confirm-delete.message</source>
       </trans-unit>
     </body>
   </file>
