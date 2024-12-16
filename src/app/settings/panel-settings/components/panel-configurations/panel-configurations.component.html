@@ -1,0 +1,9 @@
+<sofie-card>
+    <sofie-table [headers]="headers" [entities]="panelConfigurations" [rowTemplate]="tableRowTemplate">
+        <ng-template #tableRowTemplate let-panelConfiguration="tableRowData">
+            <td class="td-width">{{panelConfiguration.type}} - {{panelConfiguration.model}}</td>
+            <td class="td-width">{{panelConfiguration.hostname}}</td>
+            <td>{{getPanelLayoutConfigurationNameForPanelConfiguration(panelConfiguration)}}</td>
+        </ng-template>
+    </sofie-table>
+</sofie-card>

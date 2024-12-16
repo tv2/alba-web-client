@@ -574,6 +574,22 @@
         <source>settings.panel.label</source>
         <target state="new">Panel</target>
       </trans-unit>
+      <trans-unit id="5588278383591111363" datatype="html">
+        <source>settings.panels.title</source>
+        <target state="new">Panels</target>
+      </trans-unit>
+      <trans-unit id="1259335892828062745" datatype="html">
+        <source>settings.panel-configuration.type-model</source>
+        <target state="new">Type - Model</target>
+      </trans-unit>
+      <trans-unit id="1169054157248364943" datatype="html">
+        <source>settings.panel-configuration.hostname</source>
+        <target state="new">Hostname</target>
+      </trans-unit>
+      <trans-unit id="1522284228875825889" datatype="html">
+        <source>settings.panel-configuration.panel-layout-configuration</source>
+        <target state="new">Panel layout</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

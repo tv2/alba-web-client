@@ -1,0 +1,26 @@
+import { Injectable } from '@angular/core'
+import * as zod from 'zod'
+import { PanelType, SkaarhojModel } from '../models/panel-enums'
+import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
+
+@Injectable()
+export class PanelLayoutConfigurationParser {
+  constructor() {}
+
+  private readonly panelLayoutConfigurationParser = zod.object({
+    id: zod.string().min(1),
+    name: zod.string(),
+    type: zod.nativeEnum(PanelType),
+    model: zod.nativeEnum(SkaarhojModel),
+  })
+
+  private readonly panelLayoutConfigurationsParser = this.panelLayoutConfigurationParser.array()
+
+  public parsePanelLayoutConfiguration(panelLayoutConfiguration: unknown): PanelLayoutConfiguration {
+    return this.panelLayoutConfigurationParser.parse(panelLayoutConfiguration)
+  }
+
+  public parsePanelLayoutConfigurations(panelLayoutConfigurations: unknown): PanelLayoutConfiguration[] {
+    return this.panelLayoutConfigurationsParser.parse(panelLayoutConfigurations)
+  }
+}
