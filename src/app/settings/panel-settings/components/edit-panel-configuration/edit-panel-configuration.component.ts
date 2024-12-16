@@ -39,6 +39,7 @@ export class EditPanelConfigurationComponent implements OnInit {
 
   public ngOnInit(): void {
     this.form = this.formBuilder.group({
+      id: this.formBuilder.control(this.panelConfiguration?.id),
       type: this.formBuilder.control(this.panelConfiguration?.type ?? PanelType.SKAARHOJ, Validators.required),
       model: this.formBuilder.control(this.panelConfiguration?.model, Validators.required),
       hostname: this.formBuilder.control(this.panelConfiguration?.hostname ?? '', Validators.required),
@@ -50,6 +51,9 @@ export class EditPanelConfigurationComponent implements OnInit {
     this.form.get('model')?.valueChanges.subscribe((panelModel: PanelModel) => this.updatePanelLayoutConfigurationOptions(panelModel))
 
     this.updateModelOptions(this.panelConfiguration?.type ?? PanelType.SKAARHOJ)
+    if (this.panelConfiguration?.model) {
+      this.updatePanelLayoutConfigurationOptions(this.panelConfiguration.model)
+    }
   }
 
   public save(): void {

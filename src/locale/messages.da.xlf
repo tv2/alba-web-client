@@ -634,6 +634,14 @@
         <source>panel-configuration.created.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
         <target state="new">Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; blev oprettet</target>
       </trans-unit>
+      <trans-unit id="7127184495809969990" datatype="html">
+        <source>panel-configuration.updated.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
+        <target state="new">Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; blev opdateret</target>
+      </trans-unit>
+      <trans-unit id="8241109126798015101" datatype="html">
+        <source>panel-configuration.edit.tooltip</source>
+        <target state="new">Rediger Panel</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

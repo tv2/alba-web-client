@@ -21,7 +21,7 @@ export class PanelConfigurationStateService {
     })
 
     panelConfigurationEventObserver.subscribeToPanelConfigurationCreated(event => this.addPanelConfiguration(event.panelConfiguration))
-    panelConfigurationEventObserver.subscribeToPanelConfigurationUpdated(event => this.updatePanelConfiguration(event.panelConfiguration))
+    panelConfigurationEventObserver.subscribeToPanelConfigurationUpdated(event => this.updateInternalPanelConfiguration(event.panelConfiguration))
     panelConfigurationEventObserver.subscribeToPanelConfigurationDeleted(event => this.removePanelConfiguration(event.panelConfigurationId))
   }
 
@@ -34,7 +34,7 @@ export class PanelConfigurationStateService {
     this.panelConfigurationSubject.next(this.panelConfigurations)
   }
 
-  private updatePanelConfiguration(panelConfiguration: PanelConfiguration): void {
+  private updateInternalPanelConfiguration(panelConfiguration: PanelConfiguration): void {
     const indexToReplace: number = this.panelConfigurations.findIndex(configuration => configuration.id === panelConfiguration.id)
     if (indexToReplace === -1) {
       return
@@ -61,6 +61,14 @@ export class PanelConfigurationStateService {
       .createPanelConfiguration(panelConfiguration)
       .subscribe(() =>
         this.notificationService.createInfoNotification($localize`panel-configuration.created.message "${panelConfiguration.type} - ${panelConfiguration.model} ${panelConfiguration.hostname}"`)
+      )
+  }
+
+  public updatePanelConfiguration(panelConfiguration: PanelConfiguration): void {
+    this.panelHttpService
+      .updatePanelConfiguration(panelConfiguration)
+      .subscribe(() =>
+        this.notificationService.createInfoNotification($localize`panel-configuration.updated.message "${panelConfiguration.type} - ${panelConfiguration.model} ${panelConfiguration.hostname}"`)
       )
   }
 
