@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core'
 import { PanelInputModifier } from '../../models/panel-input-modifier'
 import { PanelInputModifierStateService } from '../../services/panel-input-modifier-state.service'
+import { SofieTableHeader } from '../../../../shared/components/table/table.component'
 
 @Component({
   selector: 'sofie-panel-input-modifiers',
@@ -9,6 +10,13 @@ import { PanelInputModifierStateService } from '../../services/panel-input-modif
 })
 export class PanelInputModifiersComponent implements OnInit {
   public panelInputModifiers: PanelInputModifier[] = []
+
+  public readonly headers: SofieTableHeader<PanelInputModifier>[] = [
+    {
+      name: $localize`panel-input-modifier.column-title.name`,
+      sortCallback: (a: PanelInputModifier, b: PanelInputModifier): number => a.name.localeCompare(b.name),
+    },
+  ]
 
   constructor(private readonly panelInputModifierStateService: PanelInputModifierStateService) {}
 

@@ -3,10 +3,13 @@
   background-color: var(--white-color);
   border-radius: 4px;
   box-shadow: 0 0 15px 1px var(--gray-color);
+  padding-left: 30px;
+  padding-right: 30px;
 
   & > header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    font-size: 1.5rem;
   }
 }
