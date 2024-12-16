@@ -9,7 +9,10 @@ export class PanelInputModifierStateService {
   private panelInputModifiers: PanelInputModifier[] = []
   private readonly panelInputModifiersSubject: BehaviorSubject<PanelInputModifier[]> = new BehaviorSubject(this.panelInputModifiers)
 
-  constructor(panelHttpService: PanelHttpService, panelInputModifierEventObserver: PanelInputModifierEventObserver) {
+  constructor(
+    private readonly panelHttpService: PanelHttpService,
+    panelInputModifierEventObserver: PanelInputModifierEventObserver
+  ) {
     panelHttpService.getPanelInputModifiers().subscribe(panelInputModifiers => {
       this.panelInputModifiers = panelInputModifiers
       this.updateSubject()
@@ -39,5 +42,9 @@ export class PanelInputModifierStateService {
 
   public subscribeToPanelInputModifiers(callback: (panelInputModifiers: PanelInputModifier[]) => void): void {
     this.panelInputModifiersSubject.asObservable().subscribe(callback)
+  }
+
+  public createPanelInputModifier(panelInputModifier: PanelInputModifier): void {
+    this.panelHttpService.createPanelInputModifier(panelInputModifier).subscribe()
   }
 }

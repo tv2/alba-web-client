@@ -1,6 +1,8 @@
 <sofie-card>
     <ng-container cardHeader>
         <span i18n>panel-input-modifiers.card-header</span>
+        <sofie-spacer />
+        <sofie-button (click)="openCreateModifier()" i18n>global.create.label</sofie-button>
     </ng-container>
     <sofie-table [headers]="headers" [entities]="panelInputModifiers" [rowTemplate]="tableRowData">
         <ng-template #tableRowData let-panelInputModifier="tableRowData">

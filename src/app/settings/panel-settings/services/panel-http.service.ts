@@ -39,7 +39,7 @@ export class PanelHttpService {
   }
 
   public deletePanelConfiguration(panelConfiguration: PanelConfiguration): Observable<void> {
-    return this.http.delete<void>(`${PANEL_URL}/panelConfigurations/${panelConfiguration.id}`)
+    return this.http.delete<void>(`${PANEL_URL}/panelConfigurations/${panelConfiguration.id}`).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
 
   public getPanelLayoutConfigurations(): Observable<PanelLayoutConfiguration[]> {
@@ -54,5 +54,9 @@ export class PanelHttpService {
       catchError(error => this.httpErrorService.catchError(error)),
       map(response => this.panelInputModifierParser.parsePanelInputModifiers(response.data))
     )
+  }
+
+  public createPanelInputModifier(panelInputModifier: PanelInputModifier): Observable<void> {
+    return this.http.post<void>(`${PANEL_URL}/panelInputModifiers`, panelInputModifier).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
 }
