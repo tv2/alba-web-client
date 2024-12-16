@@ -51,4 +51,10 @@ export class PanelInputModifierStateService {
       .createPanelInputModifier(panelInputModifier)
       .subscribe(() => this.notificationService.createInfoNotification($localize`panel-input-modifier.created.message "${panelInputModifier.name}"`))
   }
+
+  public deletePanelInputModifier(panelInputModifier: PanelInputModifier): void {
+    this.panelHttpService
+      .deletePanelInputModifier(panelInputModifier)
+      .subscribe(() => this.notificationService.createInfoNotification($localize`panel-input-modifier.deleted.message "${panelInputModifier.name}"`))
+  }
 }

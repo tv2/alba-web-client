@@ -7,6 +7,11 @@
     <sofie-table [headers]="headers" [entities]="panelInputModifiers" [rowTemplate]="tableRowData">
         <ng-template #tableRowData let-panelInputModifier="tableRowData">
             <td>{{panelInputModifier.name}}</td>
+            <td class="text-right">
+                <sofie-button-group>
+                    <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="deleteTooltipMessage" (click)="deletePanelInputModifier(panelInputModifier)"/>
+                </sofie-button-group>
+            </td>
         </ng-template>
     </sofie-table>
 </sofie-card>

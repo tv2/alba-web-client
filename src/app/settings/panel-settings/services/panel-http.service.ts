@@ -59,4 +59,8 @@ export class PanelHttpService {
   public createPanelInputModifier(panelInputModifier: PanelInputModifier): Observable<void> {
     return this.http.post<void>(`${PANEL_URL}/panelInputModifiers`, panelInputModifier).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
+
+  public deletePanelInputModifier(panelInputModifier: PanelInputModifier): Observable<void> {
+    return this.http.delete<void>(`${PANEL_URL}/panelInputModifiers/${panelInputModifier.id}`).pipe(catchError(error => this.httpErrorService.catchError(error)))
+  }
 }

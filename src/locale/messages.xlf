@@ -500,6 +500,18 @@
       <trans-unit id="416671948027018138" datatype="html">
         <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
       </trans-unit>
+      <trans-unit id="5000060717666839733" datatype="html">
+        <source>panel-input-modifier.deleted.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+      </trans-unit>
+      <trans-unit id="1330468015828284976" datatype="html">
+        <source>panel-input-modifier.confirm-delete.message</source>
+      </trans-unit>
+      <trans-unit id="6070968992184664396" datatype="html">
+        <source>panel-input-modifier.confirm-delete.title</source>
+      </trans-unit>
+      <trans-unit id="6672632916396225015" datatype="html">
+        <source>panel-input-modifier.delete.tooltip</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

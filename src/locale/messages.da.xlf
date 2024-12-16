@@ -666,6 +666,22 @@
         <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
         <target state="new">Modifikator &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; blev oprettet</target>
       </trans-unit>
+      <trans-unit id="5000060717666839733" datatype="html">
+        <source>panel-input-modifier.deleted.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+        <target state="new">Modifikator &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; blev slettet</target>
+      </trans-unit>
+      <trans-unit id="6672632916396225015" datatype="html">
+        <source>panel-input-modifier.delete.tooltip</source>
+        <target state="new">Slet modifikator</target>
+      </trans-unit>
+      <trans-unit id="6070968992184664396" datatype="html">
+        <source>panel-input-modifier.confirm-delete.title</source>
+        <target state="new">Bekræft sletning</target>
+      </trans-unit>
+      <trans-unit id="1330468015828284976" datatype="html">
+        <source>panel-input-modifier.confirm-delete.message</source>
+        <target state="new">Er du sikker på at du vil slette modifikatoren?</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
