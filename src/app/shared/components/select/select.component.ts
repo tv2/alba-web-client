@@ -25,7 +25,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
 
   @Output() public onChange: EventEmitter<T> = new EventEmitter()
 
-  public selectedOption: SelectOption<T>
+  public selectedOption?: SelectOption<T>
 
   private onChangeCallback: (value: T) => void
   private onTouchedCallback: () => void
@@ -61,6 +61,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
   private updateSelectedOptionFromValue(): void {
     const option: SelectOption<T> | undefined = this.options.find(option => option.value === this.value)
     if (!option) {
+      this.selectedOption = undefined
       return
     }
     this.selectedOption = option

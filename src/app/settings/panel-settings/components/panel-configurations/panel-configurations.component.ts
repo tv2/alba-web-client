@@ -7,6 +7,7 @@ import { PanelLayoutConfiguration } from '../../models/panel-layout-configuratio
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
+import { EditPanelConfigurationDialogComponent } from '../edit-panel-configuration-dialog/edit-panel-configuration-dialog.component'
 
 @Component({
   selector: 'sofie-panel-configurations',
@@ -68,5 +69,14 @@ export class PanelConfigurationsComponent implements OnInit {
       DialogColorScheme.LIGHT,
       DialogSeverity.DANGER
     )
+  }
+
+  public openCreatePanel(): void {
+    this.dialogService.openSidebarDialog(EditPanelConfigurationDialogComponent, (panelConfiguration?: PanelConfiguration) => {
+      if (!panelConfiguration) {
+        return
+      }
+      this.panelConfigurationStateService.createPanelConfiguration(panelConfiguration)
+    })
   }
 }

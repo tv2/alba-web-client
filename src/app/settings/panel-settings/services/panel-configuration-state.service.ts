@@ -56,6 +56,14 @@ export class PanelConfigurationStateService {
     this.panelConfigurationSubject.asObservable().subscribe(callback)
   }
 
+  public createPanelConfiguration(panelConfiguration: PanelConfiguration): void {
+    this.panelHttpService
+      .createPanelConfiguration(panelConfiguration)
+      .subscribe(() =>
+        this.notificationService.createInfoNotification($localize`panel-configuration.created.message "${panelConfiguration.type} - ${panelConfiguration.model} ${panelConfiguration.hostname}"`)
+      )
+  }
+
   public deletePanelConfiguration(panelConfiguration: PanelConfiguration): void {
     this.panelHttpService
       .deletePanelConfiguration(panelConfiguration)
