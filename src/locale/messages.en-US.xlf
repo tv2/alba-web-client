@@ -710,6 +710,18 @@
         <source>panel-layout-configuration.created.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
         <target state="new">Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; was created</target>
       </trans-unit>
+      <trans-unit id="425549278464423676" datatype="html">
+        <source>create-panel-layout-configuration.type.label</source>
+        <target state="new">Type</target>
+      </trans-unit>
+      <trans-unit id="6801883777032313003" datatype="html">
+        <source>create-panel-layout-configuration.model.label</source>
+        <target state="new">Model</target>
+      </trans-unit>
+      <trans-unit id="245233698620815793" datatype="html">
+        <source>create-panel-layout-configuration.name.label</source>
+        <target state="new">Name</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

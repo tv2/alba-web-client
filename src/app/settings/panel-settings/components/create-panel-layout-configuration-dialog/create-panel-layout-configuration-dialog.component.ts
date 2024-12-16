@@ -7,14 +7,10 @@ import { PanelLayoutConfiguration } from '../../models/panel-layout-configuratio
   templateUrl: './create-panel-layout-configuration-dialog.component.html',
 })
 export class CreatePanelLayoutConfigurationDialogComponent {
-  public panelLayoutConfiguration?: PanelLayoutConfiguration
-
   constructor(
-    @Inject(MAT_DIALOG_DATA) panelLayoutConfiguration: PanelLayoutConfiguration | undefined,
+    @Inject(MAT_DIALOG_DATA) _panelLayoutConfiguration: PanelLayoutConfiguration | undefined,
     private readonly dialogRef: MatDialogRef<CreatePanelLayoutConfigurationDialogComponent>
-  ) {
-    this.panelLayoutConfiguration = panelLayoutConfiguration
-  }
+  ) {}
 
   public closeDialog(panelLayoutConfiguration?: PanelLayoutConfiguration): void {
     this.dialogRef.close(panelLayoutConfiguration)

@@ -3,7 +3,7 @@ import { PanelLayoutConfiguration } from '../../models/panel-layout-configuratio
 import { PanelLayoutConfigurationStateService } from '../../services/panel-layout-configuration-state.service'
 import { SofieTableHeader } from '../../../../shared/components/table/table.component'
 import { DialogService } from '../../../../shared/services/dialog.service'
-import { CreatePanelLayoutConfigurationDialogComponent } from '../edit-panel-layout-configuration-dialog/create-panel-layout-configuration-dialog.component'
+import { CreatePanelLayoutConfigurationDialogComponent } from '../create-panel-layout-configuration-dialog/create-panel-layout-configuration-dialog.component'
 
 @Component({
   selector: 'sofie-panel-layout-configurations',
@@ -15,12 +15,12 @@ export class PanelLayoutConfigurationsComponent {
 
   public readonly headers: SofieTableHeader<PanelLayoutConfiguration>[] = [
     {
-      name: $localize`panel-layout-configuration.column-title.name`,
-      sortCallback: (a: PanelLayoutConfiguration, b: PanelLayoutConfiguration): number => a.name.localeCompare(b.name),
-    },
-    {
       name: $localize`panel-layout-configuration.column-title.type-model`,
       sortCallback: (a: PanelLayoutConfiguration, b: PanelLayoutConfiguration): number => `${a.type}-${a.model}`.localeCompare(`${b.type}-${b.model}`),
+    },
+    {
+      name: $localize`panel-layout-configuration.column-title.name`,
+      sortCallback: (a: PanelLayoutConfiguration, b: PanelLayoutConfiguration): number => a.name.localeCompare(b.name),
     },
   ]
 

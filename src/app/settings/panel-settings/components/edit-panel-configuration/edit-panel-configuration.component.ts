@@ -69,7 +69,7 @@ export class EditPanelConfigurationComponent implements OnInit {
     this.onCancel.emit()
   }
 
-  public updateModelOptions(panelType: PanelType): void {
+  private updateModelOptions(panelType: PanelType): void {
     switch (panelType) {
       case PanelType.SKAARHOJ: {
         this.modelOptions = [
@@ -90,7 +90,7 @@ export class EditPanelConfigurationComponent implements OnInit {
     }
   }
 
-  public updatePanelLayoutConfigurationOptions(panelModel: PanelModel): void {
+  private updatePanelLayoutConfigurationOptions(panelModel: PanelModel): void {
     const panelType: PanelType | undefined = this.form.get('type')?.value
     if (!panelType || !this.panelTypeAndModelValidator.isTypeAndModelCombinationValid(panelType, panelModel)) {
       this.panelLayoutConfigurationOptions = []
@@ -124,12 +124,12 @@ export class EditPanelConfigurationComponent implements OnInit {
     this.form.get('panelLayoutConfigurationId')?.setValue('')
   }
 
-  private updateSaveButtonTooltip(): string | undefined {
+  private updateSaveButtonTooltip(): void {
     const invalidControlsLabels: string[] = this.findInvalidControlsLabels()
     if (invalidControlsLabels.length > 0) {
-      return $localize`common.form-required-field.button-tooltip` + ` ${invalidControlsLabels.join(', ')}`
+      this.saveButtonTooltip = $localize`common.form-required-field.button-tooltip` + ` ${invalidControlsLabels.join(', ')}`
     } else {
-      return undefined
+      this.saveButtonTooltip = undefined
     }
   }
 
