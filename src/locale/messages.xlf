@@ -515,6 +515,18 @@
       <trans-unit id="3438356766589437105" datatype="html">
         <source>panel-input-modifier.delete.disabled.tooltip</source>
       </trans-unit>
+      <trans-unit id="8742518879596993494" datatype="html">
+        <source>panel-layout-configuration.card-header</source>
+      </trans-unit>
+      <trans-unit id="7596569280249107871" datatype="html">
+        <source>panel-layout-configuration.column-title.type-model</source>
+      </trans-unit>
+      <trans-unit id="852260323492210123" datatype="html">
+        <source>panel-layout-configuration.column-title.name</source>
+      </trans-unit>
+      <trans-unit id="7803238796679111148" datatype="html">
+        <source>panel-configuration.card-header</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
