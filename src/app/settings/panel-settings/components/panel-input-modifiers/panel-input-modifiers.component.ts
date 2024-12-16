@@ -17,8 +17,10 @@ export class PanelInputModifiersComponent implements OnInit {
   protected readonly IconSize = IconSize
 
   public deleteTooltipMessage: string = $localize`panel-input-modifier.delete.tooltip`
+  public disabledDeleteTooltipMessage: string = $localize`panel-input-modifier.delete.disabled.tooltip`
 
   public panelInputModifiers: PanelInputModifier[] = []
+  public panelInputModifiersNotAbleToBeDeleted: PanelInputModifier[] = []
 
   public readonly headers: SofieTableHeader<PanelInputModifier>[] = [
     {
@@ -34,6 +36,9 @@ export class PanelInputModifiersComponent implements OnInit {
 
   public ngOnInit(): void {
     this.panelInputModifierStateService.subscribeToPanelInputModifiers(panelInputModifiers => (this.panelInputModifiers = panelInputModifiers))
+    this.panelInputModifierStateService.subscribeToPanelInputModifiersNotAbleToBeDeleted(
+      panelInputModifiersNotAbleToBeDeleted => (this.panelInputModifiersNotAbleToBeDeleted = panelInputModifiersNotAbleToBeDeleted)
+    )
   }
 
   public openCreateModifier(): void {
@@ -54,5 +59,9 @@ export class PanelInputModifiersComponent implements OnInit {
       DialogColorScheme.LIGHT,
       DialogSeverity.DANGER
     )
+  }
+
+  public isDeleteDisabled(panelInputModifier: PanelInputModifier): boolean {
+    return this.panelInputModifiersNotAbleToBeDeleted.includes(panelInputModifier)
   }
 }

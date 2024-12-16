@@ -512,6 +512,9 @@
       <trans-unit id="6672632916396225015" datatype="html">
         <source>panel-input-modifier.delete.tooltip</source>
       </trans-unit>
+      <trans-unit id="3438356766589437105" datatype="html">
+        <source>panel-input-modifier.delete.disabled.tooltip</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

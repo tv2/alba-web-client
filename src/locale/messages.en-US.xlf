@@ -682,6 +682,10 @@
         <source>panel-input-modifier.confirm-delete.message</source>
         <target state="new">Are you sure you want to delete the modifier?</target>
       </trans-unit>
+      <trans-unit id="3438356766589437105" datatype="html">
+        <source>panel-input-modifier.delete.disabled.tooltip</source>
+        <target state="new">Unable to delete the modifier since it is being used by a panel layout</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

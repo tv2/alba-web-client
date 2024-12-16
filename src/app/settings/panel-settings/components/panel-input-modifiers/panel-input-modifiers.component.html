@@ -9,7 +9,14 @@
             <td>{{panelInputModifier.name}}</td>
             <td class="text-right">
                 <sofie-button-group>
-                    <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="deleteTooltipMessage" (click)="deletePanelInputModifier(panelInputModifier)"/>
+                    <sofie-icon-button
+                            [icon]="Icon.TRASH_CAN"
+                            [iconSize]="IconSize.L"
+                            [tooltip]="deleteTooltipMessage"
+                            (click)="deletePanelInputModifier(panelInputModifier)"
+                            [disabled]="isDeleteDisabled(panelInputModifier)"
+                            [disabledTooltip]="disabledDeleteTooltipMessage"
+                    />
                 </sofie-button-group>
             </td>
         </ng-template>
