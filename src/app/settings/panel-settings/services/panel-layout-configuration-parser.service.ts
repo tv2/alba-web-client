@@ -5,8 +5,6 @@ import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
 
 @Injectable()
 export class PanelLayoutConfigurationParser {
-  constructor() {}
-
   private readonly panelLayoutConfigurationParser = zod.object({
     id: zod.string().min(1),
     name: zod.string(),

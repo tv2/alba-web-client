@@ -16,11 +16,16 @@ import { PanelLayoutConfigurationEventObserver } from './services/panel-layout-c
 import { EditPanelConfigurationDialogComponent } from './components/edit-panel-configuration-dialog/edit-panel-configuration-dialog.component'
 import { EditPanelConfigurationComponent } from './components/edit-panel-configuration/edit-panel-configuration.component'
 import { PanelTypeAndModelValidatorService } from './services/panel-type-and-model-validator.service'
+import { PanelInputModifiersComponent } from './components/panel-input-modifiers/panel-input-modifiers.component'
+import { PanelInputModifierParser } from './services/panel-input-modifier-parser.service'
+import { PanelInputModifierStateService } from './services/panel-input-modifier-state.service'
+import { PanelInputModifierEventObserver } from './services/panel-input-modifier-event-observer.service'
+import { PanelInputModifierEventParser } from './services/panel-input-modifier-event-parser.service'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
 @NgModule({
-  declarations: [PanelSettingsPageComponent, PanelConfigurationsComponent, EditPanelConfigurationDialogComponent, EditPanelConfigurationComponent],
+  declarations: [PanelSettingsPageComponent, PanelConfigurationsComponent, EditPanelConfigurationDialogComponent, EditPanelConfigurationComponent, PanelInputModifiersComponent],
   imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
   providers: [
     PanelHttpService,
@@ -33,6 +38,10 @@ const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
     PanelLayoutConfigurationStateService,
     PanelLayoutConfigurationEventObserver,
     PanelTypeAndModelValidatorService,
+    PanelInputModifierParser,
+    PanelInputModifierStateService,
+    PanelInputModifierEventObserver,
+    PanelInputModifierEventParser,
   ],
 })
 export class PanelSettingsModule {}
