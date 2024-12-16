@@ -542,6 +542,21 @@
       <trans-unit id="6801883777032313003" datatype="html">
         <source>create-panel-layout-configuration.model.label</source>
       </trans-unit>
+      <trans-unit id="2286969613320348641" datatype="html">
+        <source>panel-layout-configuration.deleted.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
+      </trans-unit>
+      <trans-unit id="4967350349464540309" datatype="html">
+        <source>panel-layout-configuration.confirm-delete.message</source>
+      </trans-unit>
+      <trans-unit id="648311264643035217" datatype="html">
+        <source>panel-layout-configuration.confirm-delete.title</source>
+      </trans-unit>
+      <trans-unit id="5206259845825023313" datatype="html">
+        <source>panel-layout-configuration.delete.tooltip</source>
+      </trans-unit>
+      <trans-unit id="5927007552521513336" datatype="html">
+        <source>panel-layout-configuration.delete.disabled.tooltip</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

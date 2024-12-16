@@ -7,7 +7,19 @@
     <sofie-table [headers]="headers" [entities]="panelLayoutConfigurations" [rowTemplate]="tableRowData">
         <ng-template #tableRowData let-panelLayoutConfiguration="tableRowData">
             <td class="td-width">{{panelLayoutConfiguration.type}} - {{panelLayoutConfiguration.model}}</td>
-            <td>{{panelLayoutConfiguration.name}}</td>
+            <td class="td-width">{{panelLayoutConfiguration.name}}</td>
+            <td class="text-right">
+                <sofie-button-group>
+                    <sofie-icon-button
+                            [icon]="Icon.TRASH_CAN"
+                            [iconSize]="IconSize.L"
+                            [tooltip]="deleteTooltipMessage"
+                            (click)="deletePanelLayoutConfiguration(panelLayoutConfiguration)"
+                            [disabled]="isDeleteDisabled(panelLayoutConfiguration)"
+                            [disabledTooltip]="disabledDeleteTooltipMessage"
+                    />
+                </sofie-button-group>
+            </td>
         </ng-template>
     </sofie-table>
 </sofie-card>

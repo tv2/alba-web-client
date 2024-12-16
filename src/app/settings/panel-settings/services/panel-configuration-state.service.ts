@@ -56,6 +56,10 @@ export class PanelConfigurationStateService {
     this.panelConfigurationSubject.asObservable().subscribe(callback)
   }
 
+  public getPanelConfigurations(): PanelConfiguration[] {
+    return this.panelConfigurations
+  }
+
   public createPanelConfiguration(panelConfiguration: PanelConfiguration): void {
     this.panelHttpService
       .createPanelConfiguration(panelConfiguration)
