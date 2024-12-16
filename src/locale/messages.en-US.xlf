@@ -662,6 +662,10 @@
         <source>edit-panel-input-modifier.name.label</source>
         <target state="new">Name</target>
       </trans-unit>
+      <trans-unit id="416671948027018138" datatype="html">
+        <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+        <target state="new">Modifier &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; was created</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

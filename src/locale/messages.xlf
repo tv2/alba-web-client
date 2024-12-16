@@ -497,6 +497,9 @@
       <trans-unit id="1994353980707053585" datatype="html">
         <source>edit-panel-input-modifier.name.label</source>
       </trans-unit>
+      <trans-unit id="416671948027018138" datatype="html">
+        <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

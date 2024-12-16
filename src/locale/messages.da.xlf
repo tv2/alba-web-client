@@ -662,6 +662,10 @@
         <source>edit-panel-input-modifier.name.label</source>
         <target state="new">Navn</target>
       </trans-unit>
+      <trans-unit id="416671948027018138" datatype="html">
+        <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+        <target state="new">Modifikator &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; blev oprettet</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
