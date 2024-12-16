@@ -702,6 +702,14 @@
         <source>panel-configuration.card-header</source>
         <target state="new">Paneler</target>
       </trans-unit>
+      <trans-unit id="2824487692304790424" datatype="html">
+        <source>edit-panel-layout-configuration.title.create</source>
+        <target state="new">Opret panel layout</target>
+      </trans-unit>
+      <trans-unit id="3082643118302780153" datatype="html">
+        <source>panel-layout-configuration.created.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
+        <target state="new">Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; blev oprettet</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

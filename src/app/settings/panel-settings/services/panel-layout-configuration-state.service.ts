@@ -3,13 +3,18 @@ import { PanelHttpService } from './panel-http.service'
 import { PanelLayoutConfigurationEventObserver } from './panel-layout-configuration-event-observer.service'
 import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
 import { BehaviorSubject } from 'rxjs'
+import { NotificationService } from '../../../shared/services/notification.service'
 
 @Injectable()
 export class PanelLayoutConfigurationStateService {
   private panelLayoutConfigurations: PanelLayoutConfiguration[] = []
   private readonly panelLayoutConfigurationsSubject: BehaviorSubject<PanelLayoutConfiguration[]> = new BehaviorSubject(this.panelLayoutConfigurations)
 
-  constructor(panelHttpService: PanelHttpService, panelLayoutConfigurationEventObserver: PanelLayoutConfigurationEventObserver) {
+  constructor(
+    private readonly panelHttpService: PanelHttpService,
+    panelLayoutConfigurationEventObserver: PanelLayoutConfigurationEventObserver,
+    private readonly notificationService: NotificationService
+  ) {
     panelHttpService.getPanelLayoutConfigurations().subscribe(panelLayoutConfigurations => {
       this.panelLayoutConfigurations = panelLayoutConfigurations
       this.updateSubject()
@@ -53,5 +58,11 @@ export class PanelLayoutConfigurationStateService {
 
   public getPanelLayoutConfigurations(): PanelLayoutConfiguration[] {
     return this.panelLayoutConfigurations
+  }
+
+  public createPanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): void {
+    this.panelHttpService
+      .createPanelLayoutConfiguration(panelLayoutConfiguration)
+      .subscribe(() => this.notificationService.createInfoNotification($localize`panel-layout-configuration.created.message "${panelLayoutConfiguration.name}"`))
   }
 }
