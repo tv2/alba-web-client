@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
-import { FormBuilder, FormGroup, Validators } from '@angular/forms'
+import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { PanelConfiguration } from '../../models/panel-configuration'
 import { PanelModel, PanelType, SkaarhojModel } from '../../models/panel-enums'
 import { SelectOption } from '../../../../shared/models/select-option'
@@ -29,28 +29,27 @@ export class EditPanelConfigurationComponent implements OnInit {
   ]
 
   public modelOptions: SelectOption<PanelModel>[] = []
-
   public panelLayoutConfigurationOptions: SelectOption<string>[] = []
 
   constructor(
-    private readonly formBuilder: FormBuilder,
+    private readonly formBuilder: NonNullableFormBuilder,
     private readonly panelLayoutConfigurationStateService: PanelLayoutConfigurationStateService,
     private readonly panelTypeAndModelValidator: PanelTypeAndModelValidatorService
   ) {}
 
   public ngOnInit(): void {
     this.form = this.formBuilder.group({
-      type: this.formBuilder.nonNullable.control(this.panelConfiguration?.type ?? PanelType.SKAARHOJ, Validators.required),
-      model: this.formBuilder.nonNullable.control(this.panelConfiguration?.model, Validators.required),
-      hostname: this.formBuilder.nonNullable.control(this.panelConfiguration?.hostname ?? '', Validators.required),
-      panelGroupId: this.formBuilder.nonNullable.control(PANEL_GROUP_ID),
-      panelLayoutConfigurationId: this.formBuilder.nonNullable.control(this.panelConfiguration?.panelLayoutConfigurationId ?? ''),
+      type: this.formBuilder.control(this.panelConfiguration?.type ?? PanelType.SKAARHOJ, Validators.required),
+      model: this.formBuilder.control(this.panelConfiguration?.model, Validators.required),
+      hostname: this.formBuilder.control(this.panelConfiguration?.hostname ?? '', Validators.required),
+      panelGroupId: this.formBuilder.control(PANEL_GROUP_ID),
+      panelLayoutConfigurationId: this.formBuilder.control(this.panelConfiguration?.panelLayoutConfigurationId ?? ''),
     })
 
     this.form.get('type')?.valueChanges.subscribe((panelType: PanelType) => this.updateModelOptions(panelType))
-    this.updateModelOptions(this.panelConfiguration?.type ?? PanelType.SKAARHOJ)
-
     this.form.get('model')?.valueChanges.subscribe((panelModel: PanelModel) => this.updatePanelLayoutConfigurationOptions(panelModel))
+
+    this.updateModelOptions(this.panelConfiguration?.type ?? PanelType.SKAARHOJ)
   }
 
   public save(): void {
