@@ -7,11 +7,10 @@
   <sofie-icon-button
     [icon]="Icon.CIRCLE_EXCLAMATION"
     [iconSize]="IconSize.XL"
-  >
-  </sofie-icon-button>
+  />
   <span *ngIf="notifications.length > 0" class="notification-count">{{ notifications.length }}</span>
 </div>
 
 <ng-template #tooltip>
-    <sofie-text-tooltip i18n-text text="notification-icon.toggle-panel.tooltip"></sofie-text-tooltip>
+    <sofie-text-tooltip i18n-text text="notification-icon.toggle-panel.tooltip" />
 </ng-template>

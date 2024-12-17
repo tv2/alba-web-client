@@ -1,7 +1,7 @@
 <table *ngIf="entities.length > 0; else emptyTable">
     <thead>
         <th *ngIf="showCheckboxes" class="checkbox-column">
-            <sofie-checkbox [isSelected]="selectedEntities.size > 0" [usePartialIcon]="!isAllEntitiesSelected()" (onToggle)="toggleAllEntities($event)"></sofie-checkbox>
+            <sofie-checkbox [isSelected]="selectedEntities.size > 0" [usePartialIcon]="!isAllEntitiesSelected()" (onToggle)="toggleAllEntities($event)" />
         </th>
         <th *ngFor="let header of headers" (click)="toggleTableHeaderForSorting(header)">
             {{ header.name }}
@@ -10,23 +10,21 @@
                 [style.top.px]="getSortIconTopPostion(header)"
                 [ngClass]="{ hidden: !header.sortDirection }"
                 [icon]="getSortIcon(header)"
-                [iconSize]="IconSize.XS">
-            </sofie-icon-button>
+                [iconSize]="IconSize.XS" />
         </th>
     </thead>
     <tbody>
         <ng-container *ngFor="let entity of entities">
             <tr *ngIf="shouldShowRowCallback(entity)">
                 <td *ngIf="showCheckboxes" class="checkbox-column">
-                    <sofie-checkbox [isSelected]="isEntitySelected(entity)" (onToggle)="toggleEntity($event, entity)"></sofie-checkbox>
+                    <sofie-checkbox [isSelected]="isEntitySelected(entity)" (onToggle)="toggleEntity($event, entity)" />
                 </td>
-                <ng-container [ngTemplateOutlet]="rowTemplate" [ngTemplateOutletContext]="getRowTemplateContext(entity)">
-                </ng-container>
+                <ng-container [ngTemplateOutlet]="rowTemplate" [ngTemplateOutletContext]="getRowTemplateContext(entity)" />
             </tr>
         </ng-container>
     </tbody>
 </table>
 
 <ng-template #emptyTable>
-    <sofie-empty-table></sofie-empty-table>
+    <sofie-empty-table />
 </ng-template>

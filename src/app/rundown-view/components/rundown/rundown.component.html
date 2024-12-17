@@ -1,13 +1,12 @@
 <div class="segments">
     <ng-container #segmentList *ngFor="let segment of rundown?.segments; trackBy: trackSegment">
-        <sofie-invalid-segment *ngIf="segment.invalidity; else miniShelfTemplate" [segment]="segment">
-        </sofie-invalid-segment>
+        <sofie-invalid-segment *ngIf="segment.invalidity; else miniShelfTemplate" [segment]="segment" />
         <ng-template #miniShelfTemplate>
             <sofie-mini-shelf
                     *ngIf="segment.metadata?.miniShelfVideoClipFile; else onAirSegmentTemplate"
                     [segment]="segment"
                     [videoClipAction]="miniShelfSegmentActionMappings[segment.id]"
-            ></sofie-mini-shelf>
+            />
         </ng-template>
         <ng-template #onAirSegmentTemplate>
             <sofie-sticky-segment
@@ -19,7 +18,7 @@
                     [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
                     [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
                     [currentEpochTime]="currentEpochTime"
-            ></sofie-sticky-segment>
+            />
         </ng-template>
         <ng-template #segmentTemplate>
           <sofie-segment
@@ -31,7 +30,7 @@
             [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
             [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
             [currentEpochTime]="currentEpochTime"
-          ></sofie-segment>
+          />
         </ng-template>
     </ng-container>
 </div>

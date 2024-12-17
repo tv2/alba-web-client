@@ -1,13 +1,13 @@
 <sofie-row class="dialog-header">
     <h2 class="m-0">{{title}}</h2>
-    <sofie-spacer></sofie-spacer>
-    <sofie-icon-button [icon]="Icon.X_MARK" [iconSize]="IconSize.XL" (click)="cancelDialog()"></sofie-icon-button>
+    <sofie-spacer />
+    <sofie-icon-button [icon]="Icon.X_MARK" [iconSize]="IconSize.XL" (click)="cancelDialog()" />
 </sofie-row>
 <div class="dialog-body" [ngClass]="theme.toLowerCase()">
     <mat-dialog-content class="dialog-content">{{message}}</mat-dialog-content>
     <mat-dialog-actions class="dialog-actions">
         <sofie-button [type]="cancelButtonColor" (click)="cancelDialog()">{{cancelButtonText}}</sofie-button>
-        <sofie-spacer></sofie-spacer>
+        <sofie-spacer />
         <sofie-button [type]="confirmButtonColor" (click)="confirmDialog()">{{okButtonText}}</sofie-button>
     </mat-dialog-actions>
 </div>
