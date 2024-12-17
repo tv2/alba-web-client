@@ -1,19 +1,19 @@
 <div class="container pb-2 pt-2">
-    <label *ngIf="label" class="mb-1">{{ label }}<sofie-required-mark *ngIf="isRequired" /></label>
-    <div class="multi-select">
-        <div class="display-area" (click)="toggleIsShowingOptions()">
-            <div class="display-text">
-                {{ selectedOptions.length > 0 ? getSelectedOptionsAsDisplay() : (placeholder ?? label) }}
-            </div>
-            <sofie-icon-button *ngIf="selectedOptions.length > 0" [icon]="Icon.X_MARK" (click)="clearAllSelected(); $event.stopPropagation()" class="ms-1" />
-        </div>
-
-        <div *ngIf="isOpen" class="multi-select-dropdown" >
-            <div *ngFor="let option of selectableOptions" class="multi-select-dropdown-item p-3" (click)="toggleOption(option)">
-                {{ option.name }}
-                <sofie-icon-button *ngIf="option.isSelected" [icon]="Icon.CHECK" [iconSize]="IconSize.M" />
-            </div>
-        </div>
+  <label *ngIf="label" class="mb-1">{{ label }}<sofie-required-mark *ngIf="isRequired" /></label>
+  <div class="multi-select">
+    <div class="display-area" (click)="toggleIsShowingOptions()">
+      <div class="display-text">
+        {{ selectedOptions.length > 0 ? getSelectedOptionsAsDisplay() : placeholder ?? label }}
+      </div>
+      <sofie-icon-button *ngIf="selectedOptions.length > 0" [icon]="Icon.X_MARK" (click)="clearAllSelected(); $event.stopPropagation()" class="ms-1" />
     </div>
-    <sofie-error-message *ngIf="errorMessage">{{ errorMessage }}</sofie-error-message>
+
+    <div *ngIf="isOpen" class="multi-select-dropdown">
+      <div *ngFor="let option of selectableOptions" class="multi-select-dropdown-item p-3" (click)="toggleOption(option)">
+        {{ option.name }}
+        <sofie-icon-button *ngIf="option.isSelected" [icon]="Icon.CHECK" [iconSize]="IconSize.M" />
+      </div>
+    </div>
+  </div>
+  <sofie-error-message *ngIf="errorMessage">{{ errorMessage }}</sofie-error-message>
 </div>

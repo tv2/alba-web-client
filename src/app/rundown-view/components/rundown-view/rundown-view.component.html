@@ -1,47 +1,42 @@
 <ng-container *ngIf="isLoadingRundown; else rundownLoaded">
-    <div class="loading-rundown">
-        <span class="mb-4">Loading the rundown...</span>
-        <a href="/">
-            <sofie-button>Go back to rundown overview</sofie-button>
-        </a>
-    </div>
+  <div class="loading-rundown">
+    <span class="mb-4">Loading the rundown...</span>
+    <a href="/">
+      <sofie-button>Go back to rundown overview</sofie-button>
+    </a>
+  </div>
 </ng-container>
 
 <ng-template #rundownLoaded>
-    <ng-container *ngIf="rundown; else rundownRemoved">
-        <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
-        <sofie-rundown-header [rundown]="rundown" />
-        <sofie-on-air-details-panel [rundown]="rundown" />
-        <div class="rundown-viewport">
-           <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications" />
-           <sofie-rundown [rundown]="rundown" />
-           <sofie-notification-panel />
-        </div>
-        <sofie-draggable-shelf localStorageKey="producer-shelf">
-            <sofie-producer-shelf
-                    [keyBindings]="keyBindings"
-                    [keystrokes]="keystrokes"
-                    [rundown]="rundown"
-            />
-        </sofie-draggable-shelf>
-    </ng-container>
+  <ng-container *ngIf="rundown; else rundownRemoved">
+    <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
+    <sofie-rundown-header [rundown]="rundown" />
+    <sofie-on-air-details-panel [rundown]="rundown" />
+    <div class="rundown-viewport">
+      <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications" />
+      <sofie-rundown [rundown]="rundown" />
+      <sofie-notification-panel />
+    </div>
+    <sofie-draggable-shelf localStorageKey="producer-shelf">
+      <sofie-producer-shelf [keyBindings]="keyBindings" [keystrokes]="keystrokes" [rundown]="rundown" />
+    </sofie-draggable-shelf>
+  </ng-container>
 </ng-template>
 
 <ng-template #rundownRemoved>
-    <div class="loading-rundown" *ngIf="rundownWasRemoved; else rundownDoesNotExist">
-        <span class="mb-4">Rundown was removed.</span>
-        <a href="/">
-            <sofie-button>Go to rundowns</sofie-button>
-        </a>
-    </div>
+  <div class="loading-rundown" *ngIf="rundownWasRemoved; else rundownDoesNotExist">
+    <span class="mb-4">Rundown was removed.</span>
+    <a href="/">
+      <sofie-button>Go to rundowns</sofie-button>
+    </a>
+  </div>
 </ng-template>
 
 <ng-template #rundownDoesNotExist>
-    <div class="loading-rundown">
-        <span class="mb-4">Rundown does not exist.</span>
-        <a href="/">
-            <sofie-button>Go to rundowns</sofie-button>
-        </a>
-    </div>
+  <div class="loading-rundown">
+    <span class="mb-4">Rundown does not exist.</span>
+    <a href="/">
+      <sofie-button>Go to rundowns</sofie-button>
+    </a>
+  </div>
 </ng-template>
-

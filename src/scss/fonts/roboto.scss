@@ -10,15 +10,15 @@ $fontFaces: (
   (300, normal, url(../../assets/fonts/roboto/Roboto-Light.woff2)),
   (300, italic, url(../../assets/fonts/roboto/Roboto-LightItalic.woff2)),
   (100, normal, url(../../assets/fonts/roboto/Roboto-Thin.woff2)),
-  (100, italic, url(../../assets/fonts/roboto/Roboto-ThinItalic.woff2)),
+  (100, italic, url(../../assets/fonts/roboto/Roboto-ThinItalic.woff2))
 );
 
 @each $fontFace in $fontFaces {
   @font-face {
-    font-family: "Roboto";
+    font-family: 'Roboto';
     font-weight: nth($fontFace, 1);
     font-style: nth($fontFace, 2);
     font-display: swap;
-    src: nth($fontFace, 3) format("woff2");
+    src: nth($fontFace, 3) format('woff2');
   }
 }

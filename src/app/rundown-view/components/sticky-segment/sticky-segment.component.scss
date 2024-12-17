@@ -4,7 +4,10 @@
   top: -1px;
   bottom: -1px;
   z-index: 250;
-  transition: padding .2s, background-color .2s, box-shadow .2s;
+  transition:
+    padding 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
 
   &.stuck {
     padding: 10px 0;

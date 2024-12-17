@@ -2,40 +2,21 @@
   <form [formGroup]="actionTriggerForm" class="left-container">
     <div [formGroupName]="'data'">
       <div class="relative">
-        <sofie-text-input
-          i18n-label
-          label="global.label"
-          [formControlName]="'label'" />
+        <sofie-text-input i18n-label label="global.label" [formControlName]="'label'" />
         <sofie-icon-button
-        [icon]="Icon.KEYBOARD"
-        [iconSize]="IconSize.L"
-        (click)="toggleKeyboardVisibility()"
-        aria-label="edit-keyboard-mapping.toggle-virtual-keyboard.button"
-        class="keyboard-icon"
-        />
+          [icon]="Icon.KEYBOARD"
+          [iconSize]="IconSize.L"
+          (click)="toggleKeyboardVisibility()"
+          aria-label="edit-keyboard-mapping.toggle-virtual-keyboard.button"
+          class="keyboard-icon" />
         <div class="triangle" *ngIf="isKeyboardVisible"></div>
-        <sofie-keyboard-input
-          [isRequired]="true"
-          i18n-label
-          label="action-triggers.shortcut.label"
-          [formControlName]="'keys'"
-          i18n-errorMessage
-          errorMessage="action-triggers.shortcut.error"
-        />
+        <sofie-keyboard-input [isRequired]="true" i18n-label label="action-triggers.shortcut.label" [formControlName]="'keys'" i18n-errorMessage errorMessage="action-triggers.shortcut.error" />
       </div>
       <sofie-spacer />
       <div *ngIf="isKeyboardVisible" #floatingKeyboard class="floating-keyboard">
-        <sofie-virtual-keyboard class="sofie-virtual-keyboard"
-          (keyPressed)="updateKeys($event)"
-          [keyBindings]="keyBindings"
-          [keystrokes]="keystrokes" />
+        <sofie-virtual-keyboard class="sofie-virtual-keyboard" (keyPressed)="updateKeys($event)" [keyBindings]="keyBindings" [keystrokes]="keystrokes" />
       </div>
-      <sofie-keyboard-input
-        i18n-label
-        label="action-triggers.physical-mapping.label"
-        [formControlName]="'mappedToKeys'"
-        i18n-helpText
-        helpText="action-triggers.physical-mapping-help.tooltip" />
+      <sofie-keyboard-input i18n-label label="action-triggers.physical-mapping.label" [formControlName]="'mappedToKeys'" i18n-helpText helpText="action-triggers.physical-mapping-help.tooltip" />
       <sofie-color-picker
         i18n-label
         label="action-triggers.override-color.label"

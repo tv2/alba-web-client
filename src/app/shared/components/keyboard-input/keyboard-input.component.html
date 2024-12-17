@@ -4,14 +4,8 @@
     <sofie-icon-button *ngIf="helpText" [tooltip]="helpText" [icon]="Icon.CIRCLE_QUESTION" [iconSize]="IconSize.M" />
   </sofie-row>
   <div class="input">
-    <input
-      (focus)="markFirstKey()"
-      (focusout)="markAsTouched()"
-      [readOnly]="true"
-      (keydown)="registerKey($event)"
-      [placeholder]="placeholder ?? label"
-      [value]="value ?? [] | formatKeyboardKeys" />
-      <sofie-icon-button *ngIf="!!value && value.length > 0" [icon]="Icon.X_MARK" (click)="clearValue()" />
+    <input (focus)="markFirstKey()" (focusout)="markAsTouched()" [readOnly]="true" (keydown)="registerKey($event)" [placeholder]="placeholder ?? label" [value]="value ?? [] | formatKeyboardKeys" />
+    <sofie-icon-button *ngIf="!!value && value.length > 0" [icon]="Icon.X_MARK" (click)="clearValue()" />
   </div>
   <sofie-error-message *ngIf="errorMessage">{{ errorMessage }}</sofie-error-message>
 </div>

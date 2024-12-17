@@ -1,6 +1,6 @@
 <ng-container *ngIf="previewUrl.length > 0">
-    <video #videoElementRef [src]="previewUrl"></video>
-    <div class="time-code">
-        <span>{{ positionInVideoInMs | timer: 'HH?:mm:ss' }}</span>
-    </div>
+  <video #videoElementRef [src]="previewUrl"></video>
+  <div class="time-code">
+    <span>{{ positionInVideoInMs | timer: 'HH?:mm:ss' }}</span>
+  </div>
 </ng-container>

@@ -1,12 +1,12 @@
 <form [formGroup]="form" class="mb-3">
-    <sofie-select i18n-label label="edit-panel-configuration.type.label" [formControlName]="'type'" [options]="typeOptions" [isRequired]="true" />
-    <sofie-select i18n-label label="edit-panel-configuration.model.label" [formControlName]="'model'" [options]="modelOptions" [isRequired]="true" />
-    <sofie-text-input i18n-label label="edit-panel-configuration.hostname.label" [formControlName]="'hostname'" [isRequired]="true" />
-    <sofie-select i18n-label label="edit-panel-configuration.panel-layout-configuration.label" [formControlName]="'panelLayoutConfigurationId'" [options]="panelLayoutConfigurationOptions" />
+  <sofie-select i18n-label label="edit-panel-configuration.type.label" [formControlName]="'type'" [options]="typeOptions" [isRequired]="true" />
+  <sofie-select i18n-label label="edit-panel-configuration.model.label" [formControlName]="'model'" [options]="modelOptions" [isRequired]="true" />
+  <sofie-text-input i18n-label label="edit-panel-configuration.hostname.label" [formControlName]="'hostname'" [isRequired]="true" />
+  <sofie-select i18n-label label="edit-panel-configuration.panel-layout-configuration.label" [formControlName]="'panelLayoutConfigurationId'" [options]="panelLayoutConfigurationOptions" />
 </form>
 
 <sofie-button-group>
-    <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
-    <sofie-spacer />
-    <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</sofie-button>
+  <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
+  <sofie-spacer />
+  <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</sofie-button>
 </sofie-button-group>

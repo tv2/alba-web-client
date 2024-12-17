@@ -9,42 +9,48 @@
   pointer-events: none;
   padding-right: 20px;
 
-  transition: border-radius .2s;
+  transition: border-radius 0.2s;
 
   --flag-label-color: var(--black-color);
   --flag-label-background-color: #a5a5a5;
   --flag-bar-background-color: #a5a5a5;
 
-    .label {
-      position: relative;
-      padding: 3px 4px;
-      height: 20px;
+  .label {
+    position: relative;
+    padding: 3px 4px;
+    height: 20px;
 
-      background-color: var(--flag-label-background-color);
-      color: var(--flag-label-color);
-      font-size: 0.9rem;
-      font-weight: bold;
-      line-height: 0.9rem;
+    background-color: var(--flag-label-background-color);
+    color: var(--flag-label-color);
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 0.9rem;
 
-      transition: padding .2s, color .2s, background-color .2s, font-size .2s;
+    transition:
+      padding 0.2s,
+      color 0.2s,
+      background-color 0.2s,
+      font-size 0.2s;
 
-      &::after {
-        position: absolute;
-        content: '';
-        top: 0;
-        bottom: 0;
-        left: 100%;
-        border-width: 10px;
-        border-style: solid;
-        border-color: transparent transparent transparent var(--flag-label-background-color);
-        transition: border-width .2s, border-color .2s;
-      }
+    &::after {
+      position: absolute;
+      content: '';
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      border-width: 10px;
+      border-style: solid;
+      border-color: transparent transparent transparent var(--flag-label-background-color);
+      transition:
+        border-width 0.2s,
+        border-color 0.2s;
     }
+  }
 
-    .bar {
-      width: 2px;
-      background-color: var(--flag-bar-background-color);
-    }
+  .bar {
+    width: 2px;
+    background-color: var(--flag-bar-background-color);
+  }
 
   &.turned-on {
     border-top-left-radius: 6px;

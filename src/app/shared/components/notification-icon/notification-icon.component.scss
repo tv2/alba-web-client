@@ -10,7 +10,7 @@
 
     sofie-icon-button {
       color: var(--status-code-color);
-      transition: color .2s;
+      transition: color 0.2s;
     }
 
     .notification-count {
@@ -27,7 +27,7 @@
       font-size: 0.7rem;
       font-weight: bold;
       text-align: center;
-      transition: border-color .2s;
+      transition: border-color 0.2s;
     }
 
     &.bad {

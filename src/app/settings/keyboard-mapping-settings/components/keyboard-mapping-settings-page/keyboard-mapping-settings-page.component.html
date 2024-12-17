@@ -1,46 +1,55 @@
 <sofie-page i18n-pageTitle pageTitle="settings.keyboard-mappings.title">
-    <sofie-card *ngIf="keyboardMappings; else loading">
-        <ng-container cardHeader>
-            <sofie-text-input i18n-placeholder placeholder="common-search" [(value)]="searchQuery" />
-            <sofie-spacer />
-            <sofie-button-group>
-                <sofie-button i18n (click)="openCreateKeyboardMapping()">global.create.label</sofie-button>
-                <sofie-json-export-button [data]="getActionTriggersFromKeyboardMappings()" [fileName]="keyboardMappingsFileName" />
-                <sofie-json-import-button (onUpload)="actionTriggersUploaded($event)" [validator]="validateActionTriggers.bind(this)" />
-                <sofie-button *ngIf="selectedKeyboardMappings.size > 0" [type]="'DANGER'" (click)="deleteSelectedKeyboardMapping()" i18n>global.delete-selected.label</sofie-button>
-            </sofie-button-group>
-        </ng-container>
+  <sofie-card *ngIf="keyboardMappings; else loading">
+    <ng-container cardHeader>
+      <sofie-text-input i18n-placeholder placeholder="common-search" [(value)]="searchQuery" />
+      <sofie-spacer />
+      <sofie-button-group>
+        <sofie-button i18n (click)="openCreateKeyboardMapping()">global.create.label</sofie-button>
+        <sofie-json-export-button [data]="getActionTriggersFromKeyboardMappings()" [fileName]="keyboardMappingsFileName" />
+        <sofie-json-import-button (onUpload)="actionTriggersUploaded($event)" [validator]="validateActionTriggers.bind(this)" />
+        <sofie-button *ngIf="selectedKeyboardMappings.size > 0" [type]="'DANGER'" (click)="deleteSelectedKeyboardMapping()" i18n>global.delete-selected.label</sofie-button>
+      </sofie-button-group>
+    </ng-container>
 
-        <sofie-table
-            [entities]="keyboardMappings"
-            [headers]="headers"
-            [rowTemplate]="tableRowTemplate"
-            [shouldShowRowCallback]="doesKeyboardMappingMatchSearchQuery.bind(this)"
-            [showCheckboxes]="true"
-            [(selectedEntities)]="selectedKeyboardMappings"
-        >
-            <ng-template #tableRowTemplate let-keyboardMapping="tableRowData">
-                <td>
-                    {{ getKeyboardMappingName(keyboardMapping) }}
-                </td>
-                <td>
-                    <sofie-rounded-box>{{ getShortcutName(keyboardMapping) }}</sofie-rounded-box>
-                </td>
-                <td>
-                    <sofie-rounded-box class="{{ keyboardMapping.action.metadata.contentType | actionColorClass }}">{{ keyboardMapping.action.name }} </sofie-rounded-box>
-                </td>
-                <td class="text-right">
-                    <sofie-button-group>
-                        <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.L" i18n-tooltip tooltip="keyboard-mapping-settings-page.edit-action-panel" (click)="openEditKeyboardMapping(keyboardMapping)" />
-                        <sofie-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.L" i18n-tooltip tooltip="keyboard-mapping-settings-page.copy-action-panel" (click)="duplicateKeyboardMapping(keyboardMapping)" />
-                        <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" i18n-tooltip tooltip="keyboard-mapping-settings-page.delete-action-panel" (click)="deleteKeyboardMapping(keyboardMapping)" />
-                    </sofie-button-group>
-                </td>
-            </ng-template>
-        </sofie-table>
-    </sofie-card>
+    <sofie-table
+      [entities]="keyboardMappings"
+      [headers]="headers"
+      [rowTemplate]="tableRowTemplate"
+      [shouldShowRowCallback]="doesKeyboardMappingMatchSearchQuery.bind(this)"
+      [showCheckboxes]="true"
+      [(selectedEntities)]="selectedKeyboardMappings">
+      <ng-template #tableRowTemplate let-keyboardMapping="tableRowData">
+        <td>
+          {{ getKeyboardMappingName(keyboardMapping) }}
+        </td>
+        <td>
+          <sofie-rounded-box>{{ getShortcutName(keyboardMapping) }}</sofie-rounded-box>
+        </td>
+        <td>
+          <sofie-rounded-box class="{{ keyboardMapping.action.metadata.contentType | actionColorClass }}">{{ keyboardMapping.action.name }} </sofie-rounded-box>
+        </td>
+        <td class="text-right">
+          <sofie-button-group>
+            <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.L" i18n-tooltip tooltip="keyboard-mapping-settings-page.edit-action-panel" (click)="openEditKeyboardMapping(keyboardMapping)" />
+            <sofie-icon-button
+              [icon]="Icon.TWO_SHEETS_COPY"
+              [iconSize]="IconSize.L"
+              i18n-tooltip
+              tooltip="keyboard-mapping-settings-page.copy-action-panel"
+              (click)="duplicateKeyboardMapping(keyboardMapping)" />
+            <sofie-icon-button
+              [icon]="Icon.TRASH_CAN"
+              [iconSize]="IconSize.L"
+              i18n-tooltip
+              tooltip="keyboard-mapping-settings-page.delete-action-panel"
+              (click)="deleteKeyboardMapping(keyboardMapping)" />
+          </sofie-button-group>
+        </td>
+      </ng-template>
+    </sofie-table>
+  </sofie-card>
 
-    <ng-template #loading>
-        <sofie-loading />
-    </ng-template>
+  <ng-template #loading>
+    <sofie-loading />
+  </ng-template>
 </sofie-page>

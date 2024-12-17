@@ -8,8 +8,7 @@
       [class.is-in-past]="actionRankForOnAirPart && action.rank < actionRankForOnAirPart"
       [action]="action"
       [hasPieceOnAir]="actionIdsWithPiecesOnAir.includes(action.id)"
-      (click)="onExecuteAction(action)"
-    />
+      (click)="onExecuteAction(action)" />
   </ng-container>
   <sofie-action-playhead *ngIf="isPastLastAction && actions.length > 0" />
 </div>

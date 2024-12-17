@@ -34,25 +34,25 @@
 }
 
 .triangle {
-    position: absolute;
-    right: -15px;
-    top: 35px;
-    margin-top: 80px;
-    width: 0;
-    border-bottom: 80px solid black;
-    border-left: 20px solid transparent;
-    border-right: 20px solid transparent;
-    border-top: none;
-    cursor: auto;
-    z-index: 101;
-  }
+  position: absolute;
+  right: -15px;
+  top: 35px;
+  margin-top: 80px;
+  width: 0;
+  border-bottom: 80px solid black;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: none;
+  cursor: auto;
+  z-index: 101;
+}
 
-  .relative {
-    position: relative;
-  }
+.relative {
+  position: relative;
+}
 
-  .keyboard-icon {
-    position: absolute;
-    right: 0;
-    margin-top: 8px;
-  }
+.keyboard-icon {
+  position: absolute;
+  right: 0;
+  margin-top: 8px;
+}

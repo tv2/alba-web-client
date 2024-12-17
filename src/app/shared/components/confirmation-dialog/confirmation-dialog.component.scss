@@ -1,49 +1,52 @@
 sofie-row {
-    align-items: center;
+  align-items: center;
 }
 
 sofie-icon-button {
-    color: var(--white-color);
+  color: var(--white-color);
 
-    &:hover {
-        color: var(--white-color);
-    }
+  &:hover {
+    color: var(--white-color);
+  }
 }
 
 .dialog-header {
-    background-color: var(--tv2-video-clip-color);
-    color: var(--white-color);
-    padding: 8px 24px;
+  background-color: var(--tv2-video-clip-color);
+  color: var(--white-color);
+  padding: 8px 24px;
 
-    h2 {
-        font: 500 20px / 32px Roboto, Helvetica Neue, sans-serif;
-    }
+  h2 {
+    font:
+      500 20px / 32px Roboto,
+      Helvetica Neue,
+      sans-serif;
+  }
 }
 
 :host.danger {
-    .dialog-header {
-        background-color: var(--danger-color);
-    }
+  .dialog-header {
+    background-color: var(--danger-color);
+  }
 }
 
 .dialog-body {
-    padding: 24px;
-    &.dark {
-        background-color: var(--dark-color);
-
-        .dialog-content {
-            color: var(--light-gray-color);
-        }
-    }
+  padding: 24px;
+  &.dark {
+    background-color: var(--dark-color);
 
     .dialog-content {
-        padding: 0;
-        max-width: 500px;
-        color: var(--black-color);
+      color: var(--light-gray-color);
     }
+  }
 
-    .dialog-actions {
-        padding: 8px 0 0 0;
-        margin-top: 12px;
-    }
+  .dialog-content {
+    padding: 0;
+    max-width: 500px;
+    color: var(--black-color);
+  }
+
+  .dialog-actions {
+    padding: 8px 0 0 0;
+    margin-top: 12px;
+  }
 }

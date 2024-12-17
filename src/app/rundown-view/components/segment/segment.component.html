@@ -1,20 +1,15 @@
-<div class="segment ms-4 me-4 mt-1 mb-2"
-  [class.on-air]="segment.isOnAir"
-  [class.is-next]="segment.isNext"
-  [class.remote-piece]="hasRemotePiece"
->
+<div class="segment ms-4 me-4 mt-1 mb-2" [class.on-air]="segment.isOnAir" [class.is-next]="segment.isNext" [class.remote-piece]="hasRemotePiece">
   <div [cdkContextMenuTriggerFor]="contextMenu" class="header">
     <div class="header-toolbar">
       <span class="reference-tag">
         {{ segment.referenceTag }}
       </span>
-      <span class="expected-duration">{{(!segment.isUntimed ? expectedDurationInMs : 0) | timer: 'HH?:mm:ss' }}</span>
+      <span class="expected-duration">{{ (!segment.isUntimed ? expectedDurationInMs : 0) | timer: 'HH?:mm:ss' }}</span>
       <span class="countdown">
         <sofie-countdown-label
           *ngIf="hasRemotePiece && roundedDurationInMsUntilSegmentIsPutOnAir !== undefined"
           [durationInMs]="roundedDurationInMsUntilSegmentIsPutOnAir"
-          [currentEpochTime]="currentEpochTime"
-        />
+          [currentEpochTime]="currentEpochTime" />
       </span>
     </div>
 
@@ -37,7 +32,6 @@
     </div>
   </div>
 
-
   <sofie-scrollable-timeline
     *ngIf="!segment.isOnAir; else onAirTimeline"
     class="timeline"
@@ -45,8 +39,7 @@
     [outputLayers]="outputLayers"
     [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
     [isAutoNextStarted]="isAutoNextStarted"
-    [pixelsPerSecond]="pixelsPerSecond"
-  />
+    [pixelsPerSecond]="pixelsPerSecond" />
 
   <ng-template #onAirTimeline>
     <sofie-follow-playhead-timeline
@@ -57,8 +50,7 @@
       [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
       [isAutoNextStarted]="isAutoNextStarted"
       [pixelsPerSecond]="pixelsPerSecond"
-      [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
-    />
+      [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart" />
   </ng-template>
 </div>
 

@@ -1,15 +1,15 @@
 <div class="invalid-segment ms-4 me-4 mt-1 mb-2">
-    <div class="header">
-        <div class="header-toolbar">
-          <span class="reference-tag">
-            {{ segment.referenceTag }}
-          </span>
-        </div>
-
-        <sofie-attention-banner i18n-label label="invalid-segment.invalid.label" [description]="segment.invalidity?.reason" />
-
-        <div class="title m-2">
-            {{ segment.name }}
-        </div>
+  <div class="header">
+    <div class="header-toolbar">
+      <span class="reference-tag">
+        {{ segment.referenceTag }}
+      </span>
     </div>
+
+    <sofie-attention-banner i18n-label label="invalid-segment.invalid.label" [description]="segment.invalidity?.reason" />
+
+    <div class="title m-2">
+      {{ segment.name }}
+    </div>
+  </div>
 </div>

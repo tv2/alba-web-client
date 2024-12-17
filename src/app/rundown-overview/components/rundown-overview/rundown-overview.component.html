@@ -1,38 +1,34 @@
 <sofie-header />
 <sofie-page i18n-pageTitle pageTitle="rundown-overview.rundown-overview.title">
-    <sofie-notification-popup-container />
-    <sofie-table [entities]="basicRundowns" [headers]="headers" [rowTemplate]="tableRowTemplate">
-        <ng-template #tableRowTemplate let-basicRundown="tableRowData">
-            <td class="pulsating-dot-column">
-                <sofie-pulsating-dot *ngIf="basicRundown.mode === RundownMode.ACTIVE" [color]="'ON_AIR'" [animationDurationSeconds]="3" />
-                <sofie-pulsating-dot *ngIf="basicRundown.mode === RundownMode.REHEARSAL" [color]="'REHEARSAL'" [animationDurationSeconds]="3" />
-            </td>
-            <td>
-                <a [routerLink]="['/', Paths.RUNDOWNS, basicRundown.id]">
-                    {{ basicRundown.name }}
-                </a>
-            </td>
-            <td>
-                {{ getPlannedStart(basicRundown) ? (getPlannedStart(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
-            </td>
-            <td>
-                {{ getDurationInMs(basicRundown) ? (getDurationInMs(basicRundown)! | timer: 'HH:mm:ss') : 'Not set' }}
-            </td>
-            <td>
-                {{ getPlannedEnd(basicRundown) ? (getPlannedEnd(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
-            </td>
-            <td>
-                {{ basicRundown.modifiedAt | date: 'HH:mm – d LLL YYYY' }}
-            </td>
-            <td class="text-right">
-              <sofie-button-group class="ms-2 me-2">
-                <sofie-icon-button
-                  [icon]="Icon.TRASH_CAN"
-                  [iconSize]="IconSize.L"
-                  (click)="openDeletionDialog(basicRundown)"
-                />
-              </sofie-button-group>
-            </td>
-        </ng-template>
-    </sofie-table>
+  <sofie-notification-popup-container />
+  <sofie-table [entities]="basicRundowns" [headers]="headers" [rowTemplate]="tableRowTemplate">
+    <ng-template #tableRowTemplate let-basicRundown="tableRowData">
+      <td class="pulsating-dot-column">
+        <sofie-pulsating-dot *ngIf="basicRundown.mode === RundownMode.ACTIVE" [color]="'ON_AIR'" [animationDurationSeconds]="3" />
+        <sofie-pulsating-dot *ngIf="basicRundown.mode === RundownMode.REHEARSAL" [color]="'REHEARSAL'" [animationDurationSeconds]="3" />
+      </td>
+      <td>
+        <a [routerLink]="['/', Paths.RUNDOWNS, basicRundown.id]">
+          {{ basicRundown.name }}
+        </a>
+      </td>
+      <td>
+        {{ getPlannedStart(basicRundown) ? (getPlannedStart(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
+      </td>
+      <td>
+        {{ getDurationInMs(basicRundown) ? (getDurationInMs(basicRundown)! | timer: 'HH:mm:ss') : 'Not set' }}
+      </td>
+      <td>
+        {{ getPlannedEnd(basicRundown) ? (getPlannedEnd(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
+      </td>
+      <td>
+        {{ basicRundown.modifiedAt | date: 'HH:mm – d LLL YYYY' }}
+      </td>
+      <td class="text-right">
+        <sofie-button-group class="ms-2 me-2">
+          <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" (click)="openDeletionDialog(basicRundown)" />
+        </sofie-button-group>
+      </td>
+    </ng-template>
+  </sofie-table>
 </sofie-page>

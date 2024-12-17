@@ -17,10 +17,10 @@
     --status-code-color: var(--danger-color);
   }
 
-  &.warning, &.unknown {
+  &.warning,
+  &.unknown {
     --status-code-color: var(--attention-color);
   }
-
 }
 
 .text {

@@ -11,7 +11,7 @@
 
   &::before {
     display: block;
-    content: "";
+    content: '';
     margin-left: var(--pin-width);
     border: var(--head-size) solid transparent;
     border-left: var(--head-size) solid var(--on-air-color);

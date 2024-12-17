@@ -3,12 +3,6 @@
     <label *ngIf="label">{{ label }}<sofie-required-mark *ngIf="isRequired" /></label>
     <sofie-icon-button *ngIf="helpText" [tooltip]="helpText" [icon]="Icon.CIRCLE_QUESTION" [iconSize]="IconSize.M" />
   </span>
-  <input
-    [placeholder]="placeholder ?? label"
-    type="text"
-    [ngModel]="value"
-    (ngModelChange)="onChange($event)"
-    (focusout)="markAsTouched()"
-    [disabled]="isDisabled" />
+  <input [placeholder]="placeholder ?? label" type="text" [ngModel]="value" (ngModelChange)="onChange($event)" (focusout)="markAsTouched()" [disabled]="isDisabled" />
   <sofie-error-message *ngIf="errorMessage">{{ errorMessage }}</sofie-error-message>
 </div>
