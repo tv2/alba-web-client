@@ -8,7 +8,7 @@
                 [isMatched]="isKeystrokeMatched(keyboardLayoutKey.key)"
                 [background]="getBackgroundForKey(keyboardLayoutKey.key)"
                 (click)="onExecuteActionsForKeystroke(keyboardLayoutKey.key)"
-        ></sofie-virtual-keyboard-key>
+        />
     </div>
 
     <div *ngFor="let keyboardLayoutKeys of physicalKeyboardLayout.mainKeyRows" class="key-row">
@@ -20,7 +20,7 @@
                 [isMatched]="isKeystrokeMatched(keyboardLayoutKey.key)"
                 [background]="getBackgroundForKey(keyboardLayoutKey.key)"
                 (click)="onExecuteActionsForKeystroke(keyboardLayoutKey.key)"
-        ></sofie-virtual-keyboard-key>
+        />
     </div>
 </div>
 
@@ -34,6 +34,6 @@
                 [isMatched]="isKeystrokeMatched(keyboardLayoutKey.key)"
                 [background]="getBackgroundForKey(keyboardLayoutKey.key)"
                 (click)="onExecuteActionsForKeystroke(keyboardLayoutKey.key)"
-        ></sofie-virtual-keyboard-key>
+        />
     </div>
 </div>

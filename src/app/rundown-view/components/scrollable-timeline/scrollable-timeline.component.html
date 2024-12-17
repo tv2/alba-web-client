@@ -1,4 +1,4 @@
-<sofie-timeline-markers [time]="scrollOffsetInMs" [pixelsPerSecond]="pixelsPerSecond"></sofie-timeline-markers>
+<sofie-timeline-markers [time]="scrollOffsetInMs" [pixelsPerSecond]="pixelsPerSecond" />
 
 <div class="parts" [style.margin-left.px]="(-scrollOffsetInMs * pixelsPerSecond) / 1000">
   <sofie-offsetable-part
@@ -9,10 +9,8 @@
     [offsetDurationInMs]="0"
     [rundownId]="segment.rundownId"
     [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
-    [isAutoNextStarted]="isAutoNextStarted">
-  </sofie-offsetable-part>
-  <sofie-segment-end-indicator [lastPartInSegment]="segment.parts[segment.parts.length - 1]"></sofie-segment-end-indicator>
+    [isAutoNextStarted]="isAutoNextStarted" />
+  <sofie-segment-end-indicator [lastPartInSegment]="segment.parts[segment.parts.length - 1]" />
 </div>
 
-<sofie-editorial-line *ngIf="segment.expectedDurationInMs !== undefined" [expectedDurationInMs]="segment.expectedDurationInMs" [pixelsPerSecond]="pixelsPerSecond" [offsetInMs]="scrollOffsetInMs">
-</sofie-editorial-line>
+<sofie-editorial-line *ngIf="segment.expectedDurationInMs !== undefined" [expectedDurationInMs]="segment.expectedDurationInMs" [pixelsPerSecond]="pixelsPerSecond" [offsetInMs]="scrollOffsetInMs" />

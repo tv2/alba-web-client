@@ -7,16 +7,15 @@
       [partDuration]="partDurationInMs()"
       [playedDurationForPartInMs]="playedDurationInMs"
       [prePlayheadDurationInMs]="prePlayheadDurationInMs"
-      [postPlayheadDurationInMs]="postPlayheadDurationInMs">
-    </sofie-offsetable-piece>
+      [postPlayheadDurationInMs]="postPlayheadDurationInMs" />
   </div>
 </div>
-<sofie-timeline-flag [label]="part.isNext ? (isAutoNextStarted ? autoLabel : nextLabel) : undefined" [turnedOn]="part.isNext"></sofie-timeline-flag>
+<sofie-timeline-flag [label]="part.isNext ? (isAutoNextStarted ? autoLabel : nextLabel) : undefined" [turnedOn]="part.isNext" />
 
 <ng-template #contextMenu>
-  <sofie-part-context-menu *ngIf="isRundownActiveOrRehearsal && !part.invalidity" [part]="part" [rundownId]="rundownId"></sofie-part-context-menu>
+  <sofie-part-context-menu *ngIf="isRundownActiveOrRehearsal && !part.invalidity" [part]="part" [rundownId]="rundownId" />
 </ng-template>
 
 <ng-template #tooltipTemplate>
-  <sofie-invalid-part-tooltip *ngIf="part.invalidity" [invalidity]="part.invalidity"></sofie-invalid-part-tooltip>
+  <sofie-invalid-part-tooltip *ngIf="part.invalidity" [invalidity]="part.invalidity" />
 </ng-template>
