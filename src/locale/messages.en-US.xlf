@@ -576,7 +576,7 @@
       </trans-unit>
       <trans-unit id="5588278383591111363" datatype="html">
         <source>settings.panels.title</source>
-        <target state="new">Panels</target>
+        <target state="new">Panel configuration</target>
       </trans-unit>
       <trans-unit id="5557177260558931242" datatype="html">
         <source>panel-configuration.deleted.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
@@ -685,6 +685,22 @@
       <trans-unit id="3438356766589437105" datatype="html">
         <source>panel-input-modifier.delete.disabled.tooltip</source>
         <target state="new">Unable to delete the modifier since it is being used by a panel layout</target>
+      </trans-unit>
+      <trans-unit id="8742518879596993494" datatype="html">
+        <source>panel-layout-configuration.card-header</source>
+        <target state="new">Panel layouts</target>
+      </trans-unit>
+      <trans-unit id="852260323492210123" datatype="html">
+        <source>panel-layout-configuration.column-title.name</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="7596569280249107871" datatype="html">
+        <source>panel-layout-configuration.column-title.type-model</source>
+        <target state="new">Type - model</target>
+      </trans-unit>
+      <trans-unit id="7803238796679111148" datatype="html">
+        <source>panel-configuration.card-header</source>
+        <target state="new">Panels</target>
       </trans-unit>
     </body>
   </file>
