@@ -21,11 +21,21 @@ import { PanelInputModifierParser } from './services/panel-input-modifier-parser
 import { PanelInputModifierStateService } from './services/panel-input-modifier-state.service'
 import { PanelInputModifierEventObserver } from './services/panel-input-modifier-event-observer.service'
 import { PanelInputModifierEventParser } from './services/panel-input-modifier-event-parser.service'
+import { EditPanelInputModifierDialogComponent } from './components/edit-panel-input-modifier-dialog/edit-panel-input-modifier-dialog.component'
+import { EditPanelInputModifierComponent } from './components/edit-panel-input-modifier/edit-panel-input-modifier.component'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
 @NgModule({
-  declarations: [PanelSettingsPageComponent, PanelConfigurationsComponent, EditPanelConfigurationDialogComponent, EditPanelConfigurationComponent, PanelInputModifiersComponent],
+  declarations: [
+    PanelSettingsPageComponent,
+    PanelConfigurationsComponent,
+    EditPanelConfigurationDialogComponent,
+    EditPanelConfigurationComponent,
+    PanelInputModifiersComponent,
+    EditPanelInputModifierDialogComponent,
+    EditPanelInputModifierComponent,
+  ],
   imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
   providers: [
     PanelHttpService,

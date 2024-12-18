@@ -488,6 +488,18 @@
       <trans-unit id="8478562020839370066" datatype="html">
         <source>panel-input-modifier.column-title.name</source>
       </trans-unit>
+      <trans-unit id="7995071698216066662" datatype="html">
+        <source>edit-panel-input-modifier.title.edit</source>
+      </trans-unit>
+      <trans-unit id="8746940701096782736" datatype="html">
+        <source>edit-panel-input-modifier.title.create</source>
+      </trans-unit>
+      <trans-unit id="1994353980707053585" datatype="html">
+        <source>edit-panel-input-modifier.name.label</source>
+      </trans-unit>
+      <trans-unit id="416671948027018138" datatype="html">
+        <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

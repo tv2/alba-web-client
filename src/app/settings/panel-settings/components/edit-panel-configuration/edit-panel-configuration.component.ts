@@ -31,6 +31,8 @@ export class EditPanelConfigurationComponent implements OnInit {
   public modelOptions: SelectOption<PanelModel>[] = []
   public panelLayoutConfigurationOptions: SelectOption<string>[] = []
 
+  public saveButtonTooltip?: string
+
   constructor(
     private readonly formBuilder: NonNullableFormBuilder,
     private readonly panelLayoutConfigurationStateService: PanelLayoutConfigurationStateService,
@@ -54,9 +56,15 @@ export class EditPanelConfigurationComponent implements OnInit {
     if (this.panelConfiguration?.model) {
       this.updatePanelLayoutConfigurationOptions(this.panelConfiguration.model)
     }
+
+    this.updateSaveButtonTooltip()
+    this.form.valueChanges.subscribe(() => this.updateSaveButtonTooltip())
   }
 
   public save(): void {
+    if (!this.form.valid) {
+      return
+    }
     this.onSave.emit(this.form.value)
   }
 
@@ -119,7 +127,7 @@ export class EditPanelConfigurationComponent implements OnInit {
     this.form.get('panelLayoutConfigurationId')?.setValue('')
   }
 
-  public get invalidControlsErrorMessage(): string | undefined {
+  private updateSaveButtonTooltip(): string | undefined {
     const invalidControlsLabels: string[] = this.findInvalidControlsLabels()
     if (invalidControlsLabels.length > 0) {
       return $localize`common.form-required-field.button-tooltip` + ` ${invalidControlsLabels.join(', ')}`

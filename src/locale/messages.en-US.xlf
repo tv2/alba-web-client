@@ -392,7 +392,7 @@
       </trans-unit>
       <trans-unit id="719177318571875364" datatype="html">
         <source>common.form-required-field.button-tooltip</source>
-        <target>Please fill out the required field(s).</target>
+        <target>Please fill out the required field(s):</target>
       </trans-unit>
       <trans-unit id="5742386463554387927" datatype="html">
         <source>action-triggers.shortcut.error</source>
@@ -649,6 +649,22 @@
       <trans-unit id="8478562020839370066" datatype="html">
         <source>panel-input-modifier.column-title.name</source>
         <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="7995071698216066662" datatype="html">
+        <source>edit-panel-input-modifier.title.edit</source>
+        <target state="new">Edit modifier</target>
+      </trans-unit>
+      <trans-unit id="8746940701096782736" datatype="html">
+        <source>edit-panel-input-modifier.title.create</source>
+        <target state="new">Create modifier</target>
+      </trans-unit>
+      <trans-unit id="1994353980707053585" datatype="html">
+        <source>edit-panel-input-modifier.name.label</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="416671948027018138" datatype="html">
+        <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+        <target state="new">Modifier &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; was created</target>
       </trans-unit>
     </body>
   </file>

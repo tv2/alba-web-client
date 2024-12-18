@@ -3,13 +3,18 @@ import { PanelInputModifier } from '../models/panel-input-modifier'
 import { BehaviorSubject } from 'rxjs'
 import { PanelHttpService } from './panel-http.service'
 import { PanelInputModifierEventObserver } from './panel-input-modifier-event-observer.service'
+import { NotificationService } from '../../../shared/services/notification.service'
 
 @Injectable()
 export class PanelInputModifierStateService {
   private panelInputModifiers: PanelInputModifier[] = []
   private readonly panelInputModifiersSubject: BehaviorSubject<PanelInputModifier[]> = new BehaviorSubject(this.panelInputModifiers)
 
-  constructor(panelHttpService: PanelHttpService, panelInputModifierEventObserver: PanelInputModifierEventObserver) {
+  constructor(
+    private readonly panelHttpService: PanelHttpService,
+    panelInputModifierEventObserver: PanelInputModifierEventObserver,
+    private readonly notificationService: NotificationService
+  ) {
     panelHttpService.getPanelInputModifiers().subscribe(panelInputModifiers => {
       this.panelInputModifiers = panelInputModifiers
       this.updateSubject()
@@ -39,5 +44,11 @@ export class PanelInputModifierStateService {
 
   public subscribeToPanelInputModifiers(callback: (panelInputModifiers: PanelInputModifier[]) => void): void {
     this.panelInputModifiersSubject.asObservable().subscribe(callback)
+  }
+
+  public createPanelInputModifier(panelInputModifier: PanelInputModifier): void {
+    this.panelHttpService
+      .createPanelInputModifier(panelInputModifier)
+      .subscribe(() => this.notificationService.createInfoNotification($localize`panel-input-modifier.created.message "${panelInputModifier.name}"`))
   }
 }
