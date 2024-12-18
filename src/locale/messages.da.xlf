@@ -392,15 +392,15 @@
       </trans-unit>
       <trans-unit id="719177318571875364" datatype="html">
         <source>common.form-required-field.button-tooltip</source>
-        <target>Please fill out the required field(s).</target>
+        <target>Udfyld venligts alle krævede felter:</target>
       </trans-unit>
       <trans-unit id="5742386463554387927" datatype="html">
         <source>action-triggers.shortcut.error</source>
-        <target>A shortcut is required.</target>
+        <target>En genvej er krævet</target>
       </trans-unit>
       <trans-unit id="6359779760013296434" datatype="html">
         <source>action-triggers.trigger-on.error</source>
-        <target>Please select how the shortcut should trigger.</target>
+        <target>Vælg hvordan genvejen skal aktiveres</target>
       </trans-unit>
       <trans-unit id="6127544094154745108" datatype="html">
         <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-triggers.action-arguments.error</source>
@@ -408,23 +408,23 @@
       </trans-unit>
       <trans-unit id="979335411678822239" datatype="html">
         <source>action-panel.name.error</source>
-        <target>Please fill out a name.</target>
+        <target>Udfyld et navn</target>
       </trans-unit>
       <trans-unit id="5202318571157878044" datatype="html">
         <source>action-panel.action-filter.error</source>
-        <target>Select at least one filter.</target>
+        <target>Vælg mindst ét filter</target>
       </trans-unit>
       <trans-unit id="770599904666863258" datatype="html">
         <source>action-panel.rank.error</source>
-        <target>The panel must have a rank provided.</target>
+        <target>Panelet skal have en rank</target>
       </trans-unit>
       <trans-unit id="6191074751909534346" datatype="html">
         <source>action-triggers.selected-action.label</source>
-        <target>Selected action</target>
+        <target>Valgt action</target>
       </trans-unit>
       <trans-unit id="5115532688749023793" datatype="html">
         <source>action-triggers.no-selected-action.label</source>
-        <target>No selected action</target>
+        <target>Ingen action valgt</target>
       </trans-unit>
       <trans-unit id="4104115551404451182" datatype="html">
         <source>dialog.button.activate</source>
@@ -644,7 +644,7 @@
       </trans-unit>
       <trans-unit id="1144406098650646151" datatype="html">
         <source>panel-input-modifiers.card-header</source>
-        <target state="new">Modifikators</target>
+        <target state="new">Modifikatorer</target>
       </trans-unit>
       <trans-unit id="8478562020839370066" datatype="html">
         <source>panel-input-modifier.column-title.name</source>
