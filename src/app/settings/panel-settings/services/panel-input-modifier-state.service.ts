@@ -4,24 +4,36 @@ import { BehaviorSubject } from 'rxjs'
 import { PanelHttpService } from './panel-http.service'
 import { PanelInputModifierEventObserver } from './panel-input-modifier-event-observer.service'
 import { NotificationService } from '../../../shared/services/notification.service'
+import { PanelLayoutConfigurationStateService } from './panel-layout-configuration-state.service'
+
+const MODIFIER_DELIMITER: string = ';'
 
 @Injectable()
 export class PanelInputModifierStateService {
   private panelInputModifiers: PanelInputModifier[] = []
   private readonly panelInputModifiersSubject: BehaviorSubject<PanelInputModifier[]> = new BehaviorSubject(this.panelInputModifiers)
 
+  private nonDeletablePanelInputModifiers: PanelInputModifier[] = []
+  private readonly nonDeleteAblePanelInputModifiersSubject: BehaviorSubject<PanelInputModifier[]> = new BehaviorSubject(this.nonDeletablePanelInputModifiers)
+
   constructor(
     private readonly panelHttpService: PanelHttpService,
     panelInputModifierEventObserver: PanelInputModifierEventObserver,
-    private readonly notificationService: NotificationService
+    private readonly notificationService: NotificationService,
+    private readonly panelLayoutConfigurationStateService: PanelLayoutConfigurationStateService
   ) {
     panelHttpService.getPanelInputModifiers().subscribe(panelInputModifiers => {
       this.panelInputModifiers = panelInputModifiers
       this.updateSubject()
+      this.updateNonDeleteAblePanelInputModifiers()
     })
 
     panelInputModifierEventObserver.subscribeToPanelInputModifierCreated(event => this.addPanelInputModifier(event.panelInputModifier))
     panelInputModifierEventObserver.subscribeToPanelInputModifierDeleted(event => this.removePanelInputModifier(event.panelInputModifierId))
+
+    this.panelLayoutConfigurationStateService.subscribeToPanelLayoutConfigurations(() => {
+      this.updateNonDeleteAblePanelInputModifiers()
+    })
   }
 
   private updateSubject(): void {
@@ -50,5 +62,30 @@ export class PanelInputModifierStateService {
     this.panelHttpService
       .createPanelInputModifier(panelInputModifier)
       .subscribe(() => this.notificationService.createInfoNotification($localize`panel-input-modifier.created.message "${panelInputModifier.name}"`))
+  }
+
+  public deletePanelInputModifier(panelInputModifier: PanelInputModifier): void {
+    this.panelHttpService
+      .deletePanelInputModifier(panelInputModifier)
+      .subscribe(() => this.notificationService.createInfoNotification($localize`panel-input-modifier.deleted.message "${panelInputModifier.name}"`))
+  }
+
+  public subscribeToNonDeleteAblePanelInputModifiers(callback: (panelInputModifiers: PanelInputModifier[]) => void): void {
+    this.nonDeleteAblePanelInputModifiersSubject.asObservable().subscribe(callback)
+  }
+
+  private updateNonDeleteAblePanelInputModifiers(): void {
+    this.nonDeletablePanelInputModifiers = this.panelInputModifiers.filter(modifier => this.isModifierBeingUsedByPanelLayoutConfiguration(modifier))
+    this.nonDeleteAblePanelInputModifiersSubject.next(this.nonDeletablePanelInputModifiers)
+  }
+
+  private isModifierBeingUsedByPanelLayoutConfiguration(panelInputModifier: PanelInputModifier): boolean {
+    return this.panelLayoutConfigurationStateService.getPanelLayoutConfigurations().some(panelLayoutConfiguration => {
+      const keys: string[] = Object.keys(panelLayoutConfiguration.inputConfigurations)
+      return keys.some(key => {
+        const separatedKey: string[] = key.split(MODIFIER_DELIMITER)
+        return separatedKey.includes(panelInputModifier.id)
+      })
+    })
   }
 }

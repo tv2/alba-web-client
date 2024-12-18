@@ -22,6 +22,9 @@ export class IconButtonComponent implements OnInit, OnChanges {
   @HostBinding('attr.disabled')
   public disabled: boolean = false
 
+  @Input()
+  public disabledTooltip: string = ''
+
   public iconProp: IconProp
   public iconSizeProp: SizeProp
 
