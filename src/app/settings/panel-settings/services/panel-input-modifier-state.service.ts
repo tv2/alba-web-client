@@ -13,8 +13,8 @@ export class PanelInputModifierStateService {
   private panelInputModifiers: PanelInputModifier[] = []
   private readonly panelInputModifiersSubject: BehaviorSubject<PanelInputModifier[]> = new BehaviorSubject(this.panelInputModifiers)
 
-  private panelInputModifiersNotAbleToBeDeleted: PanelInputModifier[] = []
-  private readonly panelInputModifiersNotAbleToBeDeletedSubject: BehaviorSubject<PanelInputModifier[]> = new BehaviorSubject(this.panelInputModifiersNotAbleToBeDeleted)
+  private nonDeletablePanelInputModifiers: PanelInputModifier[] = []
+  private readonly nonDeleteAblePanelInputModifiersSubject: BehaviorSubject<PanelInputModifier[]> = new BehaviorSubject(this.nonDeletablePanelInputModifiers)
 
   constructor(
     private readonly panelHttpService: PanelHttpService,
@@ -25,14 +25,14 @@ export class PanelInputModifierStateService {
     panelHttpService.getPanelInputModifiers().subscribe(panelInputModifiers => {
       this.panelInputModifiers = panelInputModifiers
       this.updateSubject()
-      this.updatePanelInputModifiersNotAbleToBeDeleted()
+      this.updateNonDeleteAblePanelInputModifiers()
     })
 
     panelInputModifierEventObserver.subscribeToPanelInputModifierCreated(event => this.addPanelInputModifier(event.panelInputModifier))
     panelInputModifierEventObserver.subscribeToPanelInputModifierDeleted(event => this.removePanelInputModifier(event.panelInputModifierId))
 
     this.panelLayoutConfigurationStateService.subscribeToPanelLayoutConfigurations(() => {
-      this.updatePanelInputModifiersNotAbleToBeDeleted()
+      this.updateNonDeleteAblePanelInputModifiers()
     })
   }
 
@@ -70,13 +70,13 @@ export class PanelInputModifierStateService {
       .subscribe(() => this.notificationService.createInfoNotification($localize`panel-input-modifier.deleted.message "${panelInputModifier.name}"`))
   }
 
-  public subscribeToPanelInputModifiersNotAbleToBeDeleted(callback: (panelInputModifiers: PanelInputModifier[]) => void): void {
-    this.panelInputModifiersNotAbleToBeDeletedSubject.asObservable().subscribe(callback)
+  public subscribeToNonDeleteAblePanelInputModifiers(callback: (panelInputModifiers: PanelInputModifier[]) => void): void {
+    this.nonDeleteAblePanelInputModifiersSubject.asObservable().subscribe(callback)
   }
 
-  private updatePanelInputModifiersNotAbleToBeDeleted(): void {
-    this.panelInputModifiersNotAbleToBeDeleted = this.panelInputModifiers.filter(modifier => this.isModifierBeingUsedByPanelLayoutConfiguration(modifier))
-    this.panelInputModifiersNotAbleToBeDeletedSubject.next(this.panelInputModifiersNotAbleToBeDeleted)
+  private updateNonDeleteAblePanelInputModifiers(): void {
+    this.nonDeletablePanelInputModifiers = this.panelInputModifiers.filter(modifier => this.isModifierBeingUsedByPanelLayoutConfiguration(modifier))
+    this.nonDeleteAblePanelInputModifiersSubject.next(this.nonDeletablePanelInputModifiers)
   }
 
   private isModifierBeingUsedByPanelLayoutConfiguration(panelInputModifier: PanelInputModifier): boolean {
