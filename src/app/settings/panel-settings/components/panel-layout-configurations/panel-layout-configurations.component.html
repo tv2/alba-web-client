@@ -1,6 +1,8 @@
 <sofie-card>
     <ng-container cardHeader>
         <span i18n>panel-layout-configuration.card-header</span>
+        <sofie-spacer />
+        <sofie-button (click)="openCreatePanelLayoutConfiguration()" i18n>global.create.label</sofie-button>
     </ng-container>
     <sofie-table [headers]="headers" [entities]="panelLayoutConfigurations" [rowTemplate]="tableRowData">
         <ng-template #tableRowData let-panelLayoutConfiguration="tableRowData">

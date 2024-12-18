@@ -49,6 +49,10 @@ export class PanelHttpService {
     )
   }
 
+  public createPanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): Observable<void> {
+    return this.http.post<void>(`${PANEL_URL}/panelLayoutConfigurations`, panelLayoutConfiguration).pipe(catchError(error => this.httpErrorService.catchError(error)))
+  }
+
   public getPanelInputModifiers(): Observable<PanelInputModifier[]> {
     return this.http.get<HttpResponse<PanelInputModifier[]>>(`${PANEL_URL}/panelInputModifiers`).pipe(
       catchError(error => this.httpErrorService.catchError(error)),

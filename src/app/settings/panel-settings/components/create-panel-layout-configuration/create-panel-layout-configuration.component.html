@@ -1,0 +1,11 @@
+<form [formGroup]="form">
+    <sofie-select i18n-label label="create-panel-layout-configuration.type.label" [formControlName]="'type'" [isRequired]="true" [options]="typeOptions" />
+    <sofie-select i18n-label label="create-panel-layout-configuration.model.label" [formControlName]="'model'" [isRequired]="true" [options]="modelOptions" />
+    <sofie-text-input i18n-label label="create-panel-layout-configuration.name.label" [formControlName]="'name'" [isRequired]="true" />
+</form>
+
+<sofie-button-group>
+    <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
+    <sofie-spacer />
+    <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</sofie-button>
+</sofie-button-group>
