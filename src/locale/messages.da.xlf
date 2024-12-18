@@ -722,6 +722,26 @@
         <source>create-panel-layout-configuration.name.label</source>
         <target state="new">Navn</target>
       </trans-unit>
+      <trans-unit id="648311264643035217" datatype="html">
+        <source>panel-layout-configuration.confirm-delete.title</source>
+        <target state="new">Bekræft sletning</target>
+      </trans-unit>
+      <trans-unit id="4967350349464540309" datatype="html">
+        <source>panel-layout-configuration.confirm-delete.message</source>
+        <target state="new">Er du sikker på at du vil slette panel layoutet?</target>
+      </trans-unit>
+      <trans-unit id="2286969613320348641" datatype="html">
+        <source>panel-layout-configuration.deleted.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
+        <target state="new">Panel layoutet &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; blev slettet</target>
+      </trans-unit>
+      <trans-unit id="5206259845825023313" datatype="html">
+        <source>panel-layout-configuration.delete.tooltip</source>
+        <target state="new">Slet panel layout</target>
+      </trans-unit>
+      <trans-unit id="5927007552521513336" datatype="html">
+        <source>panel-layout-configuration.delete.disabled.tooltip</source>
+        <target state="new">Kan ikke slette panel layoutet da det bliver brugt af et panel</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
