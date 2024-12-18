@@ -27,7 +27,7 @@ export class PanelLayoutConfigurationStateService {
     })
 
     panelLayoutConfigurationEventObserver.subscribeToPanelLayoutConfigurationCreated(event => this.addPanelLayoutConfiguration(event.panelLayoutConfiguration))
-    panelLayoutConfigurationEventObserver.subscribeToPanelLayoutConfigurationUpdated(event => this.updatePanelLayoutConfiguration(event.panelLayoutConfiguration))
+    panelLayoutConfigurationEventObserver.subscribeToPanelLayoutConfigurationUpdated(event => this.updateInternalPanelLayoutConfiguration(event.panelLayoutConfiguration))
     panelLayoutConfigurationEventObserver.subscribeToPanelLayoutConfigurationDeleted(event => this.removePanelLayoutConfiguration(event.panelLayoutConfigurationId))
 
     this.panelConfigurationStateService.subscribeToPanelConfigurations(() => {
@@ -44,13 +44,14 @@ export class PanelLayoutConfigurationStateService {
     this.panelLayoutConfigurationsSubject.next(this.panelLayoutConfigurations)
   }
 
-  private updatePanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): void {
+  private updateInternalPanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): void {
     const indexToUpdate: number = this.panelLayoutConfigurations.findIndex(configuration => configuration.id === panelLayoutConfiguration.id)
     if (indexToUpdate === -1) {
       return
     }
     this.panelLayoutConfigurations[indexToUpdate] = panelLayoutConfiguration
     this.updateSubject()
+    this.updateNonDeletablePanelLayoutConfigurations()
   }
 
   private removePanelLayoutConfiguration(panelLayoutConfigurationId: string): void {
@@ -74,6 +75,12 @@ export class PanelLayoutConfigurationStateService {
     this.panelHttpService
       .createPanelLayoutConfiguration(panelLayoutConfiguration)
       .subscribe(() => this.notificationService.createInfoNotification($localize`panel-layout-configuration.created.message "${panelLayoutConfiguration.name}"`))
+  }
+
+  public updatePanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): void {
+    this.panelHttpService
+      .updatePanelLayoutConfiguration(panelLayoutConfiguration)
+      .subscribe(() => this.notificationService.createInfoNotification($localize`panel-layout-configuration.update.message "${panelLayoutConfiguration.name}"`))
   }
 
   public deletePanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): void {

@@ -6,6 +6,7 @@ import { DialogService } from '../../../../shared/services/dialog.service'
 import { CreatePanelLayoutConfigurationDialogComponent } from '../create-panel-layout-configuration-dialog/create-panel-layout-configuration-dialog.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
+import { EditPanelLayoutConfigurationDialogComponent } from '../edit-panel-layout-configuration-dialog/edit-panel-layout-configuration-dialog.component'
 
 @Component({
   selector: 'sofie-panel-layout-configurations',
@@ -16,6 +17,7 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
 
+  public editTooltipMessage: string = $localize`panel-layout-configuration.edit.tooltip`
   public deleteTooltipMessage: string = $localize`panel-layout-configuration.delete.tooltip`
   public disabledDeleteTooltipMessage: string = $localize`panel-layout-configuration.delete.disabled.tooltip`
 
@@ -67,5 +69,18 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
 
   public isDeleteDisabled(panelLayoutConfiguration: PanelLayoutConfiguration): boolean {
     return this.nonDeletablePanelLayoutConfigurations.includes(panelLayoutConfiguration)
+  }
+
+  public openEditPanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): void {
+    this.dialogService.openDialog(
+      EditPanelLayoutConfigurationDialogComponent,
+      (panelLayoutConfiguration?: PanelLayoutConfiguration) => {
+        if (!panelLayoutConfiguration) {
+          return
+        }
+        this.panelLayoutConfigurationStateService.updatePanelLayoutConfiguration(panelLayoutConfiguration)
+      },
+      panelLayoutConfiguration
+    )
   }
 }
