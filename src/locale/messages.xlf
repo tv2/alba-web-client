@@ -482,6 +482,12 @@
       <trans-unit id="8241109126798015101" datatype="html">
         <source>panel-configuration.edit.tooltip</source>
       </trans-unit>
+      <trans-unit id="1144406098650646151" datatype="html">
+        <source>panel-input-modifiers.card-header</source>
+      </trans-unit>
+      <trans-unit id="8478562020839370066" datatype="html">
+        <source>panel-input-modifier.column-title.name</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
