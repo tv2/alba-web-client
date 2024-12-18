@@ -11,8 +11,8 @@ export class PanelLayoutConfigurationStateService {
   private panelLayoutConfigurations: PanelLayoutConfiguration[] = []
   private readonly panelLayoutConfigurationsSubject: BehaviorSubject<PanelLayoutConfiguration[]> = new BehaviorSubject(this.panelLayoutConfigurations)
 
-  private panelLayoutConfigurationsNotAbleToBeDeleted: PanelLayoutConfiguration[] = []
-  private readonly panelLayoutConfigurationsNotAbleToBeDeletedSubject: BehaviorSubject<PanelLayoutConfiguration[]> = new BehaviorSubject(this.panelLayoutConfigurationsNotAbleToBeDeleted)
+  private nonDeletablePanelLayoutConfigurations: PanelLayoutConfiguration[] = []
+  private readonly nonDeletablePanelLayoutConfigurationsSubject: BehaviorSubject<PanelLayoutConfiguration[]> = new BehaviorSubject(this.nonDeletablePanelLayoutConfigurations)
 
   constructor(
     private readonly panelHttpService: PanelHttpService,
@@ -23,7 +23,7 @@ export class PanelLayoutConfigurationStateService {
     panelHttpService.getPanelLayoutConfigurations().subscribe(panelLayoutConfigurations => {
       this.panelLayoutConfigurations = panelLayoutConfigurations
       this.updateSubject()
-      this.updatePanelLayoutConfigurationsNotAbleToBeDeleted()
+      this.updateNonDeletablePanelLayoutConfigurations()
     })
 
     panelLayoutConfigurationEventObserver.subscribeToPanelLayoutConfigurationCreated(event => this.addPanelLayoutConfiguration(event.panelLayoutConfiguration))
@@ -31,7 +31,7 @@ export class PanelLayoutConfigurationStateService {
     panelLayoutConfigurationEventObserver.subscribeToPanelLayoutConfigurationDeleted(event => this.removePanelLayoutConfiguration(event.panelLayoutConfigurationId))
 
     this.panelConfigurationStateService.subscribeToPanelConfigurations(() => {
-      this.updatePanelLayoutConfigurationsNotAbleToBeDeleted()
+      this.updateNonDeletablePanelLayoutConfigurations()
     })
   }
 
@@ -82,13 +82,13 @@ export class PanelLayoutConfigurationStateService {
       .subscribe(() => this.notificationService.createInfoNotification($localize`panel-layout-configuration.deleted.message "${panelLayoutConfiguration.name}"`))
   }
 
-  public subscribeToPanelLayoutConfigurationsNotAbleToBeDeleted(callback: (panelLayoutConfigurationsNotAbleToBeDeleted: PanelLayoutConfiguration[]) => void): void {
-    this.panelLayoutConfigurationsNotAbleToBeDeletedSubject.asObservable().subscribe(callback)
+  public subscribeToNonDeletablePanelLayoutConfigurations(callback: (panelLayoutConfigurationsNotAbleToBeDeleted: PanelLayoutConfiguration[]) => void): void {
+    this.nonDeletablePanelLayoutConfigurationsSubject.asObservable().subscribe(callback)
   }
 
-  private updatePanelLayoutConfigurationsNotAbleToBeDeleted(): void {
-    this.panelLayoutConfigurationsNotAbleToBeDeleted = this.panelLayoutConfigurations.filter(layout => this.isPanelLayoutConfigurationBeingUsedByPanelConfiguration(layout))
-    this.panelLayoutConfigurationsNotAbleToBeDeletedSubject.next(this.panelLayoutConfigurationsNotAbleToBeDeleted)
+  private updateNonDeletablePanelLayoutConfigurations(): void {
+    this.nonDeletablePanelLayoutConfigurations = this.panelLayoutConfigurations.filter(layout => this.isPanelLayoutConfigurationBeingUsedByPanelConfiguration(layout))
+    this.nonDeletablePanelLayoutConfigurationsSubject.next(this.nonDeletablePanelLayoutConfigurations)
   }
 
   private isPanelLayoutConfigurationBeingUsedByPanelConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): boolean {

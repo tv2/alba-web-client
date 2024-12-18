@@ -20,7 +20,7 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
   public disabledDeleteTooltipMessage: string = $localize`panel-layout-configuration.delete.disabled.tooltip`
 
   public panelLayoutConfigurations: PanelLayoutConfiguration[] = []
-  private panelLayoutConfigurationsNotAbleToBeDeleted: PanelLayoutConfiguration[] = []
+  private nonDeletablePanelLayoutConfigurations: PanelLayoutConfiguration[] = []
 
   public readonly headers: SofieTableHeader<PanelLayoutConfiguration>[] = [
     {
@@ -40,8 +40,8 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
 
   public ngOnInit(): void {
     this.panelLayoutConfigurationStateService.subscribeToPanelLayoutConfigurations(panelLayoutConfigurations => (this.panelLayoutConfigurations = panelLayoutConfigurations))
-    this.panelLayoutConfigurationStateService.subscribeToPanelLayoutConfigurationsNotAbleToBeDeleted(
-      panelLayoutConfigurationsNotAbleToBeDeleted => (this.panelLayoutConfigurationsNotAbleToBeDeleted = panelLayoutConfigurationsNotAbleToBeDeleted)
+    this.panelLayoutConfigurationStateService.subscribeToNonDeletablePanelLayoutConfigurations(
+      nonDeletablePanelLayoutConfigurations => (this.nonDeletablePanelLayoutConfigurations = nonDeletablePanelLayoutConfigurations)
     )
   }
 
@@ -66,6 +66,6 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
   }
 
   public isDeleteDisabled(panelLayoutConfiguration: PanelLayoutConfiguration): boolean {
-    return this.panelLayoutConfigurationsNotAbleToBeDeleted.includes(panelLayoutConfiguration)
+    return this.nonDeletablePanelLayoutConfigurations.includes(panelLayoutConfiguration)
   }
 }
