@@ -40,3 +40,8 @@ body {
   font-family: Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+.disable-clickable-dialog-backdrop {
+  pointer-events: none;
+  background-color: rgba(0,0,0,.32)
+}

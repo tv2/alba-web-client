@@ -59,6 +59,17 @@ export class DialogService {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  public openDialog<T extends { new (arg: D, ...args: any): object }, D = undefined, R = undefined>(component: T, onClose: (result?: R) => void, data?: D): void {
+    this.dialog
+      .open(component, {
+        data,
+        backdropClass: 'disable-clickable-dialog-backdrop',
+      })
+      .afterClosed()
+      .subscribe(result => onClose(result))
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public openSidebarDialog<T extends { new (arg: D, ...args: any): object }, D = undefined, R = undefined>(component: T, onClose: (result?: R) => void, data?: D): void {
     this.dialog
       .open(component, {

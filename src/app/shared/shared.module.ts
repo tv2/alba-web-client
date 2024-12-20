@@ -180,6 +180,7 @@ import { MatDialogModule } from '@angular/material/dialog'
     RequiredMarkComponent,
     VideoHoverScrubComponent,
     ColorPickerComponent,
+    ColumnComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },

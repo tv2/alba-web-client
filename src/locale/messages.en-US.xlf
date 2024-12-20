@@ -688,7 +688,7 @@
       </trans-unit>
       <trans-unit id="8742518879596993494" datatype="html">
         <source>panel-layout-configuration.card-header</source>
-        <target state="new">Panel layouts</target>
+        <target state="new">Panel Layouts</target>
       </trans-unit>
       <trans-unit id="852260323492210123" datatype="html">
         <source>panel-layout-configuration.column-title.name</source>
@@ -741,6 +741,18 @@
       <trans-unit id="5927007552521513336" datatype="html">
         <source>panel-layout-configuration.delete.disabled.tooltip</source>
         <target state="new">Unable to delete the panel layout since it is being used by a panel</target>
+      </trans-unit>
+      <trans-unit id="7413209760281578430" datatype="html">
+        <source>panel-layout-configuration.edit.tooltip</source>
+        <target state="new">Edit panel layout</target>
+      </trans-unit>
+      <trans-unit id="8129372847991809263" datatype="html">
+        <source>panel-layout-configuration.update.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
+        <target state="new">Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; was updated</target>
+      </trans-unit>
+      <trans-unit id="928794856945915948" datatype="html">
+        <source>edit-panel-layout-configuration.name.label</source>
+        <target state="new">Name</target>
       </trans-unit>
     </body>
   </file>

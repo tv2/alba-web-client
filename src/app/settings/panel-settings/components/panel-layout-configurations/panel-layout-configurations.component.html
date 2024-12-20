@@ -11,6 +11,12 @@
             <td class="text-right">
                 <sofie-button-group>
                     <sofie-icon-button
+                            [icon]="Icon.PEN"
+                            [iconSize]="IconSize.L"
+                            [tooltip]="editTooltipMessage"
+                            (click)="openEditPanelLayoutConfiguration(panelLayoutConfiguration)"
+                    />
+                    <sofie-icon-button
                             [icon]="Icon.TRASH_CAN"
                             [iconSize]="IconSize.L"
                             [tooltip]="deleteTooltipMessage"

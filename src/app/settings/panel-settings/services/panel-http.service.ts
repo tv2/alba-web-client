@@ -53,6 +53,10 @@ export class PanelHttpService {
     return this.http.post<void>(`${PANEL_URL}/panelLayoutConfigurations`, panelLayoutConfiguration).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
 
+  public updatePanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): Observable<void> {
+    return this.http.put<void>(`${PANEL_URL}/panelLayoutConfigurations`, panelLayoutConfiguration).pipe(catchError(error => this.httpErrorService.catchError(error)))
+  }
+
   public deletePanelLayoutConfiguration(panelLayoutConfiguration: PanelLayoutConfiguration): Observable<void> {
     return this.http.delete<void>(`${PANEL_URL}/panelLayoutConfigurations/${panelLayoutConfiguration.id}`).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }

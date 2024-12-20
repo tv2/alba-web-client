@@ -26,6 +26,8 @@ import { EditPanelInputModifierComponent } from './components/edit-panel-input-m
 import { PanelLayoutConfigurationsComponent } from './components/panel-layout-configurations/panel-layout-configurations.component'
 import { CreatePanelLayoutConfigurationDialogComponent } from './components/create-panel-layout-configuration-dialog/create-panel-layout-configuration-dialog.component'
 import { CreatePanelLayoutConfigurationComponent } from './components/create-panel-layout-configuration/create-panel-layout-configuration.component'
+import { EditPanelLayoutConfigurationDialogComponent } from './components/edit-panel-layout-configuration-dialog/edit-panel-layout-configuration-dialog.component'
+import { EditPanelLayoutConfigurationComponent } from './components/edit-panel-layout-configuration/edit-panel-layout-configuration.component'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
@@ -41,6 +43,8 @@ const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
     PanelLayoutConfigurationsComponent,
     CreatePanelLayoutConfigurationDialogComponent,
     CreatePanelLayoutConfigurationComponent,
+    EditPanelLayoutConfigurationDialogComponent,
+    EditPanelLayoutConfigurationComponent,
   ],
   imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
   providers: [
