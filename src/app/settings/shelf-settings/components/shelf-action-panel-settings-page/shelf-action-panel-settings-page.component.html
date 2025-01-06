@@ -1,13 +1,13 @@
 <sofie-page i18n-pageTitle pageTitle="settings.shelf.action-panels.title">
     <sofie-card *ngIf="shelfConfiguration; else loading">
         <ng-container cardHeader>
-            <sofie-text-input class="me-2" [placeholder]="'Search'" [(value)]="actionPanelNameSearchQuery"></sofie-text-input>
-            <sofie-multi-select [placeholder]="'Filters'" [options]="actionContentMultiSelectOptions" (onChange)="updateActionContentQuery($event)"></sofie-multi-select>
-            <sofie-spacer></sofie-spacer>
+            <sofie-text-input class="me-2" [placeholder]="'Search'" [(value)]="actionPanelNameSearchQuery" />
+            <sofie-multi-select [placeholder]="'Filters'" [options]="actionContentMultiSelectOptions" (onChange)="updateActionContentQuery($event)" />
+            <sofie-spacer />
             <sofie-button-group>
                 <sofie-button (click)="openCreateActionPanel()" i18n>global.create.label</sofie-button>
-                <sofie-json-export-button [data]="shelfConfiguration" [fileName]="shelfConfigurationFileName"></sofie-json-export-button>
-                <sofie-json-import-button (onUpload)="shelfConfigurationUploaded($event)" [validator]="validateShelfConfiguration.bind(this)"></sofie-json-import-button>
+                <sofie-json-export-button [data]="shelfConfiguration" [fileName]="shelfConfigurationFileName" />
+                <sofie-json-import-button (onUpload)="shelfConfigurationUploaded($event)" [validator]="validateShelfConfiguration.bind(this)" />
                 <sofie-button *ngIf="selectedActionPanels.size > 0" [type]="'DANGER'" (click)="deleteSelectedActionPanels()" i18n>global.delete-selected.label</sofie-button>
             </sofie-button-group>
         </ng-container>
@@ -36,9 +36,9 @@
                 </td>
                 <td class="text-right">
                     <sofie-button-group>
-                        <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.L" [tooltip]="'Edit Action Panel'" (click)="openEditActionPanel(actionPanel)"></sofie-icon-button>
-                        <sofie-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.L" [tooltip]="'Copy Action Panel'" (click)="duplicateActionPanel(actionPanel)"></sofie-icon-button>
-                        <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="'Delete Action Panel'" (click)="deleteActionPanel(actionPanel)"></sofie-icon-button>
+                        <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.L" [tooltip]="'Edit Action Panel'" (click)="openEditActionPanel(actionPanel)" />
+                        <sofie-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.L" [tooltip]="'Copy Action Panel'" (click)="duplicateActionPanel(actionPanel)" />
+                        <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="'Delete Action Panel'" (click)="deleteActionPanel(actionPanel)" />
                     </sofie-button-group>
                 </td>
             </ng-template>
@@ -46,10 +46,10 @@
     </sofie-card>
 
     <div *ngIf="shelfConfiguration" class="static-buttons">
-        <sofie-static-buttons-configuration-card></sofie-static-buttons-configuration-card>
+        <sofie-static-buttons-configuration-card />
     </div>
 
     <ng-template #loading>
-        <sofie-loading></sofie-loading>
+        <sofie-loading />
     </ng-template>
 </sofie-page>

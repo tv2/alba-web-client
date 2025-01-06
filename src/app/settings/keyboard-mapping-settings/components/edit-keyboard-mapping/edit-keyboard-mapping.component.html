@@ -5,16 +5,14 @@
         <sofie-text-input
           i18n-label
           label="global.label"
-          [formControlName]="'label'">
-        </sofie-text-input>
+          [formControlName]="'label'" />
         <sofie-icon-button
         [icon]="Icon.KEYBOARD"
         [iconSize]="IconSize.L"
         (click)="toggleKeyboardVisibility()"
         aria-label="edit-keyboard-mapping.toggle-virtual-keyboard.button"
         class="keyboard-icon"
-        >
-        </sofie-icon-button>
+        />
         <div class="triangle" *ngIf="isKeyboardVisible"></div>
         <sofie-keyboard-input
           [isRequired]="true"
@@ -23,24 +21,21 @@
           [formControlName]="'keys'"
           i18n-errorMessage
           errorMessage="action-triggers.shortcut.error"
-        >
-        </sofie-keyboard-input>
+        />
       </div>
-      <sofie-spacer></sofie-spacer>
+      <sofie-spacer />
       <div *ngIf="isKeyboardVisible" #floatingKeyboard class="floating-keyboard">
         <sofie-virtual-keyboard class="sofie-virtual-keyboard"
           (keyPressed)="updateKeys($event)"
           [keyBindings]="keyBindings"
-          [keystrokes]="keystrokes">
-        </sofie-virtual-keyboard>
+          [keystrokes]="keystrokes" />
       </div>
       <sofie-keyboard-input
         i18n-label
         label="action-triggers.physical-mapping.label"
         [formControlName]="'mappedToKeys'"
         i18n-helpText
-        helpText="action-triggers.physical-mapping-help.tooltip">
-      </sofie-keyboard-input>
+        helpText="action-triggers.physical-mapping-help.tooltip" />
       <sofie-color-picker
         i18n-label
         label="action-triggers.override-color.label"
@@ -48,8 +43,7 @@
         placeholder="color-picker.choose-color.placeholder"
         i18n-helpText
         helpText="action-triggers.override-color.help-text"
-        [formControlName]="'overrideColor'">
-      </sofie-color-picker>
+        [formControlName]="'overrideColor'" />
       <sofie-select
         i18n-label
         label="action-triggers.trigger-on.label"
@@ -57,13 +51,12 @@
         [options]="triggerOnOptions"
         [isRequired]="true"
         i18n-errorMessage
-        errorMessage="action-triggers.trigger-on.error">
-      </sofie-select>
+        errorMessage="action-triggers.trigger-on.error" />
       <div class="selected-action mb-1">
         <ng-container i18n>action-triggers.selected-action.label</ng-container>
-        <sofie-required-mark></sofie-required-mark>
+        <sofie-required-mark />
       </div>
-      <ng-container *ngIf="selectedAction; else noSelectedAction" [ngTemplateOutlet]="actionArguments"></ng-container>
+      <ng-container *ngIf="selectedAction; else noSelectedAction" [ngTemplateOutlet]="actionArguments" />
       <ng-container *ngIf="doesSelectedActionHaveActionArguments()">
         <ng-container [ngSwitch]="getSelectedActionArgumentType()">
           <sofie-text-input
@@ -72,25 +65,23 @@
             [formControlName]="'actionArguments'"
             [helpText]="selectedAction?.argument?.description!"
             [isRequired]="true"
-            [errorMessage]="selectedActionErrorMessage">
-          </sofie-text-input>
+            [errorMessage]="selectedActionErrorMessage" />
           <sofie-number-input
             *ngSwitchCase="ActionArgumentSchemaType.NUMBER"
             [label]="selectedAction?.argument?.name!"
             [formControlName]="'actionArguments'"
             [helpText]="selectedAction?.argument?.description!"
             [isRequired]="true"
-            [errorMessage]="selectedActionErrorMessage">
-          </sofie-number-input>
+            [errorMessage]="selectedActionErrorMessage" />
         </ng-container>
       </ng-container>
     </div>
   </form>
-  <sofie-action-selector [selectedAction]="selectedAction" (actionSelected)="selectAction($event)" class="ps-5"> </sofie-action-selector>
+  <sofie-action-selector [selectedAction]="selectedAction" (actionSelected)="selectAction($event)" class="ps-5" />
 </sofie-row>
 <sofie-button-group>
   <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
-  <sofie-spacer></sofie-spacer>
+  <sofie-spacer />
 
   <sofie-button *ngIf="!keyboardMapping" (click)="saveAndRemainOpen()" type="STANDARD" [isDisabled]="!actionTriggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n
     >common.save-and-create-new</sofie-button
@@ -100,7 +91,7 @@
 
 <ng-template #actionArguments>
   <sofie-row>
-    <sofie-action-box [action]="selectedAction!"></sofie-action-box>
+    <sofie-action-box [action]="selectedAction!" />
     <div class="selected-action-description ps-1">
       {{ selectedAction!.description }}
     </div>

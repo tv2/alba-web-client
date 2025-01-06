@@ -9,20 +9,20 @@
 
 <ng-template #rundownLoaded>
     <ng-container *ngIf="rundown; else rundownRemoved">
-        <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE"></sofie-unfocused>
-        <sofie-rundown-header [rundown]="rundown"></sofie-rundown-header>
-        <sofie-on-air-details-panel [rundown]="rundown"></sofie-on-air-details-panel>
+        <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
+        <sofie-rundown-header [rundown]="rundown" />
+        <sofie-on-air-details-panel [rundown]="rundown" />
         <div class="rundown-viewport">
-           <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications"></sofie-notification-popup-container>
-           <sofie-rundown [rundown]="rundown"></sofie-rundown>
-           <sofie-notification-panel></sofie-notification-panel>
+           <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications" />
+           <sofie-rundown [rundown]="rundown" />
+           <sofie-notification-panel />
         </div>
         <sofie-draggable-shelf localStorageKey="producer-shelf">
             <sofie-producer-shelf
                     [keyBindings]="keyBindings"
                     [keystrokes]="keystrokes"
                     [rundown]="rundown"
-            ></sofie-producer-shelf>
+            />
         </sofie-draggable-shelf>
     </ng-container>
 </ng-template>

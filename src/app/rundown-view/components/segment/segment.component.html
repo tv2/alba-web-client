@@ -14,11 +14,11 @@
           *ngIf="hasRemotePiece && roundedDurationInMsUntilSegmentIsPutOnAir !== undefined"
           [durationInMs]="roundedDurationInMsUntilSegmentIsPutOnAir"
           [currentEpochTime]="currentEpochTime"
-        ></sofie-countdown-label>
+        />
       </span>
     </div>
 
-    <sofie-attention-banner *ngIf="segment.isUnsynced" i18n-label label="segment.unsynced.label"></sofie-attention-banner>
+    <sofie-attention-banner *ngIf="segment.isUnsynced" i18n-label label="segment.unsynced.label" />
 
     <div class="title">
       {{ segment.name }}
@@ -26,9 +26,9 @@
   </div>
   <div class="controls">
     <div class="controls-toolbar">
-      <sofie-icon-button [icon]="Icon.MINUS" [iconSize]="IconSize.S" (click)="zoomIn()" [disabled]="isAtMinimumZoomLevel()" title="Zoom out"></sofie-icon-button>
-      <sofie-icon-button [icon]="Icon.HORIZONTAL_ARROWS" [iconSize]="IconSize.S" (click)="resetZoom()" title="Reset zoom"></sofie-icon-button>
-      <sofie-icon-button [icon]="Icon.PLUS" [iconSize]="IconSize.S" (click)="zoomOut()" title="Zoom in"></sofie-icon-button>
+      <sofie-icon-button [icon]="Icon.MINUS" [iconSize]="IconSize.S" (click)="zoomIn()" [disabled]="isAtMinimumZoomLevel()" title="Zoom out" />
+      <sofie-icon-button [icon]="Icon.HORIZONTAL_ARROWS" [iconSize]="IconSize.S" (click)="resetZoom()" title="Reset zoom" />
+      <sofie-icon-button [icon]="Icon.PLUS" [iconSize]="IconSize.S" (click)="zoomOut()" title="Zoom in" />
     </div>
     <div class="piece-layers">
       <div *ngFor="let outputLayer of outputLayers" class="piece-layer">
@@ -46,7 +46,7 @@
     [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
     [isAutoNextStarted]="isAutoNextStarted"
     [pixelsPerSecond]="pixelsPerSecond"
-  ></sofie-scrollable-timeline>
+  />
 
   <ng-template #onAirTimeline>
     <sofie-follow-playhead-timeline
@@ -58,10 +58,10 @@
       [isAutoNextStarted]="isAutoNextStarted"
       [pixelsPerSecond]="pixelsPerSecond"
       [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
-    ></sofie-follow-playhead-timeline>
+    />
   </ng-template>
 </div>
 
 <ng-template #contextMenu>
-  <sofie-segment-context-menu *ngIf="isRundownActiveOrRehearsal" [segment]="this.segment"></sofie-segment-context-menu>
+  <sofie-segment-context-menu *ngIf="isRundownActiveOrRehearsal" [segment]="this.segment" />
 </ng-template>

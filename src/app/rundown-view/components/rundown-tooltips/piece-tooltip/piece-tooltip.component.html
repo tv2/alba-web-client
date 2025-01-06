@@ -3,15 +3,14 @@
     *ngIf="shouldShowHoverScrub && media"
     [filename]="media.sourceName"
     [positionInVideoInMs]="positionInVideoInMs"
-  >
-  </sofie-video-hover-scrub>
+  />
 
   <div class="tooltip-body">
     <header [class]="getPieceColorClass()">
       <span class="label">{{piece.name}}</span>
     </header>
 
-    <sofie-attention-banner *ngIf="hasPieceMedia() && !media" i18n-label label="piece-tooltip.source-unavailable.label" size="small"></sofie-attention-banner>
+    <sofie-attention-banner *ngIf="hasPieceMedia() && !media" i18n-label label="piece-tooltip.source-unavailable.label" size="small" />
 
     <div class="content-fields">
       <div *ngFor="let field of tooltipContentFields" class="field">
