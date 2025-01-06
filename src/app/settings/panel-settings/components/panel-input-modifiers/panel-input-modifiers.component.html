@@ -1,0 +1,24 @@
+<sofie-card>
+    <ng-container cardHeader>
+        <span i18n>panel-input-modifiers.card-header</span>
+        <sofie-spacer />
+        <sofie-button (click)="openCreateModifier()" i18n>global.create.label</sofie-button>
+    </ng-container>
+    <sofie-table [headers]="headers" [entities]="panelInputModifiers" [rowTemplate]="tableRowData">
+        <ng-template #tableRowData let-panelInputModifier="tableRowData">
+            <td>{{panelInputModifier.name}}</td>
+            <td class="text-right">
+                <sofie-button-group>
+                    <sofie-icon-button
+                            [icon]="Icon.TRASH_CAN"
+                            [iconSize]="IconSize.L"
+                            [tooltip]="deleteTooltipMessage"
+                            (click)="deletePanelInputModifier(panelInputModifier)"
+                            [disabled]="isDeleteDisabled(panelInputModifier)"
+                            [disabledTooltip]="disabledDeleteTooltipMessage"
+                    />
+                </sofie-button-group>
+            </td>
+        </ng-template>
+    </sofie-table>
+</sofie-card>

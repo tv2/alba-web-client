@@ -1,0 +1,23 @@
+<form class="edit-panel-layout-configuration-container" [formGroup]="form">
+    <div class="panel-section p-3 pt-1">
+        <sofie-row class="center">
+            <span>
+                {{panelLayoutConfiguration.type}} - {{panelLayoutConfiguration.model}}
+            </span>
+            <span class="ps-3 pe-1" i18n>edit-panel-layout-configuration.name.label</span>
+            <sofie-text-input [formControlName]="'name'" [placeholder]="'Name'" [isRequired]="true"/>
+            <sofie-spacer />
+        </sofie-row>
+        <div class="placeholder-panel-visualization mb-3 center">
+            Placeholder for Panel visual representation
+        </div>
+        <sofie-button-group>
+            <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
+            <sofie-spacer />
+            <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</sofie-button>
+        </sofie-button-group>
+    </div>
+    <div class="input-configuration-section p-3">
+        Placeholder for input configuration section
+    </div>
+</form>

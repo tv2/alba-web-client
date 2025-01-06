@@ -1,0 +1,31 @@
+<sofie-card>
+    <ng-container cardHeader>
+        <span i18n>panel-layout-configuration.card-header</span>
+        <sofie-spacer />
+        <sofie-button (click)="openCreatePanelLayoutConfiguration()" i18n>global.create.label</sofie-button>
+    </ng-container>
+    <sofie-table [headers]="headers" [entities]="panelLayoutConfigurations" [rowTemplate]="tableRowData">
+        <ng-template #tableRowData let-panelLayoutConfiguration="tableRowData">
+            <td class="td-width">{{panelLayoutConfiguration.type}} - {{panelLayoutConfiguration.model}}</td>
+            <td class="td-width">{{panelLayoutConfiguration.name}}</td>
+            <td class="text-right">
+                <sofie-button-group>
+                    <sofie-icon-button
+                            [icon]="Icon.PEN"
+                            [iconSize]="IconSize.L"
+                            [tooltip]="editTooltipMessage"
+                            (click)="openEditPanelLayoutConfiguration(panelLayoutConfiguration)"
+                    />
+                    <sofie-icon-button
+                            [icon]="Icon.TRASH_CAN"
+                            [iconSize]="IconSize.L"
+                            [tooltip]="deleteTooltipMessage"
+                            (click)="deletePanelLayoutConfiguration(panelLayoutConfiguration)"
+                            [disabled]="isDeleteDisabled(panelLayoutConfiguration)"
+                            [disabledTooltip]="disabledDeleteTooltipMessage"
+                    />
+                </sofie-button-group>
+            </td>
+        </ng-template>
+    </sofie-table>
+</sofie-card>

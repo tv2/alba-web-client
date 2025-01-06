@@ -8,5 +8,12 @@
 
   .disabled {
     cursor: default;
+    color: var(--gray-color);
+  }
+
+  &:has(.disabled) {
+    &:active {
+      pointer-events: none;
+    }
   }
 }

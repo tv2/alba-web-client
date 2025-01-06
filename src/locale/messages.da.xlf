@@ -392,15 +392,15 @@
       </trans-unit>
       <trans-unit id="719177318571875364" datatype="html">
         <source>common.form-required-field.button-tooltip</source>
-        <target>Please fill out the required field(s).</target>
+        <target>Udfyld venligts alle krævede felter:</target>
       </trans-unit>
       <trans-unit id="5742386463554387927" datatype="html">
         <source>action-triggers.shortcut.error</source>
-        <target>A shortcut is required.</target>
+        <target>En genvej er krævet</target>
       </trans-unit>
       <trans-unit id="6359779760013296434" datatype="html">
         <source>action-triggers.trigger-on.error</source>
-        <target>Please select how the shortcut should trigger.</target>
+        <target>Vælg hvordan genvejen skal aktiveres</target>
       </trans-unit>
       <trans-unit id="6127544094154745108" datatype="html">
         <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-triggers.action-arguments.error</source>
@@ -408,23 +408,23 @@
       </trans-unit>
       <trans-unit id="979335411678822239" datatype="html">
         <source>action-panel.name.error</source>
-        <target>Please fill out a name.</target>
+        <target>Udfyld et navn</target>
       </trans-unit>
       <trans-unit id="5202318571157878044" datatype="html">
         <source>action-panel.action-filter.error</source>
-        <target>Select at least one filter.</target>
+        <target>Vælg mindst ét filter</target>
       </trans-unit>
       <trans-unit id="770599904666863258" datatype="html">
         <source>action-panel.rank.error</source>
-        <target>The panel must have a rank provided.</target>
+        <target>Panelet skal have en rank</target>
       </trans-unit>
       <trans-unit id="6191074751909534346" datatype="html">
         <source>action-triggers.selected-action.label</source>
-        <target>Selected action</target>
+        <target>Valgt action</target>
       </trans-unit>
       <trans-unit id="5115532688749023793" datatype="html">
         <source>action-triggers.no-selected-action.label</source>
-        <target>No selected action</target>
+        <target>Ingen action valgt</target>
       </trans-unit>
       <trans-unit id="4104115551404451182" datatype="html">
         <source>dialog.button.activate</source>
@@ -576,7 +576,7 @@
       </trans-unit>
       <trans-unit id="5588278383591111363" datatype="html">
         <source>settings.panels.title</source>
-        <target state="new">Paneler</target>
+        <target state="new">Panel konfiguration</target>
       </trans-unit>
       <trans-unit id="5557177260558931242" datatype="html">
         <source>panel-configuration.deleted.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
@@ -641,6 +641,118 @@
       <trans-unit id="8241109126798015101" datatype="html">
         <source>panel-configuration.edit.tooltip</source>
         <target state="new">Rediger Panel</target>
+      </trans-unit>
+      <trans-unit id="1144406098650646151" datatype="html">
+        <source>panel-input-modifiers.card-header</source>
+        <target state="new">Modifikatorer</target>
+      </trans-unit>
+      <trans-unit id="8478562020839370066" datatype="html">
+        <source>panel-input-modifier.column-title.name</source>
+        <target state="new">Navn</target>
+      </trans-unit>
+      <trans-unit id="7995071698216066662" datatype="html">
+        <source>edit-panel-input-modifier.title.edit</source>
+        <target state="new">Rediger modifikator</target>
+      </trans-unit>
+      <trans-unit id="8746940701096782736" datatype="html">
+        <source>edit-panel-input-modifier.title.create</source>
+        <target state="new">Opret modifikator</target>
+      </trans-unit>
+      <trans-unit id="1994353980707053585" datatype="html">
+        <source>edit-panel-input-modifier.name.label</source>
+        <target state="new">Navn</target>
+      </trans-unit>
+      <trans-unit id="416671948027018138" datatype="html">
+        <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+        <target state="new">Modifikator &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; blev oprettet</target>
+      </trans-unit>
+      <trans-unit id="5000060717666839733" datatype="html">
+        <source>panel-input-modifier.deleted.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
+        <target state="new">Modifikator &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; blev slettet</target>
+      </trans-unit>
+      <trans-unit id="6672632916396225015" datatype="html">
+        <source>panel-input-modifier.delete.tooltip</source>
+        <target state="new">Slet modifikator</target>
+      </trans-unit>
+      <trans-unit id="6070968992184664396" datatype="html">
+        <source>panel-input-modifier.confirm-delete.title</source>
+        <target state="new">Bekræft sletning</target>
+      </trans-unit>
+      <trans-unit id="1330468015828284976" datatype="html">
+        <source>panel-input-modifier.confirm-delete.message</source>
+        <target state="new">Er du sikker på at du vil slette modifikatoren?</target>
+      </trans-unit>
+      <trans-unit id="3438356766589437105" datatype="html">
+        <source>panel-input-modifier.delete.disabled.tooltip</source>
+        <target state="new">Modifikatoren kan ikke slettes da den bliver brugt på et panel layout</target>
+      </trans-unit>
+      <trans-unit id="8742518879596993494" datatype="html">
+        <source>panel-layout-configuration.card-header</source>
+        <target state="new">Panel Layouts</target>
+      </trans-unit>
+      <trans-unit id="852260323492210123" datatype="html">
+        <source>panel-layout-configuration.column-title.name</source>
+        <target state="new">Navn</target>
+      </trans-unit>
+      <trans-unit id="7596569280249107871" datatype="html">
+        <source>panel-layout-configuration.column-title.type-model</source>
+        <target state="new">Type - model</target>
+      </trans-unit>
+      <trans-unit id="7803238796679111148" datatype="html">
+        <source>panel-configuration.card-header</source>
+        <target state="new">Paneler</target>
+      </trans-unit>
+      <trans-unit id="2824487692304790424" datatype="html">
+        <source>edit-panel-layout-configuration.title.create</source>
+        <target state="new">Opret panel layout</target>
+      </trans-unit>
+      <trans-unit id="3082643118302780153" datatype="html">
+        <source>panel-layout-configuration.created.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
+        <target state="new">Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; blev oprettet</target>
+      </trans-unit>
+      <trans-unit id="425549278464423676" datatype="html">
+        <source>create-panel-layout-configuration.type.label</source>
+        <target state="new">Type</target>
+      </trans-unit>
+      <trans-unit id="6801883777032313003" datatype="html">
+        <source>create-panel-layout-configuration.model.label</source>
+        <target state="new">Model</target>
+      </trans-unit>
+      <trans-unit id="245233698620815793" datatype="html">
+        <source>create-panel-layout-configuration.name.label</source>
+        <target state="new">Navn</target>
+      </trans-unit>
+      <trans-unit id="648311264643035217" datatype="html">
+        <source>panel-layout-configuration.confirm-delete.title</source>
+        <target state="new">Bekræft sletning</target>
+      </trans-unit>
+      <trans-unit id="4967350349464540309" datatype="html">
+        <source>panel-layout-configuration.confirm-delete.message</source>
+        <target state="new">Er du sikker på at du vil slette panel layoutet?</target>
+      </trans-unit>
+      <trans-unit id="2286969613320348641" datatype="html">
+        <source>panel-layout-configuration.deleted.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
+        <target state="new">Panel layoutet &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; blev slettet</target>
+      </trans-unit>
+      <trans-unit id="5206259845825023313" datatype="html">
+        <source>panel-layout-configuration.delete.tooltip</source>
+        <target state="new">Slet panel layout</target>
+      </trans-unit>
+      <trans-unit id="5927007552521513336" datatype="html">
+        <source>panel-layout-configuration.delete.disabled.tooltip</source>
+        <target state="new">Kan ikke slette panel layoutet da det bliver brugt af et panel</target>
+      </trans-unit>
+      <trans-unit id="7413209760281578430" datatype="html">
+        <source>panel-layout-configuration.edit.tooltip</source>
+        <target state="new">Rediger panel layout</target>
+      </trans-unit>
+      <trans-unit id="8129372847991809263" datatype="html">
+        <source>panel-layout-configuration.update.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
+        <target state="new">Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; blev opdateret</target>
+      </trans-unit>
+      <trans-unit id="928794856945915948" datatype="html">
+        <source>edit-panel-layout-configuration.name.label</source>
+        <target state="new">Navn</target>
       </trans-unit>
     </body>
   </file>

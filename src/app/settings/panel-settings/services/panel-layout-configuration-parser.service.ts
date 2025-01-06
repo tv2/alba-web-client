@@ -5,13 +5,12 @@ import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
 
 @Injectable()
 export class PanelLayoutConfigurationParser {
-  constructor() {}
-
   private readonly panelLayoutConfigurationParser = zod.object({
     id: zod.string().min(1),
     name: zod.string(),
     type: zod.nativeEnum(PanelType),
     model: zod.nativeEnum(SkaarhojModel),
+    inputConfigurations: zod.record(zod.string(), zod.object({}).passthrough()),
   })
 
   private readonly panelLayoutConfigurationsParser = this.panelLayoutConfigurationParser.array()
