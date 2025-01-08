@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core'
+import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core'
 import { PanelInputConfiguration, PanelInputType } from '../../../models/panel-input-configuration'
 
 @Component({
@@ -11,4 +11,15 @@ export class PanelInputComponent {
 
   @Input()
   public panelInputConfiguration: PanelInputConfiguration
+
+  @Input()
+  public isSelected: boolean = false
+
+  @Output()
+  public inputClicked: EventEmitter<PanelInputConfiguration> = new EventEmitter()
+
+  @HostListener('click')
+  private emitClicked(): void {
+    this.inputClicked.emit(this.panelInputConfiguration)
+  }
 }

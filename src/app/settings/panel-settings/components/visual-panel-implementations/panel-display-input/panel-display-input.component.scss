@@ -4,4 +4,20 @@
   background-color: var(--black-color);
   border: 0.1rem solid var(--almost-black);
   color: var(--white-color);
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &.is-selected {
+    animation: blink 3s linear infinite;
+  }
+}
+
+@keyframes blink{
+  0% { border: var(--almost-black) solid 0.2rem; }
+  25% { border: white solid 0.2rem; }
+  50% { border: var(--almost-black) solid 0.2rem; }
+  75% { border: white solid 0.2rem; }
+  100% { border: var(--almost-black) solid 0.2rem; }
 }

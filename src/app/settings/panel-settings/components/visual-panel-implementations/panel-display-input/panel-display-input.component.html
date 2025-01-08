@@ -1,4 +1,4 @@
-<div class="panel-display-input p-1">
+<div class="panel-display-input p-1" [ngClass]="{ 'is-selected': isSelected }">
     {{panelInputConfiguration.id}}
     <span class="center">{{panelInputConfiguration.text}}</span>
 </div>

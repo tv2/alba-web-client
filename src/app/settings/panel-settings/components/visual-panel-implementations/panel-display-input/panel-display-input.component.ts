@@ -9,4 +9,7 @@ import { PanelInputConfiguration } from '../../../models/panel-input-configurati
 export class PanelDisplayInputComponent {
   @Input()
   public panelInputConfiguration: PanelInputConfiguration
+
+  @Input()
+  public isSelected: boolean = false
 }

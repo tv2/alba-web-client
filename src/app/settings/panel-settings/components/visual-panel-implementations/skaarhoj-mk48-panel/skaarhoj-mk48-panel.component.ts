@@ -20,6 +20,8 @@ export class SkaarhojMk48PanelComponent implements OnInit {
   public skaarhojMk48: SkaarhojMk48
   public defaultPanelInputConfigurations: PanelInputConfiguration[]
 
+  private selectedPanelInputConfiguration: PanelInputConfiguration | undefined = undefined
+
   public ngOnInit(): void {
     this.createDefaultSkaarhojMk48()
     this.createSkaarhojMk48()
@@ -84,5 +86,16 @@ export class SkaarhojMk48PanelComponent implements OnInit {
       }
     }
     return this.defaultPanelInputConfigurations.find(inputConfiguration => inputConfiguration.id === id)
+  }
+
+  public markInputConfigurationAsSelected(panelInputConfiguration: PanelInputConfiguration): void {
+    this.selectedPanelInputConfiguration = panelInputConfiguration
+  }
+
+  public isPanelInputConfigurationSelected(panelInputConfiguration: PanelInputConfiguration): boolean {
+    if (!this.selectedPanelInputConfiguration) {
+      return false
+    }
+    return this.selectedPanelInputConfiguration.id === panelInputConfiguration.id
   }
 }

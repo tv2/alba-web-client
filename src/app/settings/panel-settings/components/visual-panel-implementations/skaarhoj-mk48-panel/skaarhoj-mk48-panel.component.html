@@ -1,14 +1,30 @@
 <div class="skaarhoj-panel">
     <sofie-row class="pt-1 pb-1 center" *ngFor="let topRow of skaarhojMk48.top">
-        <sofie-panel-input *ngFor="let input of topRow" [panelInputConfiguration]="input" />
+        <sofie-panel-input
+                *ngFor="let input of topRow"
+                [panelInputConfiguration]="input"
+                (inputClicked)="markInputConfigurationAsSelected($event)"
+                [isSelected]="isPanelInputConfigurationSelected(input)"
+        />
     </sofie-row>
     <sofie-row class="pt-1 pb-1 center">
         <div class="skaarhoj-display-section ms-1 me-1" *ngFor="let displaySection of skaarhojMk48.displays">
             <sofie-row class="center" *ngFor="let displayRow of displaySection">
-                <sofie-panel-input *ngFor="let display of displayRow" [panelInputConfiguration]="display" /></sofie-row>
+                <sofie-panel-input
+                        *ngFor="let display of displayRow"
+                        [panelInputConfiguration]="display"
+                        (inputClicked)="markInputConfigurationAsSelected($event)"
+                        [isSelected]="isPanelInputConfigurationSelected(display)"
+                />
+            </sofie-row>
         </div>
     </sofie-row>
     <sofie-row class="pt-1 pb-1 center" *ngFor="let bottomRow of skaarhojMk48.bottom">
-        <sofie-panel-input *ngFor="let input of bottomRow" [panelInputConfiguration]="input" />
+        <sofie-panel-input
+                *ngFor="let input of bottomRow"
+                [panelInputConfiguration]="input"
+                (inputClicked)="markInputConfigurationAsSelected($event)"
+                [isSelected]="isPanelInputConfigurationSelected(input)"
+        />
     </sofie-row>
 </div>

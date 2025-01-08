@@ -1,3 +1,3 @@
-<div class="panel-led-button-input m-1 center" [ngStyle]="{ 'background': getBackgroundColor() }">
+<div class="panel-led-button-input m-1 center" [ngStyle]="{ 'background': getBackgroundColor() }" [ngClass]="{ 'is-selected': isSelected }">
     {{panelInputConfiguration.id}}
 </div>
