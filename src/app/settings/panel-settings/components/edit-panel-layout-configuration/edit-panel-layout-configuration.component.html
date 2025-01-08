@@ -8,9 +8,14 @@
             <sofie-text-input [formControlName]="'name'" [placeholder]="'Name'" [isRequired]="true"/>
             <sofie-spacer />
         </sofie-row>
-        <div class="placeholder-panel-visualization mb-3 center">
-            Placeholder for Panel visual representation
-        </div>
+        <ng-container [ngSwitch]="panelLayoutConfiguration.type">
+            <ng-container *ngSwitchCase="PanelType.SKAARHOJ" [ngSwitch]="panelLayoutConfiguration.model">
+                <sofie-skaarhoj-mk48-panel *ngSwitchCase="SkaarhojModel.MK48" [panelLayoutConfiguration]="panelLayoutConfiguration"/>
+                <div *ngSwitchDefault class="placeholder-panel-visualization mb-3 center">
+                    Placeholder for Panel visual representation
+                </div>
+            </ng-container>
+        </ng-container>
         <sofie-button-group>
             <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
             <sofie-spacer />

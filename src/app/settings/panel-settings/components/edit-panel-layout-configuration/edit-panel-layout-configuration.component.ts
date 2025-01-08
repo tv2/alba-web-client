@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { PanelLayoutConfiguration } from '../../models/panel-layout-configuration'
 import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { PanelType, SkaarhojModel } from '../../models/panel-enums'
 
 @Component({
   selector: 'sofie-edit-panel-layout-configuration',
@@ -8,6 +9,9 @@ import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
   styleUrls: ['./edit-panel-layout-configuration.component.scss'],
 })
 export class EditPanelLayoutConfigurationComponent implements OnInit {
+  protected readonly PanelType = PanelType
+  protected readonly SkaarhojModel = SkaarhojModel
+
   @Input()
   public panelLayoutConfiguration: PanelLayoutConfiguration
 

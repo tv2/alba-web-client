@@ -1,0 +1,14 @@
+<div class="skaarhoj-panel">
+    <sofie-row class="pt-1 pb-1 center" *ngFor="let topRow of skaarhojMk48.top">
+        <sofie-panel-input *ngFor="let input of topRow" [panelInputConfiguration]="input" />
+    </sofie-row>
+    <sofie-row class="pt-1 pb-1 center">
+        <div *ngFor="let displaySection of skaarhojMk48.displays">
+            <div *ngFor="let displayRow of displaySection">
+                <sofie-panel-input *ngFor="let display of displayRow" [panelInputConfiguration]="display" /></div>
+        </div>
+    </sofie-row>
+    <sofie-row class="pt-1 pb-1 center" *ngFor="let bottomRow of skaarhojMk48.bottom">
+        <sofie-panel-input *ngFor="let input of bottomRow" [panelInputConfiguration]="input" />
+    </sofie-row>
+</div>
