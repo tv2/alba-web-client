@@ -1,5 +1,13 @@
 .skaarhoj-panel {
-  background-color: dodgerblue;
-  border: 1rem groove grey;
+  background-color: var(--skaarhoj-blue);
+  border: 1rem solid var(--black-color);
+  border-top: 2rem solid var(--black-color);
+  border-bottom: 2rem solid var(--black-color);
   padding: 10px;
+  border-radius: 3% / 30%;
+}
+
+.skaarhoj-display-section {
+  width: 100%;
+  height: 100%;
 }

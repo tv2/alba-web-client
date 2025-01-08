@@ -1,6 +1,6 @@
 <ng-container [ngSwitch]="panelInputConfiguration.type">
-    <sofie-panel-button-input *ngSwitchCase="PanelInputType.BUTTON" />
-    <sofie-panel-display-input *ngSwitchCase="PanelInputType.DISPLAY" />
-    <sofie-panel-led-display *ngSwitchCase="PanelInputType.LED_DISPLAY" />
-    <sofie-panel-button-with-display *ngSwitchCase="PanelInputType.BUTTON_WITH_DISPLAY" />
+    <sofie-panel-button-input *ngSwitchCase="PanelInputType.BUTTON" [panelInputConfiguration]="panelInputConfiguration" />
+    <sofie-panel-display-input *ngSwitchCase="PanelInputType.DISPLAY" [panelInputConfiguration]="panelInputConfiguration" />
+    <sofie-panel-led-display *ngSwitchCase="PanelInputType.LED_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" />
+    <sofie-panel-button-with-display *ngSwitchCase="PanelInputType.BUTTON_WITH_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" />
 </ng-container>
