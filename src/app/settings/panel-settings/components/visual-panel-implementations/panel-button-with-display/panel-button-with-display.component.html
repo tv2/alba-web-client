@@ -1,4 +1,6 @@
-<div class="display m-1"></div>
-<div class="panel-button m-1 center">
+<div class="display m-1 center">
+    <span>{{panelInputConfiguration.text}}</span>
+</div>
+<div class="panel-button m-1 center" [ngStyle]="{ 'background': getBackgroundColor() }">
     {{panelInputConfiguration.id}}
 </div>

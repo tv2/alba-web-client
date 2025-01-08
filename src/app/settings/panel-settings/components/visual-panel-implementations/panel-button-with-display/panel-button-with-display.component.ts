@@ -9,4 +9,8 @@ import { PanelInputConfiguration } from '../../../models/panel-input-configurati
 export class PanelButtonWithDisplayComponent {
   @Input()
   public panelInputConfiguration: PanelInputConfiguration
+
+  public getBackgroundColor(): string {
+    return this.panelInputConfiguration.color ?? ''
+  }
 }
