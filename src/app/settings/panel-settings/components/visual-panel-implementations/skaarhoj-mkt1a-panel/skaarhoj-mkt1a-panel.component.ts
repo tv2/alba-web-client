@@ -4,7 +4,10 @@ import { PanelLayoutConfiguration } from '../../../models/panel-layout-configura
 
 interface SkaarhojMkt1a {
   left: PanelInputConfiguration[][]
-  middle: PanelInputConfiguration[][]
+  topDisplaySection: PanelInputConfiguration[][]
+  betweenDisplays: PanelInputConfiguration[][]
+  bottomDisplaySection: PanelInputConfiguration[][]
+  belowBottomDisplay: PanelInputConfiguration[][]
   right: PanelInputConfiguration[][]
 }
 
@@ -56,16 +59,10 @@ export class SkaarhojMkt1aPanelComponent implements OnInit {
   private createSkaarhojMkt1a(): void {
     this.skaarhojMkt1a = {
       left: [this.getPanelInputConfigurationRow(7, 8), this.getPanelInputConfigurationRow(5, 6), this.getPanelInputConfigurationRow(3, 4), this.getPanelInputConfigurationRow(1, 2)],
-      middle: [
-        this.getPanelInputConfigurationRow(33, 36),
-        this.getPanelInputConfigurationRow(29, 32),
-        this.getPanelInputConfigurationRow(20, 23),
-        this.getPanelInputConfigurationRow(16, 19),
-        this.getPanelInputConfigurationRow(12, 15),
-        this.getPanelInputConfigurationRow(41, 44),
-        this.getPanelInputConfigurationRow(38, 40),
-        this.getPanelInputConfigurationRow(9, 11),
-      ],
+      topDisplaySection: [this.getPanelInputConfigurationRow(33, 36), this.getPanelInputConfigurationRow(29, 32)],
+      betweenDisplays: [this.getPanelInputConfigurationRow(20, 23), this.getPanelInputConfigurationRow(16, 19), this.getPanelInputConfigurationRow(12, 15)],
+      bottomDisplaySection: [this.getPanelInputConfigurationRow(41, 44), this.getPanelInputConfigurationRow(38, 40)],
+      belowBottomDisplay: [this.getPanelInputConfigurationRow(9, 11)],
       right: [this.getPanelInputConfigurationRow(46, 46), this.getPanelInputConfigurationRow(50, 53)],
     }
   }

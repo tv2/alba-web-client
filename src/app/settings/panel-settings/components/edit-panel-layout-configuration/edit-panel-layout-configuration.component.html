@@ -10,11 +10,8 @@
         </sofie-row>
         <ng-container [ngSwitch]="panelLayoutConfiguration.type">
             <ng-container *ngSwitchCase="PanelType.SKAARHOJ" [ngSwitch]="panelLayoutConfiguration.model">
-                <sofie-skaarhoj-mk48-panel *ngSwitchCase="SkaarhojModel.MK48" [panelLayoutConfiguration]="panelLayoutConfiguration"/>
+                <sofie-skaarhoj-mk48-panel *ngSwitchCase="SkaarhojModel.MK48" [panelLayoutConfiguration]="panelLayoutConfiguration" />
                 <sofie-skaarhoj-mkt1a-panel *ngSwitchCase="SkaarhojModel.MKT1A" [panelLayoutConfiguration]="panelLayoutConfiguration" />
-                <div *ngSwitchDefault class="placeholder-panel-visualization center">
-                    Placeholder for Panel visual representation
-                </div>
             </ng-container>
         </ng-container>
         <sofie-button-group class="mt-3">
