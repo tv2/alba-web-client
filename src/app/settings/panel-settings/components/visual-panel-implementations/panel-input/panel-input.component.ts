@@ -18,7 +18,11 @@ export class PanelInputComponent {
   @Output()
   public inputClicked: EventEmitter<PanelInputConfiguration> = new EventEmitter()
 
+  // The method 'emitClicked' is bound to the HostListener and called by that.
+  // Hence, the need for the 'ts-ignore'. The 'eslint-disable' is to disable the lint error of using ts-ignore...
   @HostListener('click')
+  // eslint-disable-next-line
+  // @ts-ignore noUnusedLocals
   private emitClicked(): void {
     this.inputClicked.emit(this.panelInputConfiguration)
   }
