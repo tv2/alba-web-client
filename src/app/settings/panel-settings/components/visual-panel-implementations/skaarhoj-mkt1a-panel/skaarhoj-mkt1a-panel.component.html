@@ -1,0 +1,32 @@
+<div class="skaarhoj-panel">
+    <sofie-column class="flex-1 space-evenly">
+        <sofie-row *ngFor="let row of skaarhojMkt1a.left" class="center">
+            <sofie-panel-input
+                    *ngFor="let input of row"
+                    [panelInputConfiguration]="input"
+                    (inputClicked)="markInputConfigurationAsSelected($event)"
+                    [isSelected]="isPanelInputConfigurationSelected(input)"
+            />
+        </sofie-row>
+    </sofie-column>
+    <sofie-column class="flex-2 space-evenly">
+        <sofie-row *ngFor="let row of skaarhojMkt1a.middle" class="center">
+            <sofie-panel-input
+                    *ngFor="let input of row"
+                    [panelInputConfiguration]="input"
+                    (inputClicked)="markInputConfigurationAsSelected($event)"
+                    [isSelected]="isPanelInputConfigurationSelected(input)"
+            />
+        </sofie-row>
+    </sofie-column>
+    <sofie-column class="flex-2 space-evenly">
+        <sofie-row *ngFor="let row of skaarhojMkt1a.right" class="center">
+            <sofie-panel-input
+                    *ngFor="let input of row"
+                    [panelInputConfiguration]="input"
+                    (inputClicked)="markInputConfigurationAsSelected($event)"
+                    [isSelected]="isPanelInputConfigurationSelected(input)"
+            />
+        </sofie-row>
+    </sofie-column>
+</div>
