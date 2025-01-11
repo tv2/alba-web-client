@@ -1,11 +1,14 @@
-import { Component, ElementRef, HostBinding, HostListener, Input, OnInit, ViewChild } from '@angular/core'
+import { Component, HostBinding, HostListener, Input, OnInit } from '@angular/core'
 import { Icon, IconSize } from '../../enums/icon'
 
 interface PositionData {
   heightInPixels: number
   isCollapsed: boolean
 }
-
+enum DragState {
+  START_DRAGGING,
+  END_DRAGGING,
+}
 @Component({
   selector: 'sofie-draggable-shelf',
   templateUrl: './draggable-shelf.component.html',
@@ -14,13 +17,10 @@ interface PositionData {
 export class DraggableShelfComponent implements OnInit {
   public isCollapsed: boolean = false
   public heightInPixels: number = 0
-  public verticalDragPositionFromDragHandleBottomInPixels?: number
 
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
-
-  @ViewChild('dragHandle')
-  private readonly dragHandleElement: ElementRef<HTMLDivElement>
+  private _currentState: DragState = DragState.END_DRAGGING
 
   @Input()
   public localStorageKey?: string
@@ -55,24 +55,40 @@ export class DraggableShelfComponent implements OnInit {
     return this.heightInPixels
   }
 
-  @HostListener('mousedown', ['$event'])
-  public onDragStart(event: MouseEvent): void {
-    if (!this.dragHandleElement.nativeElement.contains(event.target as Node | null)) {
-      return
+  @HostListener('mousedown')
+  public onMouseDragStart(): void {
+    this._currentState = DragState.START_DRAGGING
+  }
+
+  @HostListener('window:mousemove', ['$event'])
+  public onMouseDragMove(event: MouseEvent): void {
+    if (this._currentState === DragState.START_DRAGGING) {
+      this.heightInPixels = Math.max(0, window.innerHeight - event.clientY)
     }
-    const dragHandleBottomInPixels: number = this.dragHandleElement.nativeElement.getBoundingClientRect().bottom
-    this.verticalDragPositionFromDragHandleBottomInPixels = event.clientY - dragHandleBottomInPixels
-    const onDragMove: (event: MouseEvent) => void = this.onDragMove.bind(this)
-    window.addEventListener('mousemove', onDragMove)
-    window.addEventListener(
-      'mouseup',
-      () => {
-        this.verticalDragPositionFromDragHandleBottomInPixels = undefined
-        window.removeEventListener('mousemove', onDragMove)
-        this.storePositionData()
-      },
-      { once: true }
-    )
+  }
+
+  @HostListener('window:mouseup')
+  public onMouseDragUp(): void {
+    this._currentState = DragState.END_DRAGGING
+    this.storePositionData()
+  }
+
+  @HostListener('touchstart')
+  public onTouchDragStart(): void {
+    this._currentState = DragState.START_DRAGGING
+  }
+
+  @HostListener('touchmove', ['$event'])
+  public onTouchDragMove(event: TouchEvent): void {
+    if (this._currentState === DragState.START_DRAGGING) {
+      this.heightInPixels = Math.max(0, window.innerHeight - event.touches[0].clientY)
+    }
+  }
+
+  @HostListener('touchend')
+  public onTouchDragEnd(): void {
+    this._currentState = DragState.END_DRAGGING
+    this.storePositionData()
   }
 
   private storePositionData(): void {
@@ -84,16 +100,6 @@ export class DraggableShelfComponent implements OnInit {
       isCollapsed: this.isCollapsed,
     }
     window.localStorage.setItem(this.localStorageKey, JSON.stringify(positionData))
-  }
-
-  public onDragMove(event: MouseEvent): void {
-    if (this.isCollapsed) {
-      this.toggleCollapse()
-    }
-    if (this.verticalDragPositionFromDragHandleBottomInPixels === undefined) {
-      return
-    }
-    this.heightInPixels = Math.max(0, window.innerHeight - event.clientY + this.verticalDragPositionFromDragHandleBottomInPixels)
   }
 
   protected toggleCollapse(): void {
