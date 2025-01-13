@@ -5,25 +5,22 @@ interface PositionData {
   heightInPixels: number
   isCollapsed: boolean
 }
-enum DragState {
-  START_DRAGGING,
-  END_DRAGGING,
-}
 @Component({
   selector: 'sofie-draggable-shelf',
   templateUrl: './draggable-shelf.component.html',
   styleUrls: ['./draggable-shelf.component.scss'],
 })
 export class DraggableShelfComponent implements OnInit {
+  @Input()
+  public localStorageKey?: string
+
   public isCollapsed: boolean = false
   public heightInPixels: number = 0
 
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
-  private _currentState: DragState = DragState.END_DRAGGING
 
-  @Input()
-  public localStorageKey?: string
+  private isDragging: boolean
 
   public ngOnInit(): void {
     this.loadInitialPosition()
@@ -46,6 +43,13 @@ export class DraggableShelfComponent implements OnInit {
     } catch {}
   }
 
+  private dragShelf(positionToDragTo: number): void {
+    if (this.isDragging) {
+      return
+    }
+    this.heightInPixels = Math.max(0, window.innerHeight - positionToDragTo)
+  }
+
   @HostBinding('style.flex-basis.px')
   @HostBinding('style.height.px')
   public get displayHeight(): number {
@@ -57,37 +61,33 @@ export class DraggableShelfComponent implements OnInit {
 
   @HostListener('mousedown')
   public onMouseDragStart(): void {
-    this._currentState = DragState.START_DRAGGING
+    this.isDragging = true
   }
 
   @HostListener('window:mousemove', ['$event'])
   public onMouseDragMove(event: MouseEvent): void {
-    if (this._currentState === DragState.START_DRAGGING) {
-      this.heightInPixels = Math.max(0, window.innerHeight - event.clientY)
-    }
+    this.dragShelf(event.clientY)
   }
 
   @HostListener('window:mouseup')
   public onMouseDragUp(): void {
-    this._currentState = DragState.END_DRAGGING
+    this.isDragging = false
     this.storePositionData()
   }
 
   @HostListener('touchstart')
   public onTouchDragStart(): void {
-    this._currentState = DragState.START_DRAGGING
+    this.isDragging = true
   }
 
   @HostListener('touchmove', ['$event'])
   public onTouchDragMove(event: TouchEvent): void {
-    if (this._currentState === DragState.START_DRAGGING) {
-      this.heightInPixels = Math.max(0, window.innerHeight - event.touches[0].clientY)
-    }
+    this.dragShelf(event.touches[0].clientY)
   }
 
   @HostListener('touchend')
   public onTouchDragEnd(): void {
-    this._currentState = DragState.END_DRAGGING
+    this.isDragging = false
     this.storePositionData()
   }
 
