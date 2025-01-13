@@ -36,6 +36,7 @@ import { PanelButtonWithDisplayComponent } from './components/visual-panel-imple
 import { PanelInputComponent } from './components/visual-panel-implementations/panel-input/panel-input.component'
 import { SkaarhojMkt1aPanelComponent } from './components/visual-panel-implementations/skaarhoj-mkt1a-panel/skaarhoj-mkt1a-panel.component'
 import { PanelTBarInputComponent } from './components/visual-panel-implementations/panel-t-bar-input/panel-t-bar-input.component'
+import { PanelInputConfigurationParser } from './services/panel-input-configuration-parser.service'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
@@ -73,6 +74,7 @@ const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
     PanelLayoutConfigurationEventParser,
     PanelLayoutConfigurationStateService,
     PanelLayoutConfigurationEventObserver,
+    PanelInputConfigurationParser,
     PanelTypeAndModelValidatorService,
     PanelInputModifierParser,
     PanelInputModifierStateService,
