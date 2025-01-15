@@ -1,0 +1,24 @@
+.panel-button-input {
+  max-width: 5rem;
+  aspect-ratio: 1 / 1;
+  background-color: var(--dark-gray-color);
+  border-radius: 5%;
+  border: 0.20rem solid var(--black-color);
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &.is-selected {
+    animation: blink 3s linear infinite;
+    box-shadow: 0.15rem 0.15rem var(--almost-black);
+  }
+}
+
+@keyframes blink{
+  0% { border: black solid 0.2rem; }
+  25% { border: white solid 0.2rem; }
+  50% { border: black solid 0.2rem; }
+  75% { border: white solid 0.2rem; }
+  100% { border: black solid 0.2rem; }
+}

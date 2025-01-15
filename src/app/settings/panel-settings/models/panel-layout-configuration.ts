@@ -6,5 +6,5 @@ export interface PanelLayoutConfiguration {
   name: string
   type: PanelType
   model: PanelModel
-  inputConfigurations: Record<string, PanelInputConfiguration>
+  inputConfigurations: Record<string, Omit<PanelInputConfiguration, 'id'>>
 }

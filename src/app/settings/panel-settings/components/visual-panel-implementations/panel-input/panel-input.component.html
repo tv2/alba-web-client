@@ -1,0 +1,6 @@
+<ng-container [ngSwitch]="panelInputConfiguration.type">
+    <sofie-panel-button-input *ngSwitchCase="PanelInputType.BUTTON" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+    <sofie-panel-display-input *ngSwitchCase="PanelInputType.DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+    <sofie-panel-led-display *ngSwitchCase="PanelInputType.LED_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+    <sofie-panel-button-with-display *ngSwitchCase="PanelInputType.BUTTON_WITH_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+</ng-container>

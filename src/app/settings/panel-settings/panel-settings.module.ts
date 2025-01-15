@@ -28,6 +28,12 @@ import { CreatePanelLayoutConfigurationDialogComponent } from './components/crea
 import { CreatePanelLayoutConfigurationComponent } from './components/create-panel-layout-configuration/create-panel-layout-configuration.component'
 import { EditPanelLayoutConfigurationDialogComponent } from './components/edit-panel-layout-configuration-dialog/edit-panel-layout-configuration-dialog.component'
 import { EditPanelLayoutConfigurationComponent } from './components/edit-panel-layout-configuration/edit-panel-layout-configuration.component'
+import { SkaarhojMk48PanelComponent } from './components/visual-panel-implementations/skaarhoj-mk48-panel/skaarhoj-mk48-panel.component'
+import { PanelDisplayInputComponent } from './components/visual-panel-implementations/panel-display-input/panel-display-input.component'
+import { PanelButtonInputComponent } from './components/visual-panel-implementations/panel-button-input/panel-button-input.component'
+import { PanelLedDisplayComponent } from './components/visual-panel-implementations/panel-led-display/panel-led-display.component'
+import { PanelButtonWithDisplayComponent } from './components/visual-panel-implementations/panel-button-with-display/panel-button-with-display.component'
+import { PanelInputComponent } from './components/visual-panel-implementations/panel-input/panel-input.component'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
@@ -45,6 +51,12 @@ const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
     CreatePanelLayoutConfigurationComponent,
     EditPanelLayoutConfigurationDialogComponent,
     EditPanelLayoutConfigurationComponent,
+    SkaarhojMk48PanelComponent,
+    PanelDisplayInputComponent,
+    PanelButtonInputComponent,
+    PanelLedDisplayComponent,
+    PanelButtonWithDisplayComponent,
+    PanelInputComponent,
   ],
   imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
   providers: [
