@@ -19,7 +19,7 @@ export class PanelInputComponent {
   public inputClicked: EventEmitter<PanelInputConfiguration> = new EventEmitter()
 
   @HostListener('click')
-  private emitClicked(): void {
+  protected emitClicked(): void {
     this.inputClicked.emit(this.panelInputConfiguration)
   }
 }
