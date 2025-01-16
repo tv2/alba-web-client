@@ -754,6 +754,10 @@
         <source>edit-panel-layout-configuration.name.label</source>
         <target state="new">Name</target>
       </trans-unit>
+      <trans-unit id="479514522330688780" datatype="html">
+        <source>edit.selected.panel-input-configuration.title.no-input-selected</source>
+        <target state="new">Select an input</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

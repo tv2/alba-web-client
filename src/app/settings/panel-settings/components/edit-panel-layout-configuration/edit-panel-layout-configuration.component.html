@@ -20,13 +20,5 @@
             <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</sofie-button>
         </sofie-button-group>
     </div>
-    <div class="input-configuration-section p-3">
-        Placeholder for input configuration section
-<!--        The div below is only for testing purpose of the form binding to the visual representations. It should be deleted first thing in SOF-2349-->
-        <div *ngIf="selectedPanelInputFormGroup" [formGroup]="selectedPanelInputFormGroup">
-            <sofie-text-input *ngIf="selectedPanelInputFormGroup.get('color')" [formControlName]="'color'" />
-            <sofie-text-input *ngIf="selectedPanelInputFormGroup.get('text')" [formControlName]="'text'" />
-            {{ selectedPanelInputFormGroup?.value | json }}
-        </div>
-    </div>
+    <sofie-panel-input-configuration-section [panelInputConfigurationForm]="selectedPanelInputFormGroup" />
 </form>
