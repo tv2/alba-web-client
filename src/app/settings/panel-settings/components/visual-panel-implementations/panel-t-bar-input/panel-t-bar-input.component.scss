@@ -1,0 +1,41 @@
+.t-bar-base {
+  background: linear-gradient(var(--almost-black), var(--background-color), var(--almost-black));
+  border-radius: 25px;
+  width: 80%;
+  height: 400px;
+  margin: auto;
+  cursor: pointer;
+
+  .t-bar-track {
+    width: 7%;
+    height: 90%;
+    background: linear-gradient(var(--dark-gray-color), var(--gray-color), var(--dark-gray-color));
+    border-radius: 5px;
+    position: relative;
+    left: 30%;
+    top: 5%;
+  }
+
+  .t-bar-handle {
+    width: 120%;
+    height: 15%;
+    background: linear-gradient(var(--dark-gray-color), var(--gray-color), var(--dark-gray-color));
+    border-radius: 10px;
+    border: 0.20rem solid black;
+    position: relative;
+    top: -30%;
+    left: -10%;
+
+    &.is-selected {
+      animation: blink 3s linear infinite;
+    }
+  }
+}
+
+@keyframes blink{
+  0% { border: black solid 0.2rem; }
+  25% { border: white solid 0.2rem; }
+  50% { border: black solid 0.2rem; }
+  75% { border: white solid 0.2rem; }
+  100% { border: black solid 0.2rem; }
+}

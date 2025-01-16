@@ -3,6 +3,7 @@
   aspect-ratio: 1 / 0.7;
   background-color: var(--black-color);
   color: var(--white-color);
+  margin: auto;
 
   &:hover {
     cursor: pointer;
@@ -19,6 +20,7 @@
   background-color: grey;
   border-radius: 5%;
   border: 0.20rem solid var(--black-color);
+  margin: auto;
 
   &:hover {
     cursor: pointer;

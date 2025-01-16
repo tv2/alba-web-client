@@ -34,6 +34,8 @@ import { PanelButtonInputComponent } from './components/visual-panel-implementat
 import { PanelLedDisplayComponent } from './components/visual-panel-implementations/panel-led-display/panel-led-display.component'
 import { PanelButtonWithDisplayComponent } from './components/visual-panel-implementations/panel-button-with-display/panel-button-with-display.component'
 import { PanelInputComponent } from './components/visual-panel-implementations/panel-input/panel-input.component'
+import { SkaarhojMkt1aPanelComponent } from './components/visual-panel-implementations/skaarhoj-mkt1a-panel/skaarhoj-mkt1a-panel.component'
+import { PanelTBarInputComponent } from './components/visual-panel-implementations/panel-t-bar-input/panel-t-bar-input.component'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
@@ -52,11 +54,13 @@ const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
     EditPanelLayoutConfigurationDialogComponent,
     EditPanelLayoutConfigurationComponent,
     SkaarhojMk48PanelComponent,
+    SkaarhojMkt1aPanelComponent,
     PanelDisplayInputComponent,
     PanelButtonInputComponent,
     PanelLedDisplayComponent,
     PanelButtonWithDisplayComponent,
     PanelInputComponent,
+    PanelTBarInputComponent,
   ],
   imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
   providers: [
