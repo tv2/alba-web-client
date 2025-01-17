@@ -56,13 +56,18 @@ export class PanelInputConfigurationSectionComponent {
     if (!this.panelInputConfigurationForm) {
       return
     }
-    this.panelFormService.addCommandGroupToPanelInputConfigurationForm(this.panelInputConfigurationForm, option)
+    switch (option) {
+      case PanelCommandType.ACTION: {
+        this.panelFormService.addActionControlsToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        return
+      }
+    }
   }
 
-  public clearCommandGroup(): void {
+  public clearInputConfigurationControls(): void {
     if (!this.panelInputConfigurationForm) {
       return
     }
-    this.panelFormService.removeCommandGroup(this.panelInputConfigurationForm)
+    this.panelFormService.clearInputConfigurationControls(this.panelInputConfigurationForm)
   }
 }

@@ -3,11 +3,15 @@
     <sofie-row class="title">
       <span >{{getInputName()}}</span>
       <sofie-spacer />
-      <sofie-icon-button *ngIf="getCommandType()" class="me-3" [icon]="Icon.ARROW_LEFT" [iconSize]="IconSize.L" (click)="clearCommandGroup()"/>
+      <sofie-icon-button *ngIf="getCommandType()" class="me-3" [icon]="Icon.ARROW_LEFT" [iconSize]="IconSize.M" (click)="clearInputConfigurationControls()"/>
     </sofie-row>
     <ng-container [ngSwitch]="getCommandType()">
-      <div *ngSwitchCase="PanelCommandType.ACTION" class="command-option mt-2 center">
-        {{ PanelCommandType.ACTION }}
+      <div *ngSwitchCase="PanelCommandType.ACTION" [formGroup]="panelInputConfigurationForm">
+        <div class="command-option mt-2 center">
+          {{ PanelCommandType.ACTION }}
+        </div>
+        <hr>
+        <sofie-color-picker [label]="'Pick a color'" [placeholder]="'No color'" [helpText]="'Pick a color for the button'" [formControlName]="'color'"/>
       </div>
       <div *ngSwitchCase="PanelCommandType.MODIFIER" class="command-option mt-2 center">
         {{ PanelCommandType.MODIFIER }}

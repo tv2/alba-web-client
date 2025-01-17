@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core'
 import { FormArray, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
-import { PanelCommand, PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
+import { KeyEvent, PanelCommand, PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
 
 const ID_CONTROL_NAME: string = 'id'
 const TYPE_CONTROL_NAME: string = 'type'
@@ -75,10 +75,13 @@ export class PanelFormService {
         return this.createDisplayCommandGroup()
       }
       case PanelCommandType.MODIFIER: {
-        return this.createModifierCommandGroup()
+        return this.createModifierCommandGroup(command.modifier)
+      }
+      case PanelCommandType.T_BAR: {
+        return this.createTBarCommandGroup()
       }
       default: {
-        throw new Error(`Not supported PanelCommandType: ${command?.type}`)
+        throw new Error(`Not supported PanelCommandType`)
       }
     }
   }
@@ -93,6 +96,9 @@ export class PanelFormService {
       }
       case PanelCommandType.MODIFIER: {
         return this.createModifierCommandGroup()
+      }
+      case PanelCommandType.T_BAR: {
+        return this.createTBarCommandGroup()
       }
       default: {
         throw new Error(`Not supported PanelCommandType: ${commandType}`)
@@ -114,25 +120,43 @@ export class PanelFormService {
     })
   }
 
-  private createModifierCommandGroup(): FormGroup {
+  private createModifierCommandGroup(modifier?: string): FormGroup {
     return this.formBuilder.group({
       type: this.formBuilder.control(PanelCommandType.MODIFIER, Validators.required),
+      modifier: this.formBuilder.control(modifier ?? '', [Validators.required, Validators.min(1)]),
     })
   }
 
-  public addCommandGroupToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup, commandType: PanelCommandType): void {
-    panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(commandType))
+  private createTBarCommandGroup(): FormGroup {
+    return this.formBuilder.group({
+      type: this.formBuilder.control(PanelCommandType.T_BAR, Validators.required),
+    })
   }
 
-  public removeCommandGroup(panelInputConfigurationForm: FormGroup): void {
+  public addActionControlsToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
+    if (!panelInputConfigurationForm.get(COLOR_CONTROL_NAME)) {
+      panelInputConfigurationForm.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(''))
+    }
+
+    if (!panelInputConfigurationForm.get(TRIGGERS_ON_CONTROL_NAME)) {
+      panelInputConfigurationForm.addControl(TRIGGERS_ON_CONTROL_NAME, this.formBuilder.control([KeyEvent.PRESSED]))
+    }
+
+    panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.ACTION))
+  }
+
+  public clearInputConfigurationControls(panelInputConfigurationForm: FormGroup): void {
     panelInputConfigurationForm.removeControl(COMMAND_CONTROL_NAME)
+    panelInputConfigurationForm.removeControl(COLOR_CONTROL_NAME)
+    panelInputConfigurationForm.removeControl(TRIGGERS_ON_CONTROL_NAME)
+    panelInputConfigurationForm.removeControl(TEXT_CONTROL_NAME)
   }
 
   public getPanelLayoutConfigurationFromPanelLayoutConfigurationForm(panelLayoutConfigurationForm: FormGroup): PanelLayoutConfiguration {
     const inputConfigurations: Record<string, PanelInputConfiguration> = {}
 
     const inputConfigurationsFromControl: PanelInputConfiguration[] = panelLayoutConfigurationForm.get(INPUT_CONFIGURATIONS_CONTROL_NAME)?.value
-    inputConfigurationsFromControl.forEach(inputConfiguration => (inputConfigurations[inputConfiguration.id] = inputConfiguration))
+    inputConfigurationsFromControl.filter(inputConfiguration => inputConfiguration.command).forEach(inputConfiguration => (inputConfigurations[inputConfiguration.id] = inputConfiguration))
 
     return {
       ...panelLayoutConfigurationForm.value,
