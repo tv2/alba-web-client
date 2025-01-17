@@ -6,6 +6,7 @@ export interface BaseInputConfiguration {
   color?: string
   text?: string
   command?: PanelCommand
+  triggersOn?: KeyEvent[]
 }
 
 export enum PanelInputType {
@@ -19,11 +20,36 @@ export enum PanelInputType {
 export enum PanelCommandType {
   ACTION = 'ACTION',
   MODIFIER = 'MODIFIER',
+  T_BAR = 'T_BAR',
+  EMPTY = 'EMPTY',
 }
 
-export type PanelCommand = ActionPanelCommand
+export enum KeyEvent {
+  PRESSED = 'PRESSED',
+  RELEASED = 'RELEASED',
+}
 
-export interface ActionPanelCommand {
+export type PanelCommand = ActionPanelCommand | ModifierPanelCommand | TBarPanelCommand | EmptyPanelCommand
+
+export interface BasePanelCommand {
+  type: PanelCommandType
+}
+
+export interface ActionPanelCommand extends BasePanelCommand {
   type: PanelCommandType.ACTION
   actionId: string
+  actionArguments?: unknown
+}
+
+export interface ModifierPanelCommand extends BasePanelCommand {
+  type: PanelCommandType.MODIFIER
+  modifier: string
+}
+
+export interface TBarPanelCommand extends BasePanelCommand {
+  type: PanelCommandType.T_BAR
+}
+
+export interface EmptyPanelCommand extends BasePanelCommand {
+  type: PanelCommandType.EMPTY
 }

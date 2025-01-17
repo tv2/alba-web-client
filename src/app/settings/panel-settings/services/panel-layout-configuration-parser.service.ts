@@ -2,10 +2,12 @@ import { Injectable } from '@angular/core'
 import * as zod from 'zod'
 import { PanelType, SkaarhojModel } from '../models/panel-enums'
 import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
-import { PanelInputType } from '../models/panel-input-configuration'
+import { PanelInputConfigurationParser } from './panel-input-configuration-parser.service'
 
 @Injectable()
 export class PanelLayoutConfigurationParser {
+  constructor(private readonly panelInputConfigurationParser: PanelInputConfigurationParser) {}
+
   private readonly panelLayoutConfigurationParser = zod.object({
     id: zod.string().min(1),
     name: zod.string(),
@@ -13,12 +15,10 @@ export class PanelLayoutConfigurationParser {
     model: zod.nativeEnum(SkaarhojModel),
     inputConfigurations: zod.record(
       zod.string(),
-      zod.object({
-        type: zod.nativeEnum(PanelInputType),
-        color: zod.string().optional(),
-        text: zod.string().optional(),
-        command: zod.any({}).optional(),
-      })
+      zod
+        .object({})
+        .passthrough()
+        .transform(panelInputConfiguration => this.panelInputConfigurationParser.parsePanelInputConfigurationWithoutId(panelInputConfiguration))
     ),
   })
 

@@ -1,95 +1,46 @@
-import { Component, Input, OnInit } from '@angular/core'
-import { PanelLayoutConfiguration } from '../../../models/panel-layout-configuration'
-import { PanelInputConfiguration, PanelInputType } from '../../../models/panel-input-configuration'
-
-interface SkaarhojMk48 {
-  top: PanelInputConfiguration[][]
-  displays: PanelInputConfiguration[][][]
-  bottom: PanelInputConfiguration[][]
-}
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core'
+import { PanelInputConfiguration } from '../../../models/panel-input-configuration'
+import { SkaarhojMk48, SkaarhojPanelService } from '../../../services/skaarhoj-panel.service'
+import { PanelInputConfigurationService } from '../../../services/panel-input-configuration.service'
 
 @Component({
   selector: 'sofie-skaarhoj-mk48-panel',
   templateUrl: './skaarhoj-mk48-panel.component.html',
   styleUrls: ['./skaarhoj-mk48-panel.component.scss'],
 })
-export class SkaarhojMk48PanelComponent implements OnInit {
+export class SkaarhojMk48PanelComponent implements OnInit, OnChanges {
   @Input()
-  public panelLayoutConfiguration: PanelLayoutConfiguration
+  public panelInputConfigurations: PanelInputConfiguration[]
+  @Output()
+  public panelInputConfigurationClicked: EventEmitter<PanelInputConfiguration> = new EventEmitter()
 
   public skaarhojMk48: SkaarhojMk48
-  public defaultPanelInputConfigurations: PanelInputConfiguration[]
 
   private selectedPanelInputConfiguration: PanelInputConfiguration | undefined = undefined
 
+  constructor(
+    private readonly skaarhojPanelService: SkaarhojPanelService,
+    private readonly panelInputConfigurationService: PanelInputConfigurationService
+  ) {}
+
   public ngOnInit(): void {
-    this.createDefaultSkaarhojMk48()
     this.createSkaarhojMk48()
   }
 
-  private createDefaultSkaarhojMk48(): void {
-    this.defaultPanelInputConfigurations = [
-      ...this.createDefaultPanelInputConfigurationRow(37, 48, PanelInputType.BUTTON_WITH_DISPLAY),
-      ...this.createDefaultPanelInputConfigurationRow(25, 36, PanelInputType.BUTTON),
-      ...this.createDefaultPanelInputConfigurationRow(1, 12, PanelInputType.BUTTON),
-      ...this.createDefaultPanelInputConfigurationRow(13, 24, PanelInputType.BUTTON),
-      ...this.createDefaultPanelInputConfigurationRow(49, 60, PanelInputType.LED_DISPLAY),
-      ...this.createDefaultPanelInputConfigurationRow(76, 99, PanelInputType.DISPLAY),
-    ]
-  }
-
-  private createDefaultPanelInputConfigurationRow(idStart: number, idEnd: number, type: PanelInputType): PanelInputConfiguration[] {
-    const panelInputConfigurations: PanelInputConfiguration[] = []
-    for (let i = idStart; i <= idEnd; i++) {
-      panelInputConfigurations.push(this.createDefaultPanelInputConfiguration(i + '', type))
-    }
-    return panelInputConfigurations
-  }
-
-  private createDefaultPanelInputConfiguration(id: string, type: PanelInputType): PanelInputConfiguration {
-    return {
-      id,
-      type,
-    }
-  }
-
   private createSkaarhojMk48(): void {
-    this.skaarhojMk48 = {
-      top: [this.getPanelInputConfigurationRow(37, 48), this.getPanelInputConfigurationRow(25, 36)],
-      displays: [
-        [this.getPanelInputConfigurationRow(88, 91), this.getPanelInputConfigurationRow(76, 79)],
-        [this.getPanelInputConfigurationRow(92, 95), this.getPanelInputConfigurationRow(80, 83)],
-        [this.getPanelInputConfigurationRow(96, 99), this.getPanelInputConfigurationRow(84, 87)],
-      ],
-      bottom: [this.getPanelInputConfigurationRow(49, 60), this.getPanelInputConfigurationRow(13, 24), this.getPanelInputConfigurationRow(1, 12)],
-    }
+    this.skaarhojMk48 = this.skaarhojPanelService.createSkaarhojMk48(this.panelInputConfigurations)
   }
 
-  private getPanelInputConfigurationRow(idStart: number, idEnd: number): PanelInputConfiguration[] {
-    // TODO: Also get for modifiers
-    const panelInputConfigurations: PanelInputConfiguration[] = []
-    for (let i = idStart; i <= idEnd; i++) {
-      const panelInputConfiguration: PanelInputConfiguration | undefined = this.getPanelInputConfiguration(i + '')
-      if (panelInputConfiguration) {
-        panelInputConfigurations.push(panelInputConfiguration)
-      }
+  public ngOnChanges(changes: SimpleChanges): void {
+    const panelInputConfigurationsChanges: SimpleChange | undefined = changes['panelInputConfigurations']
+    if (panelInputConfigurationsChanges.previousValue && this.panelInputConfigurationService.doesPanelInputConfigurationChangesDiffer(panelInputConfigurationsChanges)) {
+      this.createSkaarhojMk48()
     }
-    return panelInputConfigurations
-  }
-
-  private getPanelInputConfiguration(id: string): PanelInputConfiguration | undefined {
-    const inputConfiguration: Omit<PanelInputConfiguration, 'id'> | undefined = this.panelLayoutConfiguration.inputConfigurations[id]
-    if (inputConfiguration) {
-      return {
-        id,
-        ...inputConfiguration,
-      }
-    }
-    return this.defaultPanelInputConfigurations.find(inputConfiguration => inputConfiguration.id === id)
   }
 
   public markInputConfigurationAsSelected(panelInputConfiguration: PanelInputConfiguration): void {
     this.selectedPanelInputConfiguration = panelInputConfiguration
+    this.panelInputConfigurationClicked.emit(this.selectedPanelInputConfiguration)
   }
 
   public isPanelInputConfigurationSelected(panelInputConfiguration: PanelInputConfiguration): boolean {

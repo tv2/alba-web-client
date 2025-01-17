@@ -10,8 +10,8 @@
         </sofie-row>
         <ng-container [ngSwitch]="panelLayoutConfiguration.type">
             <ng-container *ngSwitchCase="PanelType.SKAARHOJ" [ngSwitch]="panelLayoutConfiguration.model">
-                <sofie-skaarhoj-mk48-panel *ngSwitchCase="SkaarhojModel.MK48" [panelLayoutConfiguration]="panelLayoutConfiguration" />
-                <sofie-skaarhoj-mkt1a-panel *ngSwitchCase="SkaarhojModel.MKT1A" [panelLayoutConfiguration]="panelLayoutConfiguration" />
+                <sofie-skaarhoj-mk48-panel *ngSwitchCase="SkaarhojModel.MK48" [panelInputConfigurations]="getPanelInputConfigurations()" (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)" />
+                <sofie-skaarhoj-mkt1a-panel *ngSwitchCase="SkaarhojModel.MKT1A" [panelInputConfigurations]="getPanelInputConfigurations()" (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)" />
             </ng-container>
         </ng-container>
         <sofie-button-group class="mt-3">
@@ -22,5 +22,11 @@
     </div>
     <div class="input-configuration-section p-3">
         Placeholder for input configuration section
+<!--        The div below is only for testing purpose of the form binding to the visual representations. It should be deleted first thing in SOF-2349-->
+        <div *ngIf="selectedPanelInputFormGroup" [formGroup]="selectedPanelInputFormGroup">
+            <sofie-text-input *ngIf="selectedPanelInputFormGroup.get('color')" [formControlName]="'color'" />
+            <sofie-text-input *ngIf="selectedPanelInputFormGroup.get('text')" [formControlName]="'text'" />
+            {{ selectedPanelInputFormGroup?.value | json }}
+        </div>
     </div>
 </form>

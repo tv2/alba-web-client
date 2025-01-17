@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { PanelLayoutConfiguration } from '../../models/panel-layout-configuration'
-import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { FormGroup } from '@angular/forms'
 import { PanelType, SkaarhojModel } from '../../models/panel-enums'
+import { PanelInputConfiguration } from '../../models/panel-input-configuration'
+import { PanelFormService } from '../../services/panel-form.service'
 
 @Component({
   selector: 'sofie-edit-panel-layout-configuration',
@@ -20,26 +22,21 @@ export class EditPanelLayoutConfigurationComponent implements OnInit {
   @Output()
   public onCancel: EventEmitter<void> = new EventEmitter()
 
-  public form: FormGroup
   public saveButtonTooltip?: string
 
-  constructor(private readonly formBuilder: NonNullableFormBuilder) {}
+  public form: FormGroup
+  public selectedPanelInputFormGroup: FormGroup | undefined
+
+  constructor(private readonly panelFormService: PanelFormService) {}
 
   public ngOnInit(): void {
-    this.form = this.formBuilder.group({
-      id: this.formBuilder.control(this.panelLayoutConfiguration.id),
-      name: this.formBuilder.control(this.panelLayoutConfiguration.name, Validators.required),
-      type: this.formBuilder.control(this.panelLayoutConfiguration.type),
-      model: this.formBuilder.control(this.panelLayoutConfiguration.model),
-      inputConfigurations: this.formBuilder.control(this.panelLayoutConfiguration.inputConfigurations),
-    })
-
+    this.form = this.panelFormService.buildPanelLayoutConfigurationForm(this.panelLayoutConfiguration)
     this.form.valueChanges.subscribe(() => this.updateSaveButtonTooltip())
     this.updateSaveButtonTooltip()
   }
 
   public save(): void {
-    this.onSave.emit(this.form.value)
+    this.onSave.emit(this.panelFormService.getPanelLayoutConfigurationFromPanelLayoutConfigurationForm(this.form))
   }
 
   public cancel(): void {
@@ -68,5 +65,13 @@ export class EditPanelLayoutConfigurationComponent implements OnInit {
       default:
         return controlId
     }
+  }
+
+  public getPanelInputConfigurations(): PanelInputConfiguration[] {
+    return this.panelFormService.getPanelInputConfigurations(this.form)
+  }
+
+  public updateSelectedPanelInputConfigurationForm(panelInputConfiguration: PanelInputConfiguration): void {
+    this.selectedPanelInputFormGroup = this.panelFormService.getPanelInputConfigurationForm(this.form, panelInputConfiguration)
   }
 }
