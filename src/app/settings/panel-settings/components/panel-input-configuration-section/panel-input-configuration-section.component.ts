@@ -1,0 +1,68 @@
+import { Component, Input } from '@angular/core'
+import { FormGroup } from '@angular/forms'
+import { PanelCommandType, PanelInputType } from '../../models/panel-input-configuration'
+import { PanelFormService } from '../../services/panel-form.service'
+import { Icon, IconSize } from '../../../../shared/enums/icon'
+
+const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Map([
+  [PanelInputType.BUTTON, [PanelCommandType.ACTION, PanelCommandType.MODIFIER]],
+  [PanelInputType.DISPLAY, [PanelCommandType.DISPLAY]],
+  [PanelInputType.BUTTON_WITH_DISPLAY, []],
+  [PanelInputType.LED_DISPLAY, []],
+  [PanelInputType.FADER, [PanelCommandType.T_BAR]],
+])
+
+@Component({
+  selector: 'sofie-panel-input-configuration-section',
+  templateUrl: './panel-input-configuration-section.component.html',
+  styleUrls: ['./panel-input-configuration-section.component.scss'],
+})
+export class PanelInputConfigurationSectionComponent {
+  @Input()
+  public panelInputConfigurationForm: FormGroup | undefined
+
+  protected readonly PanelCommandType = PanelCommandType
+  protected readonly Icon = Icon
+  protected readonly IconSize = IconSize
+
+  constructor(private readonly panelFormService: PanelFormService) {}
+
+  public getInputName(): string {
+    if (!this.panelInputConfigurationForm) {
+      return ''
+    }
+    return this.panelFormService.getPanelInputConfigurationName(this.panelInputConfigurationForm)
+  }
+
+  private getInputType(): PanelInputType {
+    if (!this.panelInputConfigurationForm) {
+      return PanelInputType.BUTTON
+    }
+    return this.panelFormService.getPanelInputConfigurationType(this.panelInputConfigurationForm)
+  }
+
+  public getCommandOptions(): PanelCommandType[] {
+    return PANEL_TYPE_INPUT_OPTIONS.get(this.getInputType()) ?? []
+  }
+
+  public getCommandType(): PanelCommandType | undefined {
+    if (!this.panelInputConfigurationForm) {
+      return undefined
+    }
+    return this.panelFormService.getPanelCommandType(this.panelInputConfigurationForm)
+  }
+
+  public selectOption(option: PanelCommandType): void {
+    if (!this.panelInputConfigurationForm) {
+      return
+    }
+    this.panelFormService.addCommandGroupToPanelInputConfigurationForm(this.panelInputConfigurationForm, option)
+  }
+
+  public clearCommandGroup(): void {
+    if (!this.panelInputConfigurationForm) {
+      return
+    }
+    this.panelFormService.removeCommandGroup(this.panelInputConfigurationForm)
+  }
+}

@@ -1,0 +1,26 @@
+:host {
+  width: 25rem;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 1.2rem;
+  width: 100%;
+}
+
+.command-option, .clickable-command-option {
+  width: 100%;
+  height: 2.5rem;
+  border: 0.1rem solid var(--black-color);
+}
+
+.clickable-command-option {
+  &:hover {
+    cursor: pointer;
+    background-color: var(--light-gray-color);
+  }
+
+  &:active {
+    box-shadow: 0.1rem 0.1rem var(--gray-color);
+  }
+}

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core'
 import { IconProp } from '@fortawesome/fontawesome-svg-core'
 import {
+  faArrowLeft,
   faArrowsH,
   faBars,
   faCheck,
@@ -66,6 +67,8 @@ export class FortAwesomeIconService implements IconService {
         return faCircleExclamation
       case Icon.KEYBOARD:
         return faKeyboard
+      case Icon.ARROW_LEFT:
+        return faArrowLeft
       default:
         return faXmark
     }

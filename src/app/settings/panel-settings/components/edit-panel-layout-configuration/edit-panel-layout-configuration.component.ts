@@ -72,6 +72,7 @@ export class EditPanelLayoutConfigurationComponent implements OnInit {
   }
 
   public updateSelectedPanelInputConfigurationForm(panelInputConfiguration: PanelInputConfiguration): void {
-    this.selectedPanelInputFormGroup = this.panelFormService.getPanelInputConfigurationForm(this.form, panelInputConfiguration)
+    const panelInputConfigurationForm: FormGroup | undefined = this.panelFormService.getPanelInputConfigurationForm(this.form, panelInputConfiguration)
+    this.selectedPanelInputFormGroup = panelInputConfigurationForm ?? this.panelFormService.createNewPanelInputConfigurationFormGroup(this.form, panelInputConfiguration)
   }
 }

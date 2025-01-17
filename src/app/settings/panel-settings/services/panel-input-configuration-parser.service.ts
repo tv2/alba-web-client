@@ -19,8 +19,8 @@ export class PanelInputConfigurationParser {
     type: zod.literal(PanelCommandType.T_BAR),
   })
 
-  private readonly emptyCommand = zod.object({
-    type: zod.literal(PanelCommandType.EMPTY),
+  private readonly displayCommand = zod.object({
+    type: zod.literal(PanelCommandType.DISPLAY),
   })
 
   private readonly panelInputConfigurationParser = zod.object({
@@ -28,7 +28,7 @@ export class PanelInputConfigurationParser {
     color: zod.string().optional(),
     text: zod.string().optional(),
     triggersOn: zod.nativeEnum(KeyEvent).array().optional(),
-    command: zod.any(zod.union([this.actionCommand, this.modifierCommand, this.tBarCommand, this.emptyCommand])),
+    command: zod.any(zod.union([this.actionCommand, this.modifierCommand, this.tBarCommand, this.displayCommand])),
   })
 
   public parsePanelInputConfigurationWithoutId(panelInputConfiguration: unknown): Omit<PanelInputConfiguration, 'id'> {

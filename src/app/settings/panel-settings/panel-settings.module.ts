@@ -40,6 +40,7 @@ import { PanelInputConfigurationParser } from './services/panel-input-configurat
 import { SkaarhojPanelService } from './services/skaarhoj-panel.service'
 import { PanelInputConfigurationService } from './services/panel-input-configuration.service'
 import { PanelFormService } from './services/panel-form.service'
+import { PanelInputConfigurationSectionComponent } from './components/panel-input-configuration-section/panel-input-configuration-section.component'
 
 const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
 
@@ -65,6 +66,7 @@ const routes: Routes = [{ path: '', component: PanelSettingsPageComponent }]
     PanelButtonWithDisplayComponent,
     PanelInputComponent,
     PanelTBarInputComponent,
+    PanelInputConfigurationSectionComponent,
   ],
   imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
   providers: [
