@@ -12,6 +12,7 @@
         </div>
         <hr>
         <sofie-color-picker [label]="'Pick a color'" [placeholder]="'No color'" [helpText]="'Pick a color for the button'" [formControlName]="'color'"/>
+        <sofie-action-picker [label]="'Pick an Action'" [placeholder]="'Click to pick an Action'"  [actionIdFormControl]="getActionIdFormControl()"/>
       </div>
       <div *ngSwitchCase="PanelCommandType.MODIFIER" class="command-option mt-2 center">
         {{ PanelCommandType.MODIFIER }}

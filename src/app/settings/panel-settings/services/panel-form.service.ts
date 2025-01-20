@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { FormArray, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { FormArray, FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
 import { KeyEvent, PanelCommand, PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
 
@@ -8,6 +8,7 @@ const TYPE_CONTROL_NAME: string = 'type'
 const INPUT_CONFIGURATIONS_CONTROL_NAME: string = 'inputConfigurations'
 
 const COMMAND_CONTROL_NAME: string = 'command'
+const ACTION_ID_CONTROL_NAME: string = 'actionId'
 
 const COLOR_CONTROL_NAME: string = 'color'
 const TEXT_CONTROL_NAME: string = 'text'
@@ -193,5 +194,9 @@ export class PanelFormService {
       return undefined
     }
     return commandFormGroup.get(TYPE_CONTROL_NAME)?.value
+  }
+
+  public getActionIdFormControl(panelInputConfigurationForm: FormGroup): FormControl {
+    return panelInputConfigurationForm.get(COMMAND_CONTROL_NAME)?.get(ACTION_ID_CONTROL_NAME) as FormControl
   }
 }

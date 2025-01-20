@@ -83,6 +83,7 @@ import { ColorPickerComponent } from './components/color-picker/color-picker.com
 import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
 import { MatDialogModule } from '@angular/material/dialog'
+import { ActionPickerComponent } from './components/action-picker/action-picker.component'
 
 @NgModule({
   declarations: [
@@ -132,6 +133,7 @@ import { MatDialogModule } from '@angular/material/dialog'
     RequiredMarkComponent,
     VideoHoverScrubComponent,
     ColorPickerComponent,
+    ActionPickerComponent,
   ],
   imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule],
   exports: [
@@ -181,6 +183,7 @@ import { MatDialogModule } from '@angular/material/dialog'
     VideoHoverScrubComponent,
     ColorPickerComponent,
     ColumnComponent,
+    ActionPickerComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
