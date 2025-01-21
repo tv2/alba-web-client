@@ -77,4 +77,11 @@ export class PanelInputConfigurationSectionComponent {
     }
     return this.panelFormService.getActionIdFormControl(this.panelInputConfigurationForm)
   }
+
+  public getActionArgumentsFormControl(): FormControl {
+    if (!this.panelInputConfigurationForm) {
+      throw new Error('No PanelInputConfigurationForm')
+    }
+    return this.panelFormService.getActionArgumentsFormControl(this.panelInputConfigurationForm)
+  }
 }

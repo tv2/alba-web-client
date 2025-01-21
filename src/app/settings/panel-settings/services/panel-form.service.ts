@@ -9,6 +9,7 @@ const INPUT_CONFIGURATIONS_CONTROL_NAME: string = 'inputConfigurations'
 
 const COMMAND_CONTROL_NAME: string = 'command'
 const ACTION_ID_CONTROL_NAME: string = 'actionId'
+const ACTION_ARGUMENTS_CONTROL_NAME: string = 'actionArguments'
 
 const COLOR_CONTROL_NAME: string = 'color'
 const TEXT_CONTROL_NAME: string = 'text'
@@ -48,8 +49,8 @@ export class PanelFormService {
       type: this.formBuilder.control(inputConfiguration.type, Validators.required),
     })
 
-    if (inputConfiguration.color) {
-      formGroup.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(inputConfiguration.color))
+    if (this.shouldAddColorControl(inputConfiguration)) {
+      formGroup.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(inputConfiguration.color ?? ''))
     }
 
     if (inputConfiguration.text) {
@@ -65,6 +66,10 @@ export class PanelFormService {
     }
 
     return formGroup
+  }
+
+  private shouldAddColorControl(inputConfiguration: Omit<PanelInputConfiguration, 'id'>): boolean {
+    return !!inputConfiguration.color || (!!inputConfiguration.command && [PanelCommandType.ACTION, PanelCommandType.MODIFIER].includes(inputConfiguration.command.type))
   }
 
   private createCommandFormGroup(command?: PanelCommand): FormGroup {
@@ -111,7 +116,7 @@ export class PanelFormService {
     return this.formBuilder.group({
       type: this.formBuilder.control(PanelCommandType.ACTION, Validators.required),
       actionId: this.formBuilder.control(actionId ?? '', [Validators.required, Validators.min(1)]),
-      actionArguments: this.formBuilder.control(actionArguments),
+      actionArguments: this.formBuilder.control(actionArguments, actionArguments ? [Validators.required, Validators.min(1), Validators.minLength(1)] : []),
     })
   }
 
@@ -198,5 +203,9 @@ export class PanelFormService {
 
   public getActionIdFormControl(panelInputConfigurationForm: FormGroup): FormControl {
     return panelInputConfigurationForm.get(COMMAND_CONTROL_NAME)?.get(ACTION_ID_CONTROL_NAME) as FormControl
+  }
+
+  public getActionArgumentsFormControl(panelInputConfigurationForm: FormGroup): FormControl {
+    return panelInputConfigurationForm.get(COMMAND_CONTROL_NAME)?.get(ACTION_ARGUMENTS_CONTROL_NAME) as FormControl
   }
 }

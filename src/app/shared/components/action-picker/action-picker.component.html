@@ -17,4 +17,26 @@
     </div>
   </div>
   <sofie-error-message *ngIf="errorMessage">{{ errorMessage }}</sofie-error-message>
+  <ng-container *ngIf="doesSelectedActionHaveActionArguments()" [ngTemplateOutlet]="actionArgumentsTemplateRef" />
 </div>
+
+<ng-template #actionArgumentsTemplateRef>
+  <ng-container [ngSwitch]="getSelectedActionArgumentType()">
+    <sofie-text-input
+        *ngSwitchCase="ActionArgumentSchemaType.STRING"
+        [label]="selectedAction?.argument?.name!"
+        [value]="getActionArgumentsAsString()"
+        (valueChange)="updateActionArguments($event)"
+        [helpText]="selectedAction?.argument?.description!"
+        [isRequired]="true"
+        [errorMessage]="selectedActionErrorMessage" />
+    <sofie-number-input
+        *ngSwitchCase="ActionArgumentSchemaType.NUMBER"
+        [label]="selectedAction?.argument?.name!"
+        [value]="getActionArgumentAsNumber()"
+        (valueChange)="updateActionArguments($event)"
+        [helpText]="selectedAction?.argument?.description!"
+        [isRequired]="true"
+        [errorMessage]="selectedActionErrorMessage" />
+  </ng-container>
+</ng-template>

@@ -402,8 +402,8 @@
         <source>action-triggers.trigger-on.error</source>
         <target>Please select how the shortcut should trigger.</target>
       </trans-unit>
-      <trans-unit id="6127544094154745108" datatype="html">
-        <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-triggers.action-arguments.error</source>
+      <trans-unit id="2681623047552625544" datatype="html">
+        <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-selector.action-arguments.error</source>
         <target><x id="PH" equiv-text="this.selectedAction?.argument?.name!"/> is required.</target>
       </trans-unit>
       <trans-unit id="979335411678822239" datatype="html">

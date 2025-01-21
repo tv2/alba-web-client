@@ -2,7 +2,8 @@ import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from
 import { ActionStateService } from '../../services/action-state.service'
 import { Tv2Action } from '../../models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
-import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms'
+import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { ActionArgumentSchemaType } from '../../models/action'
 
 @Component({
   selector: 'sofie-action-picker',
@@ -10,6 +11,8 @@ import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms'
   styleUrls: ['./action-picker.component.scss'],
 })
 export class ActionPickerComponent implements OnInit, OnChanges {
+  protected readonly ActionArgumentSchemaType = ActionArgumentSchemaType
+
   @Input() public label: string
   @Input() public placeholder?: string
 
@@ -22,8 +25,8 @@ export class ActionPickerComponent implements OnInit, OnChanges {
   public isShowingActionPicker: boolean
 
   public filteredActions: Tv2Action[] = []
-  private actions: Tv2Action[] = []
   public selectedAction: Tv2Action | undefined
+  private actions: Tv2Action[] = []
 
   public inputId: string = 'inputId'
 
@@ -67,7 +70,16 @@ export class ActionPickerComponent implements OnInit, OnChanges {
   }
 
   private updateSelectedActionFromFormControl(): void {
-    this.selectedAction = this.actions.find(action => action.id === this.actionIdFormControl.value)
+    this.updateSelectedAction(this.actions.find(action => action.id === this.actionIdFormControl.value))
+  }
+
+  /**
+   * Every time 'selectedAction' is updated or changed, we need to update the ActionArgumentFormControl.
+   * To ensure this, we should only ever update 'selectedAction' through this method.
+   */
+  private updateSelectedAction(action: Tv2Action | undefined): void {
+    this.selectedAction = action
+    this.updateActionArgumentsFormControl()
   }
 
   private setupSearchQueryForm(): void {
@@ -122,7 +134,48 @@ export class ActionPickerComponent implements OnInit, OnChanges {
   }
 
   public selectAction(action: Tv2Action): void {
-    this.selectedAction = action
     this.actionIdFormControl.setValue(action.id)
+    this.updateSelectedAction(action)
+  }
+
+  private updateActionArgumentsFormControl(): void {
+    if (this.doesSelectedActionHaveActionArguments()) {
+      this.actionArgumentsFormControl.addValidators([Validators.required, Validators.min(1), Validators.minLength(1)])
+    } else {
+      this.actionArgumentsFormControl.clearValidators()
+      this.actionArgumentsFormControl.setValue(null)
+    }
+    this.actionArgumentsFormControl.updateValueAndValidity()
+  }
+
+  public doesSelectedActionHaveActionArguments(): boolean {
+    return !!this.selectedAction?.argument
+  }
+
+  public getSelectedActionArgumentType(): ActionArgumentSchemaType | undefined {
+    if (!this.selectedAction?.argument) {
+      return
+    }
+    return this.selectedAction.argument.type
+  }
+
+  public get selectedActionErrorMessage(): string {
+    if (!this.selectedAction?.argument || this.actionArgumentsFormControl.value) {
+      return ''
+    }
+    return $localize`${this.selectedAction?.argument?.name} action-selector.action-arguments.error`
+  }
+
+  public updateActionArguments(value: string | number): void {
+    this.actionArgumentsFormControl.setValue(value)
+    this.actionArgumentsFormControl.updateValueAndValidity()
+  }
+
+  public getActionArgumentsAsString(): string {
+    return this.actionArgumentsFormControl.value as string
+  }
+
+  public getActionArgumentAsNumber(): number {
+    return this.actionArgumentsFormControl.value as number
   }
 }
