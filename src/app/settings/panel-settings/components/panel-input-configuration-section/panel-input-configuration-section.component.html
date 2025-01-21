@@ -11,8 +11,19 @@
           {{ PanelCommandType.ACTION }}
         </div>
         <hr>
-        <sofie-color-picker [label]="'Pick a color'" [placeholder]="'No color'" [helpText]="'Pick a color for the button'" [formControlName]="'color'"/>
-        <sofie-action-picker [label]="'Pick an Action'" [placeholder]="'Click to pick an Action'"  [actionIdFormControl]="getActionIdFormControl()" [actionArgumentsFormControl]="getActionArgumentsFormControl()"/>
+        <sofie-color-picker
+            i18n-label label="panel-input-configuration-section.pick-color.label"
+            i18n-placeholder placeholder="panel-input-configuration-section.pick-color.placeholder"
+            i18n-helpText helpText="panel-input-configuration-section.pick-color.help-text"
+            [formControlName]="'color'"
+        />
+        <sofie-action-picker
+            i18n-label label="panel-input-configuration-section.pick-action.label"
+            i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
+            [actionIdFormControl]="getActionIdFormControl()"
+            [actionArgumentsFormControl]="getActionArgumentsFormControl()"
+            [isRequired]="true"
+        />
       </div>
       <div *ngSwitchCase="PanelCommandType.MODIFIER" class="command-option mt-2 center">
         {{ PanelCommandType.MODIFIER }}

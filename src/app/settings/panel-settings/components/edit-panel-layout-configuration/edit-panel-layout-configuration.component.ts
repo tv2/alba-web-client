@@ -44,26 +44,11 @@ export class EditPanelLayoutConfigurationComponent implements OnInit {
   }
 
   private updateSaveButtonTooltip(): void {
-    const invalidControlsLabels: string[] = this.findInvalidControlsLabels()
-    if (invalidControlsLabels.length > 0) {
-      this.saveButtonTooltip = $localize`common.form-required-field.button-tooltip` + ` ${invalidControlsLabels.join(', ')}`
+    const errorMessages: string[] = this.panelFormService.getErrorMessagesForPanelLayoutConfigurationForm(this.form)
+    if (errorMessages.length > 0) {
+      this.saveButtonTooltip = $localize`common.form-required-field.button-tooltip` + ` ${errorMessages.join(', ')}`
     } else {
       this.saveButtonTooltip = undefined
-    }
-  }
-
-  private findInvalidControlsLabels(): string[] {
-    return Object.entries(this.form.controls)
-      .filter(([, control]) => !control.valid)
-      .map(([controlId]) => this.translateControl(controlId))
-  }
-
-  private translateControl(controlId: string): string {
-    switch (controlId) {
-      case 'name':
-        return $localize`edit-panel-layout-configuration.name.label`
-      default:
-        return controlId
     }
   }
 

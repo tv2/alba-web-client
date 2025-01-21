@@ -1,10 +1,18 @@
 import { Injectable } from '@angular/core'
-import { FormArray, FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { AbstractControl, FormArray, FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
 import { KeyEvent, PanelCommand, PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
 
+interface AbstractControlWithId {
+  id: string
+  control: AbstractControl
+}
+
+const ERROR_MESSAGE_SEPARATOR: string = '; '
+
 const ID_CONTROL_NAME: string = 'id'
 const TYPE_CONTROL_NAME: string = 'type'
+const NAME_CONTROL_NAME: string = 'name'
 const INPUT_CONFIGURATIONS_CONTROL_NAME: string = 'inputConfigurations'
 
 const COMMAND_CONTROL_NAME: string = 'command'
@@ -207,5 +215,77 @@ export class PanelFormService {
 
   public getActionArgumentsFormControl(panelInputConfigurationForm: FormGroup): FormControl {
     return panelInputConfigurationForm.get(COMMAND_CONTROL_NAME)?.get(ACTION_ARGUMENTS_CONTROL_NAME) as FormControl
+  }
+
+  public getErrorMessagesForPanelLayoutConfigurationForm(panelLayoutConfigurationForm: FormGroup): string[] {
+    return this.getInvalidControls(panelLayoutConfigurationForm).map(this.getErrorMessageForPanelLayoutConfigurationControl.bind(this))
+  }
+
+  private getInvalidControls(form: FormGroup | FormArray): AbstractControlWithId[] {
+    return Object.entries(form.controls)
+      .filter(([, control]) => control && !control.valid)
+      .map(([id, control]) => {
+        return {
+          id,
+          control,
+        }
+      })
+  }
+
+  private getErrorMessageForPanelLayoutConfigurationControl(controlWithId: AbstractControlWithId): string {
+    switch (controlWithId.id) {
+      case NAME_CONTROL_NAME: {
+        return $localize`panel-layout-configuration.invalid.name`
+      }
+      case INPUT_CONFIGURATIONS_CONTROL_NAME: {
+        const inputConfigurationsFormArray: FormArray = controlWithId.control as FormArray
+        return this.getErrorMessageForInputConfigurationsFormArray(inputConfigurationsFormArray)
+      }
+      default:
+        return controlWithId.id
+    }
+  }
+
+  private getErrorMessageForInputConfigurationsFormArray(inputConfigurationsFormArray: FormArray): string {
+    return this.getInvalidControls(inputConfigurationsFormArray)
+      .map((controlWithId: AbstractControlWithId) => {
+        const inputConfigurationFormGroup: FormGroup = controlWithId.control as FormGroup
+        return this.getErrorMessageForInputConfigurationFormGroup(inputConfigurationFormGroup)
+      })
+      .join(ERROR_MESSAGE_SEPARATOR)
+  }
+
+  private getErrorMessageForInputConfigurationFormGroup(inputConfigurationFormGroup: FormGroup): string {
+    return this.getInvalidControls(inputConfigurationFormGroup)
+      .map((inputConfigurationControlWithId: AbstractControlWithId) => {
+        switch (inputConfigurationControlWithId.id) {
+          case COMMAND_CONTROL_NAME: {
+            const inputConfigurationName: string = `${inputConfigurationFormGroup.get(TYPE_CONTROL_NAME)?.value} ${inputConfigurationFormGroup.get(ID_CONTROL_NAME)?.value}`
+            const commandFormGroup: FormGroup = inputConfigurationControlWithId.control as FormGroup
+            return this.getErrorMessageForCommandFormGroup(commandFormGroup, inputConfigurationName)
+          }
+          default: {
+            return inputConfigurationControlWithId.id
+          }
+        }
+      })
+      .join(ERROR_MESSAGE_SEPARATOR)
+  }
+
+  private getErrorMessageForCommandFormGroup(commandFormGroup: FormGroup, inputConfigurationName: string): string {
+    const errorMessages: string[] = this.getInvalidControls(commandFormGroup).map((commandControlWithId: AbstractControlWithId) => {
+      switch (commandControlWithId.id) {
+        case ACTION_ID_CONTROL_NAME: {
+          return $localize`${inputConfigurationName}panel-layout-configuration.input-configuration.invalid.action`
+        }
+        case ACTION_ARGUMENTS_CONTROL_NAME: {
+          return $localize`${inputConfigurationName}panel-layout-configuration.input-configuration.invalid.action-argument`
+        }
+        default: {
+          return commandControlWithId.id
+        }
+      }
+    })
+    return errorMessages.join(ERROR_MESSAGE_SEPARATOR)
   }
 }

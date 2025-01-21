@@ -758,6 +758,38 @@
         <source>edit.selected.panel-input-configuration.title.no-input-selected</source>
         <target state="new">Vælg et input</target>
       </trans-unit>
+      <trans-unit id="1164871319411677287" datatype="html">
+        <source>panel-layout-configuration.invalid.name</source>
+        <target state="new">Navn</target>
+      </trans-unit>
+      <trans-unit id="1036014805727948581" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.action</source>
+        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Mangler en action</target>
+      </trans-unit>
+      <trans-unit id="8878665557472612684" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.action-argument</source>
+        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Mangler argumenter for action</target>
+      </trans-unit>
+      <trans-unit id="7665560772246601840" datatype="html">
+        <source>panel-input-configuration-section.pick-color.label</source>
+        <target state="new">Vælg farve</target>
+      </trans-unit>
+      <trans-unit id="7296863907790843269" datatype="html">
+        <source>panel-input-configuration-section.pick-color.placeholder</source>
+        <target state="new">Ingen farve valgt</target>
+      </trans-unit>
+      <trans-unit id="658879422347315140" datatype="html">
+        <source>panel-input-configuration-section.pick-color.help-text</source>
+        <target state="new">Klik for at vælge en farve</target>
+      </trans-unit>
+      <trans-unit id="3884861718560073629" datatype="html">
+        <source>panel-input-configuration-section.pick-action.label</source>
+        <target state="new">Vælg action</target>
+      </trans-unit>
+      <trans-unit id="4235949176386118761" datatype="html">
+        <source>panel-input-configuration-section.pick-action.placeholder</source>
+        <target state="new">Ingen action valgt</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
