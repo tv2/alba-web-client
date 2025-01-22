@@ -1,10 +1,12 @@
-import { Component, Input } from '@angular/core'
+import { Component, Input, OnInit } from '@angular/core'
 import { FormControl, FormGroup } from '@angular/forms'
 import { PanelCommandType, PanelInputType } from '../../models/panel-input-configuration'
 import { PanelFormService } from '../../services/panel-form.service'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
+import { PanelInputModifierStateService } from '../../services/panel-input-modifier-state.service'
+import { SelectOption } from '../../../../shared/models/select-option'
 
 const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Map([
   [PanelInputType.BUTTON, [PanelCommandType.ACTION, PanelCommandType.MODIFIER]],
@@ -19,7 +21,7 @@ const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Ma
   templateUrl: './panel-input-configuration-section.component.html',
   styleUrls: ['./panel-input-configuration-section.component.scss'],
 })
-export class PanelInputConfigurationSectionComponent {
+export class PanelInputConfigurationSectionComponent implements OnInit {
   @Input()
   public panelInputConfigurationForm: FormGroup | undefined
 
@@ -27,10 +29,24 @@ export class PanelInputConfigurationSectionComponent {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
 
+  public modifierOptions: SelectOption<string>[] = []
+
   constructor(
     private readonly panelFormService: PanelFormService,
+    private readonly modifierStateService: PanelInputModifierStateService,
     private readonly dialogService: DialogService
   ) {}
+
+  public ngOnInit(): void {
+    this.modifierStateService.subscribeToPanelInputModifiers(modifiers => {
+      this.modifierOptions = modifiers.map(modifier => {
+        return {
+          value: modifier.id,
+          name: modifier.name,
+        }
+      })
+    })
+  }
 
   public getInputName(): string {
     if (!this.panelInputConfigurationForm) {
@@ -71,6 +87,13 @@ export class PanelInputConfigurationSectionComponent {
       }
       case PanelCommandType.DISPLAY: {
         this.panelFormService.addTextCommandToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        return
+      }
+      case PanelCommandType.MODIFIER: {
+        this.panelFormService.addModifierCommandToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        if (this.shouldShowTextField()) {
+          this.panelFormService.addTextControlToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        }
         return
       }
     }

@@ -814,6 +814,18 @@
         <source>panel-input-configuration-section.clear-input.tooltip</source>
         <target state="new">Fjern input konfiguration</target>
       </trans-unit>
+      <trans-unit id="559864134317744455" datatype="html">
+        <source>panel-input-configuration-section.modifier.label</source>
+        <target state="new">Modifikator</target>
+      </trans-unit>
+      <trans-unit id="5823736586722737250" datatype="html">
+        <source>panel-input-configuration-section.modifier.placeholder</source>
+        <target state="new">Vælg modifikator her</target>
+      </trans-unit>
+      <trans-unit id="1265277791493154937" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.modifier</source>
+        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Mangler modifikator</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

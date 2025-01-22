@@ -611,6 +611,15 @@
       <trans-unit id="5636185293883423126" datatype="html">
         <source>panel-input-configuration-section.clear-input.tooltip</source>
       </trans-unit>
+      <trans-unit id="559864134317744455" datatype="html">
+        <source>panel-input-configuration-section.modifier.label</source>
+      </trans-unit>
+      <trans-unit id="5823736586722737250" datatype="html">
+        <source>panel-input-configuration-section.modifier.placeholder</source>
+      </trans-unit>
+      <trans-unit id="1265277791493154937" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.modifier</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
