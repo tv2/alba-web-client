@@ -599,6 +599,18 @@
       <trans-unit id="3347278299332519710" datatype="html">
         <source>panel-input-configuration-section.display.placeholder</source>
       </trans-unit>
+      <trans-unit id="3104367409650961253" datatype="html">
+        <source>panel-input-configuration-section.clear-input.title</source>
+      </trans-unit>
+      <trans-unit id="6361604491274891181" datatype="html">
+        <source>panel-input-configuration-section.clear-input.message</source>
+      </trans-unit>
+      <trans-unit id="8974620180045255802" datatype="html">
+        <source>panel-input-configuration-section.clear-input.confirm-button</source>
+      </trans-unit>
+      <trans-unit id="5636185293883423126" datatype="html">
+        <source>panel-input-configuration-section.clear-input.tooltip</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

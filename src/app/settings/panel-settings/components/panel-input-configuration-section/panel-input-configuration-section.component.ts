@@ -3,6 +3,8 @@ import { FormControl, FormGroup } from '@angular/forms'
 import { PanelCommandType, PanelInputType } from '../../models/panel-input-configuration'
 import { PanelFormService } from '../../services/panel-form.service'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
+import { DialogService } from '../../../../shared/services/dialog.service'
+import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 
 const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Map([
   [PanelInputType.BUTTON, [PanelCommandType.ACTION, PanelCommandType.MODIFIER]],
@@ -25,7 +27,10 @@ export class PanelInputConfigurationSectionComponent {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
 
-  constructor(private readonly panelFormService: PanelFormService) {}
+  constructor(
+    private readonly panelFormService: PanelFormService,
+    private readonly dialogService: DialogService
+  ) {}
 
   public getInputName(): string {
     if (!this.panelInputConfigurationForm) {
@@ -72,10 +77,19 @@ export class PanelInputConfigurationSectionComponent {
   }
 
   public clearInputConfigurationControls(): void {
-    if (!this.panelInputConfigurationForm) {
-      return
-    }
-    this.panelFormService.clearInputConfigurationControls(this.panelInputConfigurationForm)
+    this.dialogService.createConfirmDialog(
+      $localize`panel-input-configuration-section.clear-input.title`,
+      $localize`panel-input-configuration-section.clear-input.message`,
+      $localize`panel-input-configuration-section.clear-input.confirm-button`,
+      () => {
+        if (!this.panelInputConfigurationForm) {
+          return
+        }
+        this.panelFormService.clearInputConfigurationControls(this.panelInputConfigurationForm)
+      },
+      DialogColorScheme.LIGHT,
+      DialogSeverity.DANGER
+    )
   }
 
   public getActionIdFormControl(): FormControl {

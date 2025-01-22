@@ -3,7 +3,14 @@
     <sofie-row class="title">
       <span >{{getInputName()}}</span>
       <sofie-spacer />
-      <sofie-icon-button *ngIf="getCommandType()" class="me-3" [icon]="Icon.ARROW_LEFT" [iconSize]="IconSize.M" (click)="clearInputConfigurationControls()"/>
+      <sofie-icon-button
+          *ngIf="getCommandType()"
+          class="me-3"
+          i18n-tooltip tooltip="panel-input-configuration-section.clear-input.tooltip"
+          [icon]="Icon.ARROW_LEFT"
+          [iconSize]="IconSize.M"
+          (click)="clearInputConfigurationControls()"
+      />
     </sofie-row>
     <form [formGroup]="panelInputConfigurationForm" [ngSwitch]="getCommandType()">
         <ng-container *ngSwitchCase="PanelCommandType.ACTION" [ngTemplateOutlet]="configureActionCommand" />

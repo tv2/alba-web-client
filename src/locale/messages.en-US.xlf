@@ -798,6 +798,22 @@
         <source>panel-input-configuration-section.display.placeholder</source>
         <target state="new">Write text here</target>
       </trans-unit>
+      <trans-unit id="3104367409650961253" datatype="html">
+        <source>panel-input-configuration-section.clear-input.title</source>
+        <target state="new">Confirm clear input</target>
+      </trans-unit>
+      <trans-unit id="6361604491274891181" datatype="html">
+        <source>panel-input-configuration-section.clear-input.message</source>
+        <target state="new">This will clear the configurations of the selected input. Are you sure?</target>
+      </trans-unit>
+      <trans-unit id="8974620180045255802" datatype="html">
+        <source>panel-input-configuration-section.clear-input.confirm-button</source>
+        <target state="new">Clear</target>
+      </trans-unit>
+      <trans-unit id="5636185293883423126" datatype="html">
+        <source>panel-input-configuration-section.clear-input.tooltip</source>
+        <target state="new">Clear input</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

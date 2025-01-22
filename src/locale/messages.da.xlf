@@ -798,6 +798,22 @@
         <source>panel-input-configuration-section.display.placeholder</source>
         <target state="new">Skriv tekst her</target>
       </trans-unit>
+      <trans-unit id="3104367409650961253" datatype="html">
+        <source>panel-input-configuration-section.clear-input.title</source>
+        <target state="new">Bekræft fjernelse af input indstillinger</target>
+      </trans-unit>
+      <trans-unit id="6361604491274891181" datatype="html">
+        <source>panel-input-configuration-section.clear-input.message</source>
+        <target state="new">Dette vil fjerne indstillingerne for den valgte input. Er du sikker?</target>
+      </trans-unit>
+      <trans-unit id="8974620180045255802" datatype="html">
+        <source>panel-input-configuration-section.clear-input.confirm-button</source>
+        <target state="new">Fjern</target>
+      </trans-unit>
+      <trans-unit id="5636185293883423126" datatype="html">
+        <source>panel-input-configuration-section.clear-input.tooltip</source>
+        <target state="new">Fjern input konfiguration</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
