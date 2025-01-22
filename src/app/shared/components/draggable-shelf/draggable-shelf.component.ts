@@ -1,4 +1,4 @@
-import { Component, HostBinding, HostListener, Input, OnInit } from '@angular/core'
+import { Component, ElementRef, HostBinding, HostListener, Input, OnInit, ViewChild } from '@angular/core'
 import { Icon, IconSize } from '../../enums/icon'
 
 interface PositionData {
@@ -21,6 +21,10 @@ export class DraggableShelfComponent implements OnInit {
   protected readonly IconSize = IconSize
 
   private isDragging: boolean
+  private timeoutHandler: ReturnType<typeof setTimeout>
+
+  @ViewChild('dragHandle')
+  private readonly dragHandleElement: ElementRef<HTMLDivElement>
 
   public ngOnInit(): void {
     this.loadInitialPosition()
@@ -44,7 +48,7 @@ export class DraggableShelfComponent implements OnInit {
   }
 
   private dragShelf(positionToDragTo: number): void {
-    if (this.isDragging) {
+    if (!this.isDragging) {
       return
     }
     this.heightInPixels = Math.max(0, window.innerHeight - positionToDragTo)
@@ -59,36 +63,34 @@ export class DraggableShelfComponent implements OnInit {
     return this.heightInPixels
   }
 
-  @HostListener('mousedown')
-  public onMouseDragStart(): void {
-    this.isDragging = true
+  @HostListener('pointerdown', ['$event'])
+  public onPointerDown(event: PointerEvent): void {
+    if (!this.dragHandleElement.nativeElement.contains(event.target as Node | null)) {
+      return
+    }
+
+    this.timeoutHandler = setTimeout(() => {
+      this.isDragging = true
+      this.dragShelf(event.y)
+      this.isCollapsed = false
+    }, 150)
   }
 
-  @HostListener('window:mousemove', ['$event'])
-  public onMouseDragMove(event: MouseEvent): void {
-    this.dragShelf(event.clientY)
+  @HostListener('window:pointermove', ['$event'])
+  public onPointerMove(event: PointerEvent): void {
+    if (!this.isDragging) {
+      return
+    }
+    this.dragShelf(event.y)
   }
 
-  @HostListener('window:mouseup')
-  public onMouseDragUp(): void {
-    this.isDragging = false
+  @HostListener('window:pointerup')
+  public onPointerUp(): void {
+    if (this.timeoutHandler) {
+      clearTimeout(this.timeoutHandler)
+    }
     this.storePositionData()
-  }
-
-  @HostListener('touchstart')
-  public onTouchDragStart(): void {
-    this.isDragging = true
-  }
-
-  @HostListener('touchmove', ['$event'])
-  public onTouchDragMove(event: TouchEvent): void {
-    this.dragShelf(event.touches[0].clientY)
-  }
-
-  @HostListener('touchend')
-  public onTouchDragEnd(): void {
     this.isDragging = false
-    this.storePositionData()
   }
 
   private storePositionData(): void {
