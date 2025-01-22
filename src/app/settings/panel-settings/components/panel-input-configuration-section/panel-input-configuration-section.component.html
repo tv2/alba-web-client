@@ -5,43 +5,54 @@
       <sofie-spacer />
       <sofie-icon-button *ngIf="getCommandType()" class="me-3" [icon]="Icon.ARROW_LEFT" [iconSize]="IconSize.M" (click)="clearInputConfigurationControls()"/>
     </sofie-row>
-    <form [formGroup]="panelInputConfigurationForm">
-      <ng-container [ngSwitch]="getCommandType()">
-        <div *ngSwitchCase="PanelCommandType.ACTION">
-          <div class="command-option mt-2 center">
-            {{ PanelCommandType.ACTION }}
-          </div>
-          <hr>
-          <sofie-color-picker
-              i18n-label label="panel-input-configuration-section.pick-color.label"
-              i18n-placeholder placeholder="panel-input-configuration-section.pick-color.placeholder"
-              i18n-helpText helpText="panel-input-configuration-section.pick-color.help-text"
-              [formControlName]="'color'"
-          />
-          <sofie-action-picker
-              i18n-label label="panel-input-configuration-section.pick-action.label"
-              i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
-              [actionIdFormControl]="getActionIdFormControl()"
-              [actionArgumentsFormControl]="getActionArgumentsFormControl()"
-              [isRequired]="true"
-          />
+    <form [formGroup]="panelInputConfigurationForm" [ngSwitch]="getCommandType()">
+        <ng-container *ngSwitchCase="PanelCommandType.ACTION" [ngTemplateOutlet]="configureActionCommand" />
+        <ng-container *ngSwitchCase="PanelCommandType.MODIFIER" [ngTemplateOutlet]="configureModifierCommand" />
+        <ng-container *ngSwitchCase="PanelCommandType.DISPLAY" [ngTemplateOutlet]="configureDisplayCommand" />
+        <ng-container *ngSwitchDefault [ngTemplateOutlet]="commandOptions" />
+
+      <ng-template #configureActionCommand>
+        <div class="command-option mt-2 center">
+          {{ PanelCommandType.ACTION }}
         </div>
-        <div *ngSwitchCase="PanelCommandType.MODIFIER" class="command-option mt-2 center">
+        <hr>
+        <sofie-action-picker
+            i18n-label label="panel-input-configuration-section.pick-action.label"
+            i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
+            [actionIdFormControl]="getActionIdFormControl()"
+            [actionArgumentsFormControl]="getActionArgumentsFormControl()"
+            [isRequired]="true"
+        />
+        <sofie-color-picker
+            i18n-label label="panel-input-configuration-section.pick-color.label"
+            i18n-placeholder placeholder="panel-input-configuration-section.pick-color.placeholder"
+            i18n-helpText helpText="panel-input-configuration-section.pick-color.help-text"
+            [formControlName]="'color'"
+        />
+        <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="textInput" />
+      </ng-template>
+
+      <ng-template #configureModifierCommand>
+        <div class="command-option mt-2 center">
           {{ PanelCommandType.MODIFIER }}
         </div>
-        <div *ngSwitchCase="PanelCommandType.DISPLAY">
-          <div class="command-option mt-2 center">
-            {{ PanelCommandType.DISPLAY }}
-          </div>
-          <hr>
-          <sofie-text-input
-              i18n-label label="panel-input-configuration-section.display.label"
-              i18n-placeholder placeholder="panel-input-configuration-section.display.placeholder"
-              [formControlName]="'text'"
-          />
+      </ng-template>
+
+      <ng-template #configureDisplayCommand>
+        <div class="command-option mt-2 center">
+          {{ PanelCommandType.DISPLAY }}
         </div>
-        <ng-container *ngSwitchDefault [ngTemplateOutlet]="commandOptions" />
-      </ng-container>
+        <hr>
+        <ng-container [ngTemplateOutlet]="textInput" />
+      </ng-template>
+
+      <ng-template #textInput>
+        <sofie-text-input
+            i18n-label label="panel-input-configuration-section.display.label"
+            i18n-placeholder placeholder="panel-input-configuration-section.display.placeholder"
+            [formControlName]="'text'"
+        />
+      </ng-template>
     </form>
   </ng-container>
 </div>
