@@ -3,11 +3,27 @@
     <sofie-row class="title">
       <span >{{getInputName()}}</span>
       <sofie-spacer />
-      <sofie-icon-button *ngIf="getCommandType()" class="me-3" [icon]="Icon.ARROW_LEFT" [iconSize]="IconSize.L" (click)="clearCommandGroup()"/>
+      <sofie-icon-button *ngIf="getCommandType()" class="me-3" [icon]="Icon.ARROW_LEFT" [iconSize]="IconSize.M" (click)="clearInputConfigurationControls()"/>
     </sofie-row>
     <ng-container [ngSwitch]="getCommandType()">
-      <div *ngSwitchCase="PanelCommandType.ACTION" class="command-option mt-2 center">
-        {{ PanelCommandType.ACTION }}
+      <div *ngSwitchCase="PanelCommandType.ACTION" [formGroup]="panelInputConfigurationForm">
+        <div class="command-option mt-2 center">
+          {{ PanelCommandType.ACTION }}
+        </div>
+        <hr>
+        <sofie-color-picker
+            i18n-label label="panel-input-configuration-section.pick-color.label"
+            i18n-placeholder placeholder="panel-input-configuration-section.pick-color.placeholder"
+            i18n-helpText helpText="panel-input-configuration-section.pick-color.help-text"
+            [formControlName]="'color'"
+        />
+        <sofie-action-picker
+            i18n-label label="panel-input-configuration-section.pick-action.label"
+            i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
+            [actionIdFormControl]="getActionIdFormControl()"
+            [actionArgumentsFormControl]="getActionArgumentsFormControl()"
+            [isRequired]="true"
+        />
       </div>
       <div *ngSwitchCase="PanelCommandType.MODIFIER" class="command-option mt-2 center">
         {{ PanelCommandType.MODIFIER }}

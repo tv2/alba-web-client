@@ -1,0 +1,42 @@
+<div class="container pb-2 pt-2">
+  <label *ngIf="label">{{ label }}<sofie-required-mark *ngIf="isRequired" /></label>
+  <div class="action-picker">
+    <div class="display-area" (click)="toggleActionPicker()">
+      <div class="display-text">
+        {{ !!selectedAction ? selectedAction.name : (placeholder ?? label) }}
+      </div>
+    </div>
+
+    <div class="action-picker-dropdown" *ngIf="isShowingActionPicker" [formGroup]="searchQueryForm">
+      <input [id]="inputId"  type="text" class="search-input display-text" [placeholder]="'Search...'" [formControlName]="'searchQuery'">
+      <div class="actions-area">
+        <div *ngFor="let action of filteredActions" class="action-picker-dropdown-item p-3" (click)="selectAction(action)">
+          {{ action.name }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <sofie-error-message *ngIf="errorMessage">{{ errorMessage }}</sofie-error-message>
+  <ng-container *ngIf="doesSelectedActionHaveActionArguments()" [ngTemplateOutlet]="actionArgumentsTemplateRef" />
+</div>
+
+<ng-template #actionArgumentsTemplateRef>
+  <ng-container [ngSwitch]="getSelectedActionArgumentType()">
+    <sofie-text-input
+        *ngSwitchCase="ActionArgumentSchemaType.STRING"
+        [label]="selectedAction?.argument?.name!"
+        [value]="getActionArgumentsAsString()"
+        (valueChange)="updateActionArguments($event)"
+        [helpText]="selectedAction?.argument?.description!"
+        [isRequired]="true"
+        [errorMessage]="selectedActionErrorMessage" />
+    <sofie-number-input
+        *ngSwitchCase="ActionArgumentSchemaType.NUMBER"
+        [label]="selectedAction?.argument?.name!"
+        [value]="getActionArgumentAsNumber()"
+        (valueChange)="updateActionArguments($event)"
+        [helpText]="selectedAction?.argument?.description!"
+        [isRequired]="true"
+        [errorMessage]="selectedActionErrorMessage" />
+  </ng-container>
+</ng-template>

@@ -23,7 +23,7 @@ export class ActionSelectorComponent implements OnInit {
     private readonly actionStateService: ActionStateService,
     logger: Logger
   ) {
-    this.logger = logger.tag('ActionTriggerSelector')
+    this.logger = logger.tag('ActionSelector')
   }
 
   public ngOnInit(): void {

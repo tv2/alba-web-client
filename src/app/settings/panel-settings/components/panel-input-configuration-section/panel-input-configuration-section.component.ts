@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core'
-import { FormGroup } from '@angular/forms'
+import { FormControl, FormGroup } from '@angular/forms'
 import { PanelCommandType, PanelInputType } from '../../models/panel-input-configuration'
 import { PanelFormService } from '../../services/panel-form.service'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -56,13 +56,32 @@ export class PanelInputConfigurationSectionComponent {
     if (!this.panelInputConfigurationForm) {
       return
     }
-    this.panelFormService.addCommandGroupToPanelInputConfigurationForm(this.panelInputConfigurationForm, option)
+    switch (option) {
+      case PanelCommandType.ACTION: {
+        this.panelFormService.addActionControlsToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        return
+      }
+    }
   }
 
-  public clearCommandGroup(): void {
+  public clearInputConfigurationControls(): void {
     if (!this.panelInputConfigurationForm) {
       return
     }
-    this.panelFormService.removeCommandGroup(this.panelInputConfigurationForm)
+    this.panelFormService.clearInputConfigurationControls(this.panelInputConfigurationForm)
+  }
+
+  public getActionIdFormControl(): FormControl {
+    if (!this.panelInputConfigurationForm) {
+      throw new Error('No PanelInputConfigurationForm')
+    }
+    return this.panelFormService.getActionIdFormControl(this.panelInputConfigurationForm)
+  }
+
+  public getActionArgumentsFormControl(): FormControl {
+    if (!this.panelInputConfigurationForm) {
+      throw new Error('No PanelInputConfigurationForm')
+    }
+    return this.panelFormService.getActionArgumentsFormControl(this.panelInputConfigurationForm)
   }
 }

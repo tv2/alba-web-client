@@ -29,7 +29,7 @@ export enum KeyEvent {
   RELEASED = 'RELEASED',
 }
 
-export type PanelCommand = ActionPanelCommand | ModifierPanelCommand | TBarPanelCommand | EmptyPanelCommand
+export type PanelCommand = ActionPanelCommand | ModifierPanelCommand | TBarPanelCommand | DisplayPanelCommand
 
 export interface BasePanelCommand {
   type: PanelCommandType
@@ -50,6 +50,6 @@ export interface TBarPanelCommand extends BasePanelCommand {
   type: PanelCommandType.T_BAR
 }
 
-export interface EmptyPanelCommand extends BasePanelCommand {
+export interface DisplayPanelCommand extends BasePanelCommand {
   type: PanelCommandType.DISPLAY
 }

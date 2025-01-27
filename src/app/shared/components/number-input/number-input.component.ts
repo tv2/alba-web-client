@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core'
+import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { Icon, IconSize } from '../../enums/icon'
 
@@ -25,7 +25,8 @@ export class NumberInputComponent implements ControlValueAccessor {
   @Input() public isRequired?: boolean
   @Input() public errorMessage?: string
 
-  public value: number
+  @Input() public value: number
+  @Output() public valueChange: EventEmitter<number> = new EventEmitter()
 
   public isDisabled: boolean
   private isTouched: boolean = false
@@ -35,14 +36,15 @@ export class NumberInputComponent implements ControlValueAccessor {
 
   public onChange(): void {
     this.markAsTouched()
-    this.onChangeCallback(this.value)
+    this.valueChange.emit(this.value)
+    this.onChangeCallback?.(this.value)
   }
 
   protected markAsTouched(): void {
     if (this.isTouched) {
       return
     }
-    this.onTouchedCallback()
+    this.onTouchedCallback?.()
     this.isTouched = true
   }
 

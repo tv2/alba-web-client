@@ -194,8 +194,8 @@
       <trans-unit id="3299373246271290710" datatype="html">
         <source>action-triggers.action.label</source>
       </trans-unit>
-      <trans-unit id="6127544094154745108" datatype="html">
-        <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-triggers.action-arguments.error</source>
+      <trans-unit id="2681623047552625544" datatype="html">
+        <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-selector.action-arguments.error</source>
       </trans-unit>
       <trans-unit id="265486137243693578" datatype="html">
         <source>common-search</source>
@@ -568,6 +568,30 @@
       </trans-unit>
       <trans-unit id="479514522330688780" datatype="html">
         <source>edit.selected.panel-input-configuration.title.no-input-selected</source>
+      </trans-unit>
+      <trans-unit id="1036014805727948581" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.action</source>
+      </trans-unit>
+      <trans-unit id="1164871319411677287" datatype="html">
+        <source>panel-layout-configuration.invalid.name</source>
+      </trans-unit>
+      <trans-unit id="8878665557472612684" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.action-argument</source>
+      </trans-unit>
+      <trans-unit id="3884861718560073629" datatype="html">
+        <source>panel-input-configuration-section.pick-action.label</source>
+      </trans-unit>
+      <trans-unit id="4235949176386118761" datatype="html">
+        <source>panel-input-configuration-section.pick-action.placeholder</source>
+      </trans-unit>
+      <trans-unit id="658879422347315140" datatype="html">
+        <source>panel-input-configuration-section.pick-color.help-text</source>
+      </trans-unit>
+      <trans-unit id="7296863907790843269" datatype="html">
+        <source>panel-input-configuration-section.pick-color.placeholder</source>
+      </trans-unit>
+      <trans-unit id="7665560772246601840" datatype="html">
+        <source>panel-input-configuration-section.pick-color.label</source>
       </trans-unit>
     </body>
   </file>

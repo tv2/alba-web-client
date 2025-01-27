@@ -1,13 +1,23 @@
 import { Injectable } from '@angular/core'
-import { FormArray, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { AbstractControl, FormArray, FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
-import { PanelCommand, PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
+import { KeyEvent, PanelCommand, PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
+
+interface AbstractControlWithId {
+  id: string
+  control: AbstractControl
+}
+
+const ERROR_MESSAGE_SEPARATOR: string = '; '
 
 const ID_CONTROL_NAME: string = 'id'
 const TYPE_CONTROL_NAME: string = 'type'
+const NAME_CONTROL_NAME: string = 'name'
 const INPUT_CONFIGURATIONS_CONTROL_NAME: string = 'inputConfigurations'
 
 const COMMAND_CONTROL_NAME: string = 'command'
+const ACTION_ID_CONTROL_NAME: string = 'actionId'
+const ACTION_ARGUMENTS_CONTROL_NAME: string = 'actionArguments'
 
 const COLOR_CONTROL_NAME: string = 'color'
 const TEXT_CONTROL_NAME: string = 'text'
@@ -47,8 +57,8 @@ export class PanelFormService {
       type: this.formBuilder.control(inputConfiguration.type, Validators.required),
     })
 
-    if (inputConfiguration.color) {
-      formGroup.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(inputConfiguration.color))
+    if (this.shouldAddColorControl(inputConfiguration)) {
+      formGroup.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(inputConfiguration.color ?? ''))
     }
 
     if (inputConfiguration.text) {
@@ -66,6 +76,10 @@ export class PanelFormService {
     return formGroup
   }
 
+  private shouldAddColorControl(inputConfiguration: Omit<PanelInputConfiguration, 'id'>): boolean {
+    return !!inputConfiguration.color || (!!inputConfiguration.command && [PanelCommandType.ACTION, PanelCommandType.MODIFIER].includes(inputConfiguration.command.type))
+  }
+
   private createCommandFormGroup(command?: PanelCommand): FormGroup {
     switch (command?.type) {
       case PanelCommandType.ACTION: {
@@ -75,10 +89,13 @@ export class PanelFormService {
         return this.createDisplayCommandGroup()
       }
       case PanelCommandType.MODIFIER: {
-        return this.createModifierCommandGroup()
+        return this.createModifierCommandGroup(command.modifier)
+      }
+      case PanelCommandType.T_BAR: {
+        return this.createTBarCommandGroup()
       }
       default: {
-        throw new Error(`Not supported PanelCommandType: ${command?.type}`)
+        throw new Error(`Not supported PanelCommandType`)
       }
     }
   }
@@ -94,6 +111,9 @@ export class PanelFormService {
       case PanelCommandType.MODIFIER: {
         return this.createModifierCommandGroup()
       }
+      case PanelCommandType.T_BAR: {
+        return this.createTBarCommandGroup()
+      }
       default: {
         throw new Error(`Not supported PanelCommandType: ${commandType}`)
       }
@@ -104,7 +124,7 @@ export class PanelFormService {
     return this.formBuilder.group({
       type: this.formBuilder.control(PanelCommandType.ACTION, Validators.required),
       actionId: this.formBuilder.control(actionId ?? '', [Validators.required, Validators.min(1)]),
-      actionArguments: this.formBuilder.control(actionArguments),
+      actionArguments: this.formBuilder.control(actionArguments, actionArguments ? [Validators.required, Validators.min(1), Validators.minLength(1)] : []),
     })
   }
 
@@ -114,25 +134,43 @@ export class PanelFormService {
     })
   }
 
-  private createModifierCommandGroup(): FormGroup {
+  private createModifierCommandGroup(modifier?: string): FormGroup {
     return this.formBuilder.group({
       type: this.formBuilder.control(PanelCommandType.MODIFIER, Validators.required),
+      modifier: this.formBuilder.control(modifier ?? '', [Validators.required, Validators.min(1)]),
     })
   }
 
-  public addCommandGroupToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup, commandType: PanelCommandType): void {
-    panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(commandType))
+  private createTBarCommandGroup(): FormGroup {
+    return this.formBuilder.group({
+      type: this.formBuilder.control(PanelCommandType.T_BAR, Validators.required),
+    })
   }
 
-  public removeCommandGroup(panelInputConfigurationForm: FormGroup): void {
+  public addActionControlsToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
+    if (!panelInputConfigurationForm.get(COLOR_CONTROL_NAME)) {
+      panelInputConfigurationForm.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(''))
+    }
+
+    if (!panelInputConfigurationForm.get(TRIGGERS_ON_CONTROL_NAME)) {
+      panelInputConfigurationForm.addControl(TRIGGERS_ON_CONTROL_NAME, this.formBuilder.control([KeyEvent.PRESSED]))
+    }
+
+    panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.ACTION))
+  }
+
+  public clearInputConfigurationControls(panelInputConfigurationForm: FormGroup): void {
     panelInputConfigurationForm.removeControl(COMMAND_CONTROL_NAME)
+    panelInputConfigurationForm.removeControl(COLOR_CONTROL_NAME)
+    panelInputConfigurationForm.removeControl(TRIGGERS_ON_CONTROL_NAME)
+    panelInputConfigurationForm.removeControl(TEXT_CONTROL_NAME)
   }
 
   public getPanelLayoutConfigurationFromPanelLayoutConfigurationForm(panelLayoutConfigurationForm: FormGroup): PanelLayoutConfiguration {
     const inputConfigurations: Record<string, PanelInputConfiguration> = {}
 
     const inputConfigurationsFromControl: PanelInputConfiguration[] = panelLayoutConfigurationForm.get(INPUT_CONFIGURATIONS_CONTROL_NAME)?.value
-    inputConfigurationsFromControl.forEach(inputConfiguration => (inputConfigurations[inputConfiguration.id] = inputConfiguration))
+    inputConfigurationsFromControl.filter(inputConfiguration => inputConfiguration.command).forEach(inputConfiguration => (inputConfigurations[inputConfiguration.id] = inputConfiguration))
 
     return {
       ...panelLayoutConfigurationForm.value,
@@ -169,5 +207,85 @@ export class PanelFormService {
       return undefined
     }
     return commandFormGroup.get(TYPE_CONTROL_NAME)?.value
+  }
+
+  public getActionIdFormControl(panelInputConfigurationForm: FormGroup): FormControl {
+    return panelInputConfigurationForm.get(COMMAND_CONTROL_NAME)?.get(ACTION_ID_CONTROL_NAME) as FormControl
+  }
+
+  public getActionArgumentsFormControl(panelInputConfigurationForm: FormGroup): FormControl {
+    return panelInputConfigurationForm.get(COMMAND_CONTROL_NAME)?.get(ACTION_ARGUMENTS_CONTROL_NAME) as FormControl
+  }
+
+  public getErrorMessagesForPanelLayoutConfigurationForm(panelLayoutConfigurationForm: FormGroup): string[] {
+    return this.getInvalidControls(panelLayoutConfigurationForm).map(this.getErrorMessageForPanelLayoutConfigurationControl.bind(this))
+  }
+
+  private getInvalidControls(form: FormGroup | FormArray): AbstractControlWithId[] {
+    return Object.entries(form.controls)
+      .filter(([, control]) => control && !control.valid)
+      .map(([id, control]) => {
+        return {
+          id,
+          control,
+        }
+      })
+  }
+
+  private getErrorMessageForPanelLayoutConfigurationControl(controlWithId: AbstractControlWithId): string {
+    switch (controlWithId.id) {
+      case NAME_CONTROL_NAME: {
+        return $localize`panel-layout-configuration.invalid.name`
+      }
+      case INPUT_CONFIGURATIONS_CONTROL_NAME: {
+        const inputConfigurationsFormArray: FormArray = controlWithId.control as FormArray
+        return this.getErrorMessageForInputConfigurationsFormArray(inputConfigurationsFormArray)
+      }
+      default:
+        return controlWithId.id
+    }
+  }
+
+  private getErrorMessageForInputConfigurationsFormArray(inputConfigurationsFormArray: FormArray): string {
+    return this.getInvalidControls(inputConfigurationsFormArray)
+      .map((controlWithId: AbstractControlWithId) => {
+        const inputConfigurationFormGroup: FormGroup = controlWithId.control as FormGroup
+        return this.getErrorMessageForInputConfigurationFormGroup(inputConfigurationFormGroup)
+      })
+      .join(ERROR_MESSAGE_SEPARATOR)
+  }
+
+  private getErrorMessageForInputConfigurationFormGroup(inputConfigurationFormGroup: FormGroup): string {
+    return this.getInvalidControls(inputConfigurationFormGroup)
+      .map((inputConfigurationControlWithId: AbstractControlWithId) => {
+        switch (inputConfigurationControlWithId.id) {
+          case COMMAND_CONTROL_NAME: {
+            const inputConfigurationName: string = `${inputConfigurationFormGroup.get(TYPE_CONTROL_NAME)?.value} ${inputConfigurationFormGroup.get(ID_CONTROL_NAME)?.value}`
+            const commandFormGroup: FormGroup = inputConfigurationControlWithId.control as FormGroup
+            return this.getErrorMessageForCommandFormGroup(commandFormGroup, inputConfigurationName)
+          }
+          default: {
+            return inputConfigurationControlWithId.id
+          }
+        }
+      })
+      .join(ERROR_MESSAGE_SEPARATOR)
+  }
+
+  private getErrorMessageForCommandFormGroup(commandFormGroup: FormGroup, inputConfigurationName: string): string {
+    const errorMessages: string[] = this.getInvalidControls(commandFormGroup).map((commandControlWithId: AbstractControlWithId) => {
+      switch (commandControlWithId.id) {
+        case ACTION_ID_CONTROL_NAME: {
+          return $localize`${inputConfigurationName}panel-layout-configuration.input-configuration.invalid.action`
+        }
+        case ACTION_ARGUMENTS_CONTROL_NAME: {
+          return $localize`${inputConfigurationName}panel-layout-configuration.input-configuration.invalid.action-argument`
+        }
+        default: {
+          return commandControlWithId.id
+        }
+      }
+    })
+    return errorMessages.join(ERROR_MESSAGE_SEPARATOR)
   }
 }
