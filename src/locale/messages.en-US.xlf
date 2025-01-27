@@ -790,6 +790,14 @@
         <source>panel-input-configuration-section.pick-action.placeholder</source>
         <target state="new">No action selected</target>
       </trans-unit>
+      <trans-unit id="1534322302461073401" datatype="html">
+        <source>panel-input-configuration-section.display.label</source>
+        <target state="new">Text</target>
+      </trans-unit>
+      <trans-unit id="3347278299332519710" datatype="html">
+        <source>panel-input-configuration-section.display.placeholder</source>
+        <target state="new">Write text here</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

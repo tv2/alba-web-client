@@ -61,6 +61,10 @@ export class PanelInputConfigurationSectionComponent {
         this.panelFormService.addActionControlsToPanelInputConfigurationForm(this.panelInputConfigurationForm)
         return
       }
+      case PanelCommandType.DISPLAY: {
+        this.panelFormService.addTextControlsToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        return
+      }
     }
   }
 

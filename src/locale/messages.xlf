@@ -593,6 +593,12 @@
       <trans-unit id="7665560772246601840" datatype="html">
         <source>panel-input-configuration-section.pick-color.label</source>
       </trans-unit>
+      <trans-unit id="1534322302461073401" datatype="html">
+        <source>panel-input-configuration-section.display.label</source>
+      </trans-unit>
+      <trans-unit id="3347278299332519710" datatype="html">
+        <source>panel-input-configuration-section.display.placeholder</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
