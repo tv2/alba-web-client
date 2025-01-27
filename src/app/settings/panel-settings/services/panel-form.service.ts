@@ -159,11 +159,14 @@ export class PanelFormService {
     panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.ACTION))
   }
 
-  public addTextControlsToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
+  public addTextControlToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
     if (!panelInputConfigurationForm.get(TEXT_CONTROL_NAME)) {
       panelInputConfigurationForm.addControl(TEXT_CONTROL_NAME, this.formBuilder.control(''))
     }
+  }
 
+  public addTextCommandToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
+    this.addTextControlToPanelInputConfigurationForm(panelInputConfigurationForm)
     panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.DISPLAY))
   }
 

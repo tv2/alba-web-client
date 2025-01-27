@@ -7,7 +7,7 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Map([
   [PanelInputType.BUTTON, [PanelCommandType.ACTION, PanelCommandType.MODIFIER]],
   [PanelInputType.DISPLAY, [PanelCommandType.DISPLAY]],
-  [PanelInputType.BUTTON_WITH_DISPLAY, []],
+  [PanelInputType.BUTTON_WITH_DISPLAY, [PanelCommandType.ACTION, PanelCommandType.MODIFIER]],
   [PanelInputType.LED_DISPLAY, []],
   [PanelInputType.FADER, [PanelCommandType.T_BAR]],
 ])
@@ -34,15 +34,15 @@ export class PanelInputConfigurationSectionComponent {
     return this.panelFormService.getPanelInputConfigurationName(this.panelInputConfigurationForm)
   }
 
-  private getInputType(): PanelInputType {
+  public getCommandOptions(): PanelCommandType[] {
+    return PANEL_TYPE_INPUT_OPTIONS.get(this.getInputType()) ?? []
+  }
+
+  public getInputType(): PanelInputType {
     if (!this.panelInputConfigurationForm) {
       return PanelInputType.BUTTON
     }
     return this.panelFormService.getPanelInputConfigurationType(this.panelInputConfigurationForm)
-  }
-
-  public getCommandOptions(): PanelCommandType[] {
-    return PANEL_TYPE_INPUT_OPTIONS.get(this.getInputType()) ?? []
   }
 
   public getCommandType(): PanelCommandType | undefined {
@@ -59,10 +59,13 @@ export class PanelInputConfigurationSectionComponent {
     switch (option) {
       case PanelCommandType.ACTION: {
         this.panelFormService.addActionControlsToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        if (this.shouldShowTextField()) {
+          this.panelFormService.addTextControlToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        }
         return
       }
       case PanelCommandType.DISPLAY: {
-        this.panelFormService.addTextControlsToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        this.panelFormService.addTextCommandToPanelInputConfigurationForm(this.panelInputConfigurationForm)
         return
       }
     }
@@ -87,5 +90,9 @@ export class PanelInputConfigurationSectionComponent {
       throw new Error('No PanelInputConfigurationForm')
     }
     return this.panelFormService.getActionArgumentsFormControl(this.panelInputConfigurationForm)
+  }
+
+  public shouldShowTextField(): boolean {
+    return this.getInputType() === PanelInputType.BUTTON_WITH_DISPLAY
   }
 }
