@@ -18,6 +18,7 @@ const INPUT_CONFIGURATIONS_CONTROL_NAME: string = 'inputConfigurations'
 const COMMAND_CONTROL_NAME: string = 'command'
 const ACTION_ID_CONTROL_NAME: string = 'actionId'
 const ACTION_ARGUMENTS_CONTROL_NAME: string = 'actionArguments'
+const MODIFIER_ARGUMENTS_CONTROL_NAME: string = 'modifier'
 
 const COLOR_CONTROL_NAME: string = 'color'
 const TEXT_CONTROL_NAME: string = 'text'
@@ -61,7 +62,7 @@ export class PanelFormService {
       formGroup.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(inputConfiguration.color ?? ''))
     }
 
-    if (inputConfiguration.text) {
+    if (this.shouldAddTextControl(inputConfiguration)) {
       formGroup.addControl(TEXT_CONTROL_NAME, this.formBuilder.control(inputConfiguration.text))
     }
 
@@ -78,6 +79,10 @@ export class PanelFormService {
 
   private shouldAddColorControl(inputConfiguration: Omit<PanelInputConfiguration, 'id'>): boolean {
     return !!inputConfiguration.color || (!!inputConfiguration.command && [PanelCommandType.ACTION, PanelCommandType.MODIFIER].includes(inputConfiguration.command.type))
+  }
+
+  private shouldAddTextControl(inputConfiguration: Omit<PanelInputConfiguration, 'id'>): boolean {
+    return !!inputConfiguration.text || [PanelInputType.DISPLAY, PanelInputType.BUTTON_WITH_DISPLAY].includes(inputConfiguration.type)
   }
 
   private createCommandFormGroup(command?: PanelCommand): FormGroup {
@@ -168,6 +173,18 @@ export class PanelFormService {
   public addTextCommandToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
     this.addTextControlToPanelInputConfigurationForm(panelInputConfigurationForm)
     panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.DISPLAY))
+  }
+
+  public addModifierCommandToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
+    if (!panelInputConfigurationForm.get(COLOR_CONTROL_NAME)) {
+      panelInputConfigurationForm.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(''))
+    }
+
+    if (!panelInputConfigurationForm.get(TRIGGERS_ON_CONTROL_NAME)) {
+      panelInputConfigurationForm.addControl(TRIGGERS_ON_CONTROL_NAME, this.formBuilder.control([KeyEvent.PRESSED, KeyEvent.RELEASED]))
+    }
+
+    panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.MODIFIER))
   }
 
   public clearInputConfigurationControls(panelInputConfigurationForm: FormGroup): void {
@@ -291,6 +308,9 @@ export class PanelFormService {
         }
         case ACTION_ARGUMENTS_CONTROL_NAME: {
           return $localize`${inputConfigurationName}panel-layout-configuration.input-configuration.invalid.action-argument`
+        }
+        case MODIFIER_ARGUMENTS_CONTROL_NAME: {
+          return $localize`${inputConfigurationName}panel-layout-configuration.input-configuration.invalid.modifier`
         }
         default: {
           return commandControlWithId.id
