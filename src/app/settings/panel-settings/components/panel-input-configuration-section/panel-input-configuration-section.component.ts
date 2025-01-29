@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core'
+import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { FormControl, FormGroup } from '@angular/forms'
 import { PanelCommandType, PanelInputType } from '../../models/panel-input-configuration'
 import { PanelFormService } from '../../services/panel-form.service'
@@ -21,9 +21,13 @@ const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Ma
   templateUrl: './panel-input-configuration-section.component.html',
   styleUrls: ['./panel-input-configuration-section.component.scss'],
 })
-export class PanelInputConfigurationSectionComponent implements OnInit {
+export class PanelInputConfigurationSectionComponent implements OnInit, OnChanges {
   @Input()
   public panelInputConfigurationForm: FormGroup | undefined
+  @Input()
+  public parentForm: FormGroup
+
+  public modifiedPanelInputConfigurationForms: FormGroup[]
 
   protected readonly PanelCommandType = PanelCommandType
   protected readonly Icon = Icon
@@ -46,6 +50,13 @@ export class PanelInputConfigurationSectionComponent implements OnInit {
         }
       })
     })
+  }
+
+  public ngOnChanges(changes: SimpleChanges): void {
+    const panelInputConfigurationFormChange: SimpleChange | undefined = changes['panelInputConfigurationForm']
+    if (panelInputConfigurationFormChange && this.panelInputConfigurationForm) {
+      this.modifiedPanelInputConfigurationForms = this.panelFormService.getModifiedPanelInputConfigurationFormsInputConfigurationForm(this.parentForm, this.panelInputConfigurationForm)
+    }
   }
 
   public getInputName(): string {
@@ -109,27 +120,42 @@ export class PanelInputConfigurationSectionComponent implements OnInit {
           return
         }
         this.panelFormService.clearInputConfigurationControls(this.panelInputConfigurationForm)
+        this.panelFormService.clearModifiedInputConfigurations(this.parentForm, this.modifiedPanelInputConfigurationForms)
+        this.modifiedPanelInputConfigurationForms = this.panelFormService.getModifiedPanelInputConfigurationFormsInputConfigurationForm(this.parentForm, this.panelInputConfigurationForm)
       },
       DialogColorScheme.LIGHT,
       DialogSeverity.DANGER
     )
   }
 
-  public getActionIdFormControl(): FormControl {
-    if (!this.panelInputConfigurationForm) {
-      throw new Error('No PanelInputConfigurationForm')
-    }
-    return this.panelFormService.getActionIdFormControl(this.panelInputConfigurationForm)
+  public getActionIdFormControl(form: FormGroup): FormControl {
+    return this.panelFormService.getActionIdFormControl(form)
   }
 
-  public getActionArgumentsFormControl(): FormControl {
-    if (!this.panelInputConfigurationForm) {
-      throw new Error('No PanelInputConfigurationForm')
-    }
-    return this.panelFormService.getActionArgumentsFormControl(this.panelInputConfigurationForm)
+  public getActionArgumentsFormControl(form: FormGroup): FormControl {
+    return this.panelFormService.getActionArgumentsFormControl(form)
   }
 
   public shouldShowTextField(): boolean {
     return this.getInputType() === PanelInputType.BUTTON_WITH_DISPLAY
+  }
+
+  public addActionModifierForm(): void {
+    if (!this.panelInputConfigurationForm) {
+      return
+    }
+    this.panelFormService.addActionModifierFormToFormGroup(this.parentForm, this.panelInputConfigurationForm)
+    this.modifiedPanelInputConfigurationForms = this.panelFormService.getModifiedPanelInputConfigurationFormsInputConfigurationForm(this.parentForm, this.panelInputConfigurationForm)
+  }
+
+  public getSelectedModifierOptionsForModifierFormGroup(form: FormGroup): string[] {
+    return this.panelFormService.getModifierIdsFromModifiedGroup(form)
+  }
+
+  public updateIdFromModifiers(form: FormGroup, selectedModifierIds: string[]): void {
+    if (!this.panelInputConfigurationForm) {
+      return
+    }
+    this.panelFormService.updateModifierFormIdForInputConfiguration(form, selectedModifierIds, this.panelInputConfigurationForm)
   }
 }

@@ -10,8 +10,16 @@
     </sofie-row>
     <ng-container [ngSwitch]="panelLayoutConfiguration.type">
       <ng-container *ngSwitchCase="PanelType.SKAARHOJ" [ngSwitch]="panelLayoutConfiguration.model">
-        <sofie-skaarhoj-mk48-panel *ngSwitchCase="SkaarhojModel.MK48" [panelInputConfigurations]="getPanelInputConfigurations()" (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)" />
-        <sofie-skaarhoj-mkt1a-panel *ngSwitchCase="SkaarhojModel.MKT1A" [panelInputConfigurations]="getPanelInputConfigurations()" (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)" />
+        <sofie-skaarhoj-mk48-panel
+            *ngSwitchCase="SkaarhojModel.MK48"
+            [panelInputConfigurations]="getPanelInputConfigurations()"
+            (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
+        />
+        <sofie-skaarhoj-mkt1a-panel
+            *ngSwitchCase="SkaarhojModel.MKT1A"
+            [panelInputConfigurations]="getPanelInputConfigurations()"
+            (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
+        />
       </ng-container>
     </ng-container>
     <sofie-button-group class="mt-3">
@@ -20,5 +28,5 @@
       <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</sofie-button>
     </sofie-button-group>
   </div>
-  <sofie-panel-input-configuration-section [panelInputConfigurationForm]="selectedPanelInputFormGroup" />
+  <sofie-panel-input-configuration-section [panelInputConfigurationForm]="selectedPanelInputFormGroup" [parentForm]="form" />
 </form>

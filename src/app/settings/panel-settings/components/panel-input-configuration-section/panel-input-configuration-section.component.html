@@ -26,12 +26,33 @@
         <sofie-action-picker
             i18n-label label="panel-input-configuration-section.pick-action.label"
             i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
-            [actionIdFormControl]="getActionIdFormControl()"
-            [actionArgumentsFormControl]="getActionArgumentsFormControl()"
+            [actionIdFormControl]="getActionIdFormControl(panelInputConfigurationForm)"
+            [actionArgumentsFormControl]="getActionArgumentsFormControl(panelInputConfigurationForm)"
             [isRequired]="true"
         />
-        <ng-container [ngTemplateOutlet]="colorInput" />
-        <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" />
+        <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+        <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+        <hr>
+        <ng-container *ngFor="let modifiedFormGroup of modifiedPanelInputConfigurationForms">
+          <sofie-multi-select
+              i18n-label label="panel-input-configuration-section.select-modifier.label"
+              i18n-placeholder placeholder="panel-input-configuration-section.select-modifier.placeholder"
+              [options]="modifierOptions"
+              [values]="getSelectedModifierOptionsForModifierFormGroup(modifiedFormGroup)"
+              [isRequired]="true"
+              (onChange)="updateIdFromModifiers(modifiedFormGroup, $event)"
+          />
+          <sofie-action-picker
+              i18n-label label="panel-input-configuration-section.pick-action.label"
+              i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
+              [actionIdFormControl]="getActionIdFormControl(modifiedFormGroup)"
+              [actionArgumentsFormControl]="getActionArgumentsFormControl(modifiedFormGroup)"
+              [isRequired]="true"
+          />
+          <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"/>
+          <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"/>
+        </ng-container>
+        <sofie-button (click)="addActionModifierForm()">Add Modifier</sofie-button>
       </ng-template>
 
       <ng-template #configureModifierCommand>
@@ -48,8 +69,8 @@
               [isRequired]="true"
           />
         </ng-container>
-        <ng-container [ngTemplateOutlet]="colorInput" />
-        <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" />
+        <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+        <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
       </ng-template>
 
       <ng-template #configureDisplayCommand>
@@ -57,28 +78,38 @@
           {{ PanelCommandType.DISPLAY }}
         </div>
         <hr>
-        <ng-container [ngTemplateOutlet]="displayTextInput" />
+        <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
       </ng-template>
-
-      <ng-template #colorInput>
-        <sofie-color-picker
-            i18n-label label="panel-input-configuration-section.pick-color.label"
-            i18n-placeholder placeholder="panel-input-configuration-section.pick-color.placeholder"
-            i18n-helpText helpText="panel-input-configuration-section.pick-color.help-text"
-            [formControlName]="'color'"
-        />
-      </ng-template>
-
-      <ng-template #displayTextInput>
-        <sofie-text-input
-            i18n-label label="panel-input-configuration-section.display.label"
-            i18n-placeholder placeholder="panel-input-configuration-section.display.placeholder"
-            [formControlName]="'text'"
-        />
-      </ng-template>
+      <hr>
+      {{ panelInputConfigurationForm.value | json }}
+      <ng-container *ngFor="let modForm of modifiedPanelInputConfigurationForms">
+        <hr>
+        {{ modForm.value | json }}
+      </ng-container>
     </form>
   </ng-container>
 </div>
+
+<ng-template #colorInput let-formGroup="formGroup">
+  <form [formGroup]="formGroup">
+    <sofie-color-picker
+        i18n-label label="panel-input-configuration-section.pick-color.label"
+        i18n-placeholder placeholder="panel-input-configuration-section.pick-color.placeholder"
+        i18n-helpText helpText="panel-input-configuration-section.pick-color.help-text"
+        [formControlName]="'color'"
+    />
+  </form>
+</ng-template>
+
+<ng-template #displayTextInput let-formGroup="formGroup">
+  <form [formGroup]="formGroup">
+    <sofie-text-input
+        i18n-label label="panel-input-configuration-section.display.label"
+        i18n-placeholder placeholder="panel-input-configuration-section.display.placeholder"
+        [formControlName]="'text'"
+    />
+  </form>
+</ng-template>
 
 <ng-template #noInputSelected>
   <div class="title" i18n>edit.selected.panel-input-configuration.title.no-input-selected</div>

@@ -143,7 +143,6 @@ export class ActionPickerComponent implements OnInit, OnChanges {
       this.actionArgumentsFormControl.addValidators([Validators.required, Validators.min(1), Validators.minLength(1)])
     } else {
       this.actionArgumentsFormControl.clearValidators()
-      this.actionArgumentsFormControl.setValue(null)
     }
     this.actionArgumentsFormControl.updateValueAndValidity()
   }

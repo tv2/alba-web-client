@@ -826,6 +826,22 @@
         <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.modifier</source>
         <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Missing modifier</target>
       </trans-unit>
+      <trans-unit id="4714488180263004808" datatype="html">
+        <source>panel-input-configuration-section.select-modifier.label</source>
+        <target state="new">Modifiers</target>
+      </trans-unit>
+      <trans-unit id="781446192724774280" datatype="html">
+        <source>panel-input-configuration-section.select-modifier.placeholder</source>
+        <target state="new">Select modifiers</target>
+      </trans-unit>
+      <trans-unit id="4085714197007370764" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-input-configuration.invalid.modifier-id</source>
+        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Missing modifiers</target>
+      </trans-unit>
+      <trans-unit id="5915583677884164476" datatype="html">
+        <source>panel-input-configuration.modifier-prefix<x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></source>
+        <target state="new">Modifier <x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
