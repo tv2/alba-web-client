@@ -158,4 +158,12 @@ export class PanelInputConfigurationSectionComponent implements OnInit, OnChange
     }
     this.panelFormService.updateModifierFormIdForInputConfiguration(form, selectedModifierIds, this.panelInputConfigurationForm)
   }
+
+  public removeModifier(modifiedFormGroup: FormGroup): void {
+    if (!this.panelInputConfigurationForm) {
+      return
+    }
+    this.panelFormService.clearModifiedInputConfigurations(this.parentForm, [modifiedFormGroup])
+    this.modifiedPanelInputConfigurationForms = this.panelFormService.getModifiedPanelInputConfigurationFormsInputConfigurationForm(this.parentForm, this.panelInputConfigurationForm)
+  }
 }

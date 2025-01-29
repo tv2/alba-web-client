@@ -51,6 +51,10 @@
           />
           <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"/>
           <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"/>
+          <div class="text-right">
+            <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="'Remove modifier'" (click)="removeModifier(modifiedFormGroup)"/>
+          </div>
+          <hr>
         </ng-container>
         <sofie-button (click)="addActionModifierForm()">Add Modifier</sofie-button>
       </ng-template>
@@ -80,12 +84,6 @@
         <hr>
         <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
       </ng-template>
-      <hr>
-      {{ panelInputConfigurationForm.value | json }}
-      <ng-container *ngFor="let modForm of modifiedPanelInputConfigurationForms">
-        <hr>
-        {{ modForm.value | json }}
-      </ng-container>
     </form>
   </ng-container>
 </div>
