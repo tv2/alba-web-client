@@ -1,6 +1,8 @@
 .edit-panel-layout-configuration-container {
   display: flex;
   width: 80vw;
+  height: 56rem;
+  overflow: hidden;
 
   .panel-section {
     width: 100%;
