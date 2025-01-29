@@ -842,6 +842,10 @@
         <source>panel-input-configuration.modifier-prefix<x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></source>
         <target state="new">Modifier <x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></target>
       </trans-unit>
+      <trans-unit id="6715876115118947243" datatype="html">
+        <source>panel-input-configuration-section.add-modifier.button-text</source>
+        <target state="new">Add modifier</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

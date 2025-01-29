@@ -198,12 +198,27 @@ export class PanelFormService {
     panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.MODIFIER))
   }
 
-  public addActionModifierFormToFormGroup(parentForm: FormGroup, inputConfigurationForm: FormGroup): void {
-    const id: string | undefined = inputConfigurationForm.get(ID_CONTROL_NAME)?.value
-    if (!id) {
-      return
+  public addModifierFormToFormGroup(parentForm: FormGroup, inputConfigurationForm: FormGroup, commandType: PanelCommandType): void {
+    let modifierPanelInputConfiguration: PanelInputConfiguration
+    switch (commandType) {
+      case PanelCommandType.ACTION: {
+        modifierPanelInputConfiguration = this.createEmptyActionPanelConfiguration(inputConfigurationForm)
+        break
+      }
+      case PanelCommandType.DISPLAY: {
+        modifierPanelInputConfiguration = this.createEmptyDisplayPanelConfiguration(inputConfigurationForm)
+        break
+      }
+      default: {
+        throw new Error('Unsupported ModifierForm for command')
+      }
     }
-    const modifierPanelInputConfiguration: PanelInputConfiguration = {
+    this.createNewPanelInputConfigurationFormGroup(parentForm, modifierPanelInputConfiguration)
+  }
+
+  private createEmptyActionPanelConfiguration(inputConfigurationForm: FormGroup): PanelInputConfiguration {
+    const id: string = inputConfigurationForm.get(ID_CONTROL_NAME)?.value ?? 'invalid-input-configuration-id'
+    return {
       id: `${MODIFIER_ID_DELIMITER}${id}`,
       type: this.getPanelInputConfigurationType(inputConfigurationForm),
       command: {
@@ -212,8 +227,18 @@ export class PanelFormService {
       },
       triggersOn: [KeyEvent.PRESSED],
     }
+  }
 
-    this.createNewPanelInputConfigurationFormGroup(parentForm, modifierPanelInputConfiguration)
+  private createEmptyDisplayPanelConfiguration(inputConfigurationForm: FormGroup): PanelInputConfiguration {
+    const id: string = inputConfigurationForm.get(ID_CONTROL_NAME)?.value ?? 'invalid-input-configuration-id'
+    return {
+      id: `${MODIFIER_ID_DELIMITER}${id}`,
+      type: this.getPanelInputConfigurationType(inputConfigurationForm),
+      command: {
+        type: PanelCommandType.DISPLAY,
+      },
+      text: '',
+    }
   }
 
   public updateModifierFormIdForInputConfiguration(modifierForm: FormGroup, selectedModifierIds: string[], inputConfigurationForm: FormGroup): void {

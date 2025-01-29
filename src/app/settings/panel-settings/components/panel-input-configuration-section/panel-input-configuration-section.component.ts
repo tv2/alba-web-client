@@ -140,11 +140,11 @@ export class PanelInputConfigurationSectionComponent implements OnInit, OnChange
     return this.getInputType() === PanelInputType.BUTTON_WITH_DISPLAY
   }
 
-  public addActionModifierForm(): void {
+  public addModifierForm(panelCommandType: PanelCommandType): void {
     if (!this.panelInputConfigurationForm) {
       return
     }
-    this.panelFormService.addActionModifierFormToFormGroup(this.parentForm, this.panelInputConfigurationForm)
+    this.panelFormService.addModifierFormToFormGroup(this.parentForm, this.panelInputConfigurationForm, panelCommandType)
     this.modifiedPanelInputConfigurationForms = this.panelFormService.getModifiedPanelInputConfigurationFormsInputConfigurationForm(this.parentForm, this.panelInputConfigurationForm)
   }
 

@@ -632,6 +632,9 @@
       <trans-unit id="781446192724774280" datatype="html">
         <source>panel-input-configuration-section.select-modifier.placeholder</source>
       </trans-unit>
+      <trans-unit id="6715876115118947243" datatype="html">
+        <source>panel-input-configuration-section.add-modifier.button-text</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -34,30 +34,12 @@
           <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <hr>
-          <ng-container *ngFor="let modifiedFormGroup of modifiedPanelInputConfigurationForms">
-            <sofie-multi-select
-                i18n-label label="panel-input-configuration-section.select-modifier.label"
-                i18n-placeholder placeholder="panel-input-configuration-section.select-modifier.placeholder"
-                [options]="modifierOptions"
-                [values]="getSelectedModifierOptionsForModifierFormGroup(modifiedFormGroup)"
-                [isRequired]="true"
-                (onChange)="updateIdFromModifiers(modifiedFormGroup, $event)"
-            />
-            <sofie-action-picker
-                i18n-label label="panel-input-configuration-section.pick-action.label"
-                i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
-                [actionIdFormControl]="getActionIdFormControl(modifiedFormGroup)"
-                [actionArgumentsFormControl]="getActionArgumentsFormControl(modifiedFormGroup)"
-                [isRequired]="true"
-            />
-            <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"/>
-            <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"/>
-            <div class="text-right">
-              <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="'Remove modifier'" (click)="removeModifier(modifiedFormGroup)"/>
-            </div>
-            <hr>
-          </ng-container>
-          <sofie-button (click)="addActionModifierForm()">Add Modifier</sofie-button>
+          <ng-container
+              *ngFor="let modifiedFormGroup of modifiedPanelInputConfigurationForms"
+              [ngTemplateOutlet]="actionModifier"
+              [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"
+          />
+          <sofie-button (click)="addModifierForm(PanelCommandType.ACTION)" i18n>panel-input-configuration-section.add-modifier.button-text</sofie-button>
         </div>
       </ng-template>
 
@@ -84,7 +66,16 @@
           {{ PanelCommandType.DISPLAY }}
         </div>
         <hr>
-        <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+        <div class="scrollable-box">
+          <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+          <hr>
+          <ng-container
+              *ngFor="let modifiedFormGroup of modifiedPanelInputConfigurationForms"
+              [ngTemplateOutlet]="displayModifier"
+              [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"
+          />
+          <sofie-button (click)="addModifierForm(PanelCommandType.DISPLAY)" i18n>panel-input-configuration-section.add-modifier.button-text</sofie-button>
+        </div>
       </ng-template>
     </form>
   </ng-container>
@@ -119,4 +110,48 @@
   <div *ngFor="let option of getCommandOptions()" class="clickable-command-option mt-2 center" (click)="selectOption(option)">
     {{option}}
   </div>
+</ng-template>
+
+<ng-template #actionModifier let-formGroup="formGroup">
+  <form [formGroup]="formGroup">
+    <sofie-multi-select
+        i18n-label label="panel-input-configuration-section.select-modifier.label"
+        i18n-placeholder placeholder="panel-input-configuration-section.select-modifier.placeholder"
+        [options]="modifierOptions"
+        [values]="getSelectedModifierOptionsForModifierFormGroup(formGroup)"
+        [isRequired]="true"
+        (onChange)="updateIdFromModifiers(formGroup, $event)"
+    />
+    <sofie-action-picker
+        i18n-label label="panel-input-configuration-section.pick-action.label"
+        i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
+        [actionIdFormControl]="getActionIdFormControl(formGroup)"
+        [actionArgumentsFormControl]="getActionArgumentsFormControl(formGroup)"
+        [isRequired]="true"
+    />
+    <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
+    <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
+    <div class="text-right">
+      <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="'Remove modifier'" (click)="removeModifier(formGroup)"/>
+    </div>
+    <hr>
+  </form>
+</ng-template>
+
+<ng-template #displayModifier let-formGroup="formGroup">
+  <form [formGroup]="formGroup">
+    <sofie-multi-select
+        i18n-label label="panel-input-configuration-section.select-modifier.label"
+        i18n-placeholder placeholder="panel-input-configuration-section.select-modifier.placeholder"
+        [options]="modifierOptions"
+        [values]="getSelectedModifierOptionsForModifierFormGroup(formGroup)"
+        [isRequired]="true"
+        (onChange)="updateIdFromModifiers(formGroup, $event)"
+    />
+    <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup }" />
+    <div class="text-right">
+      <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="'Remove modifier'" (click)="removeModifier(formGroup)"/>
+    </div>
+    <hr>
+  </form>
 </ng-template>
