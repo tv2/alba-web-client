@@ -63,9 +63,9 @@ export class PanelFormService {
   }
 
   private buildInputConfigurationFormGroup(id: string, inputConfiguration: Omit<PanelInputConfiguration, 'id'>): FormGroup {
-    const beginningDigitRegex: RegExp = /^\d+/
+    const firstCharIsDigitRegex: RegExp = /^\d+/
     const formGroup: FormGroup = this.formBuilder.group({
-      id: this.formBuilder.control(id, [Validators.required, Validators.pattern(beginningDigitRegex)]),
+      id: this.formBuilder.control(id, [Validators.required, Validators.pattern(firstCharIsDigitRegex)]),
       type: this.formBuilder.control(inputConfiguration.type, Validators.required),
     })
 
