@@ -620,6 +620,21 @@
       <trans-unit id="1265277791493154937" datatype="html">
         <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.modifier</source>
       </trans-unit>
+      <trans-unit id="4085714197007370764" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-input-configuration.invalid.modifier-id</source>
+      </trans-unit>
+      <trans-unit id="4714488180263004808" datatype="html">
+        <source>panel-input-configuration-section.select-modifier.label</source>
+      </trans-unit>
+      <trans-unit id="5915583677884164476" datatype="html">
+        <source>panel-input-configuration.modifier-prefix<x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></source>
+      </trans-unit>
+      <trans-unit id="781446192724774280" datatype="html">
+        <source>panel-input-configuration-section.select-modifier.placeholder</source>
+      </trans-unit>
+      <trans-unit id="6715876115118947243" datatype="html">
+        <source>panel-input-configuration-section.add-modifier.button-text</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

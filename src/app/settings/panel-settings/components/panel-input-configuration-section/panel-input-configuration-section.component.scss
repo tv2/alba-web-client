@@ -24,3 +24,23 @@
     box-shadow: 0.1rem 0.1rem var(--gray-color);
   }
 }
+
+.scrollable-box {
+  overflow-y: scroll;
+  height: 100%;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.full-height-flex-column {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+hr {
+  width: 100%;
+}

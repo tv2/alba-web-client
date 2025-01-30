@@ -826,6 +826,26 @@
         <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.modifier</source>
         <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Mangler modifikator</target>
       </trans-unit>
+      <trans-unit id="4714488180263004808" datatype="html">
+        <source>panel-input-configuration-section.select-modifier.label</source>
+        <target state="new">Modifikatorer</target>
+      </trans-unit>
+      <trans-unit id="781446192724774280" datatype="html">
+        <source>panel-input-configuration-section.select-modifier.placeholder</source>
+        <target state="new">Vælg modifikatorer</target>
+      </trans-unit>
+      <trans-unit id="4085714197007370764" datatype="html">
+        <source><x id="PH" equiv-text="inputConfigurationName"/>panel-input-configuration.invalid.modifier-id</source>
+        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Mangler modifikatorer</target>
+      </trans-unit>
+      <trans-unit id="5915583677884164476" datatype="html">
+        <source>panel-input-configuration.modifier-prefix<x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></source>
+        <target state="new">Modifikatorer <x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></target>
+      </trans-unit>
+      <trans-unit id="6715876115118947243" datatype="html">
+        <source>panel-input-configuration-section.add-modifier.button-text</source>
+        <target state="new">Tilføj modifikator</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

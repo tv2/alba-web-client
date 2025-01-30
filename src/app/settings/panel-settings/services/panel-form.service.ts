@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core'
 import { AbstractControl, FormArray, FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
 import { KeyEvent, PanelCommand, PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
+import { Logger } from '../../../core/abstractions/logger.service'
 
 interface AbstractControlWithId {
   id: string
@@ -24,9 +25,18 @@ const COLOR_CONTROL_NAME: string = 'color'
 const TEXT_CONTROL_NAME: string = 'text'
 const TRIGGERS_ON_CONTROL_NAME: string = 'triggersOn'
 
+const MODIFIER_ID_DELIMITER: string = ';'
+
 @Injectable()
 export class PanelFormService {
-  constructor(private readonly formBuilder: NonNullableFormBuilder) {}
+  private readonly logger: Logger
+
+  constructor(
+    private readonly formBuilder: NonNullableFormBuilder,
+    logger: Logger
+  ) {
+    this.logger = logger.tag('PanelFormService')
+  }
 
   public buildPanelLayoutConfigurationForm(panelLayoutConfiguration: PanelLayoutConfiguration): FormGroup {
     return this.formBuilder.group({
@@ -53,8 +63,9 @@ export class PanelFormService {
   }
 
   private buildInputConfigurationFormGroup(id: string, inputConfiguration: Omit<PanelInputConfiguration, 'id'>): FormGroup {
+    const firstCharIsDigitRegex: RegExp = /^\d+/
     const formGroup: FormGroup = this.formBuilder.group({
-      id: this.formBuilder.control(id, Validators.required),
+      id: this.formBuilder.control(id, [Validators.required, Validators.pattern(firstCharIsDigitRegex)]),
       type: this.formBuilder.control(inputConfiguration.type, Validators.required),
     })
 
@@ -187,11 +198,82 @@ export class PanelFormService {
     panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.MODIFIER))
   }
 
+  public addModifierFormToFormGroup(parentForm: FormGroup, inputConfigurationForm: FormGroup, commandType: PanelCommandType): void {
+    let modifierPanelInputConfiguration: PanelInputConfiguration
+    switch (commandType) {
+      case PanelCommandType.ACTION: {
+        modifierPanelInputConfiguration = this.createEmptyActionPanelConfiguration(inputConfigurationForm)
+        break
+      }
+      case PanelCommandType.DISPLAY: {
+        modifierPanelInputConfiguration = this.createEmptyDisplayPanelConfiguration(inputConfigurationForm)
+        break
+      }
+      default: {
+        throw new Error('Unsupported ModifierForm for command')
+      }
+    }
+    this.createNewPanelInputConfigurationFormGroup(parentForm, modifierPanelInputConfiguration)
+  }
+
+  private createEmptyActionPanelConfiguration(inputConfigurationForm: FormGroup): PanelInputConfiguration {
+    const id: string = inputConfigurationForm.get(ID_CONTROL_NAME)?.value ?? 'invalid-input-configuration-id'
+    return {
+      id: `${MODIFIER_ID_DELIMITER}${id}`,
+      type: this.getPanelInputConfigurationType(inputConfigurationForm),
+      command: {
+        type: PanelCommandType.ACTION,
+        actionId: '',
+      },
+      triggersOn: [KeyEvent.PRESSED],
+    }
+  }
+
+  private createEmptyDisplayPanelConfiguration(inputConfigurationForm: FormGroup): PanelInputConfiguration {
+    const id: string = inputConfigurationForm.get(ID_CONTROL_NAME)?.value ?? 'invalid-input-configuration-id'
+    return {
+      id: `${MODIFIER_ID_DELIMITER}${id}`,
+      type: this.getPanelInputConfigurationType(inputConfigurationForm),
+      command: {
+        type: PanelCommandType.DISPLAY,
+      },
+      text: '',
+    }
+  }
+
+  public updateModifierFormIdForInputConfiguration(modifierForm: FormGroup, selectedModifierIds: string[], inputConfigurationForm: FormGroup): void {
+    const id: string | undefined = inputConfigurationForm.get(ID_CONTROL_NAME)?.value
+    if (!id) {
+      this.logger.data(inputConfigurationForm).warn("Can't update modifier id. No id found on panelInputConfigurationForm")
+    }
+    if (selectedModifierIds.length === 0) {
+      modifierForm.get(ID_CONTROL_NAME)?.setValue(`${MODIFIER_ID_DELIMITER}${id}`)
+      return
+    }
+
+    modifierForm.get(ID_CONTROL_NAME)?.setValue([...selectedModifierIds, id].join(`${MODIFIER_ID_DELIMITER}`))
+  }
+
   public clearInputConfigurationControls(panelInputConfigurationForm: FormGroup): void {
     panelInputConfigurationForm.removeControl(COMMAND_CONTROL_NAME)
     panelInputConfigurationForm.removeControl(COLOR_CONTROL_NAME)
     panelInputConfigurationForm.removeControl(TRIGGERS_ON_CONTROL_NAME)
     panelInputConfigurationForm.removeControl(TEXT_CONTROL_NAME)
+  }
+
+  public clearModifiedInputConfigurations(parentForm: FormGroup, modifiedForms: FormGroup[]): void {
+    const inputConfigurations: FormArray = parentForm.get(INPUT_CONFIGURATIONS_CONTROL_NAME) as FormArray
+    modifiedForms.forEach(modifiedForm => {
+      const modFormId: string | undefined = modifiedForm.get(ID_CONTROL_NAME)?.value
+      if (!modFormId) {
+        return
+      }
+      const index: number = inputConfigurations.controls.indexOf(modifiedForm)
+      if (index === -1) {
+        return
+      }
+      inputConfigurations.removeAt(index)
+    })
   }
 
   public getPanelLayoutConfigurationFromPanelLayoutConfigurationForm(panelLayoutConfigurationForm: FormGroup): PanelLayoutConfiguration {
@@ -217,6 +299,28 @@ export class PanelFormService {
   public getPanelInputConfigurationForm(form: FormGroup, panelInputConfiguration: PanelInputConfiguration): FormGroup | undefined {
     const inputConfigurationFormArray: FormArray = form.get(INPUT_CONFIGURATIONS_CONTROL_NAME) as FormArray
     return inputConfigurationFormArray.controls.find(formGroup => formGroup.get(ID_CONTROL_NAME)?.value === panelInputConfiguration.id) as FormGroup | undefined
+  }
+
+  public getModifiedPanelInputConfigurationFormsInputConfigurationForm(form: FormGroup, panelInputConfigurationForm: FormGroup): FormGroup[] {
+    const panelInputConfigurationId: string = panelInputConfigurationForm.get(ID_CONTROL_NAME)?.value ?? ''
+    const inputConfigurationFormArray: FormArray = form.get(INPUT_CONFIGURATIONS_CONTROL_NAME) as FormArray
+    return inputConfigurationFormArray.controls
+      .map(formGroup => formGroup as FormGroup)
+      .filter(formGroup => {
+        const id: string = formGroup.get(ID_CONTROL_NAME)?.value
+        const separatedId: string[] = id.split(MODIFIER_ID_DELIMITER)
+        return separatedId.length > 1 && separatedId.some(idPart => idPart === panelInputConfigurationId)
+      })
+  }
+
+  public getModifierIdsFromModifiedGroup(modifierForm: FormGroup): string[] {
+    const id: string | undefined = modifierForm.get(ID_CONTROL_NAME)?.value
+    if (!id) {
+      return []
+    }
+    const separatedIds: string[] = id.split(MODIFIER_ID_DELIMITER)
+    separatedIds.splice(separatedIds.length - 1)
+    return separatedIds
   }
 
   public getPanelInputConfigurationName(panelInputConfigurationForm: FormGroup): string {
@@ -287,10 +391,17 @@ export class PanelFormService {
     return this.getInvalidControls(inputConfigurationFormGroup)
       .map((inputConfigurationControlWithId: AbstractControlWithId) => {
         switch (inputConfigurationControlWithId.id) {
+          case ID_CONTROL_NAME: {
+            const id: string | undefined = inputConfigurationControlWithId.control.value
+            if (id?.startsWith(MODIFIER_ID_DELIMITER)) {
+              const inputConfigurationName: string = this.getInputConfigurationNameFromFormGroup(inputConfigurationFormGroup)
+              return $localize`${inputConfigurationName}panel-input-configuration.invalid.modifier-id`
+            }
+            return inputConfigurationControlWithId.id
+          }
           case COMMAND_CONTROL_NAME: {
-            const inputConfigurationName: string = `${inputConfigurationFormGroup.get(TYPE_CONTROL_NAME)?.value} ${inputConfigurationFormGroup.get(ID_CONTROL_NAME)?.value}`
             const commandFormGroup: FormGroup = inputConfigurationControlWithId.control as FormGroup
-            return this.getErrorMessageForCommandFormGroup(commandFormGroup, inputConfigurationName)
+            return this.getErrorMessageForCommandFormGroup(commandFormGroup, this.getInputConfigurationNameFromFormGroup(inputConfigurationFormGroup))
           }
           default: {
             return inputConfigurationControlWithId.id
@@ -298,6 +409,19 @@ export class PanelFormService {
         }
       })
       .join(ERROR_MESSAGE_SEPARATOR)
+  }
+
+  private getInputConfigurationNameFromFormGroup(formGroup: FormGroup): string {
+    const id: string | undefined = formGroup.get(ID_CONTROL_NAME)?.value
+    const type: PanelInputType | undefined = formGroup.get(TYPE_CONTROL_NAME)?.value
+    if (!id || !type) {
+      this.logger.data(formGroup).warn('No id or type found on FormGroup')
+      return ''
+    }
+    if (id.startsWith(MODIFIER_ID_DELIMITER)) {
+      return $localize`panel-input-configuration.modifier-prefix${type} ${id.split(MODIFIER_ID_DELIMITER)[1]}`
+    }
+    return `${type} ${id}`
   }
 
   private getErrorMessageForCommandFormGroup(commandFormGroup: FormGroup, inputConfigurationName: string): string {

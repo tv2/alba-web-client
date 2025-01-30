@@ -34,14 +34,13 @@ export class MultiSelectComponent<T> implements OnInit, ControlValueAccessor {
   @Input() public isRequired?: boolean
   @Input() public errorMessage?: string
 
+  @Input() public values: T[] = []
   @Output() public onChange: EventEmitter<T[]> = new EventEmitter()
 
   public selectedOptions: SelectableOption<T>[] = []
 
   private onChangeCallback: (value: T[]) => void
   private onTouchedCallback: () => void
-
-  private values: T[] = []
 
   private isTouched: boolean = false
 
@@ -60,6 +59,7 @@ export class MultiSelectComponent<T> implements OnInit, ControlValueAccessor {
         isSelected: false,
       }
     })
+    this.updateSelectedOptionsFromValues()
   }
 
   public toggleOption(option: SelectableOption<T>): void {
