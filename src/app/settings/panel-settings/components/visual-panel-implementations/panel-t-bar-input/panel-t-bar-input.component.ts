@@ -12,4 +12,8 @@ export class PanelTBarInputComponent {
 
   @Input()
   public isSelected: boolean = false
+
+  public getBackgroundColor(): string {
+    return this.panelInputConfiguration.color ?? ''
+  }
 }

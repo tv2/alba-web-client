@@ -175,6 +175,13 @@ export class PanelFormService {
     panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.ACTION))
   }
 
+  public addTBarControlsToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
+    if (!panelInputConfigurationForm.get(COLOR_CONTROL_NAME)) {
+      panelInputConfigurationForm.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(''))
+    }
+    panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.T_BAR))
+  }
+
   public addTextControlToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
     if (!panelInputConfigurationForm.get(TEXT_CONTROL_NAME)) {
       panelInputConfigurationForm.addControl(TEXT_CONTROL_NAME, this.formBuilder.control(''))
