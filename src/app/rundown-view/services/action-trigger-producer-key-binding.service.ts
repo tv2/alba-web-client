@@ -60,7 +60,8 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
 
   public init(rundownId: string): void {
     if (this.actionSubscription) {
-      throw new Error('Already initialized ActionTriggerProducerKeyBindingService.')
+      this.logger.warn('Already initialized ActionTriggerProducerKeyBindingService.')
+      return
     }
     this.actionTriggerSubscription = this.actionTriggerStateService.getActionTriggerObservable().subscribe(actionTriggers => this.onActionTriggersChanged(actionTriggers))
 

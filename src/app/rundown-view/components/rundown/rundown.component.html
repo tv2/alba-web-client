@@ -1,17 +1,16 @@
 <div class="segments">
     <ng-container #segmentList *ngFor="let segment of rundown?.segments; trackBy: trackSegment">
-        <sofie-invalid-segment *ngIf="segment.invalidity; else miniShelfTemplate" [segment]="segment">
-        </sofie-invalid-segment>
+        <sofie-invalid-segment *ngIf="segment.invalidity; else miniShelfTemplate" [segment]="segment" />
         <ng-template #miniShelfTemplate>
             <sofie-mini-shelf
-                    *ngIf="segment.metadata?.miniShelfVideoClipFile; else segmentTemplate"
+                    *ngIf="segment.metadata?.miniShelfVideoClipFile; else onAirSegmentTemplate"
                     [segment]="segment"
                     [videoClipAction]="miniShelfSegmentActionMappings[segment.id]"
-            ></sofie-mini-shelf>
+            />
         </ng-template>
-        <ng-template #segmentTemplate>
-            <sofie-segment
-                    *ngIf="!segment.isHidden"
+        <ng-template #onAirSegmentTemplate>
+            <sofie-sticky-segment
+                    *ngIf="segment.isOnAir; else segmentTemplate"
                     [attr.data-segment-id]="segment.id"
                     [segment]="segment"
                     [isRundownActiveOrRehearsal]="isActiveOrRehearsal"
@@ -19,7 +18,19 @@
                     [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
                     [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
                     [currentEpochTime]="currentEpochTime"
-            ></sofie-segment>
+            />
+        </ng-template>
+        <ng-template #segmentTemplate>
+          <sofie-segment
+            *ngIf="!segment.isHidden"
+            [attr.data-segment-id]="segment.id"
+            [segment]="segment"
+            [isRundownActiveOrRehearsal]="isActiveOrRehearsal"
+            [isAutoNextStarted]="isAutoNextStarted"
+            [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
+            [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
+            [currentEpochTime]="currentEpochTime"
+          />
         </ng-template>
     </ng-container>
 </div>

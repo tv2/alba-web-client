@@ -187,6 +187,6 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public get selectedActionErrorMessage(): string {
-    return $localize`${this.selectedAction?.argument?.name} action-triggers.action-arguments.error`
+    return $localize`${this.selectedAction?.argument?.name} action-selector.action-arguments.error`
   }
 }

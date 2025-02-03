@@ -35,12 +35,14 @@ export class EditShelfActionPanelConfigurationComponent implements OnInit {
       rank: [this.actionPanel?.rank ?? 0, [Validators.required]],
     })
 
-    this.actionContentOptions = Object.values(Tv2ActionContentType).map(actionContent => {
-      return {
-        name: this.translationActionTypePipe.transform(actionContent),
-        value: actionContent,
-      }
-    })
+    this.actionContentOptions = Object.values(Tv2ActionContentType)
+      .filter(type => type !== Tv2ActionContentType.PLACEHOLDER && type !== Tv2ActionContentType.UNKNOWN)
+      .map(actionContentType => {
+        return {
+          name: this.translationActionTypePipe.transform(actionContentType),
+          value: actionContentType,
+        }
+      })
   }
 
   public save(): void {

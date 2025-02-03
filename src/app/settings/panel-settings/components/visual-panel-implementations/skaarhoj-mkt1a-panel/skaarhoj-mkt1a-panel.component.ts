@@ -1,0 +1,52 @@
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core'
+import { PanelInputConfiguration } from '../../../models/panel-input-configuration'
+import { SkaarhojMkt1a, SkaarhojPanelService } from '../../../services/skaarhoj-panel.service'
+import { PanelInputConfigurationService } from '../../../services/panel-input-configuration.service'
+
+@Component({
+  selector: 'sofie-skaarhoj-mkt1a-panel',
+  templateUrl: './skaarhoj-mkt1a-panel.component.html',
+  styleUrls: ['./skaarhoj-mkt1a-panel.component.scss'],
+})
+export class SkaarhojMkt1aPanelComponent implements OnInit, OnChanges {
+  @Input()
+  public panelInputConfigurations: PanelInputConfiguration[]
+  @Output()
+  public panelInputConfigurationClicked: EventEmitter<PanelInputConfiguration> = new EventEmitter()
+
+  public skaarhojMkt1a: SkaarhojMkt1a
+
+  private selectedPanelInputConfiguration: PanelInputConfiguration | undefined = undefined
+
+  constructor(
+    private readonly skaarhojPanelService: SkaarhojPanelService,
+    private readonly panelInputConfigurationService: PanelInputConfigurationService
+  ) {}
+
+  public ngOnInit(): void {
+    this.createSkaarhojMkt1a()
+  }
+
+  private createSkaarhojMkt1a(): void {
+    this.skaarhojMkt1a = this.skaarhojPanelService.createSkaarhojMkt1A(this.panelInputConfigurations)
+  }
+
+  public ngOnChanges(changes: SimpleChanges): void {
+    const panelInputConfigurationsChanges: SimpleChange | undefined = changes['panelInputConfigurations']
+    if (panelInputConfigurationsChanges.previousValue && this.panelInputConfigurationService.doesPanelInputConfigurationChangesDiffer(panelInputConfigurationsChanges)) {
+      this.createSkaarhojMkt1a()
+    }
+  }
+
+  public markInputConfigurationAsSelected(panelInputConfiguration: PanelInputConfiguration): void {
+    this.selectedPanelInputConfiguration = panelInputConfiguration
+    this.panelInputConfigurationClicked.emit(this.selectedPanelInputConfiguration)
+  }
+
+  public isPanelInputConfigurationSelected(panelInputConfiguration: PanelInputConfiguration): boolean {
+    if (!this.selectedPanelInputConfiguration) {
+      return false
+    }
+    return this.selectedPanelInputConfiguration.id === panelInputConfiguration.id
+  }
+}

@@ -1,8 +1,8 @@
 import { ComponentType } from '@angular/cdk/overlay'
 import { Injectable } from '@angular/core'
-import { DialogPosition, MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog'
 import { ConfirmationDialogComponent, DialogColorScheme, DialogSeverity } from '../components/confirmation-dialog/confirmation-dialog.component'
 import { StronglyTypedDialog } from '../directives/strongly-typed-dialog.directive'
+import { DialogPosition, MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog'
 
 const STANDARD_DIALOG_HEIGHT: number = 183 // This is the height of our ConfirmDialog at the time of writing.
 
@@ -56,6 +56,17 @@ export class DialogService {
           onOk()
         }
       })
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  public openDialog<T extends { new (arg: D, ...args: any): object }, D = undefined, R = undefined>(component: T, onClose: (result?: R) => void, data?: D): void {
+    this.dialog
+      .open(component, {
+        data,
+        backdropClass: 'disable-clickable-dialog-backdrop',
+      })
+      .afterClosed()
+      .subscribe(result => onClose(result))
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

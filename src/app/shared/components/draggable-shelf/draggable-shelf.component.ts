@@ -5,25 +5,26 @@ interface PositionData {
   heightInPixels: number
   isCollapsed: boolean
 }
-
 @Component({
   selector: 'sofie-draggable-shelf',
   templateUrl: './draggable-shelf.component.html',
   styleUrls: ['./draggable-shelf.component.scss'],
 })
 export class DraggableShelfComponent implements OnInit {
+  @Input()
+  public localStorageKey?: string
+
   public isCollapsed: boolean = false
   public heightInPixels: number = 0
-  public verticalDragPositionFromDragHandleBottomInPixels?: number
 
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
 
+  private isDragging: boolean
+  private timeoutHandler: ReturnType<typeof setTimeout>
+
   @ViewChild('dragHandle')
   private readonly dragHandleElement: ElementRef<HTMLDivElement>
-
-  @Input()
-  public localStorageKey?: string
 
   public ngOnInit(): void {
     this.loadInitialPosition()
@@ -46,6 +47,13 @@ export class DraggableShelfComponent implements OnInit {
     } catch {}
   }
 
+  private dragShelf(positionToDragTo: number): void {
+    if (!this.isDragging) {
+      return
+    }
+    this.heightInPixels = Math.max(0, window.innerHeight - positionToDragTo)
+  }
+
   @HostBinding('style.flex-basis.px')
   @HostBinding('style.height.px')
   public get displayHeight(): number {
@@ -55,24 +63,34 @@ export class DraggableShelfComponent implements OnInit {
     return this.heightInPixels
   }
 
-  @HostListener('mousedown', ['$event'])
-  public onDragStart(event: MouseEvent): void {
+  @HostListener('pointerdown', ['$event'])
+  public onPointerDown(event: PointerEvent): void {
     if (!this.dragHandleElement.nativeElement.contains(event.target as Node | null)) {
       return
     }
-    const dragHandleBottomInPixels: number = this.dragHandleElement.nativeElement.getBoundingClientRect().bottom
-    this.verticalDragPositionFromDragHandleBottomInPixels = event.clientY - dragHandleBottomInPixels
-    const onDragMove: (event: MouseEvent) => void = this.onDragMove.bind(this)
-    window.addEventListener('mousemove', onDragMove)
-    window.addEventListener(
-      'mouseup',
-      () => {
-        this.verticalDragPositionFromDragHandleBottomInPixels = undefined
-        window.removeEventListener('mousemove', onDragMove)
-        this.storePositionData()
-      },
-      { once: true }
-    )
+
+    this.timeoutHandler = setTimeout(() => {
+      this.isDragging = true
+      this.dragShelf(event.y)
+      this.isCollapsed = false
+    }, 150)
+  }
+
+  @HostListener('window:pointermove', ['$event'])
+  public onPointerMove(event: PointerEvent): void {
+    if (!this.isDragging) {
+      return
+    }
+    this.dragShelf(event.y)
+  }
+
+  @HostListener('window:pointerup')
+  public onPointerUp(): void {
+    if (this.timeoutHandler) {
+      clearTimeout(this.timeoutHandler)
+    }
+    this.storePositionData()
+    this.isDragging = false
   }
 
   private storePositionData(): void {
@@ -84,16 +102,6 @@ export class DraggableShelfComponent implements OnInit {
       isCollapsed: this.isCollapsed,
     }
     window.localStorage.setItem(this.localStorageKey, JSON.stringify(positionData))
-  }
-
-  public onDragMove(event: MouseEvent): void {
-    if (this.isCollapsed) {
-      this.toggleCollapse()
-    }
-    if (this.verticalDragPositionFromDragHandleBottomInPixels === undefined) {
-      return
-    }
-    this.heightInPixels = Math.max(0, window.innerHeight - event.clientY + this.verticalDragPositionFromDragHandleBottomInPixels)
   }
 
   protected toggleCollapse(): void {

@@ -1,7 +1,13 @@
-import { ActionArgumentSchemaType, PartAction, PieceAction, PlaceholderAction } from './action'
+import { ActionArgumentSchemaType, PartAction, PieceAction, PlaceholderAction, SystemAction } from './action'
 import { PlaceholderActionScope, PlaceholderActionType } from './action-type'
 
-export type Tv2Action = Tv2PartAction | Tv2PieceAction | Tv2PlaceholderAction
+export type Tv2Action = Tv2SystemAction | Tv2PartAction | Tv2PieceAction | Tv2PlaceholderAction
+
+export interface Tv2SystemAction extends SystemAction {
+  metadata: {
+    contentType: Tv2ActionContentType
+  }
+}
 
 export interface Tv2PartAction extends PartAction {
   metadata: {
@@ -15,6 +21,7 @@ export interface Tv2PieceAction extends PieceAction {
 }
 
 export enum Tv2ActionContentType {
+  SYSTEM = 'SYSTEM',
   CAMERA = 'CAMERA',
   REMOTE = 'REMOTE',
   VIDEO_CLIP = 'VIDEO_CLIP',

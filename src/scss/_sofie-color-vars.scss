@@ -1,5 +1,5 @@
 body {
-  --primary-color: #1f9ac7;
+  --primary-color: var(--tv2-video-clip-color);
   --danger-color: #c62828;
   --white-color: #ffffff;
   --light-gray-color: #f6f6f6;
@@ -75,4 +75,7 @@ body {
   --split-screen-gradient: linear-gradient(to bottom, var(--tv2-split-screen-upper) 50%, var(--tv2-split-screen-lower) 50%);
   --video-clip-voice-over-gradient: linear-gradient(to bottom, var(--tv2-video-clip-color) 50%, var(--tv2-camera-color) 50%);
   --replay-voice-over-gradient: linear-gradient(to bottom, var(--tv2-replay-color) 50%, var(--tv2-camera-color) 50%);
+
+  --skaarhoj-blue: linear-gradient(#1769ff, rgb(30, 144, 255), #1769ff);
+  --almost-black: rgb(25, 25, 25);
 }

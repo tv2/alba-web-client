@@ -6,12 +6,12 @@
   --sofie-header-height: 70px;
   --settings-page-header-height: 160px;
 
-  .header {
+  .dialog-header {
     position: absolute;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    align-items: end;
+    align-items: flex-end;
     top: 0;
     left: 0;
     right: 0;

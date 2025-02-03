@@ -1,0 +1,6 @@
+<div class="display m-1 center" [ngClass]="{ 'is-selected': isSelected }">
+    <span>{{panelInputConfiguration.text}}</span>
+</div>
+<div class="panel-button m-1 center" [ngStyle]="{ 'background': getBackgroundColor() }" [ngClass]="{ 'is-selected': isSelected }">
+    {{panelInputConfiguration.id}}
+</div>
