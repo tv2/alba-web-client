@@ -89,7 +89,7 @@ export class PanelFormService {
   }
 
   private shouldAddColorControl(inputConfiguration: Omit<PanelInputConfiguration, 'id'>): boolean {
-    return !!inputConfiguration.color || (!!inputConfiguration.command && [PanelCommandType.ACTION, PanelCommandType.MODIFIER].includes(inputConfiguration.command.type))
+    return !!inputConfiguration.color || (!!inputConfiguration.command && [PanelCommandType.ACTION, PanelCommandType.MODIFIER, PanelCommandType.T_BAR].includes(inputConfiguration.command.type))
   }
 
   private shouldAddTextControl(inputConfiguration: Omit<PanelInputConfiguration, 'id'>): boolean {

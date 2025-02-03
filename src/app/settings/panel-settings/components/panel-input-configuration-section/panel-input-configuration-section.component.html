@@ -51,13 +51,6 @@
         <hr>
         <div class="scrollable-box">
           <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
-          <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
-          <hr>
-          <ng-container
-            *ngFor="let modifiedFormGroup of modifiedPanelInputConfigurationForms"
-            [ngTemplateOutlet]="actionModifier"
-            [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"
-          />
         </div>
       </ng-template>
 

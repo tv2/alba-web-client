@@ -14,6 +14,6 @@ export class PanelTBarInputComponent {
   public isSelected: boolean = false
 
   public getBackgroundColor(): string {
-    return this.panelInputConfiguration.color ?? ''
+    return `linear-gradient(${this.panelInputConfiguration.color}, ${this.panelInputConfiguration.color}95, ${this.panelInputConfiguration.color})`
   }
 }

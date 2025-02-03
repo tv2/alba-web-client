@@ -30,17 +30,12 @@
       animation: blink 3s linear infinite;
     }
   }
+
   .t-bar-color-strip {
     width: 7%;
     height: 100%;
-    background: linear-gradient(var(--gray-color), var(--white-color), var(--gray-color));
-    border-radius: 2px;
-    border-right: 0.10rem solid black;
-    border-left: 0.10rem solid black;
     position: absolute;
-    left: 8%;
-    opacity: 80%;
-
+    left: 3%;
   }
 }
 
