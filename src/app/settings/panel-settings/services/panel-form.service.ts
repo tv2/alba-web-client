@@ -89,7 +89,7 @@ export class PanelFormService {
   }
 
   private shouldAddColorControl(inputConfiguration: Omit<PanelInputConfiguration, 'id'>): boolean {
-    return !!inputConfiguration.color || (!!inputConfiguration.command && [PanelCommandType.ACTION, PanelCommandType.MODIFIER].includes(inputConfiguration.command.type))
+    return !!inputConfiguration.color || (!!inputConfiguration.command && [PanelCommandType.ACTION, PanelCommandType.MODIFIER, PanelCommandType.T_BAR].includes(inputConfiguration.command.type))
   }
 
   private shouldAddTextControl(inputConfiguration: Omit<PanelInputConfiguration, 'id'>): boolean {
@@ -173,6 +173,13 @@ export class PanelFormService {
     }
 
     panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.ACTION))
+  }
+
+  public addTBarControlsToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {
+    if (!panelInputConfigurationForm.get(COLOR_CONTROL_NAME)) {
+      panelInputConfigurationForm.addControl(COLOR_CONTROL_NAME, this.formBuilder.control(''))
+    }
+    panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.T_BAR))
   }
 
   public addTextControlToPanelInputConfigurationForm(panelInputConfigurationForm: FormGroup): void {

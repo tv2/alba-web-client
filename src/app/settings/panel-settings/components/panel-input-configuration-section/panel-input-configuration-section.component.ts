@@ -96,6 +96,10 @@ export class PanelInputConfigurationSectionComponent implements OnInit, OnChange
         }
         return
       }
+      case PanelCommandType.T_BAR: {
+        this.panelFormService.addTBarControlsToPanelInputConfigurationForm(this.panelInputConfigurationForm)
+        return
+      }
       case PanelCommandType.DISPLAY: {
         this.panelFormService.addTextCommandToPanelInputConfigurationForm(this.panelInputConfigurationForm)
         return
