@@ -7,14 +7,15 @@
     "build": "ng build",
     "watch": "ng serve --configuration development",
     "build-watch": "ng build --watch --configuration production",
-    "test": "ng test --browsers=ChromeHeadless --watch=false",
+    "test": "ng test --browsers=ChromeHeadless --watch=false --coverage",
     "test-watch": "ng test",
     "lint": "ng lint",
     "lint-fix": "ng lint --fix",
     "validate": "yarn npm audit --environment production --severity moderate --recursive",
     "clean": "rimraf dist",
     "reset": "rimraf --glob dist node_modules coverage *.log",
-    "extract-translations": "ng extract-i18n"
+    "extract-translations": "ng extract-i18n",
+    "coverage": "ng test --watch=false --code-coverage --browsers=ChromeHeadless"
   },
   "private": true,
   "dependencies": {

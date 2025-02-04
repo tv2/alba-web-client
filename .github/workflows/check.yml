@@ -30,5 +30,22 @@ jobs:
       - name: 'Install dependencies'
         run: 'yarn install'
 
-      - name: '${{ matrix.job.name }}'
-        run: 'yarn ${{ matrix.job.action }}'
+  generate-coverage-report:
+    runs-on: 'ubuntu-latest'
+    steps:
+      - uses: 'actions/checkout@v4'
+
+      - uses: 'actions/setup-node@v4'
+        with:
+          cache: 'yarn'
+
+      - name: 'Install dependencies'
+        run: 'yarn install'
+
+      - name: 'Generate Coverage'
+        run: 'yarn coverage'
+
+      - name: Post Coverate Summary
+        run: gh pr comment ${{ github.event.pull_request.number }} --body "<pre>$(cat client/coverage/summary.txt)</pre>"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

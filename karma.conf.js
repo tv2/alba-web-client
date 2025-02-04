@@ -25,12 +25,10 @@ module.exports = function (config) {
       suppressAll: true // removes the duplicated traces
     },
     coverageReporter: {
-      dir: require('path').join(__dirname, './coverage/ng-sofie'),
+      dir: 'coverage',
       subdir: '.',
-      reporters: [
-        { type: 'html' },
-        { type: 'text-summary' }
-      ]
+      type: 'text-summary',
+      file: 'summary.txt'
     },
     reporters: ['progress', 'kjhtml'],
     port: 9876,
