@@ -5,8 +5,8 @@ const SOFIE_CORE_SUBDOMAIN: string = 'old'
 
 export const environment: Environment = {
   production: true,
-  apiBaseUrl: `${window.location.origin}/api`,
+  apiBaseUrl: `${window.location.origin}/tv2-server/api`,
   logLevel: LogLevel.INFO,
-  eventStreamUrl: `ws://${window.location.hostname}/events`,
+  eventStreamUrl: `ws://${window.location.hostname}/tv2-server/events`,
   sofieBaseUrl: `http://${SOFIE_CORE_SUBDOMAIN}.${window.location.hostname}`,
 }
