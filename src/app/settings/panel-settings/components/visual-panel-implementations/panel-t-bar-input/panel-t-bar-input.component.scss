@@ -30,6 +30,13 @@
       animation: blink 3s linear infinite;
     }
   }
+
+  .t-bar-color-strip {
+    width: 7%;
+    height: 100%;
+    position: absolute;
+    left: 3%;
+  }
 }
 
 @keyframes blink{
