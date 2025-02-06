@@ -88,14 +88,17 @@ export class SegmentEntityService {
     return parts.filter(part => !part.isUnsynced)
   }
 
+  private insertPartSortedByRank(parts: Part[], newPart: Part): Part[] {
+    return [...parts, newPart].sort((a: Part, b: Part) => a.rank - b.rank)
+  }
+
   public insertPartAsNext(segment: Segment, part: Part): Segment {
     const segmentWithOnlyPlannedOrPlayedParts: Segment = this.removeUnplannedUnplayedPartsAndPieces(segment)
     const noNextParts: Part[] = this.unmarkPartsSetAsNext(segmentWithOnlyPlannedOrPlayedParts)
-    const onAirPartIndex: number = segment.parts.findIndex(part => part.isOnAir)
     return {
       ...segment,
       isNext: true,
-      parts: this.insertElementAtIndex(noNextParts, part, onAirPartIndex + 1),
+      parts: this.insertPartSortedByRank(noNextParts, part),
     }
   }
 
