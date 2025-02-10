@@ -4,6 +4,8 @@ import { FormGroup } from '@angular/forms'
 import { PanelType, SkaarhojModel } from '../../models/panel-enums'
 import { PanelInputConfiguration } from '../../models/panel-input-configuration'
 import { PanelFormService } from '../../services/panel-form.service'
+import { PanelInputModifierStateService } from '../../services/panel-input-modifier-state.service'
+import { SelectOption } from '../../../../shared/models/select-option'
 
 @Component({
   selector: 'sofie-edit-panel-layout-configuration',
@@ -27,20 +29,19 @@ export class EditPanelLayoutConfigurationComponent implements OnInit {
   public form: FormGroup
   public selectedPanelInputFormGroup: FormGroup | undefined
 
-  constructor(private readonly panelFormService: PanelFormService) {}
+  public modifierOptions: SelectOption<string>[] = []
+  public selectedModifierIds: string[] = []
+
+  constructor(
+    private readonly panelFormService: PanelFormService,
+    private readonly modifierStateService: PanelInputModifierStateService
+  ) {}
 
   public ngOnInit(): void {
     this.form = this.panelFormService.buildPanelLayoutConfigurationForm(this.panelLayoutConfiguration)
     this.form.valueChanges.subscribe(() => this.updateSaveButtonTooltip())
     this.updateSaveButtonTooltip()
-  }
-
-  public save(): void {
-    this.onSave.emit(this.panelFormService.getPanelLayoutConfigurationFromPanelLayoutConfigurationForm(this.form))
-  }
-
-  public cancel(): void {
-    this.onCancel.emit()
+    this.updateModifierOptions()
   }
 
   private updateSaveButtonTooltip(): void {
@@ -52,6 +53,25 @@ export class EditPanelLayoutConfigurationComponent implements OnInit {
     }
   }
 
+  private updateModifierOptions(): void {
+    this.modifierStateService.subscribeToPanelInputModifiers(modifiers => {
+      this.modifierOptions = modifiers.map(modifier => {
+        return {
+          value: modifier.id,
+          name: modifier.name,
+        }
+      })
+    })
+  }
+
+  public save(): void {
+    this.onSave.emit(this.panelFormService.getPanelLayoutConfigurationFromPanelLayoutConfigurationForm(this.form))
+  }
+
+  public cancel(): void {
+    this.onCancel.emit()
+  }
+
   public getPanelInputConfigurations(): PanelInputConfiguration[] {
     return this.panelFormService.getPanelInputConfigurations(this.form)
   }
@@ -59,5 +79,9 @@ export class EditPanelLayoutConfigurationComponent implements OnInit {
   public updateSelectedPanelInputConfigurationForm(panelInputConfiguration: PanelInputConfiguration): void {
     const panelInputConfigurationForm: FormGroup | undefined = this.panelFormService.getPanelInputConfigurationForm(this.form, panelInputConfiguration)
     this.selectedPanelInputFormGroup = panelInputConfigurationForm ?? this.panelFormService.createNewPanelInputConfigurationFormGroup(this.form, panelInputConfiguration)
+  }
+
+  public updateSelectedModifierIds(selectedModifierIds: string[]): void {
+    this.selectedModifierIds = selectedModifierIds
   }
 }

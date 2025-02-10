@@ -846,6 +846,14 @@
         <source>panel-input-configuration-section.add-modifier.button-text</source>
         <target state="new">Tilføj modifikator</target>
       </trans-unit>
+      <trans-unit id="1382960972149986920" datatype="html">
+        <source>edit-panel-layout-configuration.modifier-select.label</source>
+        <target state="new">Modifikator lag</target>
+      </trans-unit>
+      <trans-unit id="1026127897466351049" datatype="html">
+        <source>edit-panel-layout-configuration.modifier-select.placeholder</source>
+        <target state="new">Ingen modifikatorer valgt</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
