@@ -259,16 +259,21 @@ describe(SegmentEntityService.name, () => {
   describe(SegmentEntityService.prototype.insertPartAsNext.name, () => {
     describe('when next part is nonadjacent to on-air part', () => {
       describe('when next part is in same segment', () => {
-        it('it inserts the new part after the on-air part', () => {
-          const onAirPart: Part = TestEntityFactory.createPart({ id: 'on-air-part-id', isOnAir: true })
-          const nextPart: Part = TestEntityFactory.createPart({ id: 'next-part-id', isNext: true })
-          const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isNext: true })
+        it("it inserts the new part with respect to it's own ranks", () => {
+          const onAirPart: Part = TestEntityFactory.createPart({ id: 'on-air-part-id', isOnAir: true, rank: 0.1 })
+          const nextPart: Part = TestEntityFactory.createPart({ id: 'next-part-id', isNext: true, rank: 2 })
+          const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isNext: true, rank: 1 })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
           const testee: SegmentEntityService = createTestee()
 
           const result: Segment = testee.insertPartAsNext(segment, newPart)
 
-          expect(result.parts[1]).toEqual(newPart)
+          expect(result.parts[0].rank).toBeLessThan(result.parts[1].rank)
+          expect(result.parts[1].rank).toBeLessThan(result.parts[2].rank)
+
+          expect(result.parts[0].id).toEqual(onAirPart.id)
+          expect(result.parts[1].id).toEqual(newPart.id)
+          expect(result.parts[2].id).toEqual(nextPart.id)
         })
 
         it('unmarks the next nonadjacent next part as next', () => {
@@ -288,9 +293,9 @@ describe(SegmentEntityService.name, () => {
     describe('when next part is adjacent to on-air part', () => {
       describe('when next part is planned', () => {
         it('inserts the new part in between the on-air part and the adjacent next part', () => {
-          const onAirPart: Part = TestEntityFactory.createPart({ id: 'on-air-part-id', isOnAir: true })
-          const nextPart: Part = TestEntityFactory.createPart({ id: 'next-part-id', isNext: true, isPlanned: true })
-          const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isNext: true })
+          const onAirPart: Part = TestEntityFactory.createPart({ id: 'on-air-part-id', isOnAir: true, rank: 0 })
+          const nextPart: Part = TestEntityFactory.createPart({ id: 'next-part-id', isNext: true, isPlanned: true, rank: 2 })
+          const newPart: Part = TestEntityFactory.createPart({ id: 'new-part-id', isNext: true, rank: 1 })
           const segment: Segment = TestEntityFactory.createSegment({ parts: [onAirPart, nextPart] })
           const testee: SegmentEntityService = createTestee()
 
@@ -298,6 +303,8 @@ describe(SegmentEntityService.name, () => {
 
           expect(result.parts[1]).toEqual(newPart)
           expect(result.parts[2]).toEqual({ ...nextPart, isNext: false })
+          expect(result.parts[0].rank).toBeLessThan(result.parts[1].rank)
+          expect(result.parts[1].rank).toBeLessThan(result.parts[2].rank)
         })
 
         it('unmarks the adjacent next part as next', () => {
