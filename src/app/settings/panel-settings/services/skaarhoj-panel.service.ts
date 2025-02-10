@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
+import { PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
 
 export interface SkaarhojMkt1a {
   left: PanelInputConfiguration[][]
@@ -118,7 +118,7 @@ export class SkaarhojPanelService {
     modifierIds: string[]
   ): PanelInputConfiguration | undefined {
     const inputConfiguration: Omit<PanelInputConfiguration, 'id'> | undefined = panelInputConfigurations.find(panelInputConfiguration => {
-      if (modifierIds.length === 0) {
+      if (modifierIds.length === 0 || panelInputConfiguration.command?.type === PanelCommandType.MODIFIER) {
         return panelInputConfiguration.id === inputConfigurationIdToFind
       }
       const separatedIds: string[] = panelInputConfiguration.id.split(MODIFIER_DELIMITER)
