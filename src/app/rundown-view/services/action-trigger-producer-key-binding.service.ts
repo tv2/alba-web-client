@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { BehaviorSubject, Observable, SubscriptionLike } from 'rxjs'
+import { BehaviorSubject, observable, Observable, SubscriptionLike } from 'rxjs'
 import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
 import { KeyBindingService } from '../abstractions/key-binding.service'
 import { ActionTriggerStateService } from '../../core/services/action-trigger-state.service'
@@ -16,7 +16,7 @@ import { StyledKeyBinding } from '../../keyboard/value-objects/styled-key-bindin
 import { ActionService } from '../../shared/abstractions/action.service'
 import { KeyboardTriggerData } from 'src/app/shared/models/keyboard-trigger-data'
 import { RundownMode } from '../../core/enums/rundown-mode'
-import { PlaceholderActionScope, PlaceholderActionType } from '../../shared/models/action-type'
+import { PlaceholderActionScope, PlaceholderActionType, SystemActionType } from '../../shared/models/action-type'
 import { Segment } from '../../core/models/segment'
 
 const CAMERA_COLOR: string = 'var(--tv2-camera-color)'
@@ -42,6 +42,7 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
 
   private actionTriggerSubscription?: SubscriptionLike
   private actionSubscription?: SubscriptionLike
+  private systemActionSubscription?: SubscriptionLike
   private rundownSubscription?: SubscriptionLike
 
   private readonly logger: Logger
@@ -69,6 +70,12 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
       .subscribeToRundownActions(rundownId)
       .then(observable => observable.subscribe(actions => this.onActionsChanged(actions)))
       .then(subscription => (this.actionSubscription = subscription))
+      .catch(error => this.logger.data(error).error('Error while listening to Action events'))
+
+    this.actionStateService
+      .subscribeToSystemActions()
+      .then(observable => observable.subscribe(systemActions => this.onActionsChanged(systemActions)))
+      .then(subscription => (this.systemActionSubscription = subscription))
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
 
     this.rundownStateService
@@ -225,14 +232,14 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
   }
 
   private onActionsChanged(actions: Action[]): void {
-    this.setValidActions(actions)
+    this.actions = [...this.actions, ...this.setValidActions(actions)]
     this.mapActionTriggersToActions()
     this.updateActionTriggerKeybindings()
     this.emitKeybindings()
   }
 
-  private setValidActions(actions: Action[]): void {
-    this.actions = actions.reduce((tv2Actions: Tv2Action[], action: Action) => {
+  private setValidActions(actions: Action[]): Tv2Action[] {
+    return actions.reduce((tv2Actions: Tv2Action[], action: Action) => {
       try {
         return [...tv2Actions, this.actionParser.parseTv2Action(action)]
       } catch (error) {
@@ -288,6 +295,8 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
     delete this.actionTriggerSubscription
     this.actionSubscription?.unsubscribe()
     delete this.actionSubscription
+    this.systemActionSubscription?.unsubscribe()
+    delete this.systemActionSubscription
     this.rundownSubscription?.unsubscribe()
     delete this.rundownSubscription
   }
