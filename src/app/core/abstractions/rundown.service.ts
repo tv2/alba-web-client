@@ -1,6 +1,6 @@
 import { Observable } from 'rxjs'
 import { Rundown } from '../models/rundown'
-import { RundownTakeMode } from '../enums/rundown-take-mode'
+import { TakeMode } from '../enums/take-mode'
 
 export abstract class RundownService {
   public abstract get(rundownId: string): Observable<Rundown>
@@ -13,5 +13,5 @@ export abstract class RundownService {
   public abstract stopPiece(rundownId: string, pieceId: string): Observable<void>
   public abstract reingest(rundownId: string): Observable<void>
   public abstract delete(rundownId: string): Observable<void>
-  public abstract setTakeMode(rundownId: string, takeMode: RundownTakeMode): Observable<void>
+  public abstract setTakeMode(rundownId: string, takeMode: TakeMode): Observable<void>
 }

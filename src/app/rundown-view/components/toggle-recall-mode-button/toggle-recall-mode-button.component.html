@@ -1,6 +1,6 @@
 <div sofieTooltip
   [sofieTooltipTemplate]="rundown.takeMode === RundownTakeMode.STANDARD ? activateTooltip : deactivateTooltip"
-  [class]="rundown.takeMode.toLocaleLowerCase()"
+  [class]="getTakeModeClass()"
   (click)="toggleRecallMode()" >
   <sofie-icon-button [icon]="Icon.ROTATE" [iconSize]="IconSize.XL" />
 </div>

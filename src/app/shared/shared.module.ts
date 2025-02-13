@@ -84,8 +84,6 @@ import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
 import { MatDialogModule } from '@angular/material/dialog'
 import { ActionPickerComponent } from './components/action-picker/action-picker.component'
-import { ToggleRecallModeButtonComponent } from './components/toggle-recall-mode-button/toggle-recall-mode-button.component'
-import { ModeActivationBarComponent } from './components/mode-activation-bar/mode-activation-bar.component'
 
 @NgModule({
   declarations: [
@@ -136,8 +134,6 @@ import { ModeActivationBarComponent } from './components/mode-activation-bar/mod
     VideoHoverScrubComponent,
     ColorPickerComponent,
     ActionPickerComponent,
-    ModeActivationBarComponent,
-    ToggleRecallModeButtonComponent,
   ],
   imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule],
   exports: [
@@ -188,8 +184,6 @@ import { ModeActivationBarComponent } from './components/mode-activation-bar/mod
     ColorPickerComponent,
     ColumnComponent,
     ActionPickerComponent,
-    ModeActivationBarComponent,
-    ToggleRecallModeButtonComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },

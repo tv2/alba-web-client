@@ -1,4 +1,4 @@
-export enum RundownTakeMode {
+export enum TakeMode {
   STANDARD = 'STANDARD',
   RECALL = 'RECALL',
 }
