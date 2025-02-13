@@ -1,0 +1,40 @@
+:host {
+  div {
+    --recall-icon-code-color: var(--dark-gray-color);
+    display: flex;
+    padding: 10px;
+    height: 100%;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+
+    sofie-icon-button {
+      color: var(--recall-icon-code-color);
+      transition: color .1s;
+      z-index: 1;
+    }
+
+    &.standard {
+      --recall-icon-code-color: var(--background-color);
+      animation: rotate-back .5s linear;
+    }
+
+    &.recall {
+      --recall-icon-code-color: var(--attention-color);
+      animation: rotate-icon 2.5s linear infinite;
+    }
+
+    @keyframes rotate-icon {
+      0% {
+        transform: rotate(0deg)
+      }
+      100% {
+        transform: rotate(360deg)
+      }
+    }
+
+    &:hover {
+      --recall-icon-code-color: var(--white-color);
+    }
+  }
+}

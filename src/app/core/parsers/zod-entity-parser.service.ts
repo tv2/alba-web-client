@@ -18,6 +18,7 @@ import { PieceLifespan } from '../models/piece-lifespan'
 import { StatusMessage } from '../../shared/models/status-message'
 import { StatusCode } from '../../shared/enums/status-code'
 import { RundownMode } from '../enums/rundown-mode'
+import { RundownTakeMode } from '../enums/rundown-take-mode'
 
 export class ZodEntityParser implements EntityParser {
   private readonly blueprintConfigurationParser = zod.object({
@@ -123,6 +124,7 @@ export class ZodEntityParser implements EntityParser {
     id: zod.string().min(1),
     name: zod.string(),
     mode: zod.nativeEnum(RundownMode),
+    takeMode: zod.nativeEnum(RundownTakeMode),
     modifiedAt: zod.number(),
     timing: zod
       .object({

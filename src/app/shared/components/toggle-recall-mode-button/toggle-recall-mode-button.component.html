@@ -1,0 +1,10 @@
+<div sofieTooltip
+  [sofieTooltipTemplate]="tooltip"
+  [class]="rundown.takeMode.toLocaleLowerCase()"
+  (click)="toggleRecallMode()" >
+  <sofie-icon-button [icon]="Icon.ROTATE" [iconSize]="IconSize.XL" />
+</div>
+
+<ng-template #tooltip>
+    <sofie-text-tooltip i18n-text text="toggle-recall-mode-button.tooltip" />
+</ng-template>

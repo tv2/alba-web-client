@@ -21,6 +21,7 @@ import {
   faTrashCan,
   faTriangleExclamation,
   faXmark,
+  faRotate,
 } from '@fortawesome/free-solid-svg-icons'
 import { Icon } from 'src/app/shared/enums/icon'
 import { IconService } from '../../abstractions/icon.service'
@@ -69,6 +70,8 @@ export class FortAwesomeIconService implements IconService {
         return faKeyboard
       case Icon.ARROW_LEFT:
         return faArrowLeft
+      case Icon.ROTATE:
+        return faRotate
       default:
         return faXmark
     }
