@@ -24,4 +24,6 @@ export class ToggleRecallModeButtonComponent {
   public toggleRecallMode(): void {
     this.rundownService.setTakeMode(this.rundown.id, this.getToggledTakeMode()).subscribe()
   }
+
+  protected readonly RundownTakeMode = RundownTakeMode
 }

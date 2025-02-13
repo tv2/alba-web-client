@@ -1,18 +1,14 @@
 .recall {
-  text-align: center;
-  display: inline-block;
-  vertical-align: middle;
-  line-height: normal;
-  font-size: 1.2em;
-  font-weight: bold;
   height: 1.5em;
-  width: 100%;
-  border-top: none;
   background-color: var(--attention-color);
-  border-right: none;
-  border-left: none;
   transition: height 0.2s;
-  margin: auto;
+  text-align: center;
+
+  .bar-text {
+    font-size: 1.2em;
+    font-weight: bold;
+    vertical-align: middle;
+  }
 }
 
 .standard {

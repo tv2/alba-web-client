@@ -15,6 +15,7 @@ import { Segment } from '../../core/models/segment'
 import { Tv2SegmentMetadata } from '../../core/models/tv2-segment-metadata'
 import { StudioConfiguration } from '../../shared/models/studio-configuration'
 import { Media } from '../../shared/services/media'
+import { RundownTakeMode } from 'src/app/core/enums/rundown-take-mode'
 
 type AugmentedPiece = Piece & {
   isSpanningSegment?: boolean
@@ -26,6 +27,7 @@ export class TestEntityFactory {
       id: 'rundown-id',
       name: 'Rundown',
       mode: RundownMode.INACTIVE,
+      takeMode: RundownTakeMode.STANDARD,
       segments: [],
       infinitePieces: [],
       modifiedAt: 0,

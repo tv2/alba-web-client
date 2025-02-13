@@ -641,11 +641,14 @@
       <trans-unit id="1382960972149986920" datatype="html">
         <source>edit-panel-layout-configuration.modifier-select.label</source>
       </trans-unit>
-      <trans-unit id="2032679043522179237" datatype="html">
-        <source>toggle-recall-mode-button.tooltip</source>
-      </trans-unit>
       <trans-unit id="3388044901828416266" datatype="html">
         <source>mode-activation-bar.recall-activated</source>
+      </trans-unit>
+      <trans-unit id="1720875086109974998" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.activate-recall</source>
+      </trans-unit>
+      <trans-unit id="882110689301320543" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.deactivate-recall</source>
       </trans-unit>
     </body>
   </file>
