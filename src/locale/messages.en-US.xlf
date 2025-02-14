@@ -864,7 +864,7 @@
       </trans-unit>
       <trans-unit id="3794671814471520178" datatype="html">
         <source>take-mode-status-bar.recall-activated.message</source>
-        <target state="new">Activate Recall Mode. Will continuously swap PGM and PRV on Take</target>
+        <target state="new">Recall Mode Activated. Will continuously swap PGM and PRV on Take</target>
       </trans-unit>
     </body>
   </file>
