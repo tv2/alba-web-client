@@ -641,6 +641,12 @@
       <trans-unit id="1382960972149986920" datatype="html">
         <source>edit-panel-layout-configuration.modifier-select.label</source>
       </trans-unit>
+      <trans-unit id="2279313533944125932" datatype="html">
+        <source>settings.panel-configuration.is-disabled</source>
+      </trans-unit>
+      <trans-unit id="3927384234538618954" datatype="html">
+        <source>edit-panel-configuration.is-disabled.label</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

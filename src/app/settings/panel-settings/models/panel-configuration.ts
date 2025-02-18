@@ -7,4 +7,5 @@ export interface PanelConfiguration {
   hostname: string
   panelGroupId: string
   panelLayoutConfigurationId?: string
+  isDisabled: boolean
 }

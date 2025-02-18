@@ -30,6 +30,13 @@ export class EditPanelConfigurationComponent implements OnInit {
 
   public modelOptions: SelectOption<PanelModel>[] = []
   public panelLayoutConfigurationOptions: SelectOption<string>[] = []
+  public panelYesNoOptions: SelectOption<boolean>[] = [
+    {
+      name: $localize`global.yes`,
+      value: true,
+    },
+    { name: $localize`global.no`, value: false },
+  ]
 
   public saveButtonTooltip?: string
 
@@ -47,6 +54,7 @@ export class EditPanelConfigurationComponent implements OnInit {
       hostname: this.formBuilder.control(this.panelConfiguration?.hostname ?? '', Validators.required),
       panelGroupId: this.formBuilder.control(PANEL_GROUP_ID),
       panelLayoutConfigurationId: this.formBuilder.control(this.panelConfiguration?.panelLayoutConfigurationId ?? ''),
+      isDisabled: this.formBuilder.control(this.panelConfiguration?.isDisabled ?? ''),
     })
 
     this.form.get('type')?.valueChanges.subscribe((panelType: PanelType) => this.updateModelOptions(panelType))
@@ -150,6 +158,8 @@ export class EditPanelConfigurationComponent implements OnInit {
         return $localize`edit-panel-configuration.model.label`
       case 'hostname':
         return $localize`edit-panel-configuration.hostname.label`
+      case 'isDisabled':
+        return $localize`edit-panel-configuration.is-disabled.label`
       default:
         return controlId
     }
