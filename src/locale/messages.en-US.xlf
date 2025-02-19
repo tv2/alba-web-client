@@ -854,6 +854,18 @@
         <source>edit-panel-layout-configuration.modifier-select.placeholder</source>
         <target state="new">No modifiers selected</target>
       </trans-unit>
+      <trans-unit id="1720875086109974998" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.activate-recall</source>
+        <target state="new">Activate Recall Mode. Will continuously swap PGM and PRV on Take</target>
+      </trans-unit>
+      <trans-unit id="882110689301320543" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.deactivate-recall</source>
+        <target state="new">Deactivate Recall Mode</target>
+      </trans-unit>
+      <trans-unit id="3794671814471520178" datatype="html">
+        <source>take-mode-status-bar.recall-activated.message</source>
+        <target state="new">Recall Mode Activated. Will continuously swap PGM and PRV on Take</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

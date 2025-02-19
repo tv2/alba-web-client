@@ -12,6 +12,7 @@
         <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
         <sofie-rundown-header [rundown]="rundown" />
         <sofie-on-air-details-panel [rundown]="rundown" />
+        <sofie-take-mode-status-bar [rundown]="rundown" />
         <div class="rundown-viewport">
            <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications" />
            <sofie-rundown [rundown]="rundown" />

@@ -1,0 +1,21 @@
+.recall {
+  height: 1.5em;
+  background-color: var(--attention-color);
+  transition: height 0.2s;
+  text-align: center;
+
+  .bar-text {
+    font-size: 1.2em;
+    font-weight: bold;
+    vertical-align: middle;
+  }
+}
+
+.standard {
+  height: 0;
+  width: 100%;
+  background-color: var(--attention-color);
+  border: none;
+  transition: height 0.2s;
+  margin: auto;
+}

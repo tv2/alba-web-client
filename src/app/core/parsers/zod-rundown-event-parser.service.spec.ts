@@ -22,6 +22,7 @@ import { RundownTimingType } from '../enums/rundown-timing-type'
 import { BasicRundown } from '../models/basic-rundown'
 import { PieceLifespan } from '../models/piece-lifespan'
 import { RundownMode } from '../enums/rundown-mode'
+import { TakeMode } from '../enums/take-mode'
 
 describe(ZodRundownEventParser.name, () => {
   describe(ZodRundownEventParser.prototype.parseRundownActivatedEvent.name, () => {
@@ -348,6 +349,7 @@ describe(ZodRundownEventParser.name, () => {
         id: 'rundownId',
         name: 'RundownName',
         mode: RundownMode.INACTIVE,
+        takeMode: TakeMode.STANDARD,
         modifiedAt: Date.now(),
         timing: {
           type: RundownTimingType.UNSCHEDULED,
@@ -394,6 +396,7 @@ describe(ZodRundownEventParser.name, () => {
           id: 'rundownId',
           name: 'RundownName',
           mode: RundownMode.INACTIVE,
+          takeMode: TakeMode.STANDARD,
           modifiedAt: Date.now(),
           timing: {
             type: RundownTimingType.UNSCHEDULED,

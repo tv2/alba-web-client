@@ -854,6 +854,18 @@
         <source>edit-panel-layout-configuration.modifier-select.placeholder</source>
         <target state="new">Ingen modifikatorer valgt</target>
       </trans-unit>
+      <trans-unit id="1720875086109974998" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.activate-recall</source>
+        <target state="new">Aktiver kildegentagelsestilstand. Vil kontinuerligt ombytte PGM og PRV ved Take</target>
+      </trans-unit>
+      <trans-unit id="882110689301320543" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.deactivate-recall</source>
+        <target state="new">Deaktiver kildegentagelsestilstand</target>
+      </trans-unit>
+      <trans-unit id="3794671814471520178" datatype="html">
+        <source>take-mode-status-bar.recall-activated.message</source>
+        <target state="new">Kildegentagelsestilstand aktiveret. Vil kontinuerligt ombytte PGM og PRV ved Take</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
