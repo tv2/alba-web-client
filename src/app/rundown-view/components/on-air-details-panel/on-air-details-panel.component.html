@@ -1,5 +1,10 @@
-<sofie-toggle-recall-mode-button class="p-3" [rundown]="rundown" />
+<div class="subpanel">
+    <span [ngClass]="{'selected' : rundown.takeMode === TakeMode.RECALL}" class="subpanel__label">Recall Mode</span>
+    <sofie-toggle-recall-mode-button [rundown]="rundown" />
+</div>
+
 <sofie-spacer />
+
 <div class="subpanel">
     <span class="subpanel__label">Part countdown</span>
     <span class="subpanel__value"><span *ngIf="remainingDurationInMsForOnAirPart !== undefined" [class.overtime]="remainingDurationInMsForOnAirPart > 0" class="timer">{{ remainingDurationInMsForOnAirPart | timer: '#+HH?:mm:ss' }}</span></span>

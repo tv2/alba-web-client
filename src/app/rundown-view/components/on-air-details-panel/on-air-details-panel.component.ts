@@ -10,6 +10,8 @@ import { RundownTimingContextStateService } from '../../../core/services/rundown
 import { Subscription } from 'rxjs'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { RundownTimingContext } from '../../../core/models/rundown-timing-context'
+import { TakeMode } from '../../../core/enums/take-mode'
+import { Icon, IconSize } from '../../../shared/enums/icon'
 
 @Component({
   selector: 'sofie-on-air-details-panel',
@@ -118,4 +120,8 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
     const pieceMetadata: Tv2PieceMetadata | undefined = piece.metadata as Tv2PieceMetadata | undefined
     return pieceMetadata?.type === Tv2PieceType.MANUS
   }
+
+  protected readonly TakeMode = TakeMode
+  protected readonly Icon = Icon
+  protected readonly IconSize = IconSize
 }

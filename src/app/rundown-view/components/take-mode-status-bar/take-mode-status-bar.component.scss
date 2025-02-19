@@ -1,21 +1,45 @@
 .recall {
-  height: 1.5em;
-  background-color: var(--attention-color);
-  transition: height 0.2s;
+  height: 2em;
+  background-color: var(--recall-mode-color);
+  padding: 4px;
   text-align: center;
+  background-size: 27px 27px;
+  transition: height 0.4s, padding 0.4s;
 
   .bar-text {
+    color: var(--white-color);
     font-size: 1.2em;
     font-weight: bold;
     vertical-align: middle;
+
+    &::before,
+    &::after {
+      background-color: var(--white-color);
+      content: "";
+      display: inline-block;
+      height: 1px;
+      position: relative;
+      vertical-align: middle;
+      width: 50%;
+    }
+
+    &::before {
+      right: 0.5em;
+      margin-left: -50%;
+    }
+
+    &::after {
+      left: 0.5em;
+      margin-right: -50%;
+    }
   }
 }
 
 .standard {
   height: 0;
   width: 100%;
-  background-color: var(--attention-color);
+  background-color: var(--recall-mode-color);
   border: none;
-  transition: height 0.2s;
+  transition: height 0.4s;
   margin: auto;
 }

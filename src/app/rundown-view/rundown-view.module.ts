@@ -40,6 +40,7 @@ import { InvalidPartTooltipComponent } from './components/rundown-tooltips/inval
 import { UnfocusedComponent } from './components/unfocused/unfocused.component'
 import { ToggleRecallModeButtonComponent } from './components/toggle-recall-mode-button/toggle-recall-mode-button.component'
 import { TakeModeStatusBarComponent } from './components/take-mode-status-bar/take-mode-status-bar.component'
+import { MatSlideToggleModule } from '@angular/material/slide-toggle'
 
 @NgModule({
   declarations: [
@@ -82,6 +83,6 @@ import { TakeModeStatusBarComponent } from './components/take-mode-status-bar/ta
     MiniShelfNavigationService,
     SystemKeyBindingFactory,
   ],
-  imports: [SharedModule, RundownViewRoutesModule, CdkMenuModule, ProducerShelfModule],
+  imports: [SharedModule, RundownViewRoutesModule, CdkMenuModule, ProducerShelfModule, MatSlideToggleModule],
 })
 export class RundownViewModule {}

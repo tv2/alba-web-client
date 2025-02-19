@@ -7,7 +7,6 @@ import { RundownService } from '../../../core/abstractions/rundown.service'
 @Component({
   selector: 'sofie-toggle-recall-mode-button',
   templateUrl: './toggle-recall-mode-button.component.html',
-  styleUrls: ['./toggle-recall-mode-button.component.scss'],
 })
 export class ToggleRecallModeButtonComponent {
   protected readonly RundownTakeMode = TakeMode
