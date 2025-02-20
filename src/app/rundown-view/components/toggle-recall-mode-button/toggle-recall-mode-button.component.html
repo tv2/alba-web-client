@@ -1,0 +1,14 @@
+<div sofieTooltip
+  [sofieTooltipTemplate]="rundown.takeMode === RundownTakeMode.STANDARD ? activateTooltip : deactivateTooltip"
+  [class]="getTakeModeClass()"
+  (click)="toggleRecallMode()" >
+  <sofie-icon-button [icon]="Icon.ROTATE" [iconSize]="IconSize.XL" />
+</div>
+
+<ng-template #activateTooltip>
+    <sofie-text-tooltip i18n-text text="toggle-recall-mode-button.tooltip.activate-recall" />
+</ng-template>
+
+<ng-template #deactivateTooltip>
+  <sofie-text-tooltip i18n-text text="toggle-recall-mode-button.tooltip.deactivate-recall" />
+</ng-template>

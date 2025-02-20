@@ -38,6 +38,8 @@ import { StickySegmentComponent } from './components/sticky-segment/sticky-segme
 import { AttentionBannerComponent } from './components/attention-banner/attention-banner.component'
 import { InvalidPartTooltipComponent } from './components/rundown-tooltips/invalid-part-tooltip/invalid-part-tooltip.component'
 import { UnfocusedComponent } from './components/unfocused/unfocused.component'
+import { ToggleRecallModeButtonComponent } from './components/toggle-recall-mode-button/toggle-recall-mode-button.component'
+import { TakeModeStatusBarComponent } from './components/take-mode-status-bar/take-mode-status-bar.component'
 
 @NgModule({
   declarations: [
@@ -67,6 +69,8 @@ import { UnfocusedComponent } from './components/unfocused/unfocused.component'
     AttentionBannerComponent,
     InvalidPartTooltipComponent,
     UnfocusedComponent,
+    ToggleRecallModeButtonComponent,
+    TakeModeStatusBarComponent,
   ],
   exports: [SegmentComponent],
   providers: [

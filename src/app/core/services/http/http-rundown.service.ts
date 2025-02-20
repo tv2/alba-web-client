@@ -7,6 +7,7 @@ import { Rundown } from '../../models/rundown'
 import { EntityParser } from '../../abstractions/entity-parser.service'
 import { environment } from '../../../../environments/environment'
 import { HttpResponse } from '../../../shared/services/http/http-response'
+import { TakeMode } from '../../enums/take-mode'
 
 const RUNDOWN_URL: string = `${environment.apiBaseUrl}/rundowns`
 
@@ -59,5 +60,9 @@ export class HttpRundownService implements RundownService {
 
   public reingest(rundownId: string): Observable<void> {
     return this.http.post<void>(`${RUNDOWN_URL}/${rundownId}/reingest`, null).pipe(catchError(error => this.httpErrorService.catchError(error)))
+  }
+
+  public setTakeMode(rundownId: string, takeMode: TakeMode): Observable<void> {
+    return this.http.put<void>(`${RUNDOWN_URL}/${rundownId}/takeMode/${takeMode}`, null).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
 }
