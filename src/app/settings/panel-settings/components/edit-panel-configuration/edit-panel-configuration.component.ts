@@ -30,13 +30,6 @@ export class EditPanelConfigurationComponent implements OnInit {
 
   public modelOptions: SelectOption<PanelModel>[] = []
   public panelLayoutConfigurationOptions: SelectOption<string>[] = []
-  public panelYesNoOptions: SelectOption<boolean>[] = [
-    {
-      name: $localize`global.yes`,
-      value: true,
-    },
-    { name: $localize`global.no`, value: false },
-  ]
 
   public saveButtonTooltip?: string
 
