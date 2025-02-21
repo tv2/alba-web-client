@@ -16,13 +16,18 @@
   .actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: stretch;
     gap: 12px;
 
     padding: 10px 20px 20px 20px;
 
     & > * {
       flex-shrink: 0;
+    }
+  }
+
+  &.center-actions {
+    .actions {
+      justify-content: stretch;
     }
   }
 

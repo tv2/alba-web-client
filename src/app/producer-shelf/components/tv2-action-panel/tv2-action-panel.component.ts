@@ -27,6 +27,10 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   @HostBinding('class.scrollable')
   public isScrollable: boolean = true
 
+  @Input()
+  @HostBinding('class.center-actions')
+  public centerActions: boolean = false
+
   @ViewChild('actionsContainer')
   public actionsViewportRef: ElementRef<HTMLElement>
 
