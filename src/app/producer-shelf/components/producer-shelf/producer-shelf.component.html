@@ -7,8 +7,8 @@
           [actions]="actionPanel.actions"
           [actionIdsWithPiecesOnAir]="actionIdsWithPiecesOnAir"
           (executeAction)="executeOrStopActionBasedOnPiecesOnAir($event)"
-        ></sofie-tv2-action-panel>
-        <sofie-virtual-keyboard [keyBindings]="keyBindings" [keystrokes]="keystrokes"></sofie-virtual-keyboard>
+        />
+        <sofie-virtual-keyboard [keyBindings]="keyBindings" [keystrokes]="keystrokes" />
     </div>
 
     <div class="sidebar">
@@ -17,6 +17,7 @@
           [actions]="staticButtonActions"
           (executeAction)="executeAction($event)"
           [isScrollable]="false"
-        ></sofie-tv2-action-panel>
+          [centerActions]="true"
+        />
     </div>
 </div>
