@@ -51,7 +51,7 @@ export class ZodEntityParser implements EntityParser {
     id: zod.string().min(1),
     partId: zod.string().min(1),
     rundownId: zod.string().min(1),
-    name: zod.string().min(1),
+    name: zod.string().min(0),
     layer: zod.string().min(1),
     start: zod.number(),
     duration: zod.number().optional(),
