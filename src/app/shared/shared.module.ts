@@ -84,6 +84,7 @@ import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
 import { MatDialogModule } from '@angular/material/dialog'
 import { ActionPickerComponent } from './components/action-picker/action-picker.component'
+import { SlideToggleComponent } from './components/slide-toggle/slide-toggle.component'
 import { MatSlideToggleModule } from '@angular/material/slide-toggle'
 
 @NgModule({
@@ -135,8 +136,9 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle'
     VideoHoverScrubComponent,
     ColorPickerComponent,
     ActionPickerComponent,
+    SlideToggleComponent,
   ],
-  imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule],
+  imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
     CommonModule,
     HeaderComponent,
@@ -185,7 +187,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle'
     ColorPickerComponent,
     ColumnComponent,
     ActionPickerComponent,
-    MatSlideToggleModule,
+    SlideToggleComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },

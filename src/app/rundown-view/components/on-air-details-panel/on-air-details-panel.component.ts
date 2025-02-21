@@ -31,6 +31,10 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   private rundownTimingContextSubscription?: Subscription
   private readonly logger: Logger
 
+  protected readonly TakeMode = TakeMode
+  protected readonly Icon = Icon
+  protected readonly IconSize = IconSize
+
   public elementRef: ElementRef
 
   constructor(
@@ -120,8 +124,4 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
     const pieceMetadata: Tv2PieceMetadata | undefined = piece.metadata as Tv2PieceMetadata | undefined
     return pieceMetadata?.type === Tv2PieceType.MANUS
   }
-
-  protected readonly TakeMode = TakeMode
-  protected readonly Icon = Icon
-  protected readonly IconSize = IconSize
 }

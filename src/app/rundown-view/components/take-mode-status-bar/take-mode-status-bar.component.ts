@@ -15,7 +15,7 @@ export class TakeModeStatusBarComponent {
     return this.rundown.takeMode === TakeMode.RECALL ? $localize`take-mode-status-bar.recall-activated.message` : ''
   }
 
-  public getTakeModeClass(): 'recall' | 'standard' {
-    return this.rundown.takeMode === TakeMode.RECALL ? 'recall' : 'standard'
+  public getTakeModeClass(): 'recall p-4' | 'standard' {
+    return this.rundown.takeMode === TakeMode.RECALL ? 'recall p-4' : 'standard'
   }
 }

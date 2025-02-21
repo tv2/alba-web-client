@@ -5,10 +5,10 @@ import { Rundown } from '../../../core/models/rundown'
 import { RundownService } from '../../../core/abstractions/rundown.service'
 
 @Component({
-  selector: 'sofie-toggle-recall-mode-button',
-  templateUrl: './toggle-recall-mode-button.component.html',
+  selector: 'sofie-recall-mode-toggle',
+  templateUrl: './recall-mode-toggle.component.html',
 })
-export class ToggleRecallModeButtonComponent {
+export class RecallModeToggleComponent {
   protected readonly RundownTakeMode = TakeMode
   public readonly Icon = Icon
   public readonly IconSize = IconSize

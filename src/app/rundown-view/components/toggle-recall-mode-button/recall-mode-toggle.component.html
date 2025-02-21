@@ -2,7 +2,7 @@
   [sofieTooltipTemplate]="rundown.takeMode === RundownTakeMode.STANDARD ? activateTooltip : deactivateTooltip"
   [class]="getTakeModeClass()"
   (click)="toggleRecallMode()" >
-  <mat-slide-toggle color="primary" [checked]="rundown.takeMode === RundownTakeMode.RECALL"/>
+    <sofie-slide-toggle [isChecked]="rundown.takeMode === RundownTakeMode.RECALL" />
 </div>
 
 <ng-template #activateTooltip>
