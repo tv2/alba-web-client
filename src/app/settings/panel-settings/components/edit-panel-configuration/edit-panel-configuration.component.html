@@ -3,7 +3,7 @@
     <sofie-select i18n-label label="edit-panel-configuration.model.label" [formControlName]="'model'" [options]="modelOptions" [isRequired]="true" />
     <sofie-text-input i18n-label label="edit-panel-configuration.hostname.label" [formControlName]="'hostname'" [isRequired]="true" />
     <sofie-select i18n-label label="edit-panel-configuration.panel-layout-configuration.label" [formControlName]="'panelLayoutConfigurationId'" [options]="panelLayoutConfigurationOptions" />
-    <sofie-checkbox class="" [formControlName]="'isDisabled'" />
+    <sofie-checkbox [formControlName]="'isDisabled'" />
     <label class="ps-2" i18n>edit-panel-configuration.is-disabled.label</label>
 
 </form>
