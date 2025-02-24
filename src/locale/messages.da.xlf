@@ -866,6 +866,14 @@
         <source>take-mode-status-bar.recall-activated.message</source>
         <target state="new">Kildegentagelsestilstand aktiveret. Vil kontinuerligt ombytte PGM og PRV ved Take</target>
       </trans-unit>
+      <trans-unit id="2279313533944125932" datatype="html">
+        <source>settings.panel-configuration.is-disabled</source>
+        <target state="new">Slået fra</target>
+      </trans-unit>
+      <trans-unit id="3927384234538618954" datatype="html">
+        <source>edit-panel-configuration.is-disabled.label</source>
+        <target state="new">Slå fra</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

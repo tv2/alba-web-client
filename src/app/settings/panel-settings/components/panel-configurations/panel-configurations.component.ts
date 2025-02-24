@@ -35,6 +35,10 @@ export class PanelConfigurationsComponent implements OnInit {
       sortCallback: (a: PanelConfiguration, b: PanelConfiguration): number =>
         this.getPanelLayoutConfigurationNameForPanelConfiguration(a).localeCompare(this.getPanelLayoutConfigurationNameForPanelConfiguration(b)),
     },
+    {
+      name: $localize`settings.panel-configuration.is-disabled`,
+      sortCallback: (a: PanelConfiguration, b: PanelConfiguration): number => `${a.isDisabled}`.localeCompare(`${b.isDisabled}`),
+    },
   ]
 
   public panelConfigurations: PanelConfiguration[] = []
@@ -92,5 +96,9 @@ export class PanelConfigurationsComponent implements OnInit {
       },
       panelConfiguration
     )
+  }
+
+  public getLocalizedIsDisabledText(value: boolean): string {
+    return value ? $localize`global.yes` : $localize`global.no`
   }
 }

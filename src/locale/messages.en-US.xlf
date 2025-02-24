@@ -866,6 +866,14 @@
         <source>take-mode-status-bar.recall-activated.message</source>
         <target state="new">Recall Mode Activated. Will continuously swap PGM and PRV on Take</target>
       </trans-unit>
+      <trans-unit id="2279313533944125932" datatype="html">
+        <source>settings.panel-configuration.is-disabled</source>
+        <target state="new">Is disabled</target>
+      </trans-unit>
+      <trans-unit id="3927384234538618954" datatype="html">
+        <source>edit-panel-configuration.is-disabled.label</source>
+        <target state="new">Disable</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
