@@ -650,6 +650,15 @@
       <trans-unit id="3794671814471520178" datatype="html">
         <source>take-mode-status-bar.recall-activated.message</source>
       </trans-unit>
+      <trans-unit id="2851935488267626084" datatype="html">
+        <source>settings.macros.label</source>
+      </trans-unit>
+      <trans-unit id="7038986869406682679" datatype="html">
+        <source>settings.macros.title</source>
+      </trans-unit>
+      <trans-unit id="8426236237341983608" datatype="html">
+        <source>macros.update-shortcut.error</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -866,6 +866,18 @@
         <source>take-mode-status-bar.recall-activated.message</source>
         <target state="new">Kildegentagelsestilstand aktiveret. Vil kontinuerligt ombytte PGM og PRV ved Take</target>
       </trans-unit>
+      <trans-unit id="2851935488267626084" datatype="html">
+        <source>settings.macros.label</source>
+        <target state="new">Makroer</target>
+      </trans-unit>
+      <trans-unit id="7038986869406682679" datatype="html">
+        <source>settings.macros.title</source>
+        <target state="new">Makroer</target>
+      </trans-unit>
+      <trans-unit id="8426236237341983608" datatype="html">
+        <source>macros.update-shortcut.error</source>
+        <target state="new">macros.update-shortcut.error</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

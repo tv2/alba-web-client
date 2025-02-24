@@ -84,6 +84,11 @@ import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
 import { MatDialogModule } from '@angular/material/dialog'
 import { ActionPickerComponent } from './components/action-picker/action-picker.component'
+import { ZodMacroParser } from './services/zod-macro-parser.service'
+import { MacroService } from './abstractions/macro.service'
+import { HttpMacroService } from './services/http/http-macro.service'
+import { MacroStateService } from '../core/services/macro-state.service'
+import { MacroParser } from './abstractions/macro-parser.service'
 
 @NgModule({
   declarations: [
@@ -191,6 +196,8 @@ import { ActionPickerComponent } from './components/action-picker/action-picker.
     { provide: ActionTriggerService, useClass: HttpActionTriggerService },
     { provide: ActionParser, useClass: ZodActionParser },
     { provide: ActionTriggerParser, useClass: ZodActionTriggerParser },
+    { provide: MacroParser, useClass: ZodMacroParser },
+    { provide: MacroService, useClass: HttpMacroService },
     { provide: Tv2ActionParser, useClass: ZodTv2ActionParser },
     { provide: ConfigurationParser, useClass: ZodConfigurationParser },
     { provide: ConfigurationService, useClass: HttpConfigurationService },
@@ -204,6 +211,7 @@ import { ActionPickerComponent } from './components/action-picker/action-picker.
     ConnectionErrorService,
     Tv2OutputLayerService,
     ActionStateService,
+    MacroStateService,
     MediaStateService,
     RundownNavigationService,
     TimerPipe,
