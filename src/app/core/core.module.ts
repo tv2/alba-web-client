@@ -48,6 +48,9 @@ import { NtpTimeService } from './services/ntp-time-service'
 import { NtpEventParser } from './abstractions/ntp-event-parser'
 import { ZodNtpEventParser } from './parsers/zod-ntp-event-parser.service'
 import { NtpEventObserver } from './services/models/ntp-event-observer'
+import { MacroEventObserver } from './services/macro-event-observer.service'
+import { MacroEventParser } from './abstractions/macro-event-parser'
+import { ZodMacroEventParser } from './parsers/zod-macro-event-parser.service'
 
 @NgModule({
   declarations: [],
@@ -73,8 +76,10 @@ import { NtpEventObserver } from './services/models/ntp-event-observer'
     RundownTimingContextStateService,
     ActionTriggerStateService,
     ActionTriggerEventObserver,
+    MacroEventObserver,
     ActionEventObserver,
     ConfigurationEventObserver,
+    { provide: MacroEventParser, useClass: ZodMacroEventParser },
     { provide: ActionTriggerEventParser, useClass: ZodActionTriggerEventParser },
     { provide: ActionEventParser, useClass: ZodActionEventParser },
     { provide: ConfigurationEventParser, useClass: ZodConfigurationEventParser },

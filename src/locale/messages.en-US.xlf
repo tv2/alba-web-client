@@ -874,6 +874,22 @@
         <source>edit-panel-configuration.is-disabled.label</source>
         <target state="new">Disable</target>
       </trans-unit>
+      <trans-unit id="2851935488267626084" datatype="html">
+        <source>settings.macros.label</source>
+        <target state="new">Macros</target>
+      </trans-unit>
+      <trans-unit id="3784074223911232308" datatype="html">
+        <source>settings.macro.name</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="7038986869406682679" datatype="html">
+        <source>settings.macros.title</source>
+        <target state="new">Macros</target>
+      </trans-unit>
+      <trans-unit id="5644525453395887224" datatype="html">
+        <source>macros.update.error</source>
+        <target state="new">Failed to update macro</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -656,6 +656,18 @@
       <trans-unit id="3927384234538618954" datatype="html">
         <source>edit-panel-configuration.is-disabled.label</source>
       </trans-unit>
+      <trans-unit id="2851935488267626084" datatype="html">
+        <source>settings.macros.label</source>
+      </trans-unit>
+      <trans-unit id="3784074223911232308" datatype="html">
+        <source>settings.macro.name</source>
+      </trans-unit>
+      <trans-unit id="7038986869406682679" datatype="html">
+        <source>settings.macros.title</source>
+      </trans-unit>
+      <trans-unit id="5644525453395887224" datatype="html">
+        <source>macros.update.error</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

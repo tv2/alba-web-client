@@ -86,6 +86,11 @@ import { MatDialogModule } from '@angular/material/dialog'
 import { ActionPickerComponent } from './components/action-picker/action-picker.component'
 import { SlideToggleComponent } from './components/slide-toggle/slide-toggle.component'
 import { MatSlideToggleModule } from '@angular/material/slide-toggle'
+import { ZodMacroParser } from './services/zod-macro-parser.service'
+import { MacroService } from './abstractions/macro.service'
+import { HttpMacroService } from './services/http/http-macro.service'
+import { MacroStateService } from '../core/services/macro-state.service'
+import { MacroParser } from './abstractions/macro-parser.service'
 
 @NgModule({
   declarations: [
@@ -195,6 +200,8 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle'
     { provide: ActionTriggerService, useClass: HttpActionTriggerService },
     { provide: ActionParser, useClass: ZodActionParser },
     { provide: ActionTriggerParser, useClass: ZodActionTriggerParser },
+    { provide: MacroParser, useClass: ZodMacroParser },
+    { provide: MacroService, useClass: HttpMacroService },
     { provide: Tv2ActionParser, useClass: ZodTv2ActionParser },
     { provide: ConfigurationParser, useClass: ZodConfigurationParser },
     { provide: ConfigurationService, useClass: HttpConfigurationService },
@@ -208,6 +215,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle'
     ConnectionErrorService,
     Tv2OutputLayerService,
     ActionStateService,
+    MacroStateService,
     MediaStateService,
     RundownNavigationService,
     TimerPipe,
