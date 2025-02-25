@@ -10,6 +10,7 @@
             <td class="td-width">{{panelConfiguration.type}} - {{panelConfiguration.model}}</td>
             <td class="td-width">{{panelConfiguration.hostname}}</td>
             <td>{{getPanelLayoutConfigurationNameForPanelConfiguration(panelConfiguration)}}</td>
+            <td class="td-width">{{getLocalizedIsDisabledText(panelConfiguration.isDisabled)}}</td>
             <td class="text-right">
                 <sofie-button-group>
                     <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.L" [tooltip]="editTooltipMessage" (click)="openEditPanelConfiguration(panelConfiguration)" />

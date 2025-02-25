@@ -84,6 +84,8 @@ import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
 import { MatDialogModule } from '@angular/material/dialog'
 import { ActionPickerComponent } from './components/action-picker/action-picker.component'
+import { SlideToggleComponent } from './components/slide-toggle/slide-toggle.component'
+import { MatSlideToggleModule } from '@angular/material/slide-toggle'
 import { ZodMacroParser } from './services/zod-macro-parser.service'
 import { MacroService } from './abstractions/macro.service'
 import { HttpMacroService } from './services/http/http-macro.service'
@@ -139,8 +141,9 @@ import { MacroParser } from './abstractions/macro-parser.service'
     VideoHoverScrubComponent,
     ColorPickerComponent,
     ActionPickerComponent,
+    SlideToggleComponent,
   ],
-  imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule],
+  imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
     CommonModule,
     HeaderComponent,
@@ -189,6 +192,7 @@ import { MacroParser } from './abstractions/macro-parser.service'
     ColorPickerComponent,
     ColumnComponent,
     ActionPickerComponent,
+    SlideToggleComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },

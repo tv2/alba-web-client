@@ -650,6 +650,12 @@
       <trans-unit id="3794671814471520178" datatype="html">
         <source>take-mode-status-bar.recall-activated.message</source>
       </trans-unit>
+      <trans-unit id="2279313533944125932" datatype="html">
+        <source>settings.panel-configuration.is-disabled</source>
+      </trans-unit>
+      <trans-unit id="3927384234538618954" datatype="html">
+        <source>edit-panel-configuration.is-disabled.label</source>
+      </trans-unit>
       <trans-unit id="2851935488267626084" datatype="html">
         <source>settings.macros.label</source>
       </trans-unit>

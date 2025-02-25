@@ -17,6 +17,10 @@
       font-size: .65rem;
       text-transform: uppercase;
       opacity: .7;
+
+      &.selected {
+        opacity: 1;
+      }
     }
 
     &__value {
