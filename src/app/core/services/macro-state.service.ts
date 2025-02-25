@@ -36,7 +36,7 @@ export class MacroStateService {
     const macros: Macro[] = this.macrosSubject.value
     const index: number = macros.findIndex(macro => macro.id === macroUpdatedEvent.macro.id)
     if (index === -1) {
-      this.notificationService.createErrorNotification($localize`macros.update-shortcut.error`)
+      this.notificationService.createErrorNotification($localize`macros.update.error`)
       return
     }
     macros[index] = macroUpdatedEvent.macro
