@@ -6,11 +6,11 @@ import { MacroStateService } from '../../../../core/services/macro-state.service
 import { SofieTableHeader } from '../../../../shared/components/table/table.component'
 
 @Component({
-  selector: 'sofie-macro-table',
-  templateUrl: './macro-table.component.html',
-  styleUrls: ['./macro-table.component.scss'],
+  selector: 'sofie-macros',
+  templateUrl: './macros.component.html',
+  styleUrls: ['./macros.component.scss'],
 })
-export class MacroTableComponent implements OnInit {
+export class MacrosComponent implements OnInit {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
   public macros: Macro[] = []

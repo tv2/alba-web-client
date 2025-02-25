@@ -880,7 +880,7 @@
       </trans-unit>
       <trans-unit id="3784074223911232308" datatype="html">
         <source>settings.macro.name</source>
-        <target state="new">Macro Name</target>
+        <target state="new">Name</target>
       </trans-unit>
       <trans-unit id="7038986869406682679" datatype="html">
         <source>settings.macros.title</source>
