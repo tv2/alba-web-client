@@ -12,7 +12,6 @@ import { BackwardRundownTiming } from '../../../core/models/rundown-timing'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { SofieTableHeader } from '../../../shared/components/table/table.component'
 import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/confirmation-dialog/confirmation-dialog.component'
-import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector'
 
 const ACTIVATION_INDICATOR_COLUMN_NAME: string = ''
 
