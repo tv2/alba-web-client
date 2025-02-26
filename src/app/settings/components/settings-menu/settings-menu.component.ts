@@ -38,6 +38,10 @@ export class SettingsMenuComponent implements OnInit, OnDestroy {
       routerLink: [SettingsPath.PANEL],
     },
     {
+      name: $localize`settings.macros.label`,
+      routerLink: [SettingsPath.MACROS],
+    },
+    {
       name: $localize`settings.sofie-settings.label`,
       routerLink: [SettingsPath.SOFIE_SETTINGS],
     },

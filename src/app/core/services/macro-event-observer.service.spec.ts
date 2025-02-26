@@ -58,12 +58,12 @@ function createTestee(
   } = {}
 ): MacroEventObserver {
   const mockedEventObserver: EventObserver = parameters.eventObserver ?? instance(mock<EventObserver>())
-  const mockedRundownEventParser: MacroEventParser = parameters.macroEventParser ?? instance(createMockOfMacroEventParser())
+  const mockedRundownEventParser: MacroEventParser = parameters.macroEventParser ?? instance(createMockMacroEventParser())
   const mockedLogger: Logger = parameters.logger ?? createLogger()
   return new MacroEventObserver(mockedEventObserver, mockedRundownEventParser, mockedLogger)
 }
 
-function createMockOfMacroEventParser(): MacroEventParser {
+function createMockMacroEventParser(): MacroEventParser {
   const mockedRundownEventParser = mock<MacroEventParser>()
   when(mockedRundownEventParser.parseMacroCreatedEvent(anything())).thenCall(value => value)
   when(mockedRundownEventParser.parseMacroUpdatedEvent(anything())).thenCall(value => value)
