@@ -12,6 +12,7 @@ import { BackwardRundownTiming } from '../../../core/models/rundown-timing'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { SofieTableHeader } from '../../../shared/components/table/table.component'
 import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/confirmation-dialog/confirmation-dialog.component'
+import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector'
 
 const ACTIVATION_INDICATOR_COLUMN_NAME: string = ''
 
@@ -25,6 +26,8 @@ export class RundownOverviewComponent implements OnInit, OnDestroy {
   protected readonly IconSize = IconSize
   protected readonly RundownMode = RundownMode
   protected readonly Paths = Paths
+
+  public deviceInfo: DeviceInfo | undefined
 
   public readonly headers: SofieTableHeader<BasicRundown>[] = [
     {
@@ -62,6 +65,7 @@ export class RundownOverviewComponent implements OnInit, OnDestroy {
     private readonly basicRundownStateService: BasicRundownStateService,
     private readonly rundownService: RundownService,
     private readonly dialogService: DialogService,
+    private readonly deviceDetectorService: DeviceDetectorService,
     logger: Logger
   ) {
     this.logger = logger.tag('RundownOverviewComponent')
@@ -74,6 +78,8 @@ export class RundownOverviewComponent implements OnInit, OnDestroy {
     })
     const isLoadingSubscription: SubscriptionLike = this.basicRundownStateService.subscribeToLoading(isLoading => (this.isLoading = isLoading))
     this.subscriptions = [basicRundownSubscription, isLoadingSubscription]
+
+    this.updateDeviceInfo()
   }
 
   public openDeletionDialog(basicRundown: BasicRundown): void {
@@ -130,5 +136,10 @@ export class RundownOverviewComponent implements OnInit, OnDestroy {
 
   public ngOnDestroy(): void {
     this.subscriptions.forEach(subscription => subscription.unsubscribe())
+  }
+
+  public updateDeviceInfo(): void {
+    this.deviceInfo = this.deviceDetectorService.getDeviceInfo()
+    console.log(this.deviceDetectorService.getDeviceInfo())
   }
 }
