@@ -9,6 +9,7 @@
     <ng-template #tableRowTemplate let-macro="tableRowData">
       <td class="td-width">{{macro.name}}</td>
       <td class="text-right">
+        <sofie-icon-button (click)="openEditMacro(macro)" [icon]="Icon.PEN" [iconSize]="IconSize.L" />
       </td>
     </ng-template>
   </sofie-table>
