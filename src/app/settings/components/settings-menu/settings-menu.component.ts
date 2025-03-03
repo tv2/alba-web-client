@@ -45,10 +45,6 @@ export class SettingsMenuComponent implements OnInit, OnDestroy {
       name: $localize`settings.sofie-settings.label`,
       routerLink: [SettingsPath.SOFIE_SETTINGS],
     },
-    {
-      name: $localize`settings.macros.label`,
-      routerLink: [SettingsPath.MACROS],
-    },
   ]
 
   private isShelfRouteActive: boolean = false

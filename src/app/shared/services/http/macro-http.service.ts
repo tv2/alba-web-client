@@ -5,25 +5,26 @@ import { catchError, map, Observable } from 'rxjs'
 import { HttpErrorService } from './http-error.service'
 import { environment } from '../../../../environments/environment'
 import { Macro } from '../../models/macro'
-import { MacroService } from '../../abstractions/macro.service'
 import { MacroParser } from '../../abstractions/macro-parser.service'
 
 const MACROS_URL: string = `${environment.apiBaseUrl}/macros`
 
 @Injectable()
-export class HttpMacroService extends MacroService {
+export class MacroHttpService {
   constructor(
     private readonly http: HttpClient,
     private readonly httpErrorService: HttpErrorService,
     private readonly macroParser: MacroParser
-  ) {
-    super()
-  }
+  ) {}
 
   public getMacros(): Observable<Macro[]> {
     return this.http.get<HttpResponse<Macro[]>>(`${MACROS_URL}`).pipe(
       catchError(error => this.httpErrorService.catchError(error)),
       map(response => this.macroParser.parseMacros(response.data))
     )
+  }
+
+  public createMacro(macro: Macro): Observable<void> {
+    return this.http.post<void>(`${MACROS_URL}`, macro).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
 }

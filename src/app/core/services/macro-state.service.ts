@@ -2,17 +2,17 @@ import { Injectable } from '@angular/core'
 import { BehaviorSubject, Observable } from 'rxjs'
 import { Macro } from '../../shared/models/macro'
 import { ConnectionStatusObserver } from './connection-status-observer.service'
-import { MacroService } from '../../shared/abstractions/macro.service'
 import { MacroEventObserver } from './macro-event-observer.service'
 import { MacroCreatedEvent, MacroDeletedEvent, MacroUpdatedEvent } from '../models/macro-event'
 import { NotificationService } from '../../shared/services/notification.service'
+import { MacroHttpService } from '../../shared/services/http/macro-http.service'
 
 @Injectable()
 export class MacroStateService {
   private readonly macrosSubject: BehaviorSubject<Macro[]> = new BehaviorSubject<Macro[]>([])
 
   constructor(
-    private readonly macroService: MacroService,
+    private readonly macroHttpService: MacroHttpService,
     private readonly connectionStatusObserver: ConnectionStatusObserver,
     private readonly notificationService: NotificationService,
     private readonly macroEventObserver: MacroEventObserver
@@ -23,7 +23,7 @@ export class MacroStateService {
   }
 
   private resetMacros(): void {
-    this.macroService.getMacros().subscribe(macros => this.macrosSubject.next(macros))
+    this.macroHttpService.getMacros().subscribe(macros => this.macrosSubject.next(macros))
   }
 
   private subscribeToMacroEvents(): void {
@@ -61,5 +61,9 @@ export class MacroStateService {
 
   public getMacroObservable(): Observable<Macro[]> {
     return this.macrosSubject.asObservable()
+  }
+
+  public createMacro(macro: Macro): void {
+    this.macroHttpService.createMacro(macro).subscribe(() => this.notificationService.createInfoNotification($localize`macro.created.message "${macro.name}"`))
   }
 }

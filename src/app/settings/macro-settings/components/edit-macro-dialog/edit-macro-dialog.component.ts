@@ -1,0 +1,22 @@
+import { Component, Inject } from '@angular/core'
+import { Macro } from '../../../../shared/models/macro'
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
+
+@Component({
+  selector: 'sofie-edit-macro-dialog',
+  templateUrl: './edit-macro-dialog.component.html',
+})
+export class EditMacroDialogComponent {
+  public macro?: Macro
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) macro: Macro | undefined,
+    private readonly dialogRef: MatDialogRef<EditMacroDialogComponent>
+  ) {
+    this.macro = macro
+  }
+
+  public closeDialog(macro?: Macro): void {
+    this.dialogRef.close(macro)
+  }
+}

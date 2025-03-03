@@ -4,11 +4,12 @@ import { Macro } from '../../../../shared/models/macro'
 import { Subject, takeUntil } from 'rxjs'
 import { MacroStateService } from '../../../../core/services/macro-state.service'
 import { SofieTableHeader } from '../../../../shared/components/table/table.component'
+import { DialogService } from '../../../../shared/services/dialog.service'
+import { EditMacroDialogComponent } from '../edit-macro-dialog/edit-macro-dialog.component'
 
 @Component({
   selector: 'sofie-macros',
   templateUrl: './macros.component.html',
-  styleUrls: ['./macros.component.scss'],
 })
 export class MacrosComponent implements OnInit {
   protected readonly Icon = Icon
@@ -22,7 +23,10 @@ export class MacrosComponent implements OnInit {
     },
   ]
 
-  constructor(private readonly macroStateService: MacroStateService) {}
+  constructor(
+    private readonly macroStateService: MacroStateService,
+    private readonly dialogService: DialogService
+  ) {}
 
   public ngOnInit(): void {
     this.subscribeForMacroObservable()
@@ -35,5 +39,14 @@ export class MacrosComponent implements OnInit {
       .getMacroObservable()
       .pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(macros => (this.macros = macros))
+  }
+
+  public openCreateMacro(): void {
+    this.dialogService.openSidebarDialog(EditMacroDialogComponent, (macro?: Macro) => {
+      if (!macro) {
+        return
+      }
+      this.macroStateService.createMacro(macro)
+    })
   }
 }

@@ -884,11 +884,19 @@
       </trans-unit>
       <trans-unit id="7038986869406682679" datatype="html">
         <source>settings.macros.title</source>
-        <target state="new">Makroer</target>
+        <target state="new">Makro konfiguration</target>
       </trans-unit>
       <trans-unit id="5644525453395887224" datatype="html">
         <source>macros.update.error</source>
         <target state="new">Fejlede med at opdatere macro</target>
+      </trans-unit>
+      <trans-unit id="8355393615756645718" datatype="html">
+        <source>macro.card-header</source>
+        <target state="new">Makroer</target>
+      </trans-unit>
+      <trans-unit id="3155518379121629041" datatype="html">
+        <source>macro.created.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+        <target state="new">macro.created.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
       </trans-unit>
     </body>
   </file>

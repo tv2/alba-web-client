@@ -1,6 +1,8 @@
 <sofie-card>
   <ng-container cardHeader>
+    <span i18n>macro.card-header</span>
     <sofie-spacer />
+    <sofie-button (click)="openCreateMacro()" i18n>global.create.label</sofie-button>
   </ng-container>
 
   <sofie-table [headers]="headers" [entities]="macros" [rowTemplate]="tableRowTemplate">
