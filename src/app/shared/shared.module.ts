@@ -48,9 +48,7 @@ import { ZodConfigurationParser } from './services/zod-configuration-parser.serv
 import { RouterModule } from '@angular/router'
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component'
 import { NotificationCardComponent } from './components/notification-card/notification-card.component'
-import {
-  NotificationPopupContainerComponent
-} from './components/notification-popup-container/notification-popup-container.component'
+import { NotificationPopupContainerComponent } from './components/notification-popup-container/notification-popup-container.component'
 import { NotificationIconComponent } from './components/notification-icon/notification-icon.component'
 import { TranslateActionTypePipe } from './pipes/translate-action-type.pipe'
 import { CardComponent } from './components/card/card.component'

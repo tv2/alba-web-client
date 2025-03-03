@@ -19,4 +19,8 @@ export class EditMacroDialogComponent {
   public closeDialog(macro?: Macro): void {
     this.dialogRef.close(macro)
   }
+
+  public getTitle(): string {
+    return $localize`edit-macro.dialog.title.create`
+  }
 }
