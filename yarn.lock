@@ -4379,6 +4379,7 @@ __metadata:
     karma-jasmine-html-reporter: ~2.0.0
     ng-extract-i18n-merge: 2.8.3
     ngx-colors: 3.1.4
+    ngx-device-detector: ^9.0.0
     prettier: ^3.0.3
     prettier-eslint: ^15.0.1
     rimraf: ^5.0.5
@@ -8652,6 +8653,18 @@ __metadata:
     "@angular/core": ">=13.1.1"
     "@angular/forms": ">=13.1.1"
   checksum: d9e92d838c10fc10b7732e00ba6a40ae704f66d78a4852bfd0b35707fbb016bf0329c7e2fa2ce0e7197cf239d397a163102c309be8262c08357b08452fae2c6d
+  languageName: node
+  linkType: hard
+
+"ngx-device-detector@npm:^9.0.0":
+  version: 9.0.0
+  resolution: "ngx-device-detector@npm:9.0.0"
+  dependencies:
+    tslib: ^2.0.0
+  peerDependencies:
+    "@angular/common": ^19.0.0
+    "@angular/core": ^19.0.0
+  checksum: a5a1f095afbd22981b27d6fe954d5781b4fd646ba5c5001aabc52402f78c07f0d6a5c51a98474c8703ed891cb7977713f2b3215103b87a0c8db7c73b8aa04aab
   languageName: node
   linkType: hard
 
