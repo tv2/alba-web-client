@@ -44,14 +44,23 @@ export class MacroStateService {
   }
 
   private removeMacroFromEvent(macroDeletedEvent: MacroDeletedEvent): void {
+    this.removeMacroSubject(macroDeletedEvent.macroId)
+  }
+
+  private removeMacroSubject(macroId: string): void {
     const macros: Macro[] = this.macrosSubject.value
-    const index: number = macros.findIndex(macro => macro.id === macroDeletedEvent.macroId)
+    const index: number = macros.findIndex(macro => macro.id === macroId)
     if (index === -1) {
       // Macro is already deleted from the state.
       return
     }
     macros.splice(index, 1)
     this.macrosSubject.next(macros)
+  }
+
+  public removeMacro(macro: Macro): void {
+    this.macroHttpService.deleteMacro(macro.id).subscribe(() => this.notificationService.createInfoNotification($localize`macro.deleted.message "${macro.name}"`))
+    this.removeMacroSubject(macro.id)
   }
 
   private createMacroFromEvent(macroCreatedEvent: MacroCreatedEvent): void {

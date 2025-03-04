@@ -10,6 +10,16 @@
       <td class="td-width">{{macro.name}}</td>
       <td class="text-right">
       </td>
+        <td class="text-right">
+            <sofie-button-group>
+                <sofie-icon-button
+                        [icon]="Icon.TRASH_CAN"
+                        [iconSize]="IconSize.M"
+                        i18n-tooltip tooltip="macros-page.delete-macro"
+                        (click)="removeMacro(macro)"
+                />
+            </sofie-button-group>
+        </td>
     </ng-template>
   </sofie-table>
 </sofie-card>

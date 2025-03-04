@@ -1,7 +1,7 @@
 <sofie-card class="pt-2 pl-0">
     <ng-container cardHeader>
         <span i18n>static-buttons-configuration.card-header</span>
-        <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" [tooltip]="'Edit Static Buttons'" (click)="openEditStaticButtons()" />
+        <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.S" [tooltip]="'Edit Static Buttons'" (click)="openEditStaticButtons()" />
     </ng-container>
         <div class="static-actions-display">
             <div class="action-container" *ngIf="selectedStaticActions.length !== 0 else noStaticButtons">

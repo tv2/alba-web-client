@@ -27,4 +27,8 @@ export class MacroHttpService {
   public createMacro(macro: Macro): Observable<void> {
     return this.http.post<void>(`${MACROS_URL}`, macro).pipe(catchError(error => this.httpErrorService.catchError(error)))
   }
+
+  public deleteMacro(macroId: string): Observable<void> {
+    return this.http.delete<void>(`${MACROS_URL}/${macroId}`).pipe(catchError(error => this.httpErrorService.catchError(error)))
+  }
 }

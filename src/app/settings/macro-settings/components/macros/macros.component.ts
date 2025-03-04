@@ -6,6 +6,7 @@ import { MacroStateService } from '../../../../core/services/macro-state.service
 import { SofieTableHeader } from '../../../../shared/components/table/table.component'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditMacroDialogComponent } from '../edit-macro-dialog/edit-macro-dialog.component'
+import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 
 @Component({
   selector: 'sofie-macros',
@@ -30,6 +31,17 @@ export class MacrosComponent implements OnInit {
 
   public ngOnInit(): void {
     this.subscribeForMacroObservable()
+  }
+
+  public removeMacro(macro: Macro): void {
+    this.dialogService.createConfirmDialog(
+      $localize`macro-page.confirm-delete.title`,
+      $localize`macro-page.confirm-delete.message`,
+      $localize`global.delete.label`,
+      () => this.macroStateService.removeMacro(macro),
+      DialogColorScheme.LIGHT,
+      DialogSeverity.DANGER
+    )
   }
 
   private readonly unsubscribeSubject: Subject<void> = new Subject()
