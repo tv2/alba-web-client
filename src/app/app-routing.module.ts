@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core'
 import { RouterModule, Routes } from '@angular/router'
-import { desktopGuard } from './shared/guards/desktop.guard'
+import { DesktopGuard } from './shared/guards/desktop-guard'
 
 export enum Paths {
   HOME = '',
@@ -13,27 +13,27 @@ export enum Paths {
 const routes: Routes = [
   {
     path: Paths.HOME,
-    canActivate: [desktopGuard],
+    canActivate: [DesktopGuard],
     loadChildren: () => import('./rundown-overview/rundown-overview.module').then(module => module.RundownOverviewModule),
   },
   {
     path: Paths.RUNDOWNS,
-    canActivate: [desktopGuard],
+    canActivate: [DesktopGuard],
     loadChildren: () => import('./rundown-overview/rundown-overview.module').then(module => module.RundownOverviewModule),
   },
   {
     path: Paths.SETTINGS,
-    canActivate: [desktopGuard],
+    canActivate: [DesktopGuard],
     loadChildren: () => import('./settings/settings.module').then(module => module.SettingsModule),
   },
   {
     path: `${Paths.RUNDOWNS}/:rundownId`,
-    canActivate: [desktopGuard],
+    canActivate: [DesktopGuard],
     loadChildren: () => import('./rundown-view/rundown-view.module').then(module => module.RundownViewModule),
   },
   {
     path: `${Paths.STATUS}`,
-    canActivate: [desktopGuard],
+    canActivate: [DesktopGuard],
     loadChildren: () => import('./status-overview/status-overview.module').then(module => module.StatusOverviewModule),
   },
   {

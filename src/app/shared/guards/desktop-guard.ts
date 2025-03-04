@@ -3,6 +3,10 @@ import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector'
 import { inject, Injectable } from '@angular/core'
 import { Paths } from '../../app-routing.module'
 
+enum DeviceType {
+  DESKTOP = 'desktop',
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -10,7 +14,7 @@ class RedirectToStandaloneShelfGuard {
   public redirectToStandaloneShelfIfNotDesktop(deviceDetectorService: DeviceDetectorService, router: Router): boolean | UrlTree {
     const deviceInfo: DeviceInfo = deviceDetectorService.getDeviceInfo()
 
-    if (deviceInfo.deviceType === 'desktop' && !deviceInfo.device.includes('ipad')) {
+    if (deviceInfo.deviceType === DeviceType.DESKTOP) {
       return true
     }
 
@@ -18,6 +22,6 @@ class RedirectToStandaloneShelfGuard {
   }
 }
 
-export const desktopGuard: CanActivateFn = () => {
+export const DesktopGuard: CanActivateFn = () => {
   return inject(RedirectToStandaloneShelfGuard).redirectToStandaloneShelfIfNotDesktop(inject(DeviceDetectorService), inject(Router))
 }
