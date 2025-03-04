@@ -58,7 +58,7 @@ export class MacroStateService {
     this.macrosSubject.next(macros)
   }
 
-  public removeMacro(macro: Macro): void {
+  public deleteMacro(macro: Macro): void {
     this.macroHttpService.deleteMacro(macro.id).subscribe(() => this.notificationService.createInfoNotification($localize`macro.deleted.message "${macro.name}"`))
     this.removeMacroSubject(macro.id)
   }

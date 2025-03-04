@@ -33,12 +33,12 @@ export class MacrosComponent implements OnInit {
     this.subscribeForMacroObservable()
   }
 
-  public removeMacro(macro: Macro): void {
+  public deleteMacro(macro: Macro): void {
     this.dialogService.createConfirmDialog(
       $localize`macro-page.confirm-delete.title`,
       $localize`macro-page.confirm-delete.message`,
       $localize`global.delete.label`,
-      () => this.macroStateService.removeMacro(macro),
+      () => this.macroStateService.deleteMacro(macro),
       DialogColorScheme.LIGHT,
       DialogSeverity.DANGER
     )

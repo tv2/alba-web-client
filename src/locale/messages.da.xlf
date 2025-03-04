@@ -956,7 +956,7 @@
       </trans-unit>
       <trans-unit id="4136819087870983707" datatype="html">
         <source>macro-page.confirm-delete.title</source>
-        <target state="new">Bekræft slettet makro.</target>
+        <target state="new">Bekræft sletning af makro.</target>
       </trans-unit>
       <trans-unit id="6465155597783506161" datatype="html">
         <source>macro-page.confirm-delete.message</source>
