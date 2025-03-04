@@ -8,6 +8,8 @@ import { EntityParser } from '../../abstractions/entity-parser.service'
 import { environment } from '../../../../environments/environment'
 import { HttpResponse } from '../../../shared/services/http/http-response'
 import { TakeMode } from '../../enums/take-mode'
+import { RundownMode } from '../../enums/rundown-mode'
+import { BasicRundown } from '../../models/basic-rundown'
 
 const RUNDOWN_URL: string = `${environment.apiBaseUrl}/rundowns`
 
@@ -23,6 +25,13 @@ export class HttpRundownService implements RundownService {
     return this.http.get<HttpResponse<Rundown>>(`${RUNDOWN_URL}/${rundownId}`).pipe(
       catchError(error => this.httpErrorService.catchError(error)),
       map(response => this.entityParser.parseRundown(response.data))
+    )
+  }
+
+  public getActiveRundown(): Observable<BasicRundown | undefined> {
+    return this.http.get<HttpResponse<BasicRundown[]>>(`${RUNDOWN_URL}/basic`).pipe(
+      catchError(error => this.httpErrorService.catchError(error)),
+      map(response => this.entityParser.parseBasicRundowns(response.data).find(rundown => [RundownMode.ACTIVE, RundownMode.REHEARSAL].includes(rundown.mode)))
     )
   }
 

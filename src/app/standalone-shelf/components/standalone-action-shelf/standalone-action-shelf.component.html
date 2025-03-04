@@ -1,2 +1,4 @@
-<h2>standalone-action-shelf works!</h2>
+<sofie-action-panels *ngIf="rundown" [rundown]="rundown" />
+<sofie-static-buttons *ngIf="rundown" [rundown]="rundown" />
+<div *ngIf="rundown === undefined">No active Rundown</div>
 <a [routerLink]="['/', Paths.RUNDOWNS]">Rundowns</a>

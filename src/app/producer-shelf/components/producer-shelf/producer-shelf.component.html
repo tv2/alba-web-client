@@ -1,23 +1,10 @@
 <div class="wrapper">
     <div class="main">
-        <sofie-tv2-action-panel
-          *ngFor="let actionPanel of resolvedActionPanels"
-          [title]="actionPanel.name | uppercase"
-          [actionRankForOnAirPart]="actionRankForOnAirPart"
-          [actions]="actionPanel.actions"
-          [actionIdsWithPiecesOnAir]="actionIdsWithPiecesOnAir"
-          (executeAction)="executeOrStopActionBasedOnPiecesOnAir($event)"
-        />
-        <sofie-virtual-keyboard [keyBindings]="keyBindings" [keystrokes]="keystrokes" />
+      <sofie-action-panels [rundown]="rundown" />
+      <sofie-virtual-keyboard [keyBindings]="keyBindings" [keystrokes]="keystrokes" />
     </div>
 
     <div class="sidebar">
-        <sofie-tv2-action-panel
-          title="STATIC BUTTONS"
-          [actions]="staticButtonActions"
-          (executeAction)="executeAction($event)"
-          [isScrollable]="false"
-          [centerActions]="true"
-        />
+        <sofie-static-buttons [rundown]="rundown" [centerActions]="true" />
     </div>
 </div>
