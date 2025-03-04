@@ -884,11 +884,79 @@
       </trans-unit>
       <trans-unit id="7038986869406682679" datatype="html">
         <source>settings.macros.title</source>
-        <target state="new">Macros</target>
+        <target state="new">Macro configuration</target>
       </trans-unit>
       <trans-unit id="5644525453395887224" datatype="html">
         <source>macros.update.error</source>
         <target state="new">Failed to update macro</target>
+      </trans-unit>
+      <trans-unit id="8355393615756645718" datatype="html">
+        <source>macro.card-header</source>
+        <target state="new">Macros</target>
+      </trans-unit>
+      <trans-unit id="3155518379121629041" datatype="html">
+        <source>macro.created.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+        <target state="new">The macro was created: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
+      </trans-unit>
+      <trans-unit id="4542122298570351903" datatype="html">
+        <source>edit-macro.dialog.title.create</source>
+        <target state="new">Create Macro</target>
+      </trans-unit>
+      <trans-unit id="9013785096677932524" datatype="html">
+        <source>edit-macro.operation.name.label</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="3517872412390960448" datatype="html">
+        <source>edit-macro.operation.name.placeholder</source>
+        <target state="new">Write name</target>
+      </trans-unit>
+      <trans-unit id="2552664716866173064" datatype="html">
+        <source>edit-macro.operation.add-operation.tooltip</source>
+        <target state="new">Add operation</target>
+      </trans-unit>
+      <trans-unit id="4402631335687131499" datatype="html">
+        <source>edit-macro.select-operation-action.label</source>
+        <target state="new">Select action</target>
+      </trans-unit>
+      <trans-unit id="9109511192739645720" datatype="html">
+        <source>edit-macro.select-operation-action.placeholder</source>
+        <target state="new">Click to select action</target>
+      </trans-unit>
+      <trans-unit id="2275642051724609462" datatype="html">
+        <source>edit-macro.operation.delay-next-operation.label</source>
+        <target state="new">Delay next operation (ms)</target>
+      </trans-unit>
+      <trans-unit id="8704462351977191456" datatype="html">
+        <source>edit-macro.operation.move-up.tooltip</source>
+        <target state="new">Move operation up</target>
+      </trans-unit>
+      <trans-unit id="2614804128484112477" datatype="html">
+        <source>edit-macro.operation.move-down.tooltip</source>
+        <target state="new">Move operation down</target>
+      </trans-unit>
+      <trans-unit id="4524414630252619898" datatype="html">
+        <source>edit-macro.operation.delete.tooltip</source>
+        <target state="new">Delete operation</target>
+      </trans-unit>
+      <trans-unit id="964136799865960270" datatype="html">
+        <source>edit-macro.invalid.name.message</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="438606610126491763" datatype="html">
+        <source>edit-macro.operation.invalid.action-id.message</source>
+        <target state="new">Action</target>
+      </trans-unit>
+      <trans-unit id="7617865828683009767" datatype="html">
+        <source>edit-macro.operation.invalid.action-arguments.message</source>
+        <target state="new">Action argument</target>
+      </trans-unit>
+      <trans-unit id="4880555149309720099" datatype="html">
+        <source>macro.updated.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+        <target state="new">The Macro was updated: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
+      </trans-unit>
+      <trans-unit id="413321936762944856" datatype="html">
+        <source>edit-macro.dialog.title.edit</source>
+        <target state="new">Edit Macro</target>
       </trans-unit>
     </body>
   </file>

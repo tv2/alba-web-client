@@ -14,6 +14,7 @@ export interface BaseOperation {
 export interface ActionOperation extends BaseOperation {
   type: OperationType.ACTION
   actionId: string
+  actionArguments?: unknown
 }
 
 export enum OperationType {

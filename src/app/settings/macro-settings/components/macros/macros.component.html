@@ -1,12 +1,15 @@
 <sofie-card>
   <ng-container cardHeader>
+    <span i18n>macro.card-header</span>
     <sofie-spacer />
+    <sofie-button (click)="openCreateMacro()" i18n>global.create.label</sofie-button>
   </ng-container>
 
   <sofie-table [headers]="headers" [entities]="macros" [rowTemplate]="tableRowTemplate">
     <ng-template #tableRowTemplate let-macro="tableRowData">
       <td class="td-width">{{macro.name}}</td>
       <td class="text-right">
+        <sofie-icon-button (click)="openEditMacro(macro)" [icon]="Icon.PEN" [iconSize]="IconSize.L" />
       </td>
     </ng-template>
   </sofie-table>
