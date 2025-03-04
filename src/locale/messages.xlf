@@ -725,6 +725,12 @@
       <trans-unit id="6566094286931282527" datatype="html">
         <source>macro.deleted.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
       </trans-unit>
+      <trans-unit id="4880555149309720099" datatype="html">
+        <source>macro.updated.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+      </trans-unit>
+      <trans-unit id="413321936762944856" datatype="html">
+        <source>edit-macro.dialog.title.edit</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

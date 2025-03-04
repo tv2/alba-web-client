@@ -61,4 +61,17 @@ export class MacrosComponent implements OnInit {
       this.macroStateService.createMacro(macro)
     })
   }
+
+  public openEditMacro(macro: Macro): void {
+    this.dialogService.openSidebarDialog(
+      EditMacroDialogComponent,
+      (macro?: Macro) => {
+        if (!macro) {
+          return
+        }
+        this.macroStateService.updateMacro(macro)
+      },
+      macro
+    )
+  }
 }

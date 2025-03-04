@@ -75,4 +75,8 @@ export class MacroStateService {
   public createMacro(macro: Macro): void {
     this.macroHttpService.createMacro(macro).subscribe(() => this.notificationService.createInfoNotification($localize`macro.created.message "${macro.name}"`))
   }
+
+  public updateMacro(macro: Macro): void {
+    this.macroHttpService.updateMacro(macro).subscribe(() => this.notificationService.createInfoNotification($localize`macro.updated.message "${macro.name}"`))
+  }
 }

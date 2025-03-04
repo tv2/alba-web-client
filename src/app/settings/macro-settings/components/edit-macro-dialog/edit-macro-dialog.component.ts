@@ -21,6 +21,6 @@ export class EditMacroDialogComponent {
   }
 
   public getTitle(): string {
-    return $localize`edit-macro.dialog.title.create`
+    return !this.macro ? $localize`edit-macro.dialog.title.create` : $localize`edit-macro.dialog.title.edit`
   }
 }

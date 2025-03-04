@@ -966,6 +966,14 @@
         <source>macro.deleted.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
         <target state="new">Macro &quot;<x id="PH" equiv-text="macro.name"/>&quot; was deleted</target>
       </trans-unit>
+      <trans-unit id="4880555149309720099" datatype="html">
+        <source>macro.updated.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+        <target state="new">The Macro was updated: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
+      </trans-unit>
+      <trans-unit id="413321936762944856" datatype="html">
+        <source>edit-macro.dialog.title.edit</source>
+        <target state="new">Edit Macro</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

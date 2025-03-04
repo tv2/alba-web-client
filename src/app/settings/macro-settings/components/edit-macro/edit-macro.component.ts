@@ -1,5 +1,5 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core'
-import { Macro, OperationType } from '../../../../shared/models/macro'
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
+import { Macro, Operation, OperationType } from '../../../../shared/models/macro'
 import { AbstractControl, FormArray, FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 
@@ -19,6 +19,8 @@ const ACTION_ARGUMENTS_FORM_CONTROL: string = 'actionArguments'
   styleUrls: ['./edit-macro.component.scss'],
 })
 export class EditMacroComponent implements OnInit {
+  @Input() public macro?: Macro
+
   @Output() public onSave: EventEmitter<Macro> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
 
@@ -34,13 +36,21 @@ export class EditMacroComponent implements OnInit {
 
   public ngOnInit(): void {
     this.form = this.formBuilder.group({
-      id: this.formBuilder.control(''),
-      name: this.formBuilder.control('', Validators.required),
-      operations: this.formBuilder.array([], Validators.required),
+      id: this.formBuilder.control(this.macro?.id ?? ''),
+      name: this.formBuilder.control(this.macro?.name ?? '', Validators.required),
+      operations: this.formBuilder.array(this.createOperationFormGroups(), Validators.required),
     })
 
     this.updateSaveButtonTooltip()
     this.form.valueChanges.subscribe(() => this.updateSaveButtonTooltip())
+  }
+
+  private createOperationFormGroups(): FormGroup[] {
+    if (!this.macro) {
+      return []
+    }
+    this.operationForms = this.macro.operations.map(operation => this.createActionOperationForm(operation))
+    return this.operationForms
   }
 
   public addOperation(): void {
@@ -50,12 +60,12 @@ export class EditMacroComponent implements OnInit {
     this.operationForms.push(operationForm)
   }
 
-  private createActionOperationForm(): FormGroup {
+  private createActionOperationForm(operation?: Operation): FormGroup {
     return this.formBuilder.group({
       type: this.formBuilder.control(OperationType.ACTION, Validators.required),
-      actionId: this.formBuilder.control('', [Validators.required, Validators.min(1)]),
-      actionArguments: this.formBuilder.control(''),
-      delayNextOperationMs: this.formBuilder.control(0),
+      actionId: this.formBuilder.control(operation?.actionId, [Validators.required, Validators.min(1)]),
+      actionArguments: this.formBuilder.control(operation?.actionArguments),
+      delayNextOperationMs: this.formBuilder.control(operation?.delayNextOperationMs ?? 0),
     })
   }
 
