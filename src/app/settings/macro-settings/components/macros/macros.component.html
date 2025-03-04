@@ -8,9 +8,17 @@
   <sofie-table [headers]="headers" [entities]="macros" [rowTemplate]="tableRowTemplate">
     <ng-template #tableRowTemplate let-macro="tableRowData">
       <td class="td-width">{{macro.name}}</td>
-      <td class="text-right">
-        <sofie-icon-button (click)="openEditMacro(macro)" [icon]="Icon.PEN" [iconSize]="IconSize.L" />
-      </td>
+        <td class="text-right">
+            <sofie-button-group>
+                <sofie-icon-button (click)="openEditMacro(macro)" [icon]="Icon.PEN" [iconSize]="IconSize.M" />
+                <sofie-icon-button
+                        [icon]="Icon.TRASH_CAN"
+                        [iconSize]="IconSize.M"
+                        i18n-tooltip tooltip="macros-page.delete-macro"
+                        (click)="deleteMacro(macro)"
+                />
+            </sofie-button-group>
+        </td>
     </ng-template>
   </sofie-table>
 </sofie-card>

@@ -950,6 +950,22 @@
         <source>edit-macro.operation.invalid.action-arguments.message</source>
         <target state="new">Aktion argument</target>
       </trans-unit>
+      <trans-unit id="9039455515279025293" datatype="html">
+        <source>macros-page.delete-macro</source>
+        <target state="new">Slet makro.</target>
+      </trans-unit>
+      <trans-unit id="4136819087870983707" datatype="html">
+        <source>macro-page.confirm-delete.title</source>
+        <target state="new">Bekræft sletning af makro.</target>
+      </trans-unit>
+      <trans-unit id="6465155597783506161" datatype="html">
+        <source>macro-page.confirm-delete.message</source>
+        <target state="new">Er du sikker på at du vil slette denne makro?</target>
+      </trans-unit>
+      <trans-unit id="6566094286931282527" datatype="html">
+        <source>macro.deleted.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+        <target state="new">macro.deleted.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
+      </trans-unit>
       <trans-unit id="4880555149309720099" datatype="html">
         <source>macro.updated.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
         <target state="new">Makroen blev opdateret: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
