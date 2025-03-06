@@ -3,8 +3,8 @@ import { BehaviorSubject, Observable } from 'rxjs'
 import { Trigger } from '../../shared/models/trigger'
 import { ConnectionStatusObserver } from './connection-status-observer.service'
 import { TriggerService } from '../../shared/abstractions/trigger.service'
-import { ActionTriggerCreatedEvent, ActionTriggerDeletedEvent, ActionTriggerUpdatedEvent } from '../models/trigger-event'
-import { ActionTriggerEventObserver } from './action-trigger-event-observer.service'
+import { TriggerCreatedEvent, TriggerDeletedEvent, TriggerUpdatedEvent } from '../models/trigger-event'
+import { TriggerEventObserver } from './trigger-event-observer.service'
 import { NotificationService } from '../../shared/services/notification.service'
 
 @Injectable()
@@ -15,7 +15,7 @@ export class TriggerStateService {
     private readonly actionTriggerService: TriggerService,
     private readonly connectionStatusObserver: ConnectionStatusObserver,
     private readonly notificationService: NotificationService,
-    private readonly actionTriggerEventObserver: ActionTriggerEventObserver
+    private readonly actionTriggerEventObserver: TriggerEventObserver
   ) {
     this.connectionStatusObserver.subscribeToReconnect(() => this.resetActionTriggers())
     this.resetActionTriggers()
@@ -27,25 +27,25 @@ export class TriggerStateService {
   }
 
   private subscribeToActionTriggerEvents(): void {
-    this.actionTriggerEventObserver.subscribeToActionTriggerCreated((actionTriggerCreatedEvent: ActionTriggerCreatedEvent) => this.createActionTriggerFromEvent(actionTriggerCreatedEvent))
-    this.actionTriggerEventObserver.subscribeToActionTriggerUpdated((actionTriggerUpdatedEvent: ActionTriggerUpdatedEvent) => this.updateActionTriggerFromEvent(actionTriggerUpdatedEvent))
-    this.actionTriggerEventObserver.subscribeToActionTriggerDeleted((actionTriggerDeletedEvent: ActionTriggerDeletedEvent) => this.removeActionTriggerFromEvent(actionTriggerDeletedEvent))
+    this.actionTriggerEventObserver.subscribeToActionTriggerCreated((actionTriggerCreatedEvent: TriggerCreatedEvent) => this.createActionTriggerFromEvent(actionTriggerCreatedEvent))
+    this.actionTriggerEventObserver.subscribeToActionTriggerUpdated((actionTriggerUpdatedEvent: TriggerUpdatedEvent) => this.updateActionTriggerFromEvent(actionTriggerUpdatedEvent))
+    this.actionTriggerEventObserver.subscribeToActionTriggerDeleted((actionTriggerDeletedEvent: TriggerDeletedEvent) => this.removeActionTriggerFromEvent(actionTriggerDeletedEvent))
   }
 
-  private updateActionTriggerFromEvent(actionTriggerUpdatedEvent: ActionTriggerUpdatedEvent): void {
+  private updateActionTriggerFromEvent(actionTriggerUpdatedEvent: TriggerUpdatedEvent): void {
     const actionTriggers: Trigger[] = this.actionTriggersSubject.value
-    const index: number = actionTriggers.findIndex(actionTrigger => actionTrigger.id === actionTriggerUpdatedEvent.actionTrigger.id)
+    const index: number = actionTriggers.findIndex(actionTrigger => actionTrigger.id === actionTriggerUpdatedEvent.trigger.id)
     if (index === -1) {
       this.notificationService.createErrorNotification($localize`action-triggers.update-shortcut.error`)
       return
     }
-    actionTriggers[index] = actionTriggerUpdatedEvent.actionTrigger
+    actionTriggers[index] = actionTriggerUpdatedEvent.trigger
     this.actionTriggersSubject.next(actionTriggers)
   }
 
-  private removeActionTriggerFromEvent(actionTriggerDeletedEvent: ActionTriggerDeletedEvent): void {
+  private removeActionTriggerFromEvent(actionTriggerDeletedEvent: TriggerDeletedEvent): void {
     const actionTriggers: Trigger[] = this.actionTriggersSubject.value
-    const index: number = actionTriggers.findIndex(actionTrigger => actionTrigger.id === actionTriggerDeletedEvent.actionTriggerId)
+    const index: number = actionTriggers.findIndex(actionTrigger => actionTrigger.id === actionTriggerDeletedEvent.triggerId)
     if (index === -1) {
       // ActionTrigger is already deleted from the state.
       return
@@ -54,8 +54,8 @@ export class TriggerStateService {
     this.actionTriggersSubject.next(actionTriggers)
   }
 
-  private createActionTriggerFromEvent(actionTriggerCreatedEvent: ActionTriggerCreatedEvent): void {
-    const updatedActionTriggers: Trigger[] = [...this.actionTriggersSubject.value, actionTriggerCreatedEvent.actionTrigger]
+  private createActionTriggerFromEvent(actionTriggerCreatedEvent: TriggerCreatedEvent): void {
+    const updatedActionTriggers: Trigger[] = [...this.actionTriggersSubject.value, actionTriggerCreatedEvent.trigger]
     this.actionTriggersSubject.next(updatedActionTriggers)
   }
 

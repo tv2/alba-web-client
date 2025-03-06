@@ -25,7 +25,7 @@ import { HttpBasicRundownService } from './services/http/http-basic-rundown.serv
 import { EntityParser } from './abstractions/entity-parser.service'
 import { ZodEntityParser } from './parsers/zod-entity-parser.service'
 import { TriggerStateService } from './services/trigger-state.service'
-import { ActionTriggerEventObserver } from './services/action-trigger-event-observer.service'
+import { TriggerEventObserver } from './services/trigger-event-observer.service'
 import { TriggerEventParser } from './abstractions/trigger-event-parser'
 import { ZodTriggerEventParser } from './parsers/zod-trigger-event-parser.service'
 import { FortAwesomeIconService } from './services/http/http-icon.service'
@@ -75,7 +75,7 @@ import { ZodMacroEventParser } from './parsers/zod-macro-event-parser.service'
     RundownTimingService,
     RundownTimingContextStateService,
     TriggerStateService,
-    ActionTriggerEventObserver,
+    TriggerEventObserver,
     MacroEventObserver,
     ActionEventObserver,
     ConfigurationEventObserver,

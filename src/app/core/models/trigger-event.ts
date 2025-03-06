@@ -6,17 +6,17 @@ export interface TriggerEvent extends TypedEvent {
   type: TriggerEventType
 }
 
-export interface ActionTriggerCreatedEvent extends TriggerEvent {
+export interface TriggerCreatedEvent extends TriggerEvent {
   type: TriggerEventType.TRIGGER_CREATED
-  actionTrigger: Trigger
+  trigger: Trigger
 }
 
-export interface ActionTriggerUpdatedEvent extends TriggerEvent {
+export interface TriggerUpdatedEvent extends TriggerEvent {
   type: TriggerEventType.TRIGGER_UPDATED
-  actionTrigger: Trigger
+  trigger: Trigger
 }
 
-export interface ActionTriggerDeletedEvent extends TriggerEvent {
+export interface TriggerDeletedEvent extends TriggerEvent {
   type: TriggerEventType.TRIGGER_DELETED
-  actionTriggerId: string
+  triggerId: string
 }
