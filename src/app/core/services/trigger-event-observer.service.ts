@@ -17,15 +17,15 @@ export class TriggerEventObserver {
     this.logger = logger.tag('TriggerEventObserver')
   }
 
-  public subscribeToActionTriggerCreated(onCreated: (event: TriggerCreatedEvent) => void): EventSubscription {
+  public subscribeToTriggerCreated(onCreated: (event: TriggerCreatedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(TriggerEventType.TRIGGER_CREATED, this.createEventValidatingConsumer(onCreated, this.triggerEventParser.parseTriggerCreatedEvent.bind(this.triggerEventParser)))
   }
 
-  public subscribeToActionTriggerUpdated(onUpdated: (event: TriggerUpdatedEvent) => void): EventSubscription {
+  public subscribeToTriggerUpdated(onUpdated: (event: TriggerUpdatedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(TriggerEventType.TRIGGER_UPDATED, this.createEventValidatingConsumer(onUpdated, this.triggerEventParser.parseTriggerUpdatedEvent.bind(this.triggerEventParser)))
   }
 
-  public subscribeToActionTriggerDeleted(onDeleted: (event: TriggerDeletedEvent) => void): EventSubscription {
+  public subscribeToTriggerDeleted(onDeleted: (event: TriggerDeletedEvent) => void): EventSubscription {
     return this.eventObserver.subscribe(TriggerEventType.TRIGGER_DELETED, this.createEventValidatingConsumer(onDeleted, this.triggerEventParser.parseTriggerDeletedEvent.bind(this.triggerEventParser)))
   }
 

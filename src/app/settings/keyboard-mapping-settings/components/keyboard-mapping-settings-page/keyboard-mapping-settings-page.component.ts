@@ -73,18 +73,18 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     this.actionStateService
       .subscribeToSystemActions()
       .then(observable => observable.subscribe(actions => (this.actions = actions as Tv2PartAction[])).unsubscribe())
-      .then(() => this.subscribeForActionTriggerObservable())
+      .then(() => this.subscribeForTriggerObservable())
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
   }
 
-  private subscribeForActionTriggerObservable(): void {
+  private subscribeForTriggerObservable(): void {
     this.triggerStateService
-      .getActionTriggerObservable()
+      .getTriggerObservable()
       .pipe(takeUntil(this.unsubscribeSubject))
-      .subscribe(triggers => (this.keyboardMappings = this.mapActionTriggersToKeyboardMappings(triggers)))
+      .subscribe(triggers => (this.keyboardMappings = this.mapTriggersToKeyboardMappings(triggers)))
   }
 
-  private mapActionTriggersToKeyboardMappings(triggers: Trigger[]): KeyboardMapping[] {
+  private mapTriggersToKeyboardMappings(triggers: Trigger[]): KeyboardMapping[] {
     return triggers.map(trigger => {
       return {
         trigger,
@@ -130,12 +130,12 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     if (index < 0) {
       return
     }
-    const duplicatedActionTriggerFromKeyboardMapping: Trigger = {
+    const duplicatedTriggerFromKeyboardMapping: Trigger = {
       ...keyboardMapping.trigger,
       id: '', // Will be set by the backend
     }
 
-    this.triggerService.createTrigger(duplicatedActionTriggerFromKeyboardMapping).subscribe()
+    this.triggerService.createTrigger(duplicatedTriggerFromKeyboardMapping).subscribe()
     this.notificationService.createInfoNotification($localize`keyboard-mapping-settings-page.duplicate-keyboard-mapping.success`)
   }
 
@@ -166,7 +166,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     )
   }
 
-  public getActionTriggersFromKeyboardMappings(): Trigger[] {
+  public getTriggersFromKeyboardMappings(): Trigger[] {
     return this.keyboardMappings.map(keyboardMapping => keyboardMapping.trigger)
   }
 
@@ -181,7 +181,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       })
     )
       .then(() => {
-        if (this.doesActionTriggersHaveInvalidActions(triggers)) {
+        if (this.doesTriggersHaveInvalidActions(triggers)) {
           this.notificationService.createWarningNotification($localize`keyboard-mapping-settings-page-import-keyboard-mappings.actions-missing`)
           return
         }
@@ -193,7 +193,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       })
   }
 
-  private doesActionTriggersHaveInvalidActions(triggers: Trigger[]): boolean {
+  private doesTriggersHaveInvalidActions(triggers: Trigger[]): boolean {
     return triggers.some(trigger => {
       return !this.actions.some(action => action.id === this.getTriggerTypeId(trigger))
     })
@@ -210,7 +210,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  public validateActionTriggers(triggers: Trigger[]): boolean {
+  public validateTriggers(triggers: Trigger[]): boolean {
     try {
       return !!this.triggerParser.parseTriggers(triggers)
     } catch {

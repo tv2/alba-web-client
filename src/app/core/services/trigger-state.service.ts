@@ -17,22 +17,22 @@ export class TriggerStateService {
     private readonly notificationService: NotificationService,
     private readonly triggerEventObserver: TriggerEventObserver
   ) {
-    this.connectionStatusObserver.subscribeToReconnect(() => this.resetActionTriggers())
-    this.resetActionTriggers()
-    this.subscribeToActionTriggerEvents()
+    this.connectionStatusObserver.subscribeToReconnect(() => this.resetTriggers())
+    this.resetTriggers()
+    this.subscribeToTriggerEvents()
   }
 
-  private resetActionTriggers(): void {
+  private resetTriggers(): void {
     this.triggerService.getTriggers().subscribe(triggers => this.triggersSubject.next(triggers))
   }
 
-  private subscribeToActionTriggerEvents(): void {
-    this.triggerEventObserver.subscribeToActionTriggerCreated((triggerCreatedEvent: TriggerCreatedEvent) => this.createActionTriggerFromEvent(triggerCreatedEvent))
-    this.triggerEventObserver.subscribeToActionTriggerUpdated((triggerUpdatedEvent: TriggerUpdatedEvent) => this.updateActionTriggerFromEvent(triggerUpdatedEvent))
-    this.triggerEventObserver.subscribeToActionTriggerDeleted((triggerDeletedEvent: TriggerDeletedEvent) => this.removeActionTriggerFromEvent(triggerDeletedEvent))
+  private subscribeToTriggerEvents(): void {
+    this.triggerEventObserver.subscribeToTriggerCreated((triggerCreatedEvent: TriggerCreatedEvent) => this.createTriggerFromEvent(triggerCreatedEvent))
+    this.triggerEventObserver.subscribeToTriggerUpdated((triggerUpdatedEvent: TriggerUpdatedEvent) => this.updateTriggerFromEvent(triggerUpdatedEvent))
+    this.triggerEventObserver.subscribeToTriggerDeleted((triggerDeletedEvent: TriggerDeletedEvent) => this.removeTriggerFromEvent(triggerDeletedEvent))
   }
 
-  private updateActionTriggerFromEvent(triggerUpdatedEvent: TriggerUpdatedEvent): void {
+  private updateTriggerFromEvent(triggerUpdatedEvent: TriggerUpdatedEvent): void {
     const triggers: Trigger[] = this.triggersSubject.value
     const index: number = triggers.findIndex(trigger => trigger.id === triggerUpdatedEvent.trigger.id)
     if (index === -1) {
@@ -43,7 +43,7 @@ export class TriggerStateService {
     this.triggersSubject.next(triggers)
   }
 
-  private removeActionTriggerFromEvent(triggerDeletedEvent: TriggerDeletedEvent): void {
+  private removeTriggerFromEvent(triggerDeletedEvent: TriggerDeletedEvent): void {
     const triggers: Trigger[] = this.triggersSubject.value
     const index: number = triggers.findIndex(trigger => trigger.id === triggerDeletedEvent.triggerId)
     if (index === -1) {
@@ -54,12 +54,12 @@ export class TriggerStateService {
     this.triggersSubject.next(triggers)
   }
 
-  private createActionTriggerFromEvent(triggerCreatedEvent: TriggerCreatedEvent): void {
-    const updatedActionTriggers: Trigger[] = [...this.triggersSubject.value, triggerCreatedEvent.trigger]
-    this.triggersSubject.next(updatedActionTriggers)
+  private createTriggerFromEvent(triggerCreatedEvent: TriggerCreatedEvent): void {
+    const updatedTriggers: Trigger[] = [...this.triggersSubject.value, triggerCreatedEvent.trigger]
+    this.triggersSubject.next(updatedTriggers)
   }
 
-  public getActionTriggerObservable(): Observable<Trigger[]> {
+  public getTriggerObservable(): Observable<Trigger[]> {
     return this.triggersSubject.asObservable()
   }
 }

@@ -61,10 +61,10 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
 
   public init(rundownId: string): void {
     if (this.actionSubscription) {
-      this.logger.warn('Already initialized ActionTriggerProducerKeyBindingService.')
+      this.logger.warn('Already initialized TriggerProducerKeyBindingService.')
       return
     }
-    this.triggerSubscription = this.triggerStateService.getActionTriggerObservable().subscribe(triggers => this.onActionTriggersChanged(triggers))
+    this.triggerSubscription = this.triggerStateService.getTriggerObservable().subscribe(triggers => this.onTriggersChanged(triggers))
 
     this.actionStateService
       .subscribeToRundownActions(rundownId)
@@ -85,7 +85,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
       .catch(error => this.logger.data(error).error('Error while listening to Rundown events'))
   }
 
-  private onActionTriggersChanged(triggers: Trigger[]): void {
+  private onTriggersChanged(triggers: Trigger[]): void {
     this.setValidKeyboardTriggers(triggers)
     this.mapTriggersToActions()
     this.updateTriggerKeybindings()

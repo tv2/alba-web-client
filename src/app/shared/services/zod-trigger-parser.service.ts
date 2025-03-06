@@ -13,7 +13,7 @@ export class ZodTriggerParser extends TriggerParser {
     super()
   }
 
-  private readonly zodActionTriggerDataParser = zod.object({
+  private readonly zodTriggerDataParser = zod.object({
     keys: zod.string().array().min(1) as unknown as zod.ZodType<Keys>,
     mappedToKeys: zod.string().array().optional() as unknown as zod.ZodType<Keys>,
     triggerOn: zod.nativeEnum(KeyEventType),
@@ -21,7 +21,7 @@ export class ZodTriggerParser extends TriggerParser {
     overrideColor: zod.string().default(''),
   })
 
-  private readonly zodActionTriggerParser = zod.object({
+  private readonly zodTriggerParser = zod.object({
     id: zod.string().min(1),
     actionId: zod.string().min(1),
     type: zod.literal(TriggerType.ACTION),
@@ -42,10 +42,10 @@ export class ZodTriggerParser extends TriggerParser {
       .transform((data: unknown) => this.parseTriggerData(data)),
   })
 
-  private readonly triggerSchema = zod.discriminatedUnion('type', [this.zodActionTriggerParser, this.zodMacroTriggerParser])
+  private readonly triggerSchema = zod.discriminatedUnion('type', [this.zodTriggerParser, this.zodMacroTriggerParser])
 
   public parseTriggerData(data: unknown): KeyboardTriggerData {
-    return this.zodActionTriggerDataParser.parse(data)
+    return this.zodTriggerDataParser.parse(data)
   }
 
   public parseTriggers(triggers: Trigger[]): Trigger[] {
