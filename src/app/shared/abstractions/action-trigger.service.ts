@@ -1,10 +1,9 @@
 import { Observable } from 'rxjs'
-import { ActionTrigger } from '../models/action-trigger'
-import { KeyboardTriggerData } from '../models/keyboard-trigger-data'
+import { Trigger } from '../models/action-trigger'
 
 export abstract class ActionTriggerService {
-  public abstract getActionTriggers(): Observable<ActionTrigger<KeyboardTriggerData>[]>
-  public abstract createActionTrigger(actionTrigger: ActionTrigger<KeyboardTriggerData>): Observable<void>
-  public abstract updateActionTrigger(actionTrigger: ActionTrigger<KeyboardTriggerData>): Observable<void>
+  public abstract getActionTriggers(): Observable<Trigger[]>
+  public abstract createActionTrigger(actionTrigger: Trigger): Observable<void>
+  public abstract updateActionTrigger(actionTrigger: Trigger): Observable<void>
   public abstract deleteActionTrigger(actionTriggerId: string): Observable<void>
 }

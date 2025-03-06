@@ -1,6 +1,6 @@
 import { TypedEvent } from '../../event-system/abstractions/event-observer.service'
 import { ActionTriggerEventType } from './action-trigger-event-type'
-import { ActionTrigger } from '../../shared/models/action-trigger'
+import { Trigger } from '../../shared/models/action-trigger'
 
 export interface ActionTriggerEvent extends TypedEvent {
   type: ActionTriggerEventType
@@ -8,12 +8,12 @@ export interface ActionTriggerEvent extends TypedEvent {
 
 export interface ActionTriggerCreatedEvent extends ActionTriggerEvent {
   type: ActionTriggerEventType.ACTION_TRIGGER_CREATED
-  actionTrigger: ActionTrigger
+  actionTrigger: Trigger
 }
 
 export interface ActionTriggerUpdatedEvent extends ActionTriggerEvent {
   type: ActionTriggerEventType.ACTION_TRIGGER_UPDATED
-  actionTrigger: ActionTrigger
+  actionTrigger: Trigger
 }
 
 export interface ActionTriggerDeletedEvent extends ActionTriggerEvent {

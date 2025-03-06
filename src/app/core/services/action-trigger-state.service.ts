@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
 import { BehaviorSubject, Observable } from 'rxjs'
-import { ActionTrigger } from '../../shared/models/action-trigger'
+import { Trigger } from '../../shared/models/action-trigger'
 import { ConnectionStatusObserver } from './connection-status-observer.service'
 import { ActionTriggerService } from '../../shared/abstractions/action-trigger.service'
 import { ActionTriggerCreatedEvent, ActionTriggerDeletedEvent, ActionTriggerUpdatedEvent } from '../models/action-trigger-event'
@@ -9,7 +9,7 @@ import { NotificationService } from '../../shared/services/notification.service'
 
 @Injectable()
 export class ActionTriggerStateService {
-  private readonly actionTriggersSubject: BehaviorSubject<ActionTrigger[]> = new BehaviorSubject<ActionTrigger[]>([])
+  private readonly actionTriggersSubject: BehaviorSubject<Trigger[]> = new BehaviorSubject<Trigger[]>([])
 
   constructor(
     private readonly actionTriggerService: ActionTriggerService,
@@ -33,7 +33,7 @@ export class ActionTriggerStateService {
   }
 
   private updateActionTriggerFromEvent(actionTriggerUpdatedEvent: ActionTriggerUpdatedEvent): void {
-    const actionTriggers: ActionTrigger[] = this.actionTriggersSubject.value
+    const actionTriggers: Trigger[] = this.actionTriggersSubject.value
     const index: number = actionTriggers.findIndex(actionTrigger => actionTrigger.id === actionTriggerUpdatedEvent.actionTrigger.id)
     if (index === -1) {
       this.notificationService.createErrorNotification($localize`action-triggers.update-shortcut.error`)
@@ -44,7 +44,7 @@ export class ActionTriggerStateService {
   }
 
   private removeActionTriggerFromEvent(actionTriggerDeletedEvent: ActionTriggerDeletedEvent): void {
-    const actionTriggers: ActionTrigger[] = this.actionTriggersSubject.value
+    const actionTriggers: Trigger[] = this.actionTriggersSubject.value
     const index: number = actionTriggers.findIndex(actionTrigger => actionTrigger.id === actionTriggerDeletedEvent.actionTriggerId)
     if (index === -1) {
       // ActionTrigger is already deleted from the state.
@@ -55,11 +55,11 @@ export class ActionTriggerStateService {
   }
 
   private createActionTriggerFromEvent(actionTriggerCreatedEvent: ActionTriggerCreatedEvent): void {
-    const updatedActionTriggers: ActionTrigger[] = [...this.actionTriggersSubject.value, actionTriggerCreatedEvent.actionTrigger]
+    const updatedActionTriggers: Trigger[] = [...this.actionTriggersSubject.value, actionTriggerCreatedEvent.actionTrigger]
     this.actionTriggersSubject.next(updatedActionTriggers)
   }
 
-  public getActionTriggerObservable(): Observable<ActionTrigger[]> {
+  public getActionTriggerObservable(): Observable<Trigger[]> {
     return this.actionTriggersSubject.asObservable()
   }
 }

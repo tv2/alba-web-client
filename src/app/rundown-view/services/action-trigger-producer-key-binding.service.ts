@@ -4,7 +4,7 @@ import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
 import { KeyBindingService } from '../abstractions/key-binding.service'
 import { ActionTriggerStateService } from '../../core/services/action-trigger-state.service'
 import { ActionStateService } from '../../shared/services/action-state.service'
-import { ActionTrigger } from '../../shared/models/action-trigger'
+import { ActionTrigger, Trigger } from '../../shared/models/action-trigger'
 import { Action } from '../../shared/models/action'
 import { RundownStateService } from '../../core/services/rundown-state.service'
 import { Rundown } from '../../core/models/rundown'
@@ -85,14 +85,14 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
       .catch(error => this.logger.data(error).error('Error while listening to Rundown events'))
   }
 
-  private onActionTriggersChanged(actionTriggers: ActionTrigger[]): void {
+  private onActionTriggersChanged(actionTriggers: Trigger[]): void {
     this.setValidKeyboardActionTriggers(actionTriggers)
     this.mapActionTriggersToActions()
     this.updateActionTriggerKeybindings()
     this.emitKeybindings()
   }
 
-  private setValidKeyboardActionTriggers(actionTriggers: ActionTrigger[]): void {
+  private setValidKeyboardActionTriggers(actionTriggers: Trigger[]): void {
     this.actionTriggers = actionTriggers.map(actionTrigger => actionTrigger as ActionTrigger<KeyboardTriggerData>).filter(actionTrigger => 'keys' in actionTrigger.data)
   }
 

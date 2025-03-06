@@ -1,11 +1,10 @@
 import { Logger } from 'src/app/core/abstractions/logger.service'
 import { Component, OnDestroy, OnInit } from '@angular/core'
-import { ActionTrigger } from 'src/app/shared/models/action-trigger'
+import { ActionTrigger, MacroTrigger, Trigger } from 'src/app/shared/models/action-trigger'
 import { ActionTriggerStateService } from 'src/app/core/services/action-trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
 import { Tv2Action, Tv2ActionContentType, Tv2PartAction } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
-import { KeyboardTriggerData } from 'src/app/shared/models/keyboard-trigger-data'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
@@ -17,9 +16,10 @@ import { EditKeyboardMappingDialogComponent } from '../edit-keyboard-mapping-dia
 import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/confirmation-dialog/confirmation-dialog.component'
 import { EditKeyboardMappingResponse } from '../edit-keyboard-mapping/edit-keyboard-mapping.component'
 import { PartActionType } from '../../../../shared/models/action-type'
+import { TriggerType } from '../../../../shared/enums/trigger-type'
 
 export interface KeyboardMapping {
-  actionTrigger: ActionTrigger<KeyboardTriggerData>
+  actionTrigger: Trigger
   action: Tv2PartAction
 }
 
@@ -84,11 +84,11 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       .subscribe(actionTriggers => (this.keyboardMappings = this.mapActionTriggersToKeyboardMappings(actionTriggers)))
   }
 
-  private mapActionTriggersToKeyboardMappings(actionTriggers: ActionTrigger[]): KeyboardMapping[] {
+  private mapActionTriggersToKeyboardMappings(actionTriggers: Trigger[]): KeyboardMapping[] {
     return actionTriggers.map(actionTrigger => {
       return {
         actionTrigger,
-        action: this.actions.find(action => action.id === actionTrigger.actionId) ?? this.createUnknownAction(),
+        action: this.actions.find(action => action.id === this.getTriggerTypeId(actionTrigger)) ?? this.createUnknownAction(),
       } as KeyboardMapping
     })
   }
@@ -130,7 +130,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     if (index < 0) {
       return
     }
-    const duplicatedActionTriggerFromKeyboardMapping: ActionTrigger<KeyboardTriggerData> = {
+    const duplicatedActionTriggerFromKeyboardMapping: Trigger = {
       ...keyboardMapping.actionTrigger,
       id: '', // Will be set by the backend
     }
@@ -166,15 +166,15 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     )
   }
 
-  public getActionTriggersFromKeyboardMappings(): ActionTrigger<KeyboardTriggerData>[] {
+  public getActionTriggersFromKeyboardMappings(): Trigger[] {
     return this.keyboardMappings.map(keyboardMapping => keyboardMapping.actionTrigger)
   }
 
-  public actionTriggersUploaded(actionTriggers: ActionTrigger<KeyboardTriggerData>[]): void {
+  public actionTriggersUploaded(actionTriggers: Trigger[]): void {
     Promise.all(
       actionTriggers.map(actionTrigger => {
         const actionTriggerAlreadyExist: boolean = this.keyboardMappings.some(actionTriggerWithAction => actionTriggerWithAction.actionTrigger.id === actionTrigger.id)
-        if (!this.actions.some(action => action.id === actionTrigger.actionId)) {
+        if (!this.actions.some(action => action.id === this.getTriggerTypeId(actionTrigger))) {
           return
         }
         return actionTriggerAlreadyExist ? this.actionTriggerService.updateActionTrigger(actionTrigger).subscribe() : this.actionTriggerService.createActionTrigger(actionTrigger).subscribe()
@@ -193,13 +193,24 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       })
   }
 
-  private doesActionTriggersHaveInvalidActions(actionTriggers: ActionTrigger[]): boolean {
+  private doesActionTriggersHaveInvalidActions(actionTriggers: Trigger[]): boolean {
     return actionTriggers.some(actionTrigger => {
-      return !this.actions.some(action => action.id === actionTrigger.actionId)
+      return !this.actions.some(action => action.id === this.getTriggerTypeId(actionTrigger))
     })
   }
 
-  public validateActionTriggers(actionTriggers: ActionTrigger<KeyboardTriggerData>[]): boolean {
+  private getTriggerTypeId(trigger: Trigger): string {
+    switch (trigger.type) {
+      case TriggerType.ACTION:
+        return (trigger as ActionTrigger).actionId
+      case TriggerType.MACRO:
+        return (trigger as MacroTrigger).macroId
+      default:
+        throw new Error(`Unknown trigger type ${trigger}`)
+    }
+  }
+
+  public validateActionTriggers(actionTriggers: Trigger[]): boolean {
     try {
       return !!this.actionTriggerParser.parseActionTriggers(actionTriggers)
     } catch {
