@@ -17,10 +17,10 @@
         <sofie-keyboard-input
           [isRequired]="true"
           i18n-label
-          label="action-triggers.shortcut.label"
+          label="triggers.shortcut.label"
           [formControlName]="'keys'"
           i18n-errorMessage
-          errorMessage="action-triggers.shortcut.error"
+          errorMessage="triggers.shortcut.error"
         />
       </div>
       <sofie-spacer />
@@ -32,28 +32,28 @@
       </div>
       <sofie-keyboard-input
         i18n-label
-        label="action-triggers.physical-mapping.label"
+        label="triggers.physical-mapping.label"
         [formControlName]="'mappedToKeys'"
         i18n-helpText
-        helpText="action-triggers.physical-mapping-help.tooltip" />
+        helpText="triggers.physical-mapping-help.tooltip" />
       <sofie-color-picker
         i18n-label
-        label="action-triggers.override-color.label"
+        label="triggers.override-color.label"
         i18n-placeholder
         placeholder="color-picker.choose-color.placeholder"
         i18n-helpText
-        helpText="action-triggers.override-color.help-text"
+        helpText="triggers.override-color.help-text"
         [formControlName]="'overrideColor'" />
       <sofie-select
         i18n-label
-        label="action-triggers.trigger-on.label"
+        label="triggers.trigger-on.label"
         [formControlName]="'triggerOn'"
         [options]="triggerOnOptions"
         [isRequired]="true"
         i18n-errorMessage
-        errorMessage="action-triggers.trigger-on.error" />
+        errorMessage="triggers.trigger-on.error" />
       <div class="selected-action mb-1">
-        <ng-container i18n>action-triggers.selected-action.label</ng-container>
+        <ng-container i18n>triggers.selected-action.label</ng-container>
         <sofie-required-mark />
       </div>
       <ng-container *ngIf="selectedAction; else noSelectedAction" [ngTemplateOutlet]="actionArguments" />
@@ -100,6 +100,6 @@
 
 <ng-template #noSelectedAction>
   <sofie-row>
-    <span i18n>action-triggers.no-selected-action.label</span>
+    <span i18n>triggers.no-selected-action.label</span>
   </sofie-row>
 </ng-template>

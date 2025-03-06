@@ -174,11 +174,11 @@ export class EditKeyboardMappingComponent implements OnInit {
   private translateControl(controlId: string): string {
     switch (controlId) {
       case KEYBOARD_TRIGGER_ON_CONTROL_ID:
-        return $localize`action-triggers.trigger-on.label`
+        return $localize`triggers.trigger-on.label`
       case KEYBOARD_KEYS_CONTROL_ID:
-        return $localize`action-triggers.shortcut.label`
+        return $localize`triggers.shortcut.label`
       case KEYBOARD_ACTION_CONTROL_ID:
-        return $localize`action-triggers.action.label`
+        return $localize`triggers.action.label`
       case KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID:
         return this.selectedAction?.argument?.name!
       default:
