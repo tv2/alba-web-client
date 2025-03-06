@@ -1,4 +1,12 @@
-<sofie-action-panels *ngIf="rundown" [rundown]="rundown" />
-<sofie-static-buttons *ngIf="rundown" [rundown]="rundown" />
-<div *ngIf="rundown === undefined">No active Rundown</div>
-<a [routerLink]="['/', Paths.RUNDOWNS]">Rundowns</a>
+<div *ngIf="rundown; else noActiveRundown" class="wrapper">
+    <sofie-action-panels class="action-panels" [rundown]="rundown" />
+    <sofie-static-buttons [rundown]="rundown" [centerActions]="true" />
+</div>
+
+
+<ng-template #noActiveRundown>
+  <div class="no-active-rundown">
+    <span class="title" i18n>standalone-action-shelf.no-active-rundown.title</span>
+    <div class="sub-title" i18n>standalone-action-shelf.no-active-rundown.sub-title</div>
+  </div>
+</ng-template>

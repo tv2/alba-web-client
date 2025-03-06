@@ -974,6 +974,14 @@
         <source>edit-macro.dialog.title.edit</source>
         <target state="new">Edit Macro</target>
       </trans-unit>
+      <trans-unit id="7877069832896095212" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.title</source>
+        <target state="new">No active Rundown</target>
+      </trans-unit>
+      <trans-unit id="3102942479482727432" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.sub-title</source>
+        <target state="new">Activate a Rundown to continue</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
