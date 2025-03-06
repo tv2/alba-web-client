@@ -125,8 +125,6 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
         return trigger.actionId
       case TriggerType.MACRO:
         return trigger.macroId
-      default:
-        throw new Error(`Failed to get trigger type id, because of unknown type`)
     }
   }
 
