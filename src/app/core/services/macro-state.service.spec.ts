@@ -8,17 +8,12 @@ import { MacroHttpService } from '../../shared/services/http/macro-http.service'
 
 describe(MacroStateService.name, () => {
   it('should be created', () => {
-    const actionTriggerService: MacroHttpService = mock<MacroHttpService>()
-    when(actionTriggerService.getMacros()).thenReturn(of([]))
+    const triggerService: MacroHttpService = mock<MacroHttpService>()
+    when(triggerService.getMacros()).thenReturn(of([]))
 
     const connectionStatusObserver: ConnectionStatusObserver = mock(ConnectionStatusObserver)
-    const actionTriggerEventObserver: MacroEventObserver = mock(MacroEventObserver)
-    const testee: MacroStateService = new MacroStateService(
-      instance(actionTriggerService),
-      instance(connectionStatusObserver),
-      instance(mock(NotificationService)),
-      instance(actionTriggerEventObserver)
-    )
+    const triggerEventObserver: MacroEventObserver = mock(MacroEventObserver)
+    const testee: MacroStateService = new MacroStateService(instance(triggerService), instance(connectionStatusObserver), instance(mock(NotificationService)), instance(triggerEventObserver))
 
     expect(testee).toBeTruthy()
   })

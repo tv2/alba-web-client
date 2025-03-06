@@ -471,8 +471,8 @@
         <target>Gem og opret ny</target>
       </trans-unit>
       <trans-unit id="3477258835430959446" datatype="html">
-        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/></source>
-        <target><x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/> genveje blev slettet</target>
+        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="triggerIdsToBeDeleted.length"/></source>
+        <target><x id="PH" equiv-text="triggerIdsToBeDeleted.length"/> genveje blev slettet</target>
       </trans-unit>
       <trans-unit id="5805882241277564116" datatype="html">
         <source>keyboard-mapping-settings-page-import-keyboard-mappings.actions-missing</source>

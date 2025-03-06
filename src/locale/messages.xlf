@@ -246,7 +246,7 @@
         <source>keyboard-mapping.delete-selected.confirmation</source>
       </trans-unit>
       <trans-unit id="3477258835430959446" datatype="html">
-        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/></source>
+        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="triggerIdsToBeDeleted.length"/></source>
       </trans-unit>
       <trans-unit id="2265780212602106942" datatype="html">
         <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.fail</source>

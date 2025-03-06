@@ -1,5 +1,5 @@
 <sofie-row class="mb-3">
-  <form [formGroup]="actionTriggerForm" class="left-container">
+  <form [formGroup]="triggerForm" class="left-container">
     <div [formGroupName]="'data'">
       <div class="relative">
         <sofie-text-input
@@ -83,10 +83,10 @@
   <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
   <sofie-spacer />
 
-  <sofie-button *ngIf="!keyboardMapping" (click)="saveAndRemainOpen()" type="STANDARD" [isDisabled]="!actionTriggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n
+  <sofie-button *ngIf="!keyboardMapping" (click)="saveAndRemainOpen()" type="STANDARD" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n
     >common.save-and-create-new</sofie-button
   >
-  <sofie-button (click)="saveAndClose()" [type]="'PRIMARY'" [isDisabled]="!actionTriggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</sofie-button>
+  <sofie-button (click)="saveAndClose()" [type]="'PRIMARY'" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</sofie-button>
 </sofie-button-group>
 
 <ng-template #actionArguments>

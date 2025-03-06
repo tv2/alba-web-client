@@ -39,8 +39,8 @@ export class EditKeyboardMappingComponent implements OnInit {
   public keystrokes: string[] = []
   public keyBindings: KeyBinding[] = []
 
-  public actionTriggerForm: FormGroup
-  public actionTriggerDataForm: FormGroup
+  public triggerForm: FormGroup
+  public triggerDataForm: FormGroup
 
   public triggerOnOptions: SelectOption<KeyEventType>[] = []
 
@@ -58,17 +58,17 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private initializeForms(): void {
-    this.actionTriggerDataForm = this.formBuilder.group({
-      label: this.formBuilder.control<string>(this.keyboardMapping?.actionTrigger.data.label ?? ''),
-      keys: this.formBuilder.control<string[] | undefined>(this.keyboardMapping?.actionTrigger.data.keys, [Validators.required]),
-      overrideColor: this.formBuilder.control<string>(this.keyboardMapping?.actionTrigger.data.overrideColor ?? ''),
-      triggerOn: this.formBuilder.control<KeyEventType>(this.keyboardMapping?.actionTrigger.data.triggerOn ?? KeyEventType.RELEASED, [Validators.required]),
-      mappedToKeys: this.formBuilder.control<string[]>(this.keyboardMapping?.actionTrigger.data.mappedToKeys ?? []),
+    this.triggerDataForm = this.formBuilder.group({
+      label: this.formBuilder.control<string>(this.keyboardMapping?.trigger.data.label ?? ''),
+      keys: this.formBuilder.control<string[] | undefined>(this.keyboardMapping?.trigger.data.keys, [Validators.required]),
+      overrideColor: this.formBuilder.control<string>(this.keyboardMapping?.trigger.data.overrideColor ?? ''),
+      triggerOn: this.formBuilder.control<KeyEventType>(this.keyboardMapping?.trigger.data.triggerOn ?? KeyEventType.RELEASED, [Validators.required]),
+      mappedToKeys: this.formBuilder.control<string[]>(this.keyboardMapping?.trigger.data.mappedToKeys ?? []),
     })
 
-    this.actionTriggerForm = this.formBuilder.group({
+    this.triggerForm = this.formBuilder.group({
       actionId: ['', [Validators.required]],
-      data: this.actionTriggerDataForm,
+      data: this.triggerDataForm,
     })
   }
 
@@ -86,11 +86,11 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public updateKeys($keys: string[]): void {
-    const currentValue: string[] = this.actionTriggerDataForm.get('keys')?.value ?? []
+    const currentValue: string[] = this.triggerDataForm.get('keys')?.value ?? []
 
     $keys.forEach(item => {
       if (!currentValue.includes(item)) {
-        this.actionTriggerDataForm.get('keys')?.setValue([...currentValue, item])
+        this.triggerDataForm.get('keys')?.setValue([...currentValue, item])
       }
     })
   }
@@ -98,7 +98,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   public selectAction(action: Tv2Action): void {
     this.selectedAction = action
 
-    this.actionTriggerForm.patchValue({
+    this.triggerForm.patchValue({
       actionId: action.id,
     })
 
@@ -106,11 +106,11 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private addActionArgumentsFormControl(): void {
-    this.actionTriggerDataForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.actionTrigger.data.actionArguments, Validators.required))
+    this.triggerDataForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.trigger.data.actionArguments, Validators.required))
   }
 
   private removeActionArgumentsFormControl(): void {
-    this.actionTriggerDataForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
+    this.triggerDataForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
   }
 
   public doesSelectedActionHaveActionArguments(): boolean {
@@ -145,9 +145,9 @@ export class EditKeyboardMappingComponent implements OnInit {
   private createEditKeyboardMapping(): KeyboardMapping {
     return {
       action: {} as Tv2PartAction,
-      actionTrigger: {
-        ...this.keyboardMapping?.actionTrigger,
-        ...this.actionTriggerForm.getRawValue(),
+      trigger: {
+        ...this.keyboardMapping?.trigger,
+        ...this.triggerForm.getRawValue(),
       },
     }
   }
@@ -166,7 +166,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private findInvalidControlsLabels(): string[] {
-    return Object.entries({ ...this.actionTriggerForm.controls, ...this.actionTriggerDataForm.controls })
+    return Object.entries({ ...this.triggerForm.controls, ...this.triggerDataForm.controls })
       .filter(([controlId, control]) => !control.valid && controlId !== KEYBOARD_DATA_CONTROL_ID)
       .map(([controlId]) => this.translateControl(controlId))
   }

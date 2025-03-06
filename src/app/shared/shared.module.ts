@@ -26,7 +26,7 @@ import { TimerPipe } from './pipes/timer/timer.pipe'
 import { TriggerService } from './abstractions/trigger.service'
 import { HttpTriggerService } from './services/http/http-trigger.service'
 import { TriggerParser } from './abstractions/trigger-parser.service'
-import { ZodActionTriggerParser } from './services/zod-trigger-parser.service'
+import { ZodTriggerParser } from './services/zod-trigger-parser.service'
 import { HttpClientModule } from '@angular/common/http'
 import { HttpErrorService } from './services/http/http-error.service'
 import { Logger } from '../core/abstractions/logger.service'
@@ -197,7 +197,7 @@ import { MacroParser } from './abstractions/macro-parser.service'
     { provide: ActionService, useClass: HttpActionService },
     { provide: TriggerService, useClass: HttpTriggerService },
     { provide: ActionParser, useClass: ZodActionParser },
-    { provide: TriggerParser, useClass: ZodActionTriggerParser },
+    { provide: TriggerParser, useClass: ZodTriggerParser },
     { provide: MacroParser, useClass: ZodMacroParser },
     { provide: Tv2ActionParser, useClass: ZodTv2ActionParser },
     { provide: ConfigurationParser, useClass: ZodConfigurationParser },

@@ -15,7 +15,7 @@ export class HttpTriggerService extends TriggerService {
   constructor(
     private readonly http: HttpClient,
     private readonly httpErrorService: HttpErrorService,
-    private readonly actionTriggerParser: TriggerParser
+    private readonly triggerParser: TriggerParser
   ) {
     super()
   }
@@ -23,7 +23,7 @@ export class HttpTriggerService extends TriggerService {
   public getTriggers(): Observable<Trigger[]> {
     return this.http.get<HttpResponse<Trigger[]>>(`${TRIGGER_URL}`).pipe(
       catchError(error => this.httpErrorService.catchError(error)),
-      map(response => this.actionTriggerParser.parseTriggers(response.data))
+      map(response => this.triggerParser.parseTriggers(response.data))
     )
   }
 

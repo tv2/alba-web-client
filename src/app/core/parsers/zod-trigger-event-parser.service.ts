@@ -7,7 +7,7 @@ import { TriggerParser } from 'src/app/shared/abstractions/trigger-parser.servic
 
 @Injectable()
 export class ZodTriggerEventParser implements TriggerEventParser {
-  constructor(private readonly actionTriggerParser: TriggerParser) {}
+  constructor(private readonly triggerParser: TriggerParser) {}
   public parseTriggerCreatedEvent(event: unknown): TriggerCreatedEvent {
     return zod
       .object({
@@ -16,7 +16,7 @@ export class ZodTriggerEventParser implements TriggerEventParser {
         trigger: zod
           .object({})
           .passthrough()
-          .transform((trigger: unknown) => this.actionTriggerParser.parseTrigger(trigger)),
+          .transform((trigger: unknown) => this.triggerParser.parseTrigger(trigger)),
       })
       .parse(event)
   }
@@ -29,7 +29,7 @@ export class ZodTriggerEventParser implements TriggerEventParser {
         trigger: zod
           .object({})
           .passthrough()
-          .transform((trigger: unknown) => this.actionTriggerParser.parseTrigger(trigger)),
+          .transform((trigger: unknown) => this.triggerParser.parseTrigger(trigger)),
       })
       .parse(event)
   }

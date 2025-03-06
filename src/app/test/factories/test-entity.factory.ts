@@ -91,7 +91,7 @@ export class TestEntityFactory {
     return { ...TestEntityFactory.createPiece(piece), isSpanningSegment: true }
   }
 
-  public static createActionTrigger(actionTrigger: Partial<ActionTrigger<KeyboardTriggerData>> = {}): ActionTrigger<KeyboardTriggerData> {
+  public static createTrigger(trigger: Partial<ActionTrigger<KeyboardTriggerData>> = {}): ActionTrigger<KeyboardTriggerData> {
     return {
       id: 'action-trigger-id',
       actionId: 'action-trigger-action-id',
@@ -103,11 +103,11 @@ export class TestEntityFactory {
         triggerOn: KeyEventType.RELEASED,
         overrideColor: '',
       },
-      ...actionTrigger,
+      ...trigger,
     }
   }
 
-  public static createAction(actionTrigger: Partial<Tv2PartAction> = {}): Tv2PartAction {
+  public static createAction(trigger: Partial<Tv2PartAction> = {}): Tv2PartAction {
     return {
       id: 'action-id',
       name: 'action-name',
@@ -117,7 +117,7 @@ export class TestEntityFactory {
       metadata: {
         contentType: Tv2ActionContentType.CAMERA,
       },
-      ...actionTrigger,
+      ...trigger,
     }
   }
 

@@ -8,17 +8,12 @@ import { NotificationService } from '../../shared/services/notification.service'
 
 describe(TriggerStateService.name, () => {
   it('should be created', () => {
-    const actionTriggerService: TriggerService = mock<TriggerService>()
-    when(actionTriggerService.getTriggers()).thenReturn(of([]))
+    const triggerService: TriggerService = mock<TriggerService>()
+    when(triggerService.getTriggers()).thenReturn(of([]))
 
     const connectionStatusObserver: ConnectionStatusObserver = mock(ConnectionStatusObserver)
-    const actionTriggerEventObserver: TriggerEventObserver = mock(TriggerEventObserver)
-    const testee: TriggerStateService = new TriggerStateService(
-      instance(actionTriggerService),
-      instance(connectionStatusObserver),
-      instance(mock(NotificationService)),
-      instance(actionTriggerEventObserver)
-    )
+    const triggerEventObserver: TriggerEventObserver = mock(TriggerEventObserver)
+    const testee: TriggerStateService = new TriggerStateService(instance(triggerService), instance(connectionStatusObserver), instance(mock(NotificationService)), instance(triggerEventObserver))
 
     expect(testee).toBeTruthy()
   })

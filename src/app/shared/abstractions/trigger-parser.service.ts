@@ -3,6 +3,6 @@ import { KeyboardTriggerData } from '../models/keyboard-trigger-data'
 
 export abstract class TriggerParser {
   public abstract parseTriggerData(data: unknown): KeyboardTriggerData
-  public abstract parseTriggers(actionTriggers: unknown): Trigger[]
-  public abstract parseTrigger(actionTrigger: unknown): Trigger
+  public abstract parseTriggers(triggers: unknown): Trigger[]
+  public abstract parseTrigger(trigger: unknown): Trigger
 }

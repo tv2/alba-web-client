@@ -8,7 +8,7 @@ import { KeyboardTriggerData } from '../models/keyboard-trigger-data'
 import { TriggerType } from '../enums/trigger-type'
 
 @Injectable()
-export class ZodActionTriggerParser extends TriggerParser {
+export class ZodTriggerParser extends TriggerParser {
   constructor() {
     super()
   }
@@ -48,11 +48,11 @@ export class ZodActionTriggerParser extends TriggerParser {
     return this.zodActionTriggerDataParser.parse(data)
   }
 
-  public parseTriggers(actionTriggers: Trigger[]): Trigger[] {
-    return this.triggerSchema.array().parse(actionTriggers)
+  public parseTriggers(triggers: Trigger[]): Trigger[] {
+    return this.triggerSchema.array().parse(triggers)
   }
 
-  public parseTrigger(actionTriggers: Trigger): Trigger {
-    return this.triggerSchema.parse(actionTriggers)
+  public parseTrigger(triggers: Trigger): Trigger {
+    return this.triggerSchema.parse(triggers)
   }
 }
