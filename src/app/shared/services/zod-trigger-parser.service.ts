@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
-import { ActionTriggerParser } from '../abstractions/action-trigger-parser.service'
-import { Trigger } from '../models/action-trigger'
+import { TriggerParser } from '../abstractions/trigger-parser.service'
+import { Trigger } from '../models/trigger'
 import * as zod from 'zod'
 import { Keys } from 'src/app/keyboard/value-objects/key-binding'
 import { KeyEventType } from 'src/app/keyboard/value-objects/key-event-type'
@@ -8,7 +8,7 @@ import { KeyboardTriggerData } from '../models/keyboard-trigger-data'
 import { TriggerType } from '../enums/trigger-type'
 
 @Injectable()
-export class ZodActionTriggerParser extends ActionTriggerParser {
+export class ZodActionTriggerParser extends TriggerParser {
   constructor() {
     super()
   }
@@ -29,7 +29,7 @@ export class ZodActionTriggerParser extends ActionTriggerParser {
     data: zod
       .object({})
       .passthrough()
-      .transform((data: unknown) => this.parseActionTriggerData(data)),
+      .transform((data: unknown) => this.parseTriggerData(data)),
   })
 
   private readonly zodMacroTriggerParser = zod.object({
@@ -39,20 +39,20 @@ export class ZodActionTriggerParser extends ActionTriggerParser {
     data: zod
       .object({})
       .passthrough()
-      .transform((data: unknown) => this.parseActionTriggerData(data)),
+      .transform((data: unknown) => this.parseTriggerData(data)),
   })
 
   private readonly triggerSchema = zod.discriminatedUnion('type', [this.zodActionTriggerParser, this.zodMacroTriggerParser])
 
-  public parseActionTriggerData(data: unknown): KeyboardTriggerData {
+  public parseTriggerData(data: unknown): KeyboardTriggerData {
     return this.zodActionTriggerDataParser.parse(data)
   }
 
-  public parseActionTriggers(actionTriggers: Trigger[]): Trigger[] {
+  public parseTriggers(actionTriggers: Trigger[]): Trigger[] {
     return this.triggerSchema.array().parse(actionTriggers)
   }
 
-  public parseActionTrigger(actionTriggers: Trigger): Trigger {
+  public parseTrigger(actionTriggers: Trigger): Trigger {
     return this.triggerSchema.parse(actionTriggers)
   }
 }

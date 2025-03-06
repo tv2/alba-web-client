@@ -24,10 +24,10 @@ import { BasicRundownService } from './abstractions/basic-rundown.service'
 import { HttpBasicRundownService } from './services/http/http-basic-rundown.service'
 import { EntityParser } from './abstractions/entity-parser.service'
 import { ZodEntityParser } from './parsers/zod-entity-parser.service'
-import { ActionTriggerStateService } from './services/action-trigger-state.service'
+import { TriggerStateService } from './services/trigger-state.service'
 import { ActionTriggerEventObserver } from './services/action-trigger-event-observer.service'
-import { ActionTriggerEventParser } from './abstractions/action-trigger-event-parser'
-import { ZodActionTriggerEventParser } from './parsers/zod-action-trigger-event-parser.service'
+import { TriggerEventParser } from './abstractions/trigger-event-parser'
+import { ZodTriggerEventParser } from './parsers/zod-trigger-event-parser.service'
 import { FortAwesomeIconService } from './services/http/http-icon.service'
 import { IconService } from './abstractions/icon.service'
 import { ZodMediaEventParserService } from './parsers/zod-media-event-parser.service'
@@ -74,13 +74,13 @@ import { ZodMacroEventParser } from './parsers/zod-macro-event-parser.service'
     PieceEntityService,
     RundownTimingService,
     RundownTimingContextStateService,
-    ActionTriggerStateService,
+    TriggerStateService,
     ActionTriggerEventObserver,
     MacroEventObserver,
     ActionEventObserver,
     ConfigurationEventObserver,
     { provide: MacroEventParser, useClass: ZodMacroEventParser },
-    { provide: ActionTriggerEventParser, useClass: ZodActionTriggerEventParser },
+    { provide: TriggerEventParser, useClass: ZodTriggerEventParser },
     { provide: ActionEventParser, useClass: ZodActionEventParser },
     { provide: ConfigurationEventParser, useClass: ZodConfigurationEventParser },
     MediaEventObserver,

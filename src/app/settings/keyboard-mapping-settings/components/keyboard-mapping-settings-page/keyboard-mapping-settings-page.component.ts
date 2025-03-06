@@ -1,16 +1,16 @@
 import { Logger } from 'src/app/core/abstractions/logger.service'
 import { Component, OnDestroy, OnInit } from '@angular/core'
-import { ActionTrigger, MacroTrigger, Trigger } from 'src/app/shared/models/action-trigger'
-import { ActionTriggerStateService } from 'src/app/core/services/action-trigger-state.service'
+import { ActionTrigger, MacroTrigger, Trigger } from 'src/app/shared/models/trigger'
+import { TriggerStateService } from 'src/app/core/services/trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
 import { Tv2Action, Tv2ActionContentType, Tv2PartAction } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
-import { ActionTriggerService } from '../../../../shared/abstractions/action-trigger.service'
+import { TriggerService } from '../../../../shared/abstractions/trigger.service'
 import { NotificationService } from '../../../../shared/services/notification.service'
-import { ActionTriggerParser } from '../../../../shared/abstractions/action-trigger-parser.service'
+import { TriggerParser } from '../../../../shared/abstractions/trigger-parser.service'
 import { FormatKeyboardKeysPipe } from '../../../../shared/pipes/format-keyboard-keys.pipe'
 import { EditKeyboardMappingDialogComponent } from '../edit-keyboard-mapping-dialog/edit-keyboard-mapping-dialog.component'
 import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/confirmation-dialog/confirmation-dialog.component'
@@ -59,9 +59,9 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   private readonly unsubscribeSubject: Subject<void> = new Subject()
 
   constructor(
-    private readonly actionTriggerStateService: ActionTriggerStateService,
-    private readonly actionTriggerService: ActionTriggerService,
-    private readonly actionTriggerParser: ActionTriggerParser,
+    private readonly actionTriggerStateService: TriggerStateService,
+    private readonly actionTriggerService: TriggerService,
+    private readonly actionTriggerParser: TriggerParser,
     private readonly actionStateService: ActionStateService,
     private readonly dialogService: DialogService,
     private readonly notificationService: NotificationService,
@@ -117,7 +117,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
         }
         this.keyboardMappings.splice(index, 1)
 
-        this.actionTriggerService.deleteActionTrigger(actionTrigger.actionTrigger.id).subscribe()
+        this.actionTriggerService.deleteTrigger(actionTrigger.actionTrigger.id).subscribe()
         this.notificationService.createInfoNotification($localize`keyboard-mapping-settings-page.delete-keyboard-mapping.success`)
       },
       DialogColorScheme.LIGHT,
@@ -135,7 +135,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       id: '', // Will be set by the backend
     }
 
-    this.actionTriggerService.createActionTrigger(duplicatedActionTriggerFromKeyboardMapping).subscribe()
+    this.actionTriggerService.createTrigger(duplicatedActionTriggerFromKeyboardMapping).subscribe()
     this.notificationService.createInfoNotification($localize`keyboard-mapping-settings-page.duplicate-keyboard-mapping.success`)
   }
 
@@ -144,7 +144,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       if (!createdKeyboardMappingResponse) {
         return
       }
-      this.actionTriggerService.createActionTrigger(createdKeyboardMappingResponse.keyboardMapping.actionTrigger).subscribe()
+      this.actionTriggerService.createTrigger(createdKeyboardMappingResponse.keyboardMapping.actionTrigger).subscribe()
       this.notificationService.createInfoNotification($localize`keyboard-mapping-settings-page.create-keyboard-mapping.success`)
       if (!createdKeyboardMappingResponse.shouldClose) {
         this.openCreateKeyboardMapping()
@@ -159,7 +159,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
         if (!updatedKeyboardMappingResponse) {
           return
         }
-        this.actionTriggerService.updateActionTrigger(updatedKeyboardMappingResponse.keyboardMapping.actionTrigger).subscribe()
+        this.actionTriggerService.updateTrigger(updatedKeyboardMappingResponse.keyboardMapping.actionTrigger).subscribe()
         this.notificationService.createInfoNotification($localize`keyboard-mapping-settings-page.update-keyboard-mapping.success`)
       },
       keyboardMapping
@@ -177,7 +177,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
         if (!this.actions.some(action => action.id === this.getTriggerTypeId(actionTrigger))) {
           return
         }
-        return actionTriggerAlreadyExist ? this.actionTriggerService.updateActionTrigger(actionTrigger).subscribe() : this.actionTriggerService.createActionTrigger(actionTrigger).subscribe()
+        return actionTriggerAlreadyExist ? this.actionTriggerService.updateTrigger(actionTrigger).subscribe() : this.actionTriggerService.createTrigger(actionTrigger).subscribe()
       })
     )
       .then(() => {
@@ -212,7 +212,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
 
   public validateActionTriggers(actionTriggers: Trigger[]): boolean {
     try {
-      return !!this.actionTriggerParser.parseActionTriggers(actionTriggers)
+      return !!this.actionTriggerParser.parseTriggers(actionTriggers)
     } catch {
       return false
     }
@@ -230,7 +230,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
 
         this.selectedKeyboardMappings.clear()
 
-        Promise.all(actionTriggerIdsToBeDeleted.map(id => this.actionTriggerService.deleteActionTrigger(id).subscribe()))
+        Promise.all(actionTriggerIdsToBeDeleted.map(id => this.actionTriggerService.deleteTrigger(id).subscribe()))
           .then(() => this.notificationService.createInfoNotification($localize`keyboard-mapping-settings-page.delete-all-keyboard-mappings.success ${actionTriggerIdsToBeDeleted.length}`))
           .catch(error => {
             this.logger.data(error).error('Failed deleting one or more of teh selected keyboard mappings.')

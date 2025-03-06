@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core'
 import { BehaviorSubject, Observable, SubscriptionLike } from 'rxjs'
 import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
 import { KeyBindingService } from '../abstractions/key-binding.service'
-import { ActionTriggerStateService } from '../../core/services/action-trigger-state.service'
+import { TriggerStateService } from '../../core/services/trigger-state.service'
 import { ActionStateService } from '../../shared/services/action-state.service'
-import { ActionTrigger, Trigger } from '../../shared/models/action-trigger'
+import { ActionTrigger, Trigger } from '../../shared/models/trigger'
 import { Action } from '../../shared/models/action'
 import { RundownStateService } from '../../core/services/rundown-state.service'
 import { Rundown } from '../../core/models/rundown'
@@ -30,7 +30,7 @@ const GRAPHICS_COLOR: string = 'var(--tv2-graphics-color)'
 const TRANSITION_COLOR: string = 'var(--tv2-transition-color)'
 
 @Injectable()
-export class ActionTriggerProducerKeyBindingService implements KeyBindingService {
+export class TriggerProducerKeyBindingService implements KeyBindingService {
   private actions: Tv2Action[] = []
   private rundown?: Rundown
   private systemKeyBindings: KeyBinding[] = []
@@ -48,7 +48,7 @@ export class ActionTriggerProducerKeyBindingService implements KeyBindingService
   private readonly logger: Logger
 
   constructor(
-    private readonly actionTriggerStateService: ActionTriggerStateService,
+    private readonly actionTriggerStateService: TriggerStateService,
     private readonly actionStateService: ActionStateService,
     private readonly rundownStateService: RundownStateService,
     private readonly actionParser: Tv2ActionParser,

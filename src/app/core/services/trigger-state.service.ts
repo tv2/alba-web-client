@@ -1,18 +1,18 @@
 import { Injectable } from '@angular/core'
 import { BehaviorSubject, Observable } from 'rxjs'
-import { Trigger } from '../../shared/models/action-trigger'
+import { Trigger } from '../../shared/models/trigger'
 import { ConnectionStatusObserver } from './connection-status-observer.service'
-import { ActionTriggerService } from '../../shared/abstractions/action-trigger.service'
-import { ActionTriggerCreatedEvent, ActionTriggerDeletedEvent, ActionTriggerUpdatedEvent } from '../models/action-trigger-event'
+import { TriggerService } from '../../shared/abstractions/trigger.service'
+import { ActionTriggerCreatedEvent, ActionTriggerDeletedEvent, ActionTriggerUpdatedEvent } from '../models/trigger-event'
 import { ActionTriggerEventObserver } from './action-trigger-event-observer.service'
 import { NotificationService } from '../../shared/services/notification.service'
 
 @Injectable()
-export class ActionTriggerStateService {
+export class TriggerStateService {
   private readonly actionTriggersSubject: BehaviorSubject<Trigger[]> = new BehaviorSubject<Trigger[]>([])
 
   constructor(
-    private readonly actionTriggerService: ActionTriggerService,
+    private readonly actionTriggerService: TriggerService,
     private readonly connectionStatusObserver: ConnectionStatusObserver,
     private readonly notificationService: NotificationService,
     private readonly actionTriggerEventObserver: ActionTriggerEventObserver
@@ -23,7 +23,7 @@ export class ActionTriggerStateService {
   }
 
   private resetActionTriggers(): void {
-    this.actionTriggerService.getActionTriggers().subscribe(actionTriggers => this.actionTriggersSubject.next(actionTriggers))
+    this.actionTriggerService.getTriggers().subscribe(actionTriggers => this.actionTriggersSubject.next(actionTriggers))
   }
 
   private subscribeToActionTriggerEvents(): void {
