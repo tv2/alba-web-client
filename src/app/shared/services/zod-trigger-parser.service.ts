@@ -25,7 +25,7 @@ export class ZodTriggerParser extends TriggerParser {
     id: zod.string().min(1),
     actionId: zod.string().min(1),
     type: zod.literal(TriggerType.ACTION),
-    actionArguments: zod.number().or(zod.string()),
+    actionArguments: zod.number().or(zod.string().optional()).optional(),
     data: zod
       .object({})
       .passthrough()
