@@ -13,11 +13,11 @@ import { EventSubscription } from '../../../event-system/abstractions/event-obse
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 
 @Component({
-  selector: 'sofie-static-buttons',
-  templateUrl: './static-buttons.component.html',
-  styleUrls: ['./static-buttons.component.scss'],
+  selector: 'sofie-quick-actions',
+  templateUrl: './quick-actions.component.html',
+  styleUrls: ['./quick-actions.component.scss'],
 })
-export class StaticButtonsComponent implements OnInit, OnDestroy {
+export class QuickActionsComponent implements OnInit, OnDestroy {
   @Input()
   public rundown: Rundown
 

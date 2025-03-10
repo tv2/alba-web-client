@@ -64,7 +64,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     private readonly timeService: TimeService,
     logger: Logger
   ) {
-    this.logger = logger.tag('StandaloneActionsShelfComponent')
+    this.logger = logger.tag('ActionPanelsComponent')
   }
 
   public ngOnInit(): void {

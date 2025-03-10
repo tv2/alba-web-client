@@ -982,6 +982,10 @@
         <source>standalone-action-shelf.no-active-rundown.sub-title</source>
         <target state="new">Activate a Rundown to continue</target>
       </trans-unit>
+      <trans-unit id="7214189662918543906" datatype="html">
+        <source>quick-actions.title</source>
+        <target state="new">Quick actions</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
