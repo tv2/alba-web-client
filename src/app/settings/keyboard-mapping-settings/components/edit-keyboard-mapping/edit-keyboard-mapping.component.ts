@@ -7,6 +7,7 @@ import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapp
 import { Tv2Action, Tv2PartAction } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
+import { TriggerType } from '../../../../shared/enums/trigger-type'
 
 const KEYBOARD_ACTION_CONTROL_ID: string = 'actionId'
 const KEYBOARD_KEYS_CONTROL_ID: string = 'keys'
@@ -69,6 +70,7 @@ export class EditKeyboardMappingComponent implements OnInit {
     this.triggerForm = this.formBuilder.group({
       actionId: ['', [Validators.required]],
       data: this.triggerDataForm,
+      type: TriggerType.ACTION,
     })
   }
 
