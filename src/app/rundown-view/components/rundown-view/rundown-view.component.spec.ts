@@ -10,6 +10,8 @@ import { TestLoggerFactory } from '../../../test/factories/test-logger.factory'
 import { Rundown } from '../../../core/models/rundown'
 import { ConnectionStatusObserver } from '../../../core/services/connection-status-observer.service'
 import { NotificationService } from '../../../shared/services/notification.service'
+import { ConfigurationService } from '../../../shared/services/configuration.service'
+import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
 
 describe('RundownViewComponent', () => {
   it('should create', async () => {
@@ -36,6 +38,8 @@ async function configureTestBed(
       { provide: ConnectionStatusObserver, useValue: mockedConnectionStatusObserver },
       { provide: KeyboardConfigurationService, useValue: mockedKeyboardConfigurationService },
       { provide: NotificationService, useValue: instance(notificationService) },
+      { provide: ConfigurationService, useValue: instance(createMockOfConfigurationService()) },
+      { provide: ConfigurationEventObserver, useValue: instance(mock<ConfigurationEventObserver>()) },
       { provide: Logger, useValue: createLogger() },
     ],
     declarations: [RundownViewComponent],
@@ -69,6 +73,12 @@ function createMockOfActivatedRoute(params: { paramMap?: ParamMap } = {}): Activ
   when(mockedActivatedRoute.snapshot).thenReturn(instance(mockedActivatedRouteSnapshot))
 
   return mockedActivatedRoute
+}
+
+function createMockOfConfigurationService(): ConfigurationService {
+  const mockConfigurationService: ConfigurationService = mock<ConfigurationService>()
+  when(mockConfigurationService.getShelfConfiguration()).thenReturn(new Observable())
+  return mockConfigurationService
 }
 
 function createLogger(): Logger {

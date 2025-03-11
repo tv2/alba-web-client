@@ -1,26 +1,26 @@
-import { Component, OnDestroy, OnInit } from '@angular/core'
-import { ShelfActionPanelConfiguration, ShelfConfiguration } from 'src/app/shared/models/shelf-configuration'
-import { ConfigurationService } from '../../../../shared/services/configuration.service'
-import { ConfigurationEventObserver } from '../../../../core/services/configuration-event-observer'
-import { ShelfConfigurationUpdatedEvent } from '../../../../core/models/configuration-event'
-import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
+import { Component, Input, OnInit } from '@angular/core'
+import { Icon, IconSize } from '../../../../shared/enums/icon'
+import { ShelfActionPanelConfiguration, ShelfConfiguration } from '../../../../shared/models/shelf-configuration'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
-import { Icon, IconSize } from 'src/app/shared/enums/icon'
-import { DialogService } from '../../../../shared/services/dialog.service'
-import { ConfigurationParser } from '../../../../shared/abstractions/configuration-parser.service'
+import { SelectOption } from '../../../../shared/models/select-option'
 import { Tv2ActionContentType } from '../../../../shared/models/tv2-action'
+import { ConfigurationService } from '../../../../shared/services/configuration.service'
+import { ConfigurationParser } from '../../../../shared/abstractions/configuration-parser.service'
+import { DialogService } from '../../../../shared/services/dialog.service'
 import { TranslateActionTypePipe } from '../../../../shared/pipes/translate-action-type.pipe'
 import { NotificationService } from '../../../../shared/services/notification.service'
+import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { EditShelfActionPanelConfigurationDialogComponent } from '../edit-shelf-action-panel-confinguration-dialog/edit-shelf-action-panel-configuration-dialog.component'
-import { SelectOption } from '../../../../shared/models/select-option'
-import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/confirmation-dialog/confirmation-dialog.component'
 
 @Component({
-  selector: 'sofie-action-panel',
-  templateUrl: './shelf-action-panel-settings-page.component.html',
-  styleUrls: ['./shelf-action-panel-settings-page.component.scss'],
+  selector: 'sofie-shelf-action-panels-configuration',
+  templateUrl: './shelf-action-panels-configuration.component.html',
+  styleUrls: ['./shelf-action-panels-configuration.component.scss'],
 })
-export class ShelfActionPanelSettingsPageComponent implements OnInit, OnDestroy {
+export class ShelfActionPanelsConfigurationComponent implements OnInit {
+  @Input()
+  public shelfConfiguration: ShelfConfiguration
+
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
   protected readonly shelfConfigurationFileName: string = 'shelf-configuration'
@@ -43,16 +43,13 @@ export class ShelfActionPanelSettingsPageComponent implements OnInit, OnDestroy 
     },
   ]
 
-  public shelfConfiguration: ShelfConfiguration
   public actionPanelNameSearchQuery: string
   public actionContentMultiSelectOptions: SelectOption<Tv2ActionContentType>[] = []
 
   private actionContentSearchQuery: Tv2ActionContentType[] = []
 
-  private shelfConfigurationEventSubscription: EventSubscription
   constructor(
     private readonly configurationService: ConfigurationService,
-    private readonly configurationEventObserver: ConfigurationEventObserver,
     private readonly configurationParser: ConfigurationParser,
     private readonly dialogService: DialogService,
     private readonly translationActionTypePipe: TranslateActionTypePipe,
@@ -60,15 +57,7 @@ export class ShelfActionPanelSettingsPageComponent implements OnInit, OnDestroy 
   ) {}
 
   public ngOnInit(): void {
-    this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => this.updateShelfConfiguration(shelfConfiguration))
-    this.shelfConfigurationEventSubscription = this.configurationEventObserver.subscribeToShelfUpdated((shelfConfigurationUpdateEvent: ShelfConfigurationUpdatedEvent) =>
-      this.updateShelfConfiguration(shelfConfigurationUpdateEvent.shelfConfiguration)
-    )
     this.actionContentMultiSelectOptions = this.createActionContentMultiSelectOptions()
-  }
-
-  private updateShelfConfiguration(shelfConfiguration: ShelfConfiguration): void {
-    this.shelfConfiguration = shelfConfiguration
   }
 
   private createActionContentMultiSelectOptions(): SelectOption<Tv2ActionContentType>[] {
@@ -198,9 +187,5 @@ export class ShelfActionPanelSettingsPageComponent implements OnInit, OnDestroy 
       return true
     }
     return actionPanel.actionFilter.some(filter => this.actionContentSearchQuery.includes(filter))
-  }
-
-  public ngOnDestroy(): void {
-    this.shelfConfigurationEventSubscription.unsubscribe()
   }
 }
