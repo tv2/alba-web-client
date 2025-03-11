@@ -7,11 +7,11 @@ import { Tv2ActionPanelComponent } from './components/tv2-action-panel/tv2-actio
 import { Tv2ActionCardComponent } from './components/tv2-action-card/tv2-action-card.component'
 import { ActionPlayheadComponent } from './components/action-playhead/action-playhead.component'
 import { ActionPanelsComponent } from './components/action-panels/action-panels.component'
-import { QuickActionsComponent } from './components/static-buttons/quick-actions.component'
+import { StaticActionsComponent } from './components/static-buttons/static-actions.component'
 
 @NgModule({
-  declarations: [ProducerShelfComponent, Tv2ActionPanelComponent, Tv2ActionCardComponent, ActionPlayheadComponent, ActionPanelsComponent, QuickActionsComponent],
+  declarations: [ProducerShelfComponent, Tv2ActionPanelComponent, Tv2ActionCardComponent, ActionPlayheadComponent, ActionPanelsComponent, StaticActionsComponent],
   imports: [CommonModule, SharedModule, KeyboardModule, NgOptimizedImage],
-  exports: [ProducerShelfComponent, Tv2ActionCardComponent, Tv2ActionPanelComponent, ActionPanelsComponent, QuickActionsComponent],
+  exports: [ProducerShelfComponent, Tv2ActionCardComponent, Tv2ActionPanelComponent, ActionPanelsComponent, StaticActionsComponent],
 })
 export class ProducerShelfModule {}

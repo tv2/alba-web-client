@@ -737,8 +737,8 @@
       <trans-unit id="3102942479482727432" datatype="html">
         <source>standalone-action-shelf.no-active-rundown.sub-title</source>
       </trans-unit>
-      <trans-unit id="7214189662918543906" datatype="html">
-        <source>quick-actions.title</source>
+      <trans-unit id="1797188069850281270" datatype="html">
+        <source>static-actions.title</source>
       </trans-unit>
     </body>
   </file>
