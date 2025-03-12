@@ -54,8 +54,8 @@
         <source>rundown-overview.settings.title</source>
         <target>Settings</target>
       </trans-unit>
-      <trans-unit id="7618983089240067205" datatype="html">
-        <source>action-triggers.shortcut.label</source>
+      <trans-unit id="7566366943187334529" datatype="html">
+        <source>triggers.shortcut.label</source>
         <target>Shortcut</target>
       </trans-unit>
       <trans-unit id="1532790028301204513" datatype="html">
@@ -78,12 +78,12 @@
         <source>global.delete-selected.label</source>
         <target>Delete selected</target>
       </trans-unit>
-      <trans-unit id="9158000000301348817" datatype="html">
-        <source>action-triggers.trigger-on.label</source>
+      <trans-unit id="8291694040961191670" datatype="html">
+        <source>triggers.trigger-on.label</source>
         <target>Trigger on</target>
       </trans-unit>
-      <trans-unit id="5943393457796095490" datatype="html">
-        <source>action-triggers.physical-mapping.label</source>
+      <trans-unit id="7368301043834109529" datatype="html">
+        <source>triggers.physical-mapping.label</source>
         <target>Physical mapping</target>
       </trans-unit>
       <trans-unit id="7955116266682092985" datatype="html">
@@ -106,8 +106,8 @@
         <source>settings.keyboard-mappings.title</source>
         <target>Keyboard mappings</target>
       </trans-unit>
-      <trans-unit id="4177582797246824978" datatype="html">
-        <source>action-triggers.physical-mapping-help.tooltip</source>
+      <trans-unit id="5313661335707627804" datatype="html">
+        <source>triggers.physical-mapping-help.tooltip</source>
         <target>The physical key combination that should be shown on the virtual keyboard in the rundown view. The field should only be used if the key combination is altered by a key mapping software like AutoHotKey.</target>
       </trans-unit>
       <trans-unit id="9012317992372082365" datatype="html">
@@ -386,20 +386,20 @@
         <source>notification-icon.toggle-panel.tooltip</source>
         <target>Click to toggle notification panel</target>
       </trans-unit>
-      <trans-unit id="3299373246271290710" datatype="html">
-        <source>action-triggers.action.label</source>
+      <trans-unit id="3621070710369074397" datatype="html">
+        <source>triggers.action.label</source>
         <target>Action</target>
       </trans-unit>
       <trans-unit id="719177318571875364" datatype="html">
         <source>common.form-required-field.button-tooltip</source>
         <target>Please fill out the required field(s):</target>
       </trans-unit>
-      <trans-unit id="5742386463554387927" datatype="html">
-        <source>action-triggers.shortcut.error</source>
+      <trans-unit id="5350203098657483119" datatype="html">
+        <source>triggers.shortcut.error</source>
         <target>A shortcut is required.</target>
       </trans-unit>
-      <trans-unit id="6359779760013296434" datatype="html">
-        <source>action-triggers.trigger-on.error</source>
+      <trans-unit id="3334822470350587132" datatype="html">
+        <source>triggers.trigger-on.error</source>
         <target>Please select how the shortcut should trigger.</target>
       </trans-unit>
       <trans-unit id="2681623047552625544" datatype="html">
@@ -418,12 +418,12 @@
         <source>action-panel.rank.error</source>
         <target>The panel must have a rank provided.</target>
       </trans-unit>
-      <trans-unit id="6191074751909534346" datatype="html">
-        <source>action-triggers.selected-action.label</source>
+      <trans-unit id="7359740736604116767" datatype="html">
+        <source>triggers.selected-action.label</source>
         <target>Selected action</target>
       </trans-unit>
-      <trans-unit id="5115532688749023793" datatype="html">
-        <source>action-triggers.no-selected-action.label</source>
+      <trans-unit id="1450801184664685229" datatype="html">
+        <source>triggers.no-selected-action.label</source>
         <target>No selected action</target>
       </trans-unit>
       <trans-unit id="4104115551404451182" datatype="html">
@@ -471,23 +471,23 @@
         <target>Save and create new</target>
       </trans-unit>
       <trans-unit id="3477258835430959446" datatype="html">
-        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/></source>
-        <target>The <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/> selected keyboard mappings have been deleted.</target>
+        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="triggerIdsToBeDeleted.length"/></source>
+        <target>The <x id="PH" equiv-text="triggerIdsToBeDeleted.length"/> selected keyboard mappings have been deleted.</target>
       </trans-unit>
       <trans-unit id="5805882241277564116" datatype="html">
         <source>keyboard-mapping-settings-page-import-keyboard-mappings.actions-missing</source>
         <target>One or more keyboard mappings contained invalid actions and were not imported!</target>
       </trans-unit>
-      <trans-unit id="8483503986037571867" datatype="html">
-        <source>action-triggers.override-color.label</source>
+      <trans-unit id="2426520705907803864" datatype="html">
+        <source>triggers.override-color.label</source>
         <target>Override key color</target>
       </trans-unit>
       <trans-unit id="2313705565869821168" datatype="html">
         <source>color-picker.choose-color.placeholder</source>
         <target>Choose a color</target>
       </trans-unit>
-      <trans-unit id="4439615397476866844" datatype="html">
-        <source>action-triggers.override-color.help-text</source>
+      <trans-unit id="5095865631290138946" datatype="html">
+        <source>triggers.override-color.help-text</source>
         <target>Choose a color if you want to override the key color of the keyboard mapping.</target>
       </trans-unit>
       <trans-unit id="1585014730962068045" datatype="html">
@@ -554,8 +554,8 @@
         <source>mini-shelf-cycle.error.backwards-cycle</source>
         <target>Unable to cycle backwards in mini shelves.</target>
       </trans-unit>
-      <trans-unit id="6972672325717995064" datatype="html">
-        <source>action-triggers.update-shortcut.error</source>
+      <trans-unit id="2960150459889535639" datatype="html">
+        <source>triggers.update-shortcut.error</source>
         <target>Failed to update mapping.</target>
       </trans-unit>
       <trans-unit id="5712347425064247851" datatype="html">

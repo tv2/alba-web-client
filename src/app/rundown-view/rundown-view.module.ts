@@ -27,7 +27,7 @@ import { ProducerKeyboardConfigurationService } from './services/producer-keyboa
 import { SystemKeyBindingFactory } from './factories/system-key-binding-factory.service'
 import { OnAirDetailsPanelComponent } from './components/on-air-details-panel/on-air-details-panel.component'
 import { CountdownLabelComponent } from './components/countdown-label/countdown-label.component'
-import { ActionTriggerProducerKeyBindingService } from './services/action-trigger-producer-key-binding.service'
+import { TriggerProducerKeyBindingService } from './services/trigger-producer-key-binding.service'
 import { MiniShelfComponent } from './components/mini-shelf/mini-shelf.component'
 import { PieceTooltipComponent } from './components/rundown-tooltips/piece-tooltip/piece-tooltip.component'
 import { MiniShelfCycleService } from './services/mini-shelf-cycle.service'
@@ -75,7 +75,7 @@ import { TakeModeStatusBarComponent } from './components/take-mode-status-bar/ta
   exports: [SegmentComponent],
   providers: [
     Tv2PieceGroupService,
-    { provide: KeyBindingService, useClass: ActionTriggerProducerKeyBindingService },
+    { provide: KeyBindingService, useClass: TriggerProducerKeyBindingService },
     Tv2PieceTooltipContentFieldService,
     { provide: KeyboardConfigurationService, useClass: ProducerKeyboardConfigurationService },
     MiniShelfCycleService,

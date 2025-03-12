@@ -23,10 +23,10 @@ import { Tv2ActionParser } from './abstractions/tv2-action-parser.service'
 import { ZodTv2ActionParser } from './services/zod-tv2-action-parser.service'
 import { RundownNavigationService } from './services/rundown-navigation.service'
 import { TimerPipe } from './pipes/timer/timer.pipe'
-import { ActionTriggerService } from './abstractions/action-trigger.service'
-import { HttpActionTriggerService } from './services/http/http-action-trigger.service'
-import { ActionTriggerParser } from './abstractions/action-trigger-parser.service'
-import { ZodActionTriggerParser } from './services/zod-action-trigger-parser.service'
+import { TriggerService } from './abstractions/trigger.service'
+import { HttpTriggerService } from './services/http/http-trigger.service'
+import { TriggerParser } from './abstractions/trigger-parser.service'
+import { ZodTriggerParser } from './services/zod-trigger-parser.service'
 import { HttpClientModule } from '@angular/common/http'
 import { HttpErrorService } from './services/http/http-error.service'
 import { Logger } from '../core/abstractions/logger.service'
@@ -195,9 +195,9 @@ import { MacroParser } from './abstractions/macro-parser.service'
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
     { provide: ActionService, useClass: HttpActionService },
-    { provide: ActionTriggerService, useClass: HttpActionTriggerService },
+    { provide: TriggerService, useClass: HttpTriggerService },
     { provide: ActionParser, useClass: ZodActionParser },
-    { provide: ActionTriggerParser, useClass: ZodActionTriggerParser },
+    { provide: TriggerParser, useClass: ZodTriggerParser },
     { provide: MacroParser, useClass: ZodMacroParser },
     { provide: Tv2ActionParser, useClass: ZodTv2ActionParser },
     { provide: ConfigurationParser, useClass: ZodConfigurationParser },

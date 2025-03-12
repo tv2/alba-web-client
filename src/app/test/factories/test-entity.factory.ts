@@ -1,6 +1,6 @@
 import { PieceLifespan } from 'src/app/core/models/piece-lifespan'
 import { KeyEventType } from 'src/app/keyboard/value-objects/key-event-type'
-import { ActionTrigger } from 'src/app/shared/models/action-trigger'
+import { ActionTrigger } from 'src/app/shared/models/trigger'
 import { PartActionType } from 'src/app/shared/models/action-type'
 import { KeyboardTriggerData } from 'src/app/shared/models/keyboard-trigger-data'
 import { Tv2ActionContentType, Tv2PartAction, Tv2VideoClipAction } from 'src/app/shared/models/tv2-action'
@@ -16,6 +16,7 @@ import { Tv2SegmentMetadata } from '../../core/models/tv2-segment-metadata'
 import { StudioConfiguration } from '../../shared/models/studio-configuration'
 import { Media } from '../../shared/services/media'
 import { TakeMode } from 'src/app/core/enums/take-mode'
+import { TriggerType } from '../../shared/enums/trigger-type'
 
 type AugmentedPiece = Piece & {
   isSpanningSegment?: boolean
@@ -90,10 +91,11 @@ export class TestEntityFactory {
     return { ...TestEntityFactory.createPiece(piece), isSpanningSegment: true }
   }
 
-  public static createActionTrigger(actionTrigger: Partial<ActionTrigger<KeyboardTriggerData>> = {}): ActionTrigger<KeyboardTriggerData> {
+  public static createTrigger(trigger: Partial<ActionTrigger<KeyboardTriggerData>> = {}): ActionTrigger<KeyboardTriggerData> {
     return {
       id: 'action-trigger-id',
       actionId: 'action-trigger-action-id',
+      type: TriggerType.ACTION,
       data: {
         keys: ['random-key'],
         actionArguments: 100,
@@ -101,11 +103,11 @@ export class TestEntityFactory {
         triggerOn: KeyEventType.RELEASED,
         overrideColor: '',
       },
-      ...actionTrigger,
+      ...trigger,
     }
   }
 
-  public static createAction(actionTrigger: Partial<Tv2PartAction> = {}): Tv2PartAction {
+  public static createAction(trigger: Partial<Tv2PartAction> = {}): Tv2PartAction {
     return {
       id: 'action-id',
       name: 'action-name',
@@ -115,7 +117,7 @@ export class TestEntityFactory {
       metadata: {
         contentType: Tv2ActionContentType.CAMERA,
       },
-      ...actionTrigger,
+      ...trigger,
     }
   }
 

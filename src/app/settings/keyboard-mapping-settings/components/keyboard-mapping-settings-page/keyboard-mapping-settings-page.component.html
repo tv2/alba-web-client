@@ -5,8 +5,8 @@
             <sofie-spacer />
             <sofie-button-group>
                 <sofie-button i18n (click)="openCreateKeyboardMapping()">global.create.label</sofie-button>
-                <sofie-json-export-button [data]="getActionTriggersFromKeyboardMappings()" [fileName]="keyboardMappingsFileName" />
-                <sofie-json-import-button (onUpload)="actionTriggersUploaded($event)" [validator]="validateActionTriggers.bind(this)" />
+                <sofie-json-export-button [data]="getTriggersFromKeyboardMappings()" [fileName]="keyboardMappingsFileName" />
+                <sofie-json-import-button (onUpload)="triggersUploaded($event)" [validator]="validateTriggers.bind(this)" />
                 <sofie-button *ngIf="selectedKeyboardMappings.size > 0" [type]="'DANGER'" (click)="deleteSelectedKeyboardMapping()" i18n>global.delete-selected.label</sofie-button>
             </sofie-button-group>
         </ng-container>
