@@ -731,6 +731,24 @@
       <trans-unit id="413321936762944856" datatype="html">
         <source>edit-macro.dialog.title.edit</source>
       </trans-unit>
+      <trans-unit id="7877069832896095212" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.title</source>
+      </trans-unit>
+      <trans-unit id="3102942479482727432" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.sub-title</source>
+      </trans-unit>
+      <trans-unit id="1797188069850281270" datatype="html">
+        <source>static-actions.title</source>
+      </trans-unit>
+      <trans-unit id="1131606779944242418" datatype="html">
+        <source>settings.shelf.page.title</source>
+      </trans-unit>
+      <trans-unit id="4039356659746359517" datatype="html">
+        <source>shelf-configuration.show-shelf.label</source>
+      </trans-unit>
+      <trans-unit id="5044042119566392910" datatype="html">
+        <source> shelf-settings.misc.title </source>
+      </trans-unit>
       <trans-unit id="1457870456266998604" datatype="html">
         <source> panel-input-configuration-section.select-type.action </source>
       </trans-unit>
