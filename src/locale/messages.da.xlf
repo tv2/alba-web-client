@@ -112,7 +112,7 @@
       </trans-unit>
       <trans-unit id="9012317992372082365" datatype="html">
         <source>global.next.label</source>
-        <target>NEXT</target>
+        <target>NÆSTE</target>
       </trans-unit>
       <trans-unit id="5184481909550121889" datatype="html">
         <source>global.auto.label</source>
@@ -124,15 +124,15 @@
       </trans-unit>
       <trans-unit id="4302180445374821108" datatype="html">
         <source>settings.shelf.action-panels.title</source>
-        <target>Shelf Action panels</target>
+        <target>Aktion paneler</target>
       </trans-unit>
       <trans-unit id="2803021013738697812" datatype="html">
         <source>global.create.label</source>
-        <target>Create</target>
+        <target>Opret</target>
       </trans-unit>
       <trans-unit id="6050389772118678864" datatype="html">
         <source>global.export.label</source>
-        <target>Export</target>
+        <target>Eksporter</target>
       </trans-unit>
       <trans-unit id="621872648794619093" datatype="html">
         <source>piece.lifespan.within-part</source>
@@ -981,6 +981,18 @@
       <trans-unit id="3102942479482727432" datatype="html">
         <source>standalone-action-shelf.no-active-rundown.sub-title</source>
         <target state="new">Aktiver en Rundown for at fortsætte</target>
+      </trans-unit>
+      <trans-unit id="1131606779944242418" datatype="html">
+        <source>settings.shelf.page.title</source>
+        <target state="new">Shelf konfiguration</target>
+      </trans-unit>
+      <trans-unit id="5044042119566392910" datatype="html">
+        <source>shelf-settings.misc.title</source>
+        <target state="new">Diverse</target>
+      </trans-unit>
+      <trans-unit id="4039356659746359517" datatype="html">
+        <source>shelf-configuration.show-shelf.label</source>
+        <target state="new">Vis Shelf i Rundown vinduet</target>
       </trans-unit>
       <trans-unit id="1797188069850281270" datatype="html">
         <source>static-actions.title</source>

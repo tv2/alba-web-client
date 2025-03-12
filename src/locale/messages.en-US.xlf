@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="4302180445374821108" datatype="html">
         <source>settings.shelf.action-panels.title</source>
-        <target>Shelf Action panels</target>
+        <target>Action panels</target>
       </trans-unit>
       <trans-unit id="2803021013738697812" datatype="html">
         <source>global.create.label</source>
@@ -981,6 +981,18 @@
       <trans-unit id="3102942479482727432" datatype="html">
         <source>standalone-action-shelf.no-active-rundown.sub-title</source>
         <target state="new">Activate a Rundown to continue</target>
+      </trans-unit>
+      <trans-unit id="1131606779944242418" datatype="html">
+        <source>settings.shelf.page.title</source>
+        <target state="new">Shelf configuration</target>
+      </trans-unit>
+      <trans-unit id="5044042119566392910" datatype="html">
+        <source>shelf-settings.misc.title</source>
+        <target state="new">Miscellaneous</target>
+      </trans-unit>
+      <trans-unit id="4039356659746359517" datatype="html">
+        <source>shelf-configuration.show-shelf.label</source>
+        <target state="new">Show Shelf in Rundown view</target>
       </trans-unit>
       <trans-unit id="1797188069850281270" datatype="html">
         <source>static-actions.title</source>
