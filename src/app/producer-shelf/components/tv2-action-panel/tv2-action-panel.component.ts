@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, HostBinding, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core'
+import { Component, ElementRef, EventEmitter, HostBinding, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
 
@@ -31,6 +31,9 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   @HostBinding('class.center-actions')
   public centerActions: boolean = false
 
+  @HostBinding('style.width')
+  protected nonScrollableWidth: string
+
   @ViewChild('actionsContainer')
   public actionsViewportRef: ElementRef<HTMLElement>
 
@@ -51,6 +54,25 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
     setTimeout(() => this.scrollActionIntoView(this.actionIdNearestToOnAirPart ?? ''), SCROLL_VIEW_TO_ACTION_DELAY_IN_MS)
   }
 
+  @HostListener('window:resize')
+  private setNonScrollableWidth(): void {
+    if (this.isScrollable) {
+      this.nonScrollableWidth = ''
+      return
+    }
+
+    // These values are currently taken from the ActionCardComponent.
+    const actionWidth: number = 130
+    const actionHeight: number = 100
+    const gapBetweenActions: number = 12
+    const paddingWidth: number = 20
+    const paddingHeight: number = 125
+
+    const numberOfActionsPossibleToFitInAColumn: number = Math.ceil((window.innerHeight - paddingHeight * 2) / actionHeight)
+    const columnsRequired: number = Math.ceil(this.actions.length / numberOfActionsPossibleToFitInAColumn)
+    this.nonScrollableWidth = `${columnsRequired * actionWidth + (columnsRequired * gapBetweenActions - gapBetweenActions) + paddingWidth * 2}px`
+  }
+
   public ngOnChanges(changes: SimpleChanges): void {
     if ('actionRankForOnAirPart' in changes || 'actions' in changes) {
       const actionIdNearestToOnAirPart: string | undefined = this.getActionIdNearestToOnAirPart(this.actionRankForOnAirPart)
@@ -61,6 +83,10 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
       }
       this.actionIdNearestToOnAirPart = actionIdNearestToOnAirPart
       this.actionRankForPartAfterOnAirPart = this.getActionRankForPartAfterOnAirPart()
+    }
+
+    if ('actions' in changes) {
+      this.setNonScrollableWidth()
     }
   }
 

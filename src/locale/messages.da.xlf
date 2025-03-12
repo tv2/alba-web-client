@@ -974,6 +974,18 @@
         <source>edit-macro.dialog.title.edit</source>
         <target state="new">Rediger Marko</target>
       </trans-unit>
+      <trans-unit id="7877069832896095212" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.title</source>
+        <target state="new">Ingen aktiv Rundown</target>
+      </trans-unit>
+      <trans-unit id="3102942479482727432" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.sub-title</source>
+        <target state="new">Aktiver en Rundown for at fortsætte</target>
+      </trans-unit>
+      <trans-unit id="1797188069850281270" datatype="html">
+        <source>static-actions.title</source>
+        <target state="new">STATISKE AKTIONER</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
