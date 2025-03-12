@@ -1,0 +1,20 @@
+<div class="container pt-2">
+  <label *ngIf="label">{{ label }}<sofie-required-mark *ngIf="isRequired" /></label>
+  <div class="macro-picker">
+    <div class="display-area pb-2" (click)="toggleMacroPicker()">
+      <div class="display-text">
+        {{ !!selectedMacro ? selectedMacro.name : (placeholder ?? label) }}
+      </div>
+    </div>
+
+    <div class="macro-picker-dropdown" *ngIf="isShowingMacroPicker" [formGroup]="searchQueryForm">
+      <input [id]="inputId"  type="text" class="search-input display-text" [placeholder]="'Search...'" [formControlName]="'searchQuery'">
+      <div class="macro-area">
+        <div *ngFor="let macro of filteredMacros" class="macro-picker-dropdown-item p-3" (click)="selectMacro(macro)">
+          {{ macro.name }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <sofie-error-message *ngIf="errorMessage">{{ errorMessage }}</sofie-error-message>
+</div>

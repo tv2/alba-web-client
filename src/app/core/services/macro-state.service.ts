@@ -68,7 +68,7 @@ export class MacroStateService {
     this.macrosSubject.next(macros)
   }
 
-  public getMacroObservable(): Observable<Macro[]> {
+  public subscribeToMacros(): Observable<Macro[]> {
     return this.macrosSubject.asObservable()
   }
 

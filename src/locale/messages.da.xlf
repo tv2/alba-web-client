@@ -974,6 +974,22 @@
         <source>edit-macro.dialog.title.edit</source>
         <target state="new">Rediger Marko</target>
       </trans-unit>
+      <trans-unit id="1457870456266998604" datatype="html">
+        <source> panel-input-configuration-section.select-type.action </source>
+        <target state="new">Action</target>
+      </trans-unit>
+      <trans-unit id="590916856318638765" datatype="html">
+        <source> panel-input-configuration-section.select-type.macro </source>
+        <target state="new">Macro</target>
+      </trans-unit>
+      <trans-unit id="4670144682069348652" datatype="html">
+        <source>panel-input-configuration-section.pick-macro.label</source>
+        <target state="new">Vælg makro</target>
+      </trans-unit>
+      <trans-unit id="4309165413592408306" datatype="html">
+        <source>panel-input-configuration-section.pick-macro.placeholder</source>
+        <target state="new">Ingen makro valgt</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
