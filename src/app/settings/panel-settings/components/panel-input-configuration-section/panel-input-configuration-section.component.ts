@@ -77,11 +77,8 @@ export class PanelInputConfigurationSectionComponent implements OnInit, OnChange
     return this.panelFormService.getPanelInputConfigurationType(this.panelInputConfigurationForm)
   }
 
-  public getCommandType(): PanelCommandType | undefined {
-    if (!this.panelInputConfigurationForm) {
-      return undefined
-    }
-    return this.panelFormService.getPanelCommandType(this.panelInputConfigurationForm)
+  public getCommandType(formGroup: FormGroup): PanelCommandType | undefined {
+    return this.panelFormService.getPanelCommandType(formGroup)
   }
 
   public selectOption(option: PanelCommandType): void {
@@ -175,17 +172,17 @@ export class PanelInputConfigurationSectionComponent implements OnInit, OnChange
     this.modifiedPanelInputConfigurationForms = this.panelFormService.getModifiedPanelInputConfigurationFormsInputConfigurationForm(this.parentForm, this.panelInputConfigurationForm)
   }
 
-  public switchActionPanelCommandToMacroPanelCommand(): void {
-    if (!this.panelInputConfigurationForm || this.getCommandType() !== PanelCommandType.ACTION) {
+  public switchActionPanelCommandToMacroPanelCommand(formGroup: FormGroup): void {
+    if (this.panelFormService.getPanelCommandType(formGroup) !== PanelCommandType.ACTION) {
       return
     }
-    this.panelFormService.swapCommandGroupToMacro(this.panelInputConfigurationForm)
+    this.panelFormService.swapCommandGroupToMacro(formGroup)
   }
 
-  public switchMacroPanelCommandToActionPanelCommand(): void {
-    if (!this.panelInputConfigurationForm || this.getCommandType() !== PanelCommandType.MACRO) {
+  public switchMacroPanelCommandToActionPanelCommand(formGroup: FormGroup): void {
+    if (this.panelFormService.getPanelCommandType(formGroup) !== PanelCommandType.MACRO) {
       return
     }
-    this.panelFormService.swapCommandGroupToAction(this.panelInputConfigurationForm)
+    this.panelFormService.swapCommandGroupToAction(formGroup)
   }
 }
