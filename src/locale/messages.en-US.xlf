@@ -994,6 +994,10 @@
         <source>shelf-configuration.show-shelf.label</source>
         <target state="new">Show Shelf in Rundown view</target>
       </trans-unit>
+      <trans-unit id="1797188069850281270" datatype="html">
+        <source>static-actions.title</source>
+        <target state="new">STATIC ACTIONS</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

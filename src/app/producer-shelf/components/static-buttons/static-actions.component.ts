@@ -13,18 +13,18 @@ import { EventSubscription } from '../../../event-system/abstractions/event-obse
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 
 @Component({
-  selector: 'sofie-static-buttons',
-  templateUrl: './static-buttons.component.html',
-  styleUrls: ['./static-buttons.component.scss'],
+  selector: 'sofie-static-actions',
+  templateUrl: './static-actions.component.html',
+  styleUrls: ['./static-actions.component.scss'],
 })
-export class StaticButtonsComponent implements OnInit, OnDestroy {
+export class StaticActionsComponent implements OnInit, OnDestroy {
   @Input()
   public rundown: Rundown
 
   @Input()
   public centerActions: boolean = false
 
-  public staticButtonActions: Tv2Action[] = []
+  public staticActions: Tv2Action[] = []
 
   private shelfConfiguration?: ShelfConfiguration
   private actions: Tv2Action[] = []
@@ -51,7 +51,7 @@ export class StaticButtonsComponent implements OnInit, OnDestroy {
       .then(actionsObservable =>
         actionsObservable.subscribe(actions => {
           this.actions = this.getValidTv2Actions(actions)
-          this.updateStaticButtonActions()
+          this.updateStaticActions()
         })
       )
       .then(actionsSubscription => (this.actionsSubscription = actionsSubscription))
@@ -59,12 +59,12 @@ export class StaticButtonsComponent implements OnInit, OnDestroy {
 
     this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => {
       this.shelfConfiguration = shelfConfiguration
-      this.updateStaticButtonActions()
+      this.updateStaticActions()
     })
 
     this.configurationEventSubscription = this.configurationEventObserver.subscribeToShelfUpdated((event: ShelfConfigurationUpdatedEvent) => {
       this.shelfConfiguration = event.shelfConfiguration
-      this.updateStaticButtonActions()
+      this.updateStaticActions()
     })
   }
 
@@ -79,8 +79,8 @@ export class StaticButtonsComponent implements OnInit, OnDestroy {
     }, [] as Tv2Action[])
   }
 
-  private updateStaticButtonActions(): void {
-    this.staticButtonActions = this.actions.filter(action => this.shelfConfiguration?.staticActionIds.includes(action.id))
+  private updateStaticActions(): void {
+    this.staticActions = this.actions.filter(action => this.shelfConfiguration?.staticActionIds.includes(action.id))
   }
 
   public executeAction(action: Tv2Action): void {
