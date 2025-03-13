@@ -1,22 +1,25 @@
-import { ZodActionTriggerEventParser } from './zod-action-trigger-event-parser.service'
-import { ActionTriggerCreatedEvent, ActionTriggerDeletedEvent, ActionTriggerUpdatedEvent } from '../models/action-trigger-event'
-import { ActionTriggerEventType } from '../models/action-trigger-event-type'
-import { ActionTriggerParser } from 'src/app/shared/abstractions/action-trigger-parser.service'
+import { ZodTriggerEventParser } from './zod-trigger-event-parser.service'
+import { TriggerCreatedEvent, TriggerDeletedEvent, TriggerUpdatedEvent } from '../models/trigger-event'
+import { TriggerEventType } from '../models/trigger-event-type'
+import { TriggerParser } from 'src/app/shared/abstractions/trigger-parser.service'
 import { anything, instance, mock, when } from '@typestrong/ts-mockito'
 import { KeyEventType } from 'src/app/keyboard/value-objects/key-event-type'
+import { TriggerType } from '../../shared/enums/trigger-type'
 
-describe(ZodActionTriggerEventParser.name, () => {
-  describe(ZodActionTriggerEventParser.prototype.parseActionTriggerCreatedEvent.name, () => {
-    it('parses an ActionTrigger created event', () => {
-      const actionTriggerParser: ActionTriggerParser = createMockOfActionTriggerParser()
-      const testee: ZodActionTriggerEventParser = new ZodActionTriggerEventParser(instance(actionTriggerParser))
-      const event: ActionTriggerCreatedEvent = {
-        type: ActionTriggerEventType.ACTION_TRIGGER_CREATED,
+describe(ZodTriggerEventParser.name, () => {
+  describe(ZodTriggerEventParser.prototype.parseTriggerCreatedEvent.name, () => {
+    it('parses a Trigger created event', () => {
+      const triggerParser: TriggerParser = createMockOfTriggerParser()
+      const testee: ZodTriggerEventParser = new ZodTriggerEventParser(instance(triggerParser))
+      const event: TriggerCreatedEvent = {
+        type: TriggerEventType.TRIGGER_CREATED,
         timestamp: Date.now(),
-        actionTrigger: {
-          id: 'someActionTriggerId',
+        trigger: {
+          id: 'someTriggerId',
           actionId: 'someActionId',
+          type: TriggerType.ACTION,
           data: {
+            overrideColor: '',
             keys: ['randomKey'],
             label: 'randomLabel',
             triggerOn: KeyEventType.PRESSED,
@@ -24,22 +27,24 @@ describe(ZodActionTriggerEventParser.name, () => {
           },
         },
       }
-      const result: ActionTriggerCreatedEvent = testee.parseActionTriggerCreatedEvent(event)
+      const result: TriggerCreatedEvent = testee.parseTriggerCreatedEvent(event)
       expect(result).toEqual(event)
     })
   })
 
-  describe(ZodActionTriggerEventParser.prototype.parseActionTriggerUpdatedEvent.name, () => {
-    it('parses an ActionTrigger updated event', () => {
-      const actionTriggerParser: ActionTriggerParser = createMockOfActionTriggerParser()
-      const testee: ZodActionTriggerEventParser = new ZodActionTriggerEventParser(instance(actionTriggerParser))
-      const event: ActionTriggerUpdatedEvent = {
-        type: ActionTriggerEventType.ACTION_TRIGGER_UPDATED,
+  describe(ZodTriggerEventParser.prototype.parseTriggerUpdatedEvent.name, () => {
+    it('parses a Trigger updated event', () => {
+      const triggerParser: TriggerParser = createMockOfTriggerParser()
+      const testee: ZodTriggerEventParser = new ZodTriggerEventParser(instance(triggerParser))
+      const event: TriggerUpdatedEvent = {
+        type: TriggerEventType.TRIGGER_UPDATED,
         timestamp: Date.now(),
-        actionTrigger: {
-          id: 'someActionTriggerId',
+        trigger: {
+          id: 'someTriggerId',
           actionId: 'someActionId',
+          type: TriggerType.ACTION,
           data: {
+            overrideColor: '',
             keys: ['randomKey'],
             label: 'randomLabel',
             triggerOn: KeyEventType.PRESSED,
@@ -47,28 +52,28 @@ describe(ZodActionTriggerEventParser.name, () => {
           },
         },
       }
-      const result: ActionTriggerUpdatedEvent = testee.parseActionTriggerUpdatedEvent(event)
+      const result: TriggerUpdatedEvent = testee.parseTriggerUpdatedEvent(event)
       expect(result).toEqual(event)
     })
   })
 
-  describe(ZodActionTriggerEventParser.prototype.parseActionTriggerDeletedEvent.name, () => {
-    it('parses an ActionTrigger deleted event', () => {
-      const actionTriggerParser: ActionTriggerParser = createMockOfActionTriggerParser()
-      const testee: ZodActionTriggerEventParser = new ZodActionTriggerEventParser(instance(actionTriggerParser))
-      const event: ActionTriggerDeletedEvent = {
-        type: ActionTriggerEventType.ACTION_TRIGGER_DELETED,
+  describe(ZodTriggerEventParser.prototype.parseTriggerDeletedEvent.name, () => {
+    it('parses a Trigger deleted event', () => {
+      const triggerParser: TriggerParser = createMockOfTriggerParser()
+      const testee: ZodTriggerEventParser = new ZodTriggerEventParser(instance(triggerParser))
+      const event: TriggerDeletedEvent = {
+        type: TriggerEventType.TRIGGER_DELETED,
         timestamp: Date.now(),
-        actionTriggerId: 'someActionTriggerId',
+        triggerId: 'someTriggerId',
       }
-      const result: ActionTriggerDeletedEvent = testee.parseActionTriggerDeletedEvent(event)
+      const result: TriggerDeletedEvent = testee.parseTriggerDeletedEvent(event)
       expect(result).toEqual(event)
     })
   })
 })
 
-function createMockOfActionTriggerParser(): ActionTriggerParser {
-  const mockedActionTriggerParser = mock<ActionTriggerParser>()
-  when(mockedActionTriggerParser.parseActionTrigger(anything())).thenCall(data => data)
-  return mockedActionTriggerParser
+function createMockOfTriggerParser(): TriggerParser {
+  const mockedTriggerParser = mock<TriggerParser>()
+  when(mockedTriggerParser.parseTrigger(anything())).thenCall(data => data)
+  return mockedTriggerParser
 }

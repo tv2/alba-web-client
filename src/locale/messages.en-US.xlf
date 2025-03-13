@@ -54,8 +54,8 @@
         <source>rundown-overview.settings.title</source>
         <target>Settings</target>
       </trans-unit>
-      <trans-unit id="7618983089240067205" datatype="html">
-        <source>action-triggers.shortcut.label</source>
+      <trans-unit id="7566366943187334529" datatype="html">
+        <source>triggers.shortcut.label</source>
         <target>Shortcut</target>
       </trans-unit>
       <trans-unit id="1532790028301204513" datatype="html">
@@ -78,12 +78,12 @@
         <source>global.delete-selected.label</source>
         <target>Delete selected</target>
       </trans-unit>
-      <trans-unit id="9158000000301348817" datatype="html">
-        <source>action-triggers.trigger-on.label</source>
+      <trans-unit id="8291694040961191670" datatype="html">
+        <source>triggers.trigger-on.label</source>
         <target>Trigger on</target>
       </trans-unit>
-      <trans-unit id="5943393457796095490" datatype="html">
-        <source>action-triggers.physical-mapping.label</source>
+      <trans-unit id="7368301043834109529" datatype="html">
+        <source>triggers.physical-mapping.label</source>
         <target>Physical mapping</target>
       </trans-unit>
       <trans-unit id="7955116266682092985" datatype="html">
@@ -106,8 +106,8 @@
         <source>settings.keyboard-mappings.title</source>
         <target>Keyboard mappings</target>
       </trans-unit>
-      <trans-unit id="4177582797246824978" datatype="html">
-        <source>action-triggers.physical-mapping-help.tooltip</source>
+      <trans-unit id="5313661335707627804" datatype="html">
+        <source>triggers.physical-mapping-help.tooltip</source>
         <target>The physical key combination that should be shown on the virtual keyboard in the rundown view. The field should only be used if the key combination is altered by a key mapping software like AutoHotKey.</target>
       </trans-unit>
       <trans-unit id="9012317992372082365" datatype="html">
@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="4302180445374821108" datatype="html">
         <source>settings.shelf.action-panels.title</source>
-        <target>Shelf Action panels</target>
+        <target>Action panels</target>
       </trans-unit>
       <trans-unit id="2803021013738697812" datatype="html">
         <source>global.create.label</source>
@@ -386,20 +386,20 @@
         <source>notification-icon.toggle-panel.tooltip</source>
         <target>Click to toggle notification panel</target>
       </trans-unit>
-      <trans-unit id="3299373246271290710" datatype="html">
-        <source>action-triggers.action.label</source>
+      <trans-unit id="3621070710369074397" datatype="html">
+        <source>triggers.action.label</source>
         <target>Action</target>
       </trans-unit>
       <trans-unit id="719177318571875364" datatype="html">
         <source>common.form-required-field.button-tooltip</source>
         <target>Please fill out the required field(s):</target>
       </trans-unit>
-      <trans-unit id="5742386463554387927" datatype="html">
-        <source>action-triggers.shortcut.error</source>
+      <trans-unit id="5350203098657483119" datatype="html">
+        <source>triggers.shortcut.error</source>
         <target>A shortcut is required.</target>
       </trans-unit>
-      <trans-unit id="6359779760013296434" datatype="html">
-        <source>action-triggers.trigger-on.error</source>
+      <trans-unit id="3334822470350587132" datatype="html">
+        <source>triggers.trigger-on.error</source>
         <target>Please select how the shortcut should trigger.</target>
       </trans-unit>
       <trans-unit id="2681623047552625544" datatype="html">
@@ -418,12 +418,12 @@
         <source>action-panel.rank.error</source>
         <target>The panel must have a rank provided.</target>
       </trans-unit>
-      <trans-unit id="6191074751909534346" datatype="html">
-        <source>action-triggers.selected-action.label</source>
+      <trans-unit id="7359740736604116767" datatype="html">
+        <source>triggers.selected-action.label</source>
         <target>Selected action</target>
       </trans-unit>
-      <trans-unit id="5115532688749023793" datatype="html">
-        <source>action-triggers.no-selected-action.label</source>
+      <trans-unit id="1450801184664685229" datatype="html">
+        <source>triggers.no-selected-action.label</source>
         <target>No selected action</target>
       </trans-unit>
       <trans-unit id="4104115551404451182" datatype="html">
@@ -471,23 +471,23 @@
         <target>Save and create new</target>
       </trans-unit>
       <trans-unit id="3477258835430959446" datatype="html">
-        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/></source>
-        <target>The <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/> selected keyboard mappings have been deleted.</target>
+        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="triggerIdsToBeDeleted.length"/></source>
+        <target>The <x id="PH" equiv-text="triggerIdsToBeDeleted.length"/> selected keyboard mappings have been deleted.</target>
       </trans-unit>
       <trans-unit id="5805882241277564116" datatype="html">
         <source>keyboard-mapping-settings-page-import-keyboard-mappings.actions-missing</source>
         <target>One or more keyboard mappings contained invalid actions and were not imported!</target>
       </trans-unit>
-      <trans-unit id="8483503986037571867" datatype="html">
-        <source>action-triggers.override-color.label</source>
+      <trans-unit id="2426520705907803864" datatype="html">
+        <source>triggers.override-color.label</source>
         <target>Override key color</target>
       </trans-unit>
       <trans-unit id="2313705565869821168" datatype="html">
         <source>color-picker.choose-color.placeholder</source>
         <target>Choose a color</target>
       </trans-unit>
-      <trans-unit id="4439615397476866844" datatype="html">
-        <source>action-triggers.override-color.help-text</source>
+      <trans-unit id="5095865631290138946" datatype="html">
+        <source>triggers.override-color.help-text</source>
         <target>Choose a color if you want to override the key color of the keyboard mapping.</target>
       </trans-unit>
       <trans-unit id="1585014730962068045" datatype="html">
@@ -554,8 +554,8 @@
         <source>mini-shelf-cycle.error.backwards-cycle</source>
         <target>Unable to cycle backwards in mini shelves.</target>
       </trans-unit>
-      <trans-unit id="6972672325717995064" datatype="html">
-        <source>action-triggers.update-shortcut.error</source>
+      <trans-unit id="2960150459889535639" datatype="html">
+        <source>triggers.update-shortcut.error</source>
         <target>Failed to update mapping.</target>
       </trans-unit>
       <trans-unit id="5712347425064247851" datatype="html">
@@ -845,6 +845,174 @@
       <trans-unit id="6715876115118947243" datatype="html">
         <source>panel-input-configuration-section.add-modifier.button-text</source>
         <target state="new">Add modifier</target>
+      </trans-unit>
+      <trans-unit id="1382960972149986920" datatype="html">
+        <source>edit-panel-layout-configuration.modifier-select.label</source>
+        <target state="new">Modifier layer</target>
+      </trans-unit>
+      <trans-unit id="1026127897466351049" datatype="html">
+        <source>edit-panel-layout-configuration.modifier-select.placeholder</source>
+        <target state="new">No modifiers selected</target>
+      </trans-unit>
+      <trans-unit id="1720875086109974998" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.activate-recall</source>
+        <target state="new">Activate Recall Mode. Will continuously swap PGM and PRV on Take</target>
+      </trans-unit>
+      <trans-unit id="882110689301320543" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.deactivate-recall</source>
+        <target state="new">Deactivate Recall Mode</target>
+      </trans-unit>
+      <trans-unit id="3794671814471520178" datatype="html">
+        <source>take-mode-status-bar.recall-activated.message</source>
+        <target state="new">Recall Mode Activated. Will continuously swap PGM and PRV on Take</target>
+      </trans-unit>
+      <trans-unit id="2279313533944125932" datatype="html">
+        <source>settings.panel-configuration.is-disabled</source>
+        <target state="new">Is disabled</target>
+      </trans-unit>
+      <trans-unit id="3927384234538618954" datatype="html">
+        <source>edit-panel-configuration.is-disabled.label</source>
+        <target state="new">Disable</target>
+      </trans-unit>
+      <trans-unit id="2851935488267626084" datatype="html">
+        <source>settings.macros.label</source>
+        <target state="new">Macros</target>
+      </trans-unit>
+      <trans-unit id="3784074223911232308" datatype="html">
+        <source>settings.macro.name</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="7038986869406682679" datatype="html">
+        <source>settings.macros.title</source>
+        <target state="new">Macro configuration</target>
+      </trans-unit>
+      <trans-unit id="5644525453395887224" datatype="html">
+        <source>macros.update.error</source>
+        <target state="new">Failed to update macro</target>
+      </trans-unit>
+      <trans-unit id="8355393615756645718" datatype="html">
+        <source>macro.card-header</source>
+        <target state="new">Macros</target>
+      </trans-unit>
+      <trans-unit id="3155518379121629041" datatype="html">
+        <source>macro.created.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+        <target state="new">The macro was created: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
+      </trans-unit>
+      <trans-unit id="4542122298570351903" datatype="html">
+        <source>edit-macro.dialog.title.create</source>
+        <target state="new">Create Macro</target>
+      </trans-unit>
+      <trans-unit id="9013785096677932524" datatype="html">
+        <source>edit-macro.operation.name.label</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="3517872412390960448" datatype="html">
+        <source>edit-macro.operation.name.placeholder</source>
+        <target state="new">Write name</target>
+      </trans-unit>
+      <trans-unit id="2552664716866173064" datatype="html">
+        <source>edit-macro.operation.add-operation.tooltip</source>
+        <target state="new">Add operation</target>
+      </trans-unit>
+      <trans-unit id="4402631335687131499" datatype="html">
+        <source>edit-macro.select-operation-action.label</source>
+        <target state="new">Select action</target>
+      </trans-unit>
+      <trans-unit id="9109511192739645720" datatype="html">
+        <source>edit-macro.select-operation-action.placeholder</source>
+        <target state="new">Click to select action</target>
+      </trans-unit>
+      <trans-unit id="2275642051724609462" datatype="html">
+        <source>edit-macro.operation.delay-next-operation.label</source>
+        <target state="new">Delay next operation (ms)</target>
+      </trans-unit>
+      <trans-unit id="8704462351977191456" datatype="html">
+        <source>edit-macro.operation.move-up.tooltip</source>
+        <target state="new">Move operation up</target>
+      </trans-unit>
+      <trans-unit id="2614804128484112477" datatype="html">
+        <source>edit-macro.operation.move-down.tooltip</source>
+        <target state="new">Move operation down</target>
+      </trans-unit>
+      <trans-unit id="4524414630252619898" datatype="html">
+        <source>edit-macro.operation.delete.tooltip</source>
+        <target state="new">Delete operation</target>
+      </trans-unit>
+      <trans-unit id="964136799865960270" datatype="html">
+        <source>edit-macro.invalid.name.message</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="438606610126491763" datatype="html">
+        <source>edit-macro.operation.invalid.action-id.message</source>
+        <target state="new">Action</target>
+      </trans-unit>
+      <trans-unit id="7617865828683009767" datatype="html">
+        <source>edit-macro.operation.invalid.action-arguments.message</source>
+        <target state="new">Action argument</target>
+      </trans-unit>
+      <trans-unit id="9039455515279025293" datatype="html">
+        <source>macros-page.delete-macro</source>
+        <target state="new">Remove macro.</target>
+      </trans-unit>
+      <trans-unit id="4136819087870983707" datatype="html">
+        <source>macro-page.confirm-delete.title</source>
+        <target state="new">Confirm removal of macro</target>
+      </trans-unit>
+      <trans-unit id="6465155597783506161" datatype="html">
+        <source>macro-page.confirm-delete.message</source>
+        <target state="new">Are you sure you wish to remove this macro?</target>
+      </trans-unit>
+      <trans-unit id="6566094286931282527" datatype="html">
+        <source>macro.deleted.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+        <target state="new">Macro &quot;<x id="PH" equiv-text="macro.name"/>&quot; was deleted</target>
+      </trans-unit>
+      <trans-unit id="4880555149309720099" datatype="html">
+        <source>macro.updated.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+        <target state="new">The Macro was updated: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
+      </trans-unit>
+      <trans-unit id="413321936762944856" datatype="html">
+        <source>edit-macro.dialog.title.edit</source>
+        <target state="new">Edit Macro</target>
+      </trans-unit>
+      <trans-unit id="7877069832896095212" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.title</source>
+        <target state="new">No active Rundown</target>
+      </trans-unit>
+      <trans-unit id="3102942479482727432" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.sub-title</source>
+        <target state="new">Activate a Rundown to continue</target>
+      </trans-unit>
+      <trans-unit id="1131606779944242418" datatype="html">
+        <source>settings.shelf.page.title</source>
+        <target state="new">Shelf configuration</target>
+      </trans-unit>
+      <trans-unit id="5044042119566392910" datatype="html">
+        <source>shelf-settings.misc.title</source>
+        <target state="new">Miscellaneous</target>
+      </trans-unit>
+      <trans-unit id="4039356659746359517" datatype="html">
+        <source>shelf-configuration.show-shelf.label</source>
+        <target state="new">Show Shelf in Rundown view</target>
+      </trans-unit>
+      <trans-unit id="1797188069850281270" datatype="html">
+        <source>static-actions.title</source>
+        <target state="new">STATIC ACTIONS</target>
+      </trans-unit>
+      <trans-unit id="1457870456266998604" datatype="html">
+        <source> panel-input-configuration-section.select-type.action </source>
+        <target state="new">Action</target>
+      </trans-unit>
+      <trans-unit id="590916856318638765" datatype="html">
+        <source> panel-input-configuration-section.select-type.macro </source>
+        <target state="new">Macro</target>
+      </trans-unit>
+      <trans-unit id="4670144682069348652" datatype="html">
+        <source>panel-input-configuration-section.pick-macro.label</source>
+        <target state="new">Select macro</target>
+      </trans-unit>
+      <trans-unit id="4309165413592408306" datatype="html">
+        <source>panel-input-configuration-section.pick-macro.placeholder</source>
+        <target state="new">No macro selected</target>
       </trans-unit>
     </body>
   </file>

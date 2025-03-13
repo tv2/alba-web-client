@@ -11,6 +11,8 @@ import { PanelInputConfigurationService } from '../../../services/panel-input-co
 export class SkaarhojMk48PanelComponent implements OnInit, OnChanges {
   @Input()
   public panelInputConfigurations: PanelInputConfiguration[]
+  @Input()
+  public activeModifierIds: string[] = []
   @Output()
   public panelInputConfigurationClicked: EventEmitter<PanelInputConfiguration> = new EventEmitter()
 
@@ -28,12 +30,16 @@ export class SkaarhojMk48PanelComponent implements OnInit, OnChanges {
   }
 
   private createSkaarhojMk48(): void {
-    this.skaarhojMk48 = this.skaarhojPanelService.createSkaarhojMk48(this.panelInputConfigurations)
+    this.skaarhojMk48 = this.skaarhojPanelService.createSkaarhojMk48(this.panelInputConfigurations, this.activeModifierIds)
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
     const panelInputConfigurationsChanges: SimpleChange | undefined = changes['panelInputConfigurations']
     if (panelInputConfigurationsChanges.previousValue && this.panelInputConfigurationService.doesPanelInputConfigurationChangesDiffer(panelInputConfigurationsChanges)) {
+      this.createSkaarhojMk48()
+    }
+    const activeModifierIdsChanges: SimpleChange | undefined = changes['activeModifierIds']
+    if (activeModifierIdsChanges?.previousValue && activeModifierIdsChanges.previousValue !== activeModifierIdsChanges.currentValue) {
       this.createSkaarhojMk48()
     }
   }

@@ -12,12 +12,13 @@
         <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
         <sofie-rundown-header [rundown]="rundown" />
         <sofie-on-air-details-panel [rundown]="rundown" />
+        <sofie-take-mode-status-bar [rundown]="rundown" />
         <div class="rundown-viewport">
            <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications" />
            <sofie-rundown [rundown]="rundown" />
            <sofie-notification-panel />
         </div>
-        <sofie-draggable-shelf localStorageKey="producer-shelf">
+        <sofie-draggable-shelf *ngIf="shelfConfiguration.shouldShowShelf" localStorageKey="producer-shelf">
             <sofie-producer-shelf
                     [keyBindings]="keyBindings"
                     [keystrokes]="keystrokes"

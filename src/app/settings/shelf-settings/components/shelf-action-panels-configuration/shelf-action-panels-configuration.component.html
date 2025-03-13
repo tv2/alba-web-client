@@ -1,0 +1,46 @@
+<sofie-card>
+  <ng-container cardHeader>
+    <span class="pe-2" i18n>settings.shelf.action-panels.title</span>
+    <sofie-text-input class="me-2" [placeholder]="'Search'" [(value)]="actionPanelNameSearchQuery" />
+    <sofie-multi-select [placeholder]="'Filters'" [options]="actionContentMultiSelectOptions" (onChange)="updateActionContentQuery($event)" />
+    <sofie-spacer />
+    <sofie-button-group>
+      <sofie-button (click)="openCreateActionPanel()" i18n>global.create.label</sofie-button>
+      <sofie-json-export-button [data]="shelfConfiguration" [fileName]="shelfConfigurationFileName" />
+      <sofie-json-import-button (onUpload)="shelfConfigurationUploaded($event)" [validator]="validateShelfConfiguration.bind(this)" />
+      <sofie-button *ngIf="selectedActionPanels.size > 0" [type]="'DANGER'" (click)="deleteSelectedActionPanels()" i18n>global.delete-selected.label</sofie-button>
+    </sofie-button-group>
+  </ng-container>
+
+  <sofie-table
+      [entities]="shelfConfiguration.actionPanelConfigurations"
+      [headers]="headers"
+      [rowTemplate]="tableRowTemplate"
+      [shouldShowRowCallback]="doesActionPanelMatchSearchFilter.bind(this)"
+      [showCheckboxes]="true"
+      [(selectedEntities)]="selectedActionPanels"
+  >
+    <ng-template #tableRowTemplate let-actionPanel="tableRowData">
+      <td>
+        {{ actionPanel.name }}
+      </td>
+      <td>
+        {{ actionPanel.rank }}
+      </td>
+      <td >
+        <div class="action-filters">
+          <sofie-rounded-box *ngFor="let filter of actionPanel.actionFilter" [class]="filter | actionColorClass">
+            {{ filter | translateActionType }}
+          </sofie-rounded-box>
+        </div>
+      </td>
+      <td class="text-right">
+        <sofie-button-group>
+          <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" [tooltip]="'Edit Action Panel'" (click)="openEditActionPanel(actionPanel)" />
+          <sofie-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.M" [tooltip]="'Copy Action Panel'" (click)="duplicateActionPanel(actionPanel)" />
+          <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" [tooltip]="'Delete Action Panel'" (click)="deleteActionPanel(actionPanel)" />
+        </sofie-button-group>
+      </td>
+    </ng-template>
+  </sofie-table>
+</sofie-card>

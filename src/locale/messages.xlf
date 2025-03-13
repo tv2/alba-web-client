@@ -146,35 +146,35 @@
       <trans-unit id="6285874749005785753" datatype="html">
         <source>global.label</source>
       </trans-unit>
-      <trans-unit id="7618983089240067205" datatype="html">
-        <source>action-triggers.shortcut.label</source>
+      <trans-unit id="7566366943187334529" datatype="html">
+        <source>triggers.shortcut.label</source>
       </trans-unit>
-      <trans-unit id="5742386463554387927" datatype="html">
-        <source>action-triggers.shortcut.error</source>
+      <trans-unit id="5350203098657483119" datatype="html">
+        <source>triggers.shortcut.error</source>
       </trans-unit>
-      <trans-unit id="5943393457796095490" datatype="html">
-        <source>action-triggers.physical-mapping.label</source>
+      <trans-unit id="7368301043834109529" datatype="html">
+        <source>triggers.physical-mapping.label</source>
       </trans-unit>
-      <trans-unit id="4177582797246824978" datatype="html">
-        <source>action-triggers.physical-mapping-help.tooltip</source>
+      <trans-unit id="5313661335707627804" datatype="html">
+        <source>triggers.physical-mapping-help.tooltip</source>
       </trans-unit>
-      <trans-unit id="8483503986037571867" datatype="html">
-        <source>action-triggers.override-color.label</source>
+      <trans-unit id="2426520705907803864" datatype="html">
+        <source>triggers.override-color.label</source>
       </trans-unit>
       <trans-unit id="2313705565869821168" datatype="html">
         <source>color-picker.choose-color.placeholder</source>
       </trans-unit>
-      <trans-unit id="4439615397476866844" datatype="html">
-        <source>action-triggers.override-color.help-text</source>
+      <trans-unit id="5095865631290138946" datatype="html">
+        <source>triggers.override-color.help-text</source>
       </trans-unit>
-      <trans-unit id="9158000000301348817" datatype="html">
-        <source>action-triggers.trigger-on.label</source>
+      <trans-unit id="8291694040961191670" datatype="html">
+        <source>triggers.trigger-on.label</source>
       </trans-unit>
-      <trans-unit id="6359779760013296434" datatype="html">
-        <source>action-triggers.trigger-on.error</source>
+      <trans-unit id="3334822470350587132" datatype="html">
+        <source>triggers.trigger-on.error</source>
       </trans-unit>
-      <trans-unit id="6191074751909534346" datatype="html">
-        <source>action-triggers.selected-action.label</source>
+      <trans-unit id="7359740736604116767" datatype="html">
+        <source>triggers.selected-action.label</source>
       </trans-unit>
       <trans-unit id="9004520789605873710" datatype="html">
         <source>global.close.button</source>
@@ -185,14 +185,14 @@
       <trans-unit id="5114970090218136617" datatype="html">
         <source>common.save</source>
       </trans-unit>
-      <trans-unit id="5115532688749023793" datatype="html">
-        <source>action-triggers.no-selected-action.label</source>
+      <trans-unit id="1450801184664685229" datatype="html">
+        <source>triggers.no-selected-action.label</source>
       </trans-unit>
       <trans-unit id="719177318571875364" datatype="html">
         <source>common.form-required-field.button-tooltip</source>
       </trans-unit>
-      <trans-unit id="3299373246271290710" datatype="html">
-        <source>action-triggers.action.label</source>
+      <trans-unit id="3621070710369074397" datatype="html">
+        <source>triggers.action.label</source>
       </trans-unit>
       <trans-unit id="2681623047552625544" datatype="html">
         <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-selector.action-arguments.error</source>
@@ -246,7 +246,7 @@
         <source>keyboard-mapping.delete-selected.confirmation</source>
       </trans-unit>
       <trans-unit id="3477258835430959446" datatype="html">
-        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="actionTriggerIdsToBeDeleted.length"/></source>
+        <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.success <x id="PH" equiv-text="triggerIdsToBeDeleted.length"/></source>
       </trans-unit>
       <trans-unit id="2265780212602106942" datatype="html">
         <source>keyboard-mapping-settings-page.delete-all-keyboard-mappings.fail</source>
@@ -407,8 +407,8 @@
       <trans-unit id="866194785441556734" datatype="html">
         <source>mini-shelf-cycle.error.forwards-cycle</source>
       </trans-unit>
-      <trans-unit id="6972672325717995064" datatype="html">
-        <source>action-triggers.update-shortcut.error</source>
+      <trans-unit id="2960150459889535639" datatype="html">
+        <source>triggers.update-shortcut.error</source>
       </trans-unit>
       <trans-unit id="1697198010402348064" datatype="html">
         <source>json-export-button.export-file.warning.no-data-provided.message</source>
@@ -634,6 +634,132 @@
       </trans-unit>
       <trans-unit id="6715876115118947243" datatype="html">
         <source>panel-input-configuration-section.add-modifier.button-text</source>
+      </trans-unit>
+      <trans-unit id="1026127897466351049" datatype="html">
+        <source>edit-panel-layout-configuration.modifier-select.placeholder</source>
+      </trans-unit>
+      <trans-unit id="1382960972149986920" datatype="html">
+        <source>edit-panel-layout-configuration.modifier-select.label</source>
+      </trans-unit>
+      <trans-unit id="1720875086109974998" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.activate-recall</source>
+      </trans-unit>
+      <trans-unit id="882110689301320543" datatype="html">
+        <source>toggle-recall-mode-button.tooltip.deactivate-recall</source>
+      </trans-unit>
+      <trans-unit id="3794671814471520178" datatype="html">
+        <source>take-mode-status-bar.recall-activated.message</source>
+      </trans-unit>
+      <trans-unit id="2279313533944125932" datatype="html">
+        <source>settings.panel-configuration.is-disabled</source>
+      </trans-unit>
+      <trans-unit id="3927384234538618954" datatype="html">
+        <source>edit-panel-configuration.is-disabled.label</source>
+      </trans-unit>
+      <trans-unit id="2851935488267626084" datatype="html">
+        <source>settings.macros.label</source>
+      </trans-unit>
+      <trans-unit id="3784074223911232308" datatype="html">
+        <source>settings.macro.name</source>
+      </trans-unit>
+      <trans-unit id="7038986869406682679" datatype="html">
+        <source>settings.macros.title</source>
+      </trans-unit>
+      <trans-unit id="5644525453395887224" datatype="html">
+        <source>macros.update.error</source>
+      </trans-unit>
+      <trans-unit id="8355393615756645718" datatype="html">
+        <source>macro.card-header</source>
+      </trans-unit>
+      <trans-unit id="3155518379121629041" datatype="html">
+        <source>macro.created.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+      </trans-unit>
+      <trans-unit id="2275642051724609462" datatype="html">
+        <source>edit-macro.operation.delay-next-operation.label</source>
+      </trans-unit>
+      <trans-unit id="2614804128484112477" datatype="html">
+        <source>edit-macro.operation.move-down.tooltip</source>
+      </trans-unit>
+      <trans-unit id="2552664716866173064" datatype="html">
+        <source>edit-macro.operation.add-operation.tooltip</source>
+      </trans-unit>
+      <trans-unit id="4402631335687131499" datatype="html">
+        <source>edit-macro.select-operation-action.label</source>
+      </trans-unit>
+      <trans-unit id="4524414630252619898" datatype="html">
+        <source>edit-macro.operation.delete.tooltip</source>
+      </trans-unit>
+      <trans-unit id="4542122298570351903" datatype="html">
+        <source>edit-macro.dialog.title.create</source>
+      </trans-unit>
+      <trans-unit id="9013785096677932524" datatype="html">
+        <source>edit-macro.operation.name.label</source>
+      </trans-unit>
+      <trans-unit id="3517872412390960448" datatype="html">
+        <source>edit-macro.operation.name.placeholder</source>
+      </trans-unit>
+      <trans-unit id="8704462351977191456" datatype="html">
+        <source>edit-macro.operation.move-up.tooltip</source>
+      </trans-unit>
+      <trans-unit id="9109511192739645720" datatype="html">
+        <source>edit-macro.select-operation-action.placeholder</source>
+      </trans-unit>
+      <trans-unit id="438606610126491763" datatype="html">
+        <source>edit-macro.operation.invalid.action-id.message</source>
+      </trans-unit>
+      <trans-unit id="7617865828683009767" datatype="html">
+        <source>edit-macro.operation.invalid.action-arguments.message</source>
+      </trans-unit>
+      <trans-unit id="964136799865960270" datatype="html">
+        <source>edit-macro.invalid.name.message</source>
+      </trans-unit>
+      <trans-unit id="9039455515279025293" datatype="html">
+        <source>macros-page.delete-macro</source>
+      </trans-unit>
+      <trans-unit id="4136819087870983707" datatype="html">
+        <source>macro-page.confirm-delete.title</source>
+      </trans-unit>
+      <trans-unit id="6465155597783506161" datatype="html">
+        <source>macro-page.confirm-delete.message</source>
+      </trans-unit>
+      <trans-unit id="6566094286931282527" datatype="html">
+        <source>macro.deleted.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+      </trans-unit>
+      <trans-unit id="4880555149309720099" datatype="html">
+        <source>macro.updated.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
+      </trans-unit>
+      <trans-unit id="413321936762944856" datatype="html">
+        <source>edit-macro.dialog.title.edit</source>
+      </trans-unit>
+      <trans-unit id="7877069832896095212" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.title</source>
+      </trans-unit>
+      <trans-unit id="3102942479482727432" datatype="html">
+        <source>standalone-action-shelf.no-active-rundown.sub-title</source>
+      </trans-unit>
+      <trans-unit id="1797188069850281270" datatype="html">
+        <source>static-actions.title</source>
+      </trans-unit>
+      <trans-unit id="1131606779944242418" datatype="html">
+        <source>settings.shelf.page.title</source>
+      </trans-unit>
+      <trans-unit id="4039356659746359517" datatype="html">
+        <source>shelf-configuration.show-shelf.label</source>
+      </trans-unit>
+      <trans-unit id="5044042119566392910" datatype="html">
+        <source> shelf-settings.misc.title </source>
+      </trans-unit>
+      <trans-unit id="1457870456266998604" datatype="html">
+        <source> panel-input-configuration-section.select-type.action </source>
+      </trans-unit>
+      <trans-unit id="590916856318638765" datatype="html">
+        <source> panel-input-configuration-section.select-type.macro </source>
+      </trans-unit>
+      <trans-unit id="4309165413592408306" datatype="html">
+        <source>panel-input-configuration-section.pick-macro.placeholder</source>
+      </trans-unit>
+      <trans-unit id="4670144682069348652" datatype="html">
+        <source>panel-input-configuration-section.pick-macro.label</source>
       </trans-unit>
     </body>
   </file>

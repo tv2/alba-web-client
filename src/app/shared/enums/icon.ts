@@ -19,6 +19,9 @@ export enum Icon {
   CIRCLE_EXCLAMATION = 'CIRCLE_EXCLAMATION',
   KEYBOARD = 'KEYBOARD',
   ARROW_LEFT = 'ARROW_LEFT',
+  ARROW_UP = 'ARROW_UP',
+  ARROW_DOWN = 'ARROW_DOWN',
+  ROTATE = 'ROTATE',
 }
 
 export enum IconSize {

@@ -7,17 +7,25 @@
       <span class="ps-3 pe-1" i18n>edit-panel-layout-configuration.name.label</span>
       <sofie-text-input [formControlName]="'name'" [placeholder]="'Name'" [isRequired]="true"/>
       <sofie-spacer />
+      <span class="ps-3 pe-1" i18n>edit-panel-layout-configuration.modifier-select.label</span>
+      <sofie-multi-select
+          i18n-placeholder placeholder="edit-panel-layout-configuration.modifier-select.placeholder"
+          [options]="modifierOptions"
+          (onChange)="updateSelectedModifierIds($event)"
+      />
     </sofie-row>
     <ng-container [ngSwitch]="panelLayoutConfiguration.type">
       <ng-container *ngSwitchCase="PanelType.SKAARHOJ" [ngSwitch]="panelLayoutConfiguration.model">
         <sofie-skaarhoj-mk48-panel
             *ngSwitchCase="SkaarhojModel.MK48"
             [panelInputConfigurations]="getPanelInputConfigurations()"
+            [activeModifierIds]="selectedModifierIds"
             (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
         />
         <sofie-skaarhoj-mkt1a-panel
             *ngSwitchCase="SkaarhojModel.MKT1A"
             [panelInputConfigurations]="getPanelInputConfigurations()"
+            [activeModifierIds]="selectedModifierIds"
             (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
         />
       </ng-container>

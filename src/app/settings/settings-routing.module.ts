@@ -8,6 +8,7 @@ export enum SettingsPath {
   KEYBOARD_MAPPINGS = 'keyboard-mappings',
   SHELF = 'shelf',
   PANEL = 'panel',
+  MACROS = 'macros',
   SOFIE_SETTINGS = 'sofie-settings',
 }
 
@@ -20,6 +21,7 @@ const routes: Routes = [
       { path: SettingsPath.KEYBOARD_MAPPINGS, loadChildren: () => import('./keyboard-mapping-settings/keyboard-mapping-settings.module').then(module => module.KeyboardMappingSettingsModule) },
       { path: SettingsPath.SHELF, loadChildren: () => import('./shelf-settings/shelf-settings.module').then(module => module.ShelfSettingsModule) },
       { path: SettingsPath.PANEL, loadChildren: () => import('./panel-settings/panel-settings.module').then(module => module.PanelSettingsModule) },
+      { path: SettingsPath.MACROS, loadChildren: () => import('./macro-settings/macro-settings.module').then(module => module.MacroSettingsModule) },
       { path: SettingsPath.SOFIE_SETTINGS, component: SofieSettingsComponent },
     ],
   },

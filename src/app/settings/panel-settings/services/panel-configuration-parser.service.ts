@@ -14,6 +14,7 @@ export class PanelConfigurationParser {
     hostname: zod.string(),
     panelGroupId: zod.string(),
     panelLayoutConfigurationId: zod.string().optional(),
+    isDisabled: zod.boolean(),
   })
 
   private readonly panelConfigurationsParser = this.panelConfigurationParser.array()

@@ -4,7 +4,7 @@
       <span >{{getInputName()}}</span>
       <sofie-spacer />
       <sofie-icon-button
-          *ngIf="getCommandType()"
+          *ngIf="getCommandType(panelInputConfigurationForm)"
           class="me-3"
           i18n-tooltip tooltip="panel-input-configuration-section.clear-input.tooltip"
           [icon]="Icon.ARROW_LEFT"
@@ -12,8 +12,9 @@
           (click)="clearInputConfigurationControls()"
       />
     </sofie-row>
-    <form [formGroup]="panelInputConfigurationForm" [ngSwitch]="getCommandType()" class="full-height-flex-column">
+    <form [formGroup]="panelInputConfigurationForm" [ngSwitch]="getCommandType(panelInputConfigurationForm)" class="full-height-flex-column">
         <ng-container *ngSwitchCase="PanelCommandType.ACTION" [ngTemplateOutlet]="configureActionCommand" />
+        <ng-container *ngSwitchCase="PanelCommandType.MACRO" [ngTemplateOutlet]="configureActionCommand" />
         <ng-container *ngSwitchCase="PanelCommandType.T_BAR" [ngTemplateOutlet]="configureTBarCommand" />
         <ng-container *ngSwitchCase="PanelCommandType.MODIFIER" [ngTemplateOutlet]="configureModifierCommand" />
         <ng-container *ngSwitchCase="PanelCommandType.DISPLAY" [ngTemplateOutlet]="configureDisplayCommand" />
@@ -25,13 +26,7 @@
         </div>
         <hr>
         <div class="scrollable-box">
-          <sofie-action-picker
-              i18n-label label="panel-input-configuration-section.pick-action.label"
-              i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
-              [actionIdFormControl]="getActionIdFormControl(panelInputConfigurationForm)"
-              [actionArgumentsFormControl]="getActionArgumentsFormControl(panelInputConfigurationForm)"
-              [isRequired]="true"
-          />
+          <ng-container [ngTemplateOutlet]="actionMacroPicker" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <hr>
@@ -92,6 +87,44 @@
   </ng-container>
 </div>
 
+<ng-template #actionMacroPicker let-formGroup="formGroup">
+  <div class="selectable-box-container">
+    <div
+        class="selectable-box p-2 center"
+        [ngClass]="{ 'selected': getCommandType(formGroup) === PanelCommandType.ACTION }"
+        (click)="switchMacroPanelCommandToActionPanelCommand(formGroup)"
+        i18n
+    >
+      panel-input-configuration-section.select-type.action
+    </div>
+    <div
+        class="selectable-box p-2 center"
+        [ngClass]="{ 'selected': getCommandType(formGroup) === PanelCommandType.MACRO }"
+        (click)="switchActionPanelCommandToMacroPanelCommand(formGroup)"
+        i18n
+    >
+      panel-input-configuration-section.select-type.macro
+    </div>
+  </div>
+  <ng-container [ngSwitch]="getCommandType(formGroup)">
+    <sofie-action-picker
+        *ngSwitchCase="PanelCommandType.ACTION"
+        i18n-label label="panel-input-configuration-section.pick-action.label"
+        i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
+        [actionIdFormControl]="getActionIdFormControl(formGroup)"
+        [actionArgumentsFormControl]="getActionArgumentsFormControl(formGroup)"
+        [isRequired]="true"
+    />
+    <sofie-macro-picker
+        *ngSwitchCase="PanelCommandType.MACRO"
+        i18n-label label="panel-input-configuration-section.pick-macro.label"
+        i18n-placeholder placeholder="panel-input-configuration-section.pick-macro.placeholder"
+        [macroIdFormControl]="getMacroIdFormControl(formGroup)"
+        [isRequired]="true"
+    />
+  </ng-container>
+</ng-template>
+
 <ng-template #colorInput let-formGroup="formGroup">
   <form [formGroup]="formGroup">
     <sofie-color-picker
@@ -133,17 +166,11 @@
         [isRequired]="true"
         (onChange)="updateIdFromModifiers(formGroup, $event)"
     />
-    <sofie-action-picker
-        i18n-label label="panel-input-configuration-section.pick-action.label"
-        i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
-        [actionIdFormControl]="getActionIdFormControl(formGroup)"
-        [actionArgumentsFormControl]="getActionArgumentsFormControl(formGroup)"
-        [isRequired]="true"
-    />
+    <ng-container [ngTemplateOutlet]="actionMacroPicker" [ngTemplateOutletContext]="{ formGroup }" />
     <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
     <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
     <div class="text-right">
-      <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="'Remove modifier'" (click)="removeModifier(formGroup)"/>
+      <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" [tooltip]="'Remove modifier'" (click)="removeModifier(formGroup)"/>
     </div>
     <hr>
   </form>
@@ -161,7 +188,7 @@
     />
     <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup }" />
     <div class="text-right">
-      <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.L" [tooltip]="'Remove modifier'" (click)="removeModifier(formGroup)"/>
+      <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" [tooltip]="'Remove modifier'" (click)="removeModifier(formGroup)"/>
     </div>
     <hr>
   </form>

@@ -1,28 +1,28 @@
 import { Injectable, OnDestroy } from '@angular/core'
 import {
-  RundownInfinitePiecesUpdatedEvent,
-  PartSetAsNextEvent,
-  RundownResetEvent,
-  PartTakenEvent,
-  RundownActivatedEvent,
-  RundownDeactivatedEvent,
-  RundownPartInsertedAsOnAirEvent,
-  RundownPartInsertedAsNextEvent,
-  RundownPieceInsertedEvent,
-  RundownUpdatedEvent,
-  SegmentUpdatedEvent,
-  SegmentDeletedEvent,
   PartCreatedEvent,
-  SegmentCreatedEvent,
-  PartUpdatedEvent,
   PartDeletedEvent,
-  SegmentUnsyncedEvent,
+  PartSetAsNextEvent,
+  PartTakenEvent,
   PartUnsyncedEvent,
+  PartUpdatedEvent,
+  RundownActivatedEvent,
   RundownCreatedEvent,
+  RundownDeactivatedEvent,
   RundownDeletedEvent,
-  RundownRehearseEvent,
+  RundownInfinitePiecesUpdatedEvent,
+  RundownPartInsertedAsNextEvent,
+  RundownPartInsertedAsOnAirEvent,
+  RundownPieceInsertedEvent,
   RundownPieceReplacedEvent,
   RundownPieceStoppedEvent,
+  RundownRehearseEvent,
+  RundownResetEvent,
+  RundownUpdatedEvent,
+  SegmentCreatedEvent,
+  SegmentDeletedEvent,
+  SegmentUnsyncedEvent,
+  SegmentUpdatedEvent,
 } from '../models/rundown-event'
 import { BehaviorSubject, lastValueFrom, Observable } from 'rxjs'
 import { Rundown } from '../models/rundown'
@@ -127,26 +127,11 @@ export class RundownStateService implements OnDestroy {
   }
 
   private getRundownSubject(rundownId: string): BehaviorSubject<Rundown | undefined> | undefined {
-    const rundownSubject = this.rundownSubjects.get(rundownId)
-    if (!rundownSubject) {
-      return
-    }
-    const wasRemoved: boolean = this.removeSubjectIfItHasNoObservers(rundownSubject).wasRemoved
-    return wasRemoved ? undefined : rundownSubject
-  }
-
-  private removeSubjectIfItHasNoObservers(rundownSubject: BehaviorSubject<Rundown | undefined>): { wasRemoved: boolean } {
-    if (rundownSubject.observed) {
-      return { wasRemoved: false }
-    }
-    rundownSubject.unsubscribe()
-    if (rundownSubject.value) {
-      this.rundownSubjects.delete(rundownSubject.value.id)
-    }
-    return { wasRemoved: true }
+    return this.rundownSubjects.get(rundownId)
   }
 
   private deactivateRundownFromEvent(event: RundownDeactivatedEvent): void {
+    this.removeSubjectsWithNoObservers()
     const rundownSubject = this.getRundownSubject(event.rundownId)
     if (!rundownSubject?.value) {
       return
@@ -155,6 +140,18 @@ export class RundownStateService implements OnDestroy {
     rundownSubject.next(inactiveRundown)
     this.getOnAirPartSubject(event.rundownId)?.next(undefined)
     this.getNextPartSubject(event.rundownId)?.next(undefined)
+  }
+
+  private removeSubjectsWithNoObservers(): void {
+    const unsubscribedRundownIds: string[] = []
+    for (const [rundownId, subject] of this.rundownSubjects.entries()) {
+      if (subject.observed) {
+        continue
+      }
+      subject.unsubscribe()
+      unsubscribedRundownIds.push(rundownId)
+    }
+    unsubscribedRundownIds.forEach(rundownId => this.rundownSubjects.delete(rundownId))
   }
 
   private createRundownFromEvent(event: RundownCreatedEvent): void {

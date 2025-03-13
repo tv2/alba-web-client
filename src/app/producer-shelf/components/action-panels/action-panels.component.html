@@ -1,0 +1,8 @@
+<sofie-tv2-action-panel
+    *ngFor="let actionPanel of resolvedActionPanels"
+    [title]="actionPanel.name | uppercase"
+    [actionRankForOnAirPart]="actionRankForOnAirPart"
+    [actions]="actionPanel.actions"
+    [actionIdsWithPiecesOnAir]="actionIdsWithPiecesOnAir"
+    (executeAction)="executeOrStopActionBasedOnPiecesOnAir($event)"
+/>

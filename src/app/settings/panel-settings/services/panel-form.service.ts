@@ -20,6 +20,7 @@ const COMMAND_CONTROL_NAME: string = 'command'
 const ACTION_ID_CONTROL_NAME: string = 'actionId'
 const ACTION_ARGUMENTS_CONTROL_NAME: string = 'actionArguments'
 const MODIFIER_ARGUMENTS_CONTROL_NAME: string = 'modifier'
+const MACRO_ID_CONTROL_NAME: string = 'macroId'
 
 const COLOR_CONTROL_NAME: string = 'color'
 const TEXT_CONTROL_NAME: string = 'text'
@@ -110,6 +111,9 @@ export class PanelFormService {
       case PanelCommandType.T_BAR: {
         return this.createTBarCommandGroup()
       }
+      case PanelCommandType.MACRO: {
+        return this.createMacroCommandGroup(command.macroId)
+      }
       default: {
         throw new Error(`Not supported PanelCommandType`)
       }
@@ -129,6 +133,9 @@ export class PanelFormService {
       }
       case PanelCommandType.T_BAR: {
         return this.createTBarCommandGroup()
+      }
+      case PanelCommandType.MACRO: {
+        return this.createMacroCommandGroup()
       }
       default: {
         throw new Error(`Not supported PanelCommandType: ${commandType}`)
@@ -160,6 +167,13 @@ export class PanelFormService {
   private createTBarCommandGroup(): FormGroup {
     return this.formBuilder.group({
       type: this.formBuilder.control(PanelCommandType.T_BAR, Validators.required),
+    })
+  }
+
+  private createMacroCommandGroup(macroId?: string): FormGroup {
+    return this.formBuilder.group({
+      type: this.formBuilder.control(PanelCommandType.MACRO, Validators.required),
+      macroId: this.formBuilder.control(macroId ?? '', [Validators.required, Validators.min(1)]),
     })
   }
 
@@ -203,6 +217,14 @@ export class PanelFormService {
     }
 
     panelInputConfigurationForm.addControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.MODIFIER))
+  }
+
+  public swapCommandGroupToAction(panelInputConfigurationForm: FormGroup): void {
+    panelInputConfigurationForm.setControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.ACTION))
+  }
+
+  public swapCommandGroupToMacro(panelInputConfigurationForm: FormGroup): void {
+    panelInputConfigurationForm.setControl(COMMAND_CONTROL_NAME, this.createEmptyCommandFormGroup(PanelCommandType.MACRO))
   }
 
   public addModifierFormToFormGroup(parentForm: FormGroup, inputConfigurationForm: FormGroup, commandType: PanelCommandType): void {
@@ -354,6 +376,10 @@ export class PanelFormService {
 
   public getActionArgumentsFormControl(panelInputConfigurationForm: FormGroup): FormControl {
     return panelInputConfigurationForm.get(COMMAND_CONTROL_NAME)?.get(ACTION_ARGUMENTS_CONTROL_NAME) as FormControl
+  }
+
+  public getMacroIdFormControl(panelInputConfigurationForm: FormGroup): FormControl {
+    return panelInputConfigurationForm.get(COMMAND_CONTROL_NAME)?.get(MACRO_ID_CONTROL_NAME) as FormControl
   }
 
   public getErrorMessagesForPanelLayoutConfigurationForm(panelLayoutConfigurationForm: FormGroup): string[] {

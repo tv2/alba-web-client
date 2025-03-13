@@ -8,10 +8,12 @@ import {
   faCircleExclamation,
   faCircleQuestion,
   faCopy,
+  faDownLong,
   faKeyboard,
   faMinus,
   faPen,
   faPlus,
+  faRotate,
   faSort,
   faSortDown,
   faSortUp,
@@ -20,6 +22,7 @@ import {
   faSquareMinus,
   faTrashCan,
   faTriangleExclamation,
+  faUpLong,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
 import { Icon } from 'src/app/shared/enums/icon'
@@ -69,6 +72,14 @@ export class FortAwesomeIconService implements IconService {
         return faKeyboard
       case Icon.ARROW_LEFT:
         return faArrowLeft
+      case Icon.ARROW_UP: {
+        return faUpLong
+      }
+      case Icon.ARROW_DOWN: {
+        return faDownLong
+      }
+      case Icon.ROTATE:
+        return faRotate
       default:
         return faXmark
     }
