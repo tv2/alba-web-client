@@ -22,6 +22,7 @@ export enum PanelCommandType {
   MODIFIER = 'MODIFIER',
   T_BAR = 'T_BAR',
   DISPLAY = 'DISPLAY',
+  MACRO = 'MACRO',
 }
 
 export enum KeyEvent {
@@ -29,7 +30,7 @@ export enum KeyEvent {
   RELEASED = 'RELEASED',
 }
 
-export type PanelCommand = ActionPanelCommand | ModifierPanelCommand | TBarPanelCommand | DisplayPanelCommand
+export type PanelCommand = ActionPanelCommand | ModifierPanelCommand | TBarPanelCommand | DisplayPanelCommand | MacroPanelCommand
 
 export interface BasePanelCommand {
   type: PanelCommandType
@@ -52,4 +53,9 @@ export interface TBarPanelCommand extends BasePanelCommand {
 
 export interface DisplayPanelCommand extends BasePanelCommand {
   type: PanelCommandType.DISPLAY
+}
+
+export interface MacroPanelCommand extends BasePanelCommand {
+  type: PanelCommandType.MACRO
+  macroId: string
 }

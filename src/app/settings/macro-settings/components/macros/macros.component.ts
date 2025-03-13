@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { Macro } from '../../../../shared/models/macro'
 import { Subject, takeUntil } from 'rxjs'
@@ -12,7 +12,7 @@ import { DialogColorScheme, DialogSeverity } from '../../../../shared/components
   selector: 'sofie-macros',
   templateUrl: './macros.component.html',
 })
-export class MacrosComponent implements OnInit {
+export class MacrosComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
   public macros: Macro[] = []
@@ -23,6 +23,8 @@ export class MacrosComponent implements OnInit {
       sortCallback: (a: Macro, b: Macro): number => `${a.name}-${a.name}`.localeCompare(`${b.name}-${b.name}`),
     },
   ]
+
+  private readonly unsubscribeSubject: Subject<void> = new Subject()
 
   constructor(
     private readonly macroStateService: MacroStateService,
@@ -44,11 +46,9 @@ export class MacrosComponent implements OnInit {
     )
   }
 
-  private readonly unsubscribeSubject: Subject<void> = new Subject()
-
   private subscribeForMacroObservable(): void {
     this.macroStateService
-      .getMacroObservable()
+      .subscribeToMacros()
       .pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(macros => (this.macros = macros))
   }
@@ -73,5 +73,10 @@ export class MacrosComponent implements OnInit {
       },
       macro
     )
+  }
+
+  public ngOnDestroy(): void {
+    this.unsubscribeSubject.next()
+    this.unsubscribeSubject.unsubscribe()
   }
 }

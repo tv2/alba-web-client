@@ -14,6 +14,7 @@
     </sofie-row>
     <form [formGroup]="panelInputConfigurationForm" [ngSwitch]="getCommandType()" class="full-height-flex-column">
         <ng-container *ngSwitchCase="PanelCommandType.ACTION" [ngTemplateOutlet]="configureActionCommand" />
+        <ng-container *ngSwitchCase="PanelCommandType.MACRO" [ngTemplateOutlet]="configureActionCommand" />
         <ng-container *ngSwitchCase="PanelCommandType.T_BAR" [ngTemplateOutlet]="configureTBarCommand" />
         <ng-container *ngSwitchCase="PanelCommandType.MODIFIER" [ngTemplateOutlet]="configureModifierCommand" />
         <ng-container *ngSwitchCase="PanelCommandType.DISPLAY" [ngTemplateOutlet]="configureDisplayCommand" />
@@ -25,13 +26,41 @@
         </div>
         <hr>
         <div class="scrollable-box">
-          <sofie-action-picker
-              i18n-label label="panel-input-configuration-section.pick-action.label"
-              i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
-              [actionIdFormControl]="getActionIdFormControl(panelInputConfigurationForm)"
-              [actionArgumentsFormControl]="getActionArgumentsFormControl(panelInputConfigurationForm)"
-              [isRequired]="true"
-          />
+          <div class="selectable-box-container">
+            <div
+                class="selectable-box p-2 center"
+                [ngClass]="{ 'selected': getCommandType() === PanelCommandType.ACTION }"
+                (click)="switchMacroPanelCommandToActionPanelCommand()"
+                i18n
+            >
+              panel-input-configuration-section.select-type.action
+            </div>
+            <div
+                class="selectable-box p-2 center"
+                [ngClass]="{ 'selected': getCommandType() === PanelCommandType.MACRO }"
+                (click)="switchActionPanelCommandToMacroPanelCommand()"
+                i18n
+            >
+              panel-input-configuration-section.select-type.macro
+            </div>
+          </div>
+          <ng-container [ngSwitch]="getCommandType()">
+            <sofie-action-picker
+                *ngSwitchCase="PanelCommandType.ACTION"
+                i18n-label label="panel-input-configuration-section.pick-action.label"
+                i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
+                [actionIdFormControl]="getActionIdFormControl(panelInputConfigurationForm)"
+                [actionArgumentsFormControl]="getActionArgumentsFormControl(panelInputConfigurationForm)"
+                [isRequired]="true"
+            />
+            <sofie-macro-picker
+                *ngSwitchCase="PanelCommandType.MACRO"
+                i18n-label label="panel-input-configuration-section.pick-macro.label"
+                i18n-placeholder placeholder="panel-input-configuration-section.pick-macro.placeholder"
+                [macroIdFormControl]="getMacroIdFormControl(panelInputConfigurationForm)"
+                [isRequired]="true"
+            />
+          </ng-container>
           <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <hr>

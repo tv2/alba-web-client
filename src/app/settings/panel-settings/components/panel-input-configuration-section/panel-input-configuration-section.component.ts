@@ -140,6 +140,10 @@ export class PanelInputConfigurationSectionComponent implements OnInit, OnChange
     return this.panelFormService.getActionArgumentsFormControl(form)
   }
 
+  public getMacroIdFormControl(form: FormGroup): FormControl {
+    return this.panelFormService.getMacroIdFormControl(form)
+  }
+
   public shouldShowTextField(): boolean {
     return this.getInputType() === PanelInputType.BUTTON_WITH_DISPLAY
   }
@@ -169,5 +173,19 @@ export class PanelInputConfigurationSectionComponent implements OnInit, OnChange
     }
     this.panelFormService.clearModifiedInputConfigurations(this.parentForm, [modifiedFormGroup])
     this.modifiedPanelInputConfigurationForms = this.panelFormService.getModifiedPanelInputConfigurationFormsInputConfigurationForm(this.parentForm, this.panelInputConfigurationForm)
+  }
+
+  public switchActionPanelCommandToMacroPanelCommand(): void {
+    if (!this.panelInputConfigurationForm || this.getCommandType() !== PanelCommandType.ACTION) {
+      return
+    }
+    this.panelFormService.swapCommandGroupToMacro(this.panelInputConfigurationForm)
+  }
+
+  public switchMacroPanelCommandToActionPanelCommand(): void {
+    if (!this.panelInputConfigurationForm || this.getCommandType() !== PanelCommandType.MACRO) {
+      return
+    }
+    this.panelFormService.swapCommandGroupToAction(this.panelInputConfigurationForm)
   }
 }

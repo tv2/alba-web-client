@@ -89,6 +89,8 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle'
 import { ZodMacroParser } from './services/zod-macro-parser.service'
 import { MacroStateService } from '../core/services/macro-state.service'
 import { MacroParser } from './abstractions/macro-parser.service'
+import { MacroPickerComponent } from './components/macro-picker/macro-picker.component'
+import { MacroHttpService } from './services/http/macro-http.service'
 
 @NgModule({
   declarations: [
@@ -140,6 +142,7 @@ import { MacroParser } from './abstractions/macro-parser.service'
     ColorPickerComponent,
     ActionPickerComponent,
     SlideToggleComponent,
+    MacroPickerComponent,
   ],
   imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
@@ -191,6 +194,7 @@ import { MacroParser } from './abstractions/macro-parser.service'
     ColumnComponent,
     ActionPickerComponent,
     SlideToggleComponent,
+    MacroPickerComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
@@ -213,6 +217,7 @@ import { MacroParser } from './abstractions/macro-parser.service'
     Tv2OutputLayerService,
     ActionStateService,
     MacroStateService,
+    MacroHttpService,
     MediaStateService,
     RundownNavigationService,
     TimerPipe,

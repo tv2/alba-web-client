@@ -749,6 +749,18 @@
       <trans-unit id="5044042119566392910" datatype="html">
         <source> shelf-settings.misc.title </source>
       </trans-unit>
+      <trans-unit id="1457870456266998604" datatype="html">
+        <source> panel-input-configuration-section.select-type.action </source>
+      </trans-unit>
+      <trans-unit id="590916856318638765" datatype="html">
+        <source> panel-input-configuration-section.select-type.macro </source>
+      </trans-unit>
+      <trans-unit id="4309165413592408306" datatype="html">
+        <source>panel-input-configuration-section.pick-macro.placeholder</source>
+      </trans-unit>
+      <trans-unit id="4670144682069348652" datatype="html">
+        <source>panel-input-configuration-section.pick-macro.label</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
