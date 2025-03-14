@@ -1,4 +1,4 @@
 export enum DeviceType {
-    DESKTOP = 'desktop',
-    OTHER = 'other',
+  DESKTOP = 'desktop',
+  OTHER = 'other',
 }
