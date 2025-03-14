@@ -6,6 +6,8 @@ import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { Subject, takeUntil } from 'rxjs'
+import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector'
+import { DeviceType } from '../../../shared/enums/device-type'
 
 const ASPECT_RATIO: number = 16 / 9
 const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
@@ -30,6 +32,8 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   public videoClipThumbnailUrl: string = ''
   public positionInVideoInMs: number = 0
 
+  protected deviceType: DeviceType
+
   private media?: Media
   private studioConfiguration?: StudioConfiguration
 
@@ -39,7 +43,8 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     private readonly configurationService: ConfigurationService,
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly elementRef: ElementRef,
-    private readonly mediateStateService: MediaStateService
+    private readonly mediateStateService: MediaStateService,
+    private readonly deviceDetector: DeviceDetectorService
   ) {}
 
   public ngOnInit(): void {
@@ -53,6 +58,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
         })
     }
     this.subscribeToMedia()
+    this.assertDeviceType()
   }
 
   private updateVideoClipThumbnailUrl(): void {
@@ -102,6 +108,15 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     throw new Error("Trying to fetch Media SourceName from an Action that doesn't have Media")
   }
 
+  private assertDeviceType(): void {
+    const deviceInfo: DeviceInfo = this.deviceDetector.getDeviceInfo()
+    if (deviceInfo.deviceType === DeviceType.DESKTOP) {
+      this.deviceType = DeviceType.DESKTOP
+    } else {
+      this.deviceType = DeviceType.OTHER
+    }
+  }
+
   public getThumbnailHeight(): number {
     return this.elementRef.nativeElement.offsetHeight - this.titleRef.nativeElement.offsetHeight
   }
@@ -145,4 +160,6 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     this.unsubscribeSubject.next()
     this.unsubscribeSubject.complete()
   }
+
+  protected readonly DeviceType = DeviceType
 }

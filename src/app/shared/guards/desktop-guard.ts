@@ -2,10 +2,7 @@ import { CanActivateFn, Router, UrlTree } from '@angular/router'
 import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector'
 import { inject, Injectable } from '@angular/core'
 import { Paths } from '../../app-routing.module'
-
-enum DeviceType {
-  DESKTOP = 'desktop',
-}
+import { DeviceType } from '../enums/device-type'
 
 @Injectable({
   providedIn: 'root',
