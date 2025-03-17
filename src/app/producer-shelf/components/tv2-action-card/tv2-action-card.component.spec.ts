@@ -3,7 +3,7 @@ import { instance, mock } from '@typestrong/ts-mockito'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 import { ChangeDetectorRef, ElementRef } from '@angular/core'
 import { MediaStateService } from '../../../shared/services/media-state.service'
-import { DeviceDetectorService } from 'ngx-device-detector'
+import { DeviceDetectorService } from '../../../shared/services/device-detector.service'
 
 describe('ActionCardComponent', () => {
   it('should create', () => {

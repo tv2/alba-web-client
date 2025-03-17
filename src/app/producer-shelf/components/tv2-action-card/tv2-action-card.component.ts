@@ -6,8 +6,8 @@ import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector'
 import { DeviceType } from '../../../shared/enums/device-type'
+import { DeviceDetectorService } from '../../../shared/services/device-detector.service'
 
 const ASPECT_RATIO: number = 16 / 9
 const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
@@ -19,6 +19,8 @@ const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Tv2ActionCardComponent implements OnInit, OnDestroy {
+  protected readonly DeviceType = DeviceType
+
   @Input()
   public action: Tv2Action
 
@@ -44,7 +46,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly elementRef: ElementRef,
     private readonly mediateStateService: MediaStateService,
-    private readonly deviceDetector: DeviceDetectorService
+    private readonly deviceDetectorService: DeviceDetectorService
   ) {}
 
   public ngOnInit(): void {
@@ -109,12 +111,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   }
 
   private assertDeviceType(): void {
-    const deviceInfo: DeviceInfo = this.deviceDetector.getDeviceInfo()
-    if (deviceInfo.deviceType === DeviceType.DESKTOP) {
-      this.deviceType = DeviceType.DESKTOP
-    } else {
-      this.deviceType = DeviceType.OTHER
-    }
+    this.deviceType = this.deviceDetectorService.getDeviceType()
   }
 
   public getThumbnailHeight(): number {
@@ -160,6 +157,4 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     this.unsubscribeSubject.next()
     this.unsubscribeSubject.complete()
   }
-
-  protected readonly DeviceType = DeviceType
 }
