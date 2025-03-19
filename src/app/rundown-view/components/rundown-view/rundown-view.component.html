@@ -18,7 +18,7 @@
            <sofie-rundown [rundown]="rundown" />
            <sofie-notification-panel />
         </div>
-        <sofie-draggable-shelf *ngIf="shelfConfiguration.shouldShowShelf" localStorageKey="producer-shelf">
+        <sofie-draggable-shelf *ngIf="shelfConfiguration?.shouldShowShelf" localStorageKey="producer-shelf">
             <sofie-producer-shelf
                     [keyBindings]="keyBindings"
                     [keystrokes]="keystrokes"
