@@ -19,8 +19,6 @@ const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Tv2ActionCardComponent implements OnInit, OnDestroy {
-  protected readonly DeviceType = DeviceType
-
   @Input()
   public action: Tv2Action
 
@@ -60,7 +58,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
         })
     }
     this.subscribeToMedia()
-    this.assertDeviceType()
+    this.setDeviceType()
   }
 
   private updateVideoClipThumbnailUrl(): void {
@@ -110,7 +108,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     throw new Error("Trying to fetch Media SourceName from an Action that doesn't have Media")
   }
 
-  private assertDeviceType(): void {
+  private setDeviceType(): void {
     this.deviceType = this.deviceDetectorService.getDeviceType()
   }
 
@@ -151,6 +149,10 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     const videoLengthInPixels: number = this.elementRef.nativeElement.offsetWidth
     const positionInVideoInPercent: number = tooltipMetadata.horizontalOffsetInPixels / videoLengthInPixels
     this.positionInVideoInMs = Math.round((this.media?.duration ?? 0) * positionInVideoInPercent)
+  }
+
+  protected isDesktop(): boolean {
+    return this.deviceType === DeviceType.DESKTOP
   }
 
   public ngOnDestroy(): void {
