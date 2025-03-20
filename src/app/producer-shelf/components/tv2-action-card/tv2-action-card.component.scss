@@ -18,6 +18,12 @@
   cursor: pointer;
   transition: opacity 0.1s;
   overflow: hidden;
+  user-select: none;
+
+img {
+  user-select: none;
+  pointer-events: none;
+}
 
   .title {
     position: relative;
