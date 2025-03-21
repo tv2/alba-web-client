@@ -75,7 +75,7 @@ export class PanelFormService {
     }
 
     if (this.shouldAddTextControl(inputConfiguration)) {
-      formGroup.addControl(TEXT_CONTROL_NAME, this.formBuilder.control(inputConfiguration.text))
+      formGroup.addControl(TEXT_CONTROL_NAME, this.formBuilder.control(inputConfiguration.text ?? ''))
     }
 
     if (inputConfiguration.command) {
