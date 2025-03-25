@@ -97,6 +97,7 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
 
   public ngOnDestroy(): void {
     this.actionsSubscription?.unsubscribe()
+    this.systemActionSubscription?.unsubscribe()
     this.configurationEventSubscription?.unsubscribe()
   }
 }
