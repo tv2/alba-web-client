@@ -11,6 +11,7 @@ import { ConfigurationEventObserver } from '../../../core/services/configuration
 import { ShelfConfigurationUpdatedEvent } from '../../../core/models/configuration-event'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
+import { SubscriptionLike } from 'rxjs'
 
 @Component({
   selector: 'sofie-static-actions',
@@ -30,6 +31,7 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
   private actions: Tv2Action[] = []
 
   private actionsSubscription?: EventSubscription
+  private systemActionSubscription?: SubscriptionLike
   private configurationEventSubscription?: EventSubscription
 
   private readonly logger: Logger
@@ -48,14 +50,15 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.actionStateService
       .subscribeToRundownActions(this.rundown.id)
-      .then(actionsObservable =>
-        actionsObservable.subscribe(actions => {
-          this.actions = this.getValidTv2Actions(actions)
-          this.updateStaticActions()
-        })
-      )
+      .then(actionsObservable => actionsObservable.subscribe(actions => this.onActionsChanged(actions)))
       .then(actionsSubscription => (this.actionsSubscription = actionsSubscription))
       .catch(error => this.logger.data(error).error('Failed subscribing to actions'))
+
+    this.actionStateService
+      .subscribeToSystemActions()
+      .then(observable => observable.subscribe(systemActions => this.onActionsChanged(systemActions)))
+      .then(subscription => (this.systemActionSubscription = subscription))
+      .catch(error => this.logger.data(error).error('Error while listening to Action events'))
 
     this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => {
       this.shelfConfiguration = shelfConfiguration
@@ -66,6 +69,11 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
       this.shelfConfiguration = event.shelfConfiguration
       this.updateStaticActions()
     })
+  }
+
+  private onActionsChanged(actions: Action[]): void {
+    this.actions = this.getValidTv2Actions(actions)
+    this.updateStaticActions()
   }
 
   private getValidTv2Actions(actions: Action[]): Tv2Action[] {
