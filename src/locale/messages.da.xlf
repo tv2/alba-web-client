@@ -987,7 +987,7 @@
         <target state="new">Shelf konfiguration</target>
       </trans-unit>
       <trans-unit id="5044042119566392910" datatype="html">
-        <source>shelf-settings.misc.title</source>
+        <source> shelf-settings.misc.title </source>
         <target state="new">Diverse</target>
       </trans-unit>
       <trans-unit id="4039356659746359517" datatype="html">
@@ -1013,6 +1013,21 @@
       <trans-unit id="4309165413592408306" datatype="html">
         <source>panel-input-configuration-section.pick-macro.placeholder</source>
         <target state="new">Ingen makro valgt</target>
+      </trans-unit>
+      <trans-unit id="6475995402262064242" datatype="html">
+        <source>panel-layout-configuration.import.info-message</source>
+        <target state="new">
+            Panel layout konfigurationer er afhængige af, at de rigtige Panel input modifikatorer og Makroer er tilgængelige i systemet.
+            Sørg for at Modifikatorne og Makroerne er importeret før importering af Layoutsne.
+        </target>
+      </trans-unit>
+      <trans-unit id="887665208763331572" datatype="html">
+        <source>global.info.label</source>
+        <target state="new">Info</target>
+      </trans-unit>
+      <trans-unit id="300398653454205640" datatype="html">
+        <source>global.i-understand.label</source>
+        <target state="new">Jeg forstår</target>
       </trans-unit>
     </body>
   </file>
