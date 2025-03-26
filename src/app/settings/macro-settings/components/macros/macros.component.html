@@ -2,7 +2,11 @@
   <ng-container cardHeader>
     <span i18n>macro.card-header</span>
     <sofie-spacer />
-    <sofie-button (click)="openCreateMacro()" i18n>global.create.label</sofie-button>
+    <sofie-button-group>
+      <sofie-button (click)="openCreateMacro()" i18n>global.create.label</sofie-button>
+      <sofie-json-export-button [data]="macros" [fileName]="macroFileName" />
+      <sofie-json-import-button (onUpload)="saveImportedMacros($event)" [validator]="validateMacros.bind(this)" />
+    </sofie-button-group>
   </ng-container>
 
   <sofie-table [headers]="headers" [entities]="macros" [rowTemplate]="tableRowTemplate">
