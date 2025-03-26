@@ -6,6 +6,7 @@ import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditPanelInputModifierDialogComponent } from '../edit-panel-input-modifier-dialog/edit-panel-input-modifier-dialog.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
+import { PanelInputModifierParser } from '../../services/panel-input-modifier-parser.service'
 
 @Component({
   selector: 'sofie-panel-input-modifiers',
@@ -15,6 +16,7 @@ import { DialogColorScheme, DialogSeverity } from '../../../../shared/components
 export class PanelInputModifiersComponent implements OnInit {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
+  protected readonly panelInputModifiersFileName: string = 'panel-input-modifiers'
 
   public deleteTooltipMessage: string = $localize`panel-input-modifier.delete.tooltip`
   public disabledDeleteTooltipMessage: string = $localize`panel-input-modifier.delete.disabled.tooltip`
@@ -31,7 +33,8 @@ export class PanelInputModifiersComponent implements OnInit {
 
   constructor(
     private readonly panelInputModifierStateService: PanelInputModifierStateService,
-    private readonly dialogService: DialogService
+    private readonly dialogService: DialogService,
+    private readonly panelInputModifierParser: PanelInputModifierParser
   ) {}
 
   public ngOnInit(): void {
@@ -61,5 +64,19 @@ export class PanelInputModifiersComponent implements OnInit {
 
   public isDeleteDisabled(panelInputModifier: PanelInputModifier): boolean {
     return this.nonDeletablePanelInputModifiers.includes(panelInputModifier)
+  }
+
+  public saveUploadedPanelInputModifiers(panelInputModifiers: PanelInputModifier[]): void {
+    panelInputModifiers
+      .filter(panelInputModifier => this.panelInputModifiers.every(existingPanelInputModifier => existingPanelInputModifier.id !== panelInputModifier.id))
+      .forEach(panelInputModifier => this.panelInputModifierStateService.createPanelInputModifier(panelInputModifier))
+  }
+
+  public validatePanelInputModifiers(panelInputModifiers: PanelInputModifier[]): boolean {
+    try {
+      return !!this.panelInputModifierParser.parsePanelInputModifiers(panelInputModifiers)
+    } catch {
+      return false
+    }
   }
 }
