@@ -30,7 +30,6 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
   private shelfConfiguration?: ShelfConfiguration
   private actions: Tv2Action[] = []
 
-  private actionsSubscription?: EventSubscription
   private systemActionSubscription?: SubscriptionLike
   private configurationEventSubscription?: EventSubscription
 
@@ -49,14 +48,13 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.actionStateService
-      .subscribeToRundownActions(this.rundown.id)
-      .then(actionsObservable => actionsObservable.subscribe(actions => this.onActionsChanged(actions)))
-      .then(actionsSubscription => (this.actionsSubscription = actionsSubscription))
-      .catch(error => this.logger.data(error).error('Failed subscribing to actions'))
-
-    this.actionStateService
       .subscribeToSystemActions()
-      .then(observable => observable.subscribe(systemActions => this.onActionsChanged(systemActions)))
+      .then(observable =>
+        observable.subscribe(systemActions => {
+          this.actions = this.getValidTv2Actions(systemActions)
+          this.updateStaticActions()
+        })
+      )
       .then(subscription => (this.systemActionSubscription = subscription))
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
 
@@ -69,11 +67,6 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
       this.shelfConfiguration = event.shelfConfiguration
       this.updateStaticActions()
     })
-  }
-
-  private onActionsChanged(actions: Action[]): void {
-    this.actions = this.getValidTv2Actions(actions)
-    this.updateStaticActions()
   }
 
   private getValidTv2Actions(actions: Action[]): Tv2Action[] {
@@ -96,7 +89,6 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
-    this.actionsSubscription?.unsubscribe()
     this.systemActionSubscription?.unsubscribe()
     this.configurationEventSubscription?.unsubscribe()
   }
