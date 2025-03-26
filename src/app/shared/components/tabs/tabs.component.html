@@ -1,13 +1,11 @@
 <div class="tabs">
   <div *ngFor="let tab of tabs"
        class="tab pe-4 ps-4 pt-2 pb-2"
-       [class.active]="tab.active"
+       [class.active]="isActiveTab(tab)"
        (click)="selectTab(tab)">
-    {{ tab.tabTitle }}
+    {{ tab.title }}
   </div>
 </div>
-<ng-container *ngFor="let tab of tabs">
-  <div *ngIf="tab.active" class="tab-content">
-    <ng-container *ngTemplateOutlet="tab.template" />
-  </div>
-</ng-container>
+<div class="tab-content p-3" *ngIf="selectedTab">
+    <ng-container [ngTemplateOutlet]="selectedTab.template" />
+</div>

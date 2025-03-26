@@ -91,7 +91,7 @@ import { MacroStateService } from '../core/services/macro-state.service'
 import { MacroParser } from './abstractions/macro-parser.service'
 import { MacroPickerComponent } from './components/macro-picker/macro-picker.component'
 import { MacroHttpService } from './services/http/macro-http.service'
-import { TabComponent } from './components/tabs/tab.component'
+import { TabComponent } from './components/tab/tab.component'
 import { TabsComponent } from './components/tabs/tabs.component'
 
 @NgModule({

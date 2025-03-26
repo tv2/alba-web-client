@@ -1,5 +1,5 @@
-import { AfterContentInit, Component, ContentChildren, Input, QueryList } from '@angular/core'
-import { TabComponent } from './tab.component'
+import { AfterContentInit, Component, ContentChildren, QueryList } from '@angular/core'
+import { TabComponent } from '../tab/tab.component'
 
 @Component({
   selector: 'sofie-tabs',
@@ -7,20 +7,18 @@ import { TabComponent } from './tab.component'
   styleUrls: ['./tabs.component.scss'],
 })
 export class TabsComponent implements AfterContentInit {
-  @ContentChildren(TabComponent) protected tabs!: QueryList<TabComponent>
-
-  @Input()
-  public tabTitle: string
+  @ContentChildren(TabComponent) protected tabs: QueryList<TabComponent>
+  protected selectedTab: TabComponent
 
   public ngAfterContentInit(): void {
-    const activeTab = this.tabs.find(tab => tab.active) || this.tabs.first
-    if (activeTab) {
-      this.selectTab(activeTab)
-    }
+    this.selectTab(this.tabs.first)
   }
 
   public selectTab(selectedTab: TabComponent): void {
-    this.tabs.forEach(tab => (tab.active = false))
-    selectedTab.active = true
+    this.selectedTab = selectedTab
+  }
+
+  public isActiveTab(tab: TabComponent): boolean {
+    return this.selectedTab === tab
   }
 }

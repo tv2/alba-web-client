@@ -2,11 +2,9 @@ import { Component, ContentChild, Input, TemplateRef } from '@angular/core'
 
 @Component({
   selector: 'sofie-tab',
-  template: '',
+  templateUrl: './tab.component.html',
 })
 export class TabComponent {
-  @Input()
-  public tabTitle!: string
-  @Input() public active: boolean = false
+  @Input() public title: string
   @ContentChild(TemplateRef) public template!: TemplateRef<never>
 }

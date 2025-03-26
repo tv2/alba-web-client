@@ -1,10 +1,10 @@
 .tabs {
   display: flex;
-  border-bottom: 2px solid var(--gray-color);
+  border-bottom: 0.2rem solid var(--gray-color);
 }
 .tab {
   cursor: pointer;
-  border: 1px solid var(--gray-color);
+  border: 0.1rem solid var(--gray-color);
   border-bottom: none;
   background: var(--light-grey-color);
 }
@@ -13,6 +13,5 @@
   font-weight: bold;
 }
 .tab-content {
-  padding: 20px;
-  border: 1px solid var(--gray-color);
+  border: 0.1rem solid var(--gray-color);
 }
