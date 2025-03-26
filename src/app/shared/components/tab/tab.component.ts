@@ -6,5 +6,5 @@ import { Component, ContentChild, Input, TemplateRef } from '@angular/core'
 })
 export class TabComponent {
   @Input() public title: string
-  @ContentChild(TemplateRef) public template!: TemplateRef<never>
+  @ContentChild(TemplateRef) public template: TemplateRef<never>
 }
