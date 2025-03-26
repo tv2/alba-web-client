@@ -1,5 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { NotificationService } from '../../services/notification.service'
+import { DialogService } from '../../services/dialog.service'
+import { DialogColorScheme, DialogSeverity } from '../confirmation-dialog/confirmation-dialog.component'
 
 @Component({
   selector: 'sofie-json-import-button',
@@ -8,9 +10,13 @@ import { NotificationService } from '../../services/notification.service'
 })
 export class JsonImportButtonComponent<T> {
   @Input() public validator: (data: T) => boolean
+  @Input() public infoMessage?: string
   @Output() public onUpload: EventEmitter<T> = new EventEmitter()
 
-  constructor(private readonly notificationService: NotificationService) {}
+  constructor(
+    private readonly notificationService: NotificationService,
+    private readonly dialogService: DialogService
+  ) {}
 
   public onFileSelected(inputElement: HTMLInputElement): void {
     const files: FileList | null = inputElement.files
@@ -35,5 +41,13 @@ export class JsonImportButtonComponent<T> {
     }
     fileReader.readAsArrayBuffer(files[0])
     inputElement.value = ''
+  }
+
+  public openFileUpload(fileUpload: HTMLInputElement): void {
+    if (!this.infoMessage) {
+      fileUpload.click()
+      return
+    }
+    this.dialogService.createConfirmDialog($localize`global.info.label`, this.infoMessage, $localize`global.i-understand.label`, () => fileUpload.click(), DialogColorScheme.LIGHT, DialogSeverity.INFO)
   }
 }

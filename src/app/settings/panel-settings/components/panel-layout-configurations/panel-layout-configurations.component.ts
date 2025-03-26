@@ -19,9 +19,10 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
   protected readonly IconSize = IconSize
   protected readonly panelLayoutConfigurationFileName: string = 'panel-layout-configurations'
 
-  public editTooltipMessage: string = $localize`panel-layout-configuration.edit.tooltip`
-  public deleteTooltipMessage: string = $localize`panel-layout-configuration.delete.tooltip`
-  public disabledDeleteTooltipMessage: string = $localize`panel-layout-configuration.delete.disabled.tooltip`
+  protected readonly importInfoMessage: string = $localize`panel-layout-configuration.import.info-message`
+  protected readonly editTooltipMessage: string = $localize`panel-layout-configuration.edit.tooltip`
+  protected readonly deleteTooltipMessage: string = $localize`panel-layout-configuration.delete.tooltip`
+  protected readonly disabledDeleteTooltipMessage: string = $localize`panel-layout-configuration.delete.disabled.tooltip`
 
   public panelLayoutConfigurations: PanelLayoutConfiguration[] = []
   private nonDeletablePanelLayoutConfigurations: PanelLayoutConfiguration[] = []

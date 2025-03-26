@@ -5,7 +5,7 @@
   <sofie-button-group>
     <sofie-button (click)="openCreatePanelLayoutConfiguration()" i18n>global.create.label</sofie-button>
     <sofie-json-export-button [data]="panelLayoutConfigurations" [fileName]="panelLayoutConfigurationFileName" />
-    <sofie-json-import-button (onUpload)="saveImportedPanelLayoutConfigurations($event)" [validator]="validatePanelLayoutConfigurations.bind(this)" />
+    <sofie-json-import-button (onUpload)="saveImportedPanelLayoutConfigurations($event)" [validator]="validatePanelLayoutConfigurations.bind(this)" [infoMessage]="importInfoMessage"/>
   </sofie-button-group>
 
   </ng-container>
