@@ -2,7 +2,7 @@ import { Component, ContentChild, Input, TemplateRef } from '@angular/core'
 
 @Component({
   selector: 'sofie-tab',
-  templateUrl: './tab.component.html',
+  template: '',
 })
 export class TabComponent {
   @Input() public title: string
