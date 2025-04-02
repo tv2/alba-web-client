@@ -91,6 +91,8 @@ import { MacroStateService } from '../core/services/macro-state.service'
 import { MacroParser } from './abstractions/macro-parser.service'
 import { MacroPickerComponent } from './components/macro-picker/macro-picker.component'
 import { MacroHttpService } from './services/http/macro-http.service'
+import { TabComponent } from './components/tab/tab.component'
+import { TabsComponent } from './components/tabs/tabs.component'
 
 @NgModule({
   declarations: [
@@ -143,6 +145,8 @@ import { MacroHttpService } from './services/http/macro-http.service'
     ActionPickerComponent,
     SlideToggleComponent,
     MacroPickerComponent,
+    TabComponent,
+    TabsComponent,
   ],
   imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
@@ -195,6 +199,8 @@ import { MacroHttpService } from './services/http/macro-http.service'
     ActionPickerComponent,
     SlideToggleComponent,
     MacroPickerComponent,
+    TabComponent,
+    TabsComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
