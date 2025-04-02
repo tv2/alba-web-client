@@ -24,18 +24,18 @@
   <ng-container [ngSwitch]="getSelectedActionArgumentType()">
     <sofie-text-input
         *ngSwitchCase="ActionArgumentSchemaType.STRING"
-        [label]="selectedAction?.argument?.name!"
+        [label]="getSelectedArgumentName()"
         [value]="getActionArgumentsAsString()"
         (valueChange)="updateActionArguments($event)"
-        [helpText]="selectedAction?.argument?.description!"
+        [helpText]="getSelectedArgumentDescription()"
         [isRequired]="true"
         [errorMessage]="selectedActionErrorMessage" />
     <sofie-number-input
         *ngSwitchCase="ActionArgumentSchemaType.NUMBER"
-        [label]="selectedAction?.argument?.name!"
+        [label]="getSelectedArgumentName()"
         [value]="getActionArgumentAsNumber()"
         (valueChange)="updateActionArguments($event)"
-        [helpText]="selectedAction?.argument?.description!"
+        [helpText]="getSelectedArgumentDescription()"
         [isRequired]="true"
         [errorMessage]="selectedActionErrorMessage" />
   </ng-container>

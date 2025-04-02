@@ -116,10 +116,16 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public doesSelectedActionHaveActionArguments(): boolean {
+    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+      return false
+    }
     return !!this.selectedAction?.argument
   }
 
   public getSelectedActionArgumentType(): ActionArgumentSchemaType | undefined {
+    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+      return
+    }
     if (!this.selectedAction?.argument) {
       return
     }
@@ -182,6 +188,10 @@ export class EditKeyboardMappingComponent implements OnInit {
       case KEYBOARD_ACTION_CONTROL_ID:
         return $localize`triggers.action.label`
       case KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID:
+        if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+          return ''
+        }
+
         return this.selectedAction?.argument?.name!
       default:
         return controlId
@@ -189,6 +199,31 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public get selectedActionErrorMessage(): string {
+    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+      return ''
+    }
+
     return $localize`${this.selectedAction?.argument?.name} action-selector.action-arguments.error`
+  }
+
+  public getSelectedDescription(): string {
+    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+      return ''
+    }
+    return this.selectedAction?.description ?? ''
+  }
+
+  public getSelectedArgumentName(): string {
+    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+      return ''
+    }
+    return this.selectedAction?.argument?.name ?? ''
+  }
+
+  public getSelectedArgumentDescription(): string {
+    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+      return ''
+    }
+    return this.selectedAction?.argument?.description ?? ''
   }
 }

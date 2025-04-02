@@ -1,13 +1,13 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Rundown } from '../../../core/models/rundown'
-import { Tv2Binding } from '../../../shared/models/tv2-action'
+import { Tv2Binding, Tv2BindingType } from '../../../shared/models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Action } from '../../../shared/models/action'
 import { ShelfConfigurationUpdatedEvent } from '../../../core/models/configuration-event'
 import { Tv2Piece } from '../../../core/models/tv2-piece'
-import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
+import { ShelfActionPanelConfiguration, ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { ActionService } from '../../../shared/abstractions/action.service'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
@@ -155,9 +155,23 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
       .map(actionPanel => {
         return {
           name: actionPanel.name,
-          actions: this.actions.filter(action => !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.contentType)).sort((a, b) => a.rank - b.rank),
+          actions: this.sortTv2BindingsByRank(actionPanel)
         }
       })
+  }
+
+  private sortTv2BindingsByRank(actionPanel: ShelfActionPanelConfiguration): Tv2Binding[] {
+    return this.actions.filter(action => {
+      if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+        return false
+      }
+      return !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.contentType)})
+      .sort((a, b) => {
+        if (a.bindingType !== Tv2BindingType.ACTION_BINDING || b.bindingType !== Tv2BindingType.ACTION_BINDING) {
+          return 0
+        }
+        return a.rank - b.rank
+    })
   }
 
   private onActionsChanged(actions: Action[]): void {

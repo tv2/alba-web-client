@@ -3,7 +3,7 @@ import { Segment } from '../../core/models/segment'
 import { Rundown } from '../../core/models/rundown'
 import { Part } from '../../core/models/part'
 import { Tv2Part } from '../../core/models/tv2-part'
-import { Tv2Binding, Tv2ActionContentType, Tv2VideoClipAction } from '../../shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2VideoClipAction, Tv2BindingType } from '../../shared/models/tv2-action'
 
 @Injectable()
 export class MiniShelfNavigationService {
@@ -65,7 +65,13 @@ export class MiniShelfNavigationService {
 
   private getCurrentMiniShelfSegmentIndexFromActionId(actionId: string, miniShelfSegmentGroup: Segment[], rundownActions: Tv2Binding[]): number {
     const videoClipAction: Tv2VideoClipAction | undefined = rundownActions.find(
-      (action): action is Tv2VideoClipAction => action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && action.id === actionId
+      (action): action is Tv2VideoClipAction => 
+      {
+        if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+          return false
+        }
+        return action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && action.id === actionId
+      }
     )
     if (!videoClipAction) {
       return -1

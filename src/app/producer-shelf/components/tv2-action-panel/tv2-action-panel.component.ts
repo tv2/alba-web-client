@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, HostBinding, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core'
-import { Tv2Binding } from '../../../shared/models/tv2-action'
+import { Tv2Action, Tv2Binding, Tv2BindingType } from '../../../shared/models/tv2-action'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
 
 const SCROLL_VIEW_TO_ACTION_DELAY_IN_MS: number = 1000
@@ -94,7 +94,7 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
     if (actionRankForOnAirPart === undefined) {
       return undefined
     }
-    return this.actions.find(action => action.rank >= actionRankForOnAirPart)?.id
+    return this.actions.find(action => action.bindingType === Tv2BindingType.ACTION_BINDING && action.rank >= actionRankForOnAirPart)?.id
   }
 
   private updateIsPastLastAction(actionRankForOnAirPart: number | undefined): void {
@@ -102,7 +102,8 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
       this.isPastLastAction = false
       return
     }
-    const highestActionRank: number = this.actions.reduce((highestActionRank, action) => Math.max(highestActionRank, action.rank), 0)
+    const tv2Actions: Tv2Action[] = this.actions.filter(action => action.bindingType === Tv2BindingType.ACTION_BINDING) as Tv2Action[]
+    const highestActionRank: number = tv2Actions.reduce((highestActionRank, action) => Math.max(highestActionRank, action.rank), 0)
     this.isPastLastAction = highestActionRank < actionRankForOnAirPart
   }
 
@@ -130,5 +131,12 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
 
   public trackAction(_index: number, action: Tv2Binding): string {
     return action.id
+  }
+
+  public getActionRank(action: Tv2Binding): number {
+    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return 0
+    }
+    return action.rank
   }
 }

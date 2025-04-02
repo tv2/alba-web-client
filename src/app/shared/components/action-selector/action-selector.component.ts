@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
-import { Tv2Binding } from '../../models/tv2-action'
+import { Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
 
 @Component({
   selector: 'sofie-action-selector',
@@ -39,12 +39,16 @@ export class ActionSelectorComponent implements OnInit {
   }
 
   public doesActionMatchSearchQuery(action: Tv2Binding): boolean {
+
     if (!this.actionSearchQuery) {
       return true
     }
     const lowerCasedSearchQuery: string = this.actionSearchQuery.toLowerCase()
     const doesNameMatch: boolean = action.name.toLowerCase().includes(lowerCasedSearchQuery)
-    const doesTypeMatch: boolean = action.metadata.contentType.toLowerCase().includes(lowerCasedSearchQuery)
+    let doesTypeMatch = false
+    if (action.bindingType === Tv2BindingType.ACTION_BINDING) {
+      doesTypeMatch = action.metadata.contentType.toLowerCase().includes(lowerCasedSearchQuery)
+    }
     const isActionSelected: boolean = !!this.selectedAction && action.id === this.selectedAction.id
 
     return doesNameMatch || doesTypeMatch || isActionSelected

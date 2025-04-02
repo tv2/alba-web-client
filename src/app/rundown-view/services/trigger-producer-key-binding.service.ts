@@ -10,7 +10,7 @@ import { RundownStateService } from '../../core/services/rundown-state.service'
 import { Rundown } from '../../core/models/rundown'
 import { Tv2ActionParser } from '../../shared/abstractions/tv2-action-parser.service'
 import { SystemKeyBindingFactory } from '../factories/system-key-binding-factory.service'
-import { Tv2Binding, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction, Tv2BindingType } from '../../shared/models/tv2-action'
 import { Logger } from '../../core/abstractions/logger.service'
 import { StyledKeyBinding } from '../../keyboard/value-objects/styled-key-binding'
 import { ActionService } from '../../shared/abstractions/action.service'
@@ -113,6 +113,10 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
 
   private findActionForTrigger(trigger: Trigger): Tv2Binding | undefined {
     const action: Tv2Binding | undefined = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
+    if (action?.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return action
+    }
+
     if (action?.type === PlaceholderActionType.CONTENT) {
       return this.findActionForContentPlaceholderAction(action as Tv2ContentPlaceholderAction, trigger)
     }
@@ -129,9 +133,19 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private findActionForContentPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction, trigger: Trigger): Tv2Binding | undefined {
+    if (placeholderAction.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return
+    }
+
     const filterCallback: (action: Tv2Binding) => boolean = this.getActionFilterCallbackForPlaceholderAction(placeholderAction)
 
-    const actionsForSegmentToSearch: Tv2Binding[] = this.actions.filter(filterCallback).sort((a, b) => a.rank - b.rank)
+    const actionsForSegmentToSearch: Tv2Binding[] = this.actions.filter(filterCallback).sort((a, b) =>  {
+      if (a.bindingType !== Tv2BindingType.ACTION_BINDING || b.bindingType !== Tv2BindingType.ACTION_BINDING) {
+        return 0
+      }
+      return a.rank - b.rank
+    })
+
     const indexToSelect: number = trigger.data.actionArguments as number // We know this is a number because of Tv2ContentPlaceholderAction.
     if (indexToSelect > actionsForSegmentToSearch.length) {
       return
@@ -140,13 +154,18 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private getActionFilterCallbackForPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction): (action: Tv2Binding) => boolean {
+    if (placeholderAction.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return () => false
+    }
+
     switch (placeholderAction.metadata.scope) {
       case PlaceholderActionScope.ON_AIR_SEGMENT: {
         const onAirSegment: Segment | undefined = this.rundown?.segments.find(segment => segment.isOnAir)
         if (!onAirSegment) {
           break
         }
-        return action => Math.floor(action.rank) === onAirSegment.rank && placeholderAction.metadata.allowedContentTypes.includes(action.metadata.contentType)
+        return action => { if (action.bindingType !== Tv2BindingType.ACTION_BINDING) { return false }
+          return Math.floor(action.rank) === onAirSegment.rank && placeholderAction.metadata.allowedContentTypes.includes(action.metadata.contentType) }
       }
       default: {
         this.logger.warn(`Placeholder scope ${placeholderAction.metadata.scope} is not supported.`)
@@ -184,6 +203,10 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Binding): string {
+    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return ''
+    }
+
     if (action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN) {
       return this.getBackgroundColorForSplitScreen(trigger, action)
     }
@@ -237,6 +260,9 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private isInsertIntoSplitScreenAction(action: Tv2Binding): action is Tv2InsertIntoSplitScreenAction {
+    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return false
+    }
     return action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
   }
 

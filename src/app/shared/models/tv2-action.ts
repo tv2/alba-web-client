@@ -2,7 +2,9 @@ import { ActionArgumentSchemaType, PartAction, PieceAction, PlaceholderAction, S
 import { PlaceholderActionScope, PlaceholderActionType } from './action-type'
 import { Macro } from './macro'
 
-export type Tv2Binding = Tv2SystemAction | Tv2PartAction | Tv2PieceAction | Tv2PlaceholderAction | Tv2Macro
+export type Tv2Binding = Tv2Action | Tv2Macro
+
+export type Tv2Action = Tv2SystemAction | Tv2PartAction | Tv2PieceAction | Tv2PlaceholderAction
 
 export enum Tv2BindingType {
   ACTION_BINDING = 'ACTION_BINDING',
@@ -93,25 +95,3 @@ export interface Tv2ContentPlaceholderAction extends Tv2PlaceholderAction {
     allowedContentTypes: Tv2ActionContentType[]
   }
 }
-
-// function actionMetadataContentType(this: Tv2Binding) {
-//   if (this.bindingType === Tv2BindingType.ACTION_BINDING) {
-//     return this.metadata.contentType
-//   }
-//   throw new Error(`${this.bindingType} has it has no metadata`)
-// }
-
-// function actionArgument(this: Tv2Binding) {
-//   if (this.bindingType === Tv2BindingType.ACTION_BINDING) {
-//     return this.argument
-//   }
-//   throw new Error(`${this.bindingType} has it has no argument`)
-// }
-
-// // Extend the Tv2Binding interface to include the new methods
-// declare global {
-//   interface Tv2Binding {
-//     getActionMetadataContentType(): Tv2ActionContentType
-//     getActionArgument(): unknown
-//   }
-// }

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core'
 import { Segment } from '../../core/models/segment'
 import { ActionService } from '../../shared/abstractions/action.service'
-import { Tv2Binding, Tv2ActionContentType, Tv2VideoClipAction } from '../../shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2VideoClipAction, Tv2BindingType } from '../../shared/models/tv2-action'
 import { MiniShelfNavigationService } from './mini-shelf-navigation.service'
 import { Rundown } from '../../core/models/rundown'
 import { ActionStateService } from '../../shared/services/action-state.service'
@@ -39,13 +39,18 @@ export class MiniShelfCycleService {
     if (!videoClipFilename) {
       throw new Error('Unable to extract video clip filename.')
     }
-    const videoClipAction: Action | undefined = rundownActions.find(
-      action => segment.name === action.name && action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && (action as Tv2VideoClipAction).metadata.fileName === videoClipFilename
+    const videoClipAction: Tv2Binding | undefined = rundownActions.find(
+      action => {
+        if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+          return undefined
+        }
+        return segment.name === action.name && action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && (action as Tv2VideoClipAction).metadata.fileName === videoClipFilename
+      }
     )
     if (!videoClipAction) {
       throw new Error('Unable to find video clip action.')
     }
-    return videoClipAction
+    return videoClipAction as Action
   }
 
   public cycleMiniShelfBackward(rundown: Rundown): void {

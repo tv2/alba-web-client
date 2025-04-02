@@ -182,7 +182,7 @@ export class ZodEntityParser implements EntityParser {
     operations: this.zodOperationParser.array(),
   })
 
-  private readonly tvBindingSchema = zod.discriminatedUnion('bindingType', [this.tv2ActionParser, this.tv2MacroParser])
+  private readonly tv2BindingSchema = zod.discriminatedUnion('bindingType', [this.tv2ActionParser, this.tv2MacroParser])
 
   private readonly mediaAssetParser = zod.object({
     id: zod.string(),
@@ -234,7 +234,7 @@ export class ZodEntityParser implements EntityParser {
   }
 
   public parseTv2Action(tv2Action: unknown): Tv2Binding {
-    return this.tvBindingSchema.parse(tv2Action)
+    return this.tv2BindingSchema.parse(tv2Action)
   }
 
   public parseMediaAsset(mediaAsset: unknown): Media {

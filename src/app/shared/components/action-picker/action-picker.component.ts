@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
-import { Tv2Binding } from '../../models/tv2-action'
+import { Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { ActionArgumentSchemaType } from '../../models/action'
@@ -93,6 +93,10 @@ export class ActionPickerComponent implements OnInit, OnChanges {
   }
 
   private doesActionMatchSearchQuery(action: Tv2Binding, searchQuery: string): boolean {
+    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return false
+    }
+
     if (searchQuery.length === 0) {
       return true
     }
@@ -148,10 +152,18 @@ export class ActionPickerComponent implements OnInit, OnChanges {
   }
 
   public doesSelectedActionHaveActionArguments(): boolean {
+    if (this.selectedAction?.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return  false
+    }
+
     return !!this.selectedAction?.argument
   }
 
   public getSelectedActionArgumentType(): ActionArgumentSchemaType | undefined {
+    if (this.selectedAction?.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return 
+    }
+
     if (!this.selectedAction?.argument) {
       return
     }
@@ -159,6 +171,10 @@ export class ActionPickerComponent implements OnInit, OnChanges {
   }
 
   public get selectedActionErrorMessage(): string {
+    if (this.selectedAction?.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return ''
+    }
+    
     if (!this.selectedAction?.argument || this.actionArgumentsFormControl.value) {
       return ''
     }
@@ -177,4 +193,19 @@ export class ActionPickerComponent implements OnInit, OnChanges {
   public getActionArgumentAsNumber(): number {
     return this.actionArgumentsFormControl.value as number
   }
+
+  public getSelectedArgumentName(): string {
+    if (this.selectedAction?.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return  ''
+    }
+    return this.selectedAction?.argument?.name ?? ''
+  }
+
+  public getSelectedArgumentDescription(): string {
+    if (this.selectedAction?.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return  ''
+    }
+    return this.selectedAction?.argument?.description ?? ''
+  }
+
 }
