@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Trigger } from 'src/app/shared/models/trigger'
 import { TriggerStateService } from 'src/app/core/services/trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { Tv2Action, Tv2ActionContentType, Tv2PartAction } from 'src/app/shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2PartAction, Tv2BindingType } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -93,8 +93,9 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     })
   }
 
-  private createUnknownAction(): Tv2Action {
+  private createUnknownAction(): Tv2Binding {
     return {
+      bindingType: Tv2BindingType.ACTION_BINDING,
       id: 'UNKNOWN',
       name: 'UNKNOWN',
       rank: 0,

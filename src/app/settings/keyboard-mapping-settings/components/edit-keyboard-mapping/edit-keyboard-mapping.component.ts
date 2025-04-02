@@ -4,7 +4,7 @@ import { ActionArgumentSchemaType } from '../../../../shared/models/action'
 import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { KeyEventType } from '../../../../keyboard/value-objects/key-event-type'
 import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapping-settings-page.component'
-import { Tv2Action, Tv2PartAction } from '../../../../shared/models/tv2-action'
+import { Tv2Binding, Tv2PartAction } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
@@ -45,7 +45,7 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public triggerOnOptions: SelectOption<KeyEventType>[] = []
 
-  public selectedAction?: Tv2Action
+  public selectedAction?: Tv2Binding
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
@@ -97,7 +97,7 @@ export class EditKeyboardMappingComponent implements OnInit {
     })
   }
 
-  public selectAction(action: Tv2Action): void {
+  public selectAction(action: Tv2Binding): void {
     this.selectedAction = action
 
     this.triggerForm.patchValue({

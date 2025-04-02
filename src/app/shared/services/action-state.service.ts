@@ -4,7 +4,7 @@ import { ActionService } from '../abstractions/action.service'
 import { Injectable } from '@angular/core'
 import { ConnectionStatusObserver } from '../../core/services/connection-status-observer.service'
 import { Logger } from '../../core/abstractions/logger.service'
-import { Tv2ActionContentType, Tv2ContentPlaceholderAction } from '../models/tv2-action'
+import { Tv2ActionContentType, Tv2BindingType, Tv2ContentPlaceholderAction } from '../models/tv2-action'
 import { PlaceholderActionScope, PlaceholderActionType } from '../models/action-type'
 import { ActionEventObserver } from '../../core/services/action-event-observer.service'
 
@@ -119,6 +119,7 @@ export class ActionStateService {
 
   private createGraphicsContentPlaceholderAction(): Tv2ContentPlaceholderAction {
     return {
+      bindingType: Tv2BindingType.ACTION_BINDING,
       id: 'on_air_graphics_content_placeholder_action',
       name: 'Execute n-th OnAir Graphics',
       description: 'Finds and execute Graphics Actions from the OnAir Segment.',

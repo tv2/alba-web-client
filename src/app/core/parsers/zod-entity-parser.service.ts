@@ -9,7 +9,7 @@ import { Tv2OutputLayer } from '../models/tv2-output-layer'
 import { Tv2Piece } from '../models/tv2-piece'
 import { RundownTimingType } from '../enums/rundown-timing-type'
 import { Tv2AudioMode } from '../enums/tv2-audio-mode'
-import { Tv2Action, Tv2ActionContentType } from '../../shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2BindingType } from '../../shared/models/tv2-action'
 import { Media } from '../../shared/services/media'
 import { PartActionType, PieceActionType } from '../../shared/models/action-type'
 import { SystemInformation } from '../../shared/models/system-information'
@@ -19,6 +19,7 @@ import { StatusMessage } from '../../shared/models/status-message'
 import { StatusCode } from '../../shared/enums/status-code'
 import { RundownMode } from '../enums/rundown-mode'
 import { TakeMode } from '../enums/take-mode'
+import { OperationType } from 'src/app/shared/models/macro'
 
 export class ZodEntityParser implements EntityParser {
   private readonly blueprintConfigurationParser = zod.object({
@@ -157,6 +158,7 @@ export class ZodEntityParser implements EntityParser {
   })
 
   private readonly tv2ActionParser = zod.object({
+    bindingType: zod.literal(Tv2BindingType.ACTION_BINDING),
     id: zod.string(),
     name: zod.string(),
     rank: zod.number(),
@@ -165,6 +167,22 @@ export class ZodEntityParser implements EntityParser {
       contentType: zod.nativeEnum(Tv2ActionContentType),
     }),
   })
+
+  private readonly zodOperationParser = zod.object({
+    type: zod.nativeEnum(OperationType),
+    actionId: zod.string(),
+    delayNextOperationMs: zod.number(),
+    actionArguments: zod.number().or(zod.string().optional()).optional(),
+  })
+
+ private readonly tv2MacroParser = zod.object({
+    bindingType: zod.literal(Tv2BindingType.MACRO_BINDING),
+    id: zod.string(),
+    name: zod.string(),
+    operations: this.zodOperationParser.array(),
+  })
+
+  private readonly tvBindingSchema = zod.discriminatedUnion('bindingType', [this.tv2ActionParser, this.tv2MacroParser])
 
   private readonly mediaAssetParser = zod.object({
     id: zod.string(),
@@ -215,8 +233,8 @@ export class ZodEntityParser implements EntityParser {
     return this.showStyleVariantParser.parse(showStyleVariant)
   }
 
-  public parseTv2Action(tv2Action: unknown): Tv2Action {
-    return this.tv2ActionParser.parse(tv2Action)
+  public parseTv2Action(tv2Action: unknown): Tv2Binding {
+    return this.tvBindingSchema.parse(tv2Action)
   }
 
   public parseMediaAsset(mediaAsset: unknown): Media {

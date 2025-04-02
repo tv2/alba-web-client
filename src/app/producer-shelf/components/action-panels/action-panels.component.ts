@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Rundown } from '../../../core/models/rundown'
-import { Tv2Action } from '../../../shared/models/tv2-action'
+import { Tv2Binding } from '../../../shared/models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { ActionStateService } from '../../../shared/services/action-state.service'
@@ -23,7 +23,7 @@ import { RundownMode } from '../../../core/enums/rundown-mode'
 
 interface ActionPanel {
   name: string
-  actions: Tv2Action[]
+  actions: Tv2Binding[]
 }
 
 const CHECK_ON_AIR_PIECES_INTERVAL_IN_MS: number = 200
@@ -43,7 +43,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   protected actionRankForOnAirPart?: number
 
   private shelfConfiguration?: ShelfConfiguration
-  private actions: Tv2Action[] = []
+  private actions: Tv2Binding[] = []
 
   private actionsSubscription?: EventSubscription
   private configurationEventSubscription?: EventSubscription
@@ -182,18 +182,18 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     this.updateActionRankForOnAirPart(onAirSegment.id, onAirPartId)
   }
 
-  private getValidTv2Actions(actions: Action[]): Tv2Action[] {
-    return actions.reduce((tv2Actions: Tv2Action[], action: Action) => {
+  private getValidTv2Actions(actions: Action[]): Tv2Binding[] {
+    return actions.reduce((tv2Actions: Tv2Binding[], action: Action) => {
       try {
         return [...tv2Actions, this.tv2ActionParser.parseTv2Action(action)]
       } catch (error) {
         this.logger.data({ error, action }).warn('Received invalid Tv2Action')
       }
       return tv2Actions
-    }, [] as Tv2Action[])
+    }, [] as Tv2Binding[])
   }
 
-  public executeOrStopActionBasedOnPiecesOnAir(action: Tv2Action): void {
+  public executeOrStopActionBasedOnPiecesOnAir(action: Tv2Binding): void {
     const onAirPieceForAction: Tv2Piece | undefined = this.actionToPieceRelations[action.id]
     if (onAirPieceForAction) {
       this.rundownService.stopPiece(onAirPieceForAction.rundownId, onAirPieceForAction.id).subscribe()
@@ -202,7 +202,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     this.executeAction(action)
   }
 
-  public executeAction(action: Tv2Action): void {
+  public executeAction(action: Tv2Binding): void {
     this.actionService.executeAction(action.id, this.rundown.id).subscribe()
   }
 

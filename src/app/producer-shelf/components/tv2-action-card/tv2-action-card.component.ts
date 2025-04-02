@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostBinding, Input, OnDestroy, OnInit, ViewChild } from '@angular/core'
-import { Tv2Action, Tv2ActionContentType, Tv2GraphicsAction, Tv2VideoClipAction } from '../../../shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2GraphicsAction, Tv2VideoClipAction } from '../../../shared/models/tv2-action'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 import { StudioConfiguration } from '../../../shared/models/studio-configuration'
 import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
@@ -18,7 +18,7 @@ const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
 })
 export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   @Input()
-  public action: Tv2Action
+  public action: Tv2Binding
 
   @ViewChild('title')
   public titleRef: ElementRef
@@ -88,7 +88,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     return false
   }
 
-  private isGraphicsAction(action: Tv2Action): action is Tv2GraphicsAction {
+  private isGraphicsAction(action: Tv2Binding): action is Tv2GraphicsAction {
     return action.metadata.contentType === Tv2ActionContentType.GRAPHICS
   }
 
@@ -124,7 +124,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     return this.action.metadata.contentType.toLowerCase().replace('_', '-')
   }
 
-  public isVideoClipAction(action: Tv2Action): action is Tv2VideoClipAction {
+  public isVideoClipAction(action: Tv2Binding): action is Tv2VideoClipAction {
     return action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP
   }
 

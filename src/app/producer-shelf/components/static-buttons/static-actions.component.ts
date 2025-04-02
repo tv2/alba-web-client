@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core'
-import { Tv2Action } from '../../../shared/models/tv2-action'
+import { Tv2Binding } from '../../../shared/models/tv2-action'
 import { Rundown } from '../../../core/models/rundown'
 import { ActionService } from '../../../shared/abstractions/action.service'
 import { Action } from '../../../shared/models/action'
@@ -24,10 +24,10 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
   @Input()
   public centerActions: boolean = false
 
-  public staticActions: Tv2Action[] = []
+  public staticActions: Tv2Binding[] = []
 
   private shelfConfiguration?: ShelfConfiguration
-  private actions: Tv2Action[] = []
+  private actions: Tv2Binding[] = []
 
   private actionsSubscription?: EventSubscription
   private configurationEventSubscription?: EventSubscription
@@ -68,22 +68,22 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
     })
   }
 
-  private getValidTv2Actions(actions: Action[]): Tv2Action[] {
-    return actions.reduce((tv2Actions: Tv2Action[], action: Action) => {
+  private getValidTv2Actions(actions: Action[]): Tv2Binding[] {
+    return actions.reduce((tv2Actions: Tv2Binding[], action: Action) => {
       try {
         return [...tv2Actions, this.tv2ActionParser.parseTv2Action(action)]
       } catch (error) {
         this.logger.data({ error, action }).warn('Received invalid Tv2Action')
       }
       return tv2Actions
-    }, [] as Tv2Action[])
+    }, [] as Tv2Binding[])
   }
 
   private updateStaticActions(): void {
     this.staticActions = this.actions.filter(action => this.shelfConfiguration?.staticActionIds.includes(action.id))
   }
 
-  public executeAction(action: Tv2Action): void {
+  public executeAction(action: Tv2Binding): void {
     this.actionService.executeAction(action.id, this.rundown.id).subscribe()
   }
 

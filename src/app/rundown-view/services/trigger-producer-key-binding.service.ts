@@ -10,7 +10,7 @@ import { RundownStateService } from '../../core/services/rundown-state.service'
 import { Rundown } from '../../core/models/rundown'
 import { Tv2ActionParser } from '../../shared/abstractions/tv2-action-parser.service'
 import { SystemKeyBindingFactory } from '../factories/system-key-binding-factory.service'
-import { Tv2Action, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
 import { Logger } from '../../core/abstractions/logger.service'
 import { StyledKeyBinding } from '../../keyboard/value-objects/styled-key-binding'
 import { ActionService } from '../../shared/abstractions/action.service'
@@ -31,14 +31,14 @@ const TRANSITION_COLOR: string = 'var(--tv2-transition-color)'
 
 @Injectable()
 export class TriggerProducerKeyBindingService implements KeyBindingService {
-  private actions: Tv2Action[] = []
+  private actions: Tv2Binding[] = []
   private rundown?: Rundown
   private systemKeyBindings: KeyBinding[] = []
   private triggerKeyBindings: KeyBinding[] = []
   private keyBindingsSubject: BehaviorSubject<KeyBinding[]> = new BehaviorSubject(this.systemKeyBindings)
 
   private triggers: Trigger[] = []
-  private readonly triggersWithAction: Map<Trigger, Tv2Action> = new Map()
+  private readonly triggersWithAction: Map<Trigger, Tv2Binding> = new Map()
 
   private triggerSubscription?: SubscriptionLike
   private actionSubscription?: SubscriptionLike
@@ -103,7 +103,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     this.triggersWithAction.clear()
 
     this.triggers.forEach(trigger => {
-      const action: Tv2Action | undefined = this.findActionForTrigger(trigger)
+      const action: Tv2Binding | undefined = this.findActionForTrigger(trigger)
       if (!action) {
         return
       }
@@ -111,8 +111,8 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     })
   }
 
-  private findActionForTrigger(trigger: Trigger): Tv2Action | undefined {
-    const action: Tv2Action | undefined = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
+  private findActionForTrigger(trigger: Trigger): Tv2Binding | undefined {
+    const action: Tv2Binding | undefined = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
     if (action?.type === PlaceholderActionType.CONTENT) {
       return this.findActionForContentPlaceholderAction(action as Tv2ContentPlaceholderAction, trigger)
     }
@@ -128,10 +128,10 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private findActionForContentPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction, trigger: Trigger): Tv2Action | undefined {
-    const filterCallback: (action: Tv2Action) => boolean = this.getActionFilterCallbackForPlaceholderAction(placeholderAction)
+  private findActionForContentPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction, trigger: Trigger): Tv2Binding | undefined {
+    const filterCallback: (action: Tv2Binding) => boolean = this.getActionFilterCallbackForPlaceholderAction(placeholderAction)
 
-    const actionsForSegmentToSearch: Tv2Action[] = this.actions.filter(filterCallback).sort((a, b) => a.rank - b.rank)
+    const actionsForSegmentToSearch: Tv2Binding[] = this.actions.filter(filterCallback).sort((a, b) => a.rank - b.rank)
     const indexToSelect: number = trigger.data.actionArguments as number // We know this is a number because of Tv2ContentPlaceholderAction.
     if (indexToSelect > actionsForSegmentToSearch.length) {
       return
@@ -139,7 +139,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     return actionsForSegmentToSearch[indexToSelect - 1] // indexToSelect is one-indexed, so we need to subtract one to get the correct index.
   }
 
-  private getActionFilterCallbackForPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction): (action: Tv2Action) => boolean {
+  private getActionFilterCallbackForPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction): (action: Tv2Binding) => boolean {
     switch (placeholderAction.metadata.scope) {
       case PlaceholderActionScope.ON_AIR_SEGMENT: {
         const onAirSegment: Segment | undefined = this.rundown?.segments.find(segment => segment.isOnAir)
@@ -163,7 +163,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     this.keyBindingsSubject.next([...this.systemKeyBindings, ...this.triggerKeyBindings])
   }
 
-  private createBinding(action: Tv2Action, trigger: Trigger, rundownId: string): StyledKeyBinding {
+  private createBinding(action: Tv2Binding, trigger: Trigger, rundownId: string): StyledKeyBinding {
     return {
       keys: trigger.data.keys,
       mappedKeys: trigger.data.mappedToKeys,
@@ -176,14 +176,14 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private getTriggerLabel(trigger: Trigger, action: Tv2Action): string {
+  private getTriggerLabel(trigger: Trigger, action: Tv2Binding): string {
     if (trigger.data.label) {
       return trigger.data.label
     }
     return action.name
   }
 
-  private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Action): string {
+  private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Binding): string {
     if (action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN) {
       return this.getBackgroundColorForSplitScreen(trigger, action)
     }
@@ -223,7 +223,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private getBackgroundColorForSplitScreen(trigger: Trigger, action: Tv2Action): string {
+  private getBackgroundColorForSplitScreen(trigger: Trigger, action: Tv2Binding): string {
     const overrideColor: string | undefined = trigger.data.overrideColor
     if (this.isInsertIntoSplitScreenAction(action)) {
       return this.createSplitScreenGradient(overrideColor || this.getActionContentTypeBackgroundColor(action.metadata.insertedContentType), SPLIT_SCREEN_BOTTOM_COLOR)
@@ -236,7 +236,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     return `linear-gradient(to bottom, ${topColor} 50%, ${bottomColor} 50%)`
   }
 
-  private isInsertIntoSplitScreenAction(action: Tv2Action): action is Tv2InsertIntoSplitScreenAction {
+  private isInsertIntoSplitScreenAction(action: Tv2Binding): action is Tv2InsertIntoSplitScreenAction {
     return action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
   }
 
@@ -247,15 +247,15 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     this.emitKeybindings()
   }
 
-  private setValidActions(actions: Action[]): Tv2Action[] {
-    return actions.reduce((tv2Actions: Tv2Action[], action: Action) => {
+  private setValidActions(actions: Action[]): Tv2Binding[] {
+    return actions.reduce((tv2Actions: Tv2Binding[], action: Action) => {
       try {
         return [...tv2Actions, this.actionParser.parseTv2Action(action)]
       } catch (error) {
         this.logger.data({ error, action }).warn('Received invalid Tv2Action')
       }
       return tv2Actions
-    }, [] as Tv2Action[])
+    }, [] as Tv2Binding[])
   }
 
   private onRundownChanged(rundown?: Rundown): void {

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
-import { Tv2Action } from '../../../../shared/models/tv2-action'
+import { Tv2Binding } from '../../../../shared/models/tv2-action'
 
 @Component({
   selector: 'sofie-edit-static-buttons',
@@ -8,13 +8,13 @@ import { Tv2Action } from '../../../../shared/models/tv2-action'
 })
 export class EditStaticButtonsComponent implements OnInit {
   @Input()
-  public selectedStaticActions?: Tv2Action[]
+  public selectedStaticActions?: Tv2Binding[]
 
-  @Output() public onSave: EventEmitter<Tv2Action[]> = new EventEmitter()
+  @Output() public onSave: EventEmitter<Tv2Binding[]> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
 
-  public updatedSelectedStaticActions: Tv2Action[] = []
-  public selectedAction: Tv2Action
+  public updatedSelectedStaticActions: Tv2Binding[] = []
+  public selectedAction: Tv2Binding
 
   public ngOnInit(): void {
     if (this.selectedStaticActions) {
@@ -22,7 +22,7 @@ export class EditStaticButtonsComponent implements OnInit {
     }
   }
 
-  public addSelectedAction(action: Tv2Action): void {
+  public addSelectedAction(action: Tv2Binding): void {
     this.selectedAction = action
     if (this.updatedSelectedStaticActions.includes(this.selectedAction)) {
       return
@@ -30,7 +30,7 @@ export class EditStaticButtonsComponent implements OnInit {
     this.updatedSelectedStaticActions.push(this.selectedAction)
   }
 
-  public removeAction(actionToRemove: Tv2Action): void {
+  public removeAction(actionToRemove: Tv2Binding): void {
     this.updatedSelectedStaticActions = this.updatedSelectedStaticActions.filter(action => action.id !== actionToRemove.id)
   }
 

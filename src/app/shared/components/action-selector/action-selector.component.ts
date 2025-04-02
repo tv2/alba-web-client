@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
-import { Tv2Action } from '../../models/tv2-action'
+import { Tv2Binding } from '../../models/tv2-action'
 
 @Component({
   selector: 'sofie-action-selector',
@@ -9,11 +9,11 @@ import { Tv2Action } from '../../models/tv2-action'
   styleUrls: ['./action-selector.component.scss'],
 })
 export class ActionSelectorComponent implements OnInit {
-  @Input() public selectedAction?: Tv2Action
+  @Input() public selectedAction?: Tv2Binding
   @Input() public disableHighlighting?: boolean
-  @Output() public actionSelected: EventEmitter<Tv2Action> = new EventEmitter()
+  @Output() public actionSelected: EventEmitter<Tv2Binding> = new EventEmitter()
 
-  public actions: Tv2Action[] = []
+  public actions: Tv2Binding[] = []
 
   public actionSearchQuery: string = ''
 
@@ -29,16 +29,16 @@ export class ActionSelectorComponent implements OnInit {
   public ngOnInit(): void {
     this.actionStateService
       .subscribeToSystemActions()
-      .then(observable => observable.subscribe(actions => (this.actions = actions as Tv2Action[])))
+      .then(observable => observable.subscribe(actions => (this.actions = actions as Tv2Binding[])))
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
   }
 
-  public selectAction(action: Tv2Action): void {
+  public selectAction(action: Tv2Binding): void {
     this.selectedAction = action
     this.actionSelected.emit(this.selectedAction)
   }
 
-  public doesActionMatchSearchQuery(action: Tv2Action): boolean {
+  public doesActionMatchSearchQuery(action: Tv2Binding): boolean {
     if (!this.actionSearchQuery) {
       return true
     }
@@ -50,7 +50,7 @@ export class ActionSelectorComponent implements OnInit {
     return doesNameMatch || doesTypeMatch || isActionSelected
   }
 
-  public isSelectedAction(action: Tv2Action): boolean {
+  public isSelectedAction(action: Tv2Binding): boolean {
     return !!this.selectedAction && action.id === this.selectedAction.id
   }
 }

@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
-import { Tv2Action } from '../../models/tv2-action'
+import { Tv2Binding } from '../../models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { ActionArgumentSchemaType } from '../../models/action'
@@ -24,9 +24,9 @@ export class ActionPickerComponent implements OnInit, OnChanges {
 
   public isShowingActionPicker: boolean
 
-  public filteredActions: Tv2Action[] = []
-  public selectedAction: Tv2Action | undefined
-  private actions: Tv2Action[] = []
+  public filteredActions: Tv2Binding[] = []
+  public selectedAction: Tv2Binding | undefined
+  private actions: Tv2Binding[] = []
 
   public inputId: string = 'inputId'
 
@@ -55,7 +55,7 @@ export class ActionPickerComponent implements OnInit, OnChanges {
       .subscribeToSystemActions()
       .then(observable =>
         observable.subscribe(actions => {
-          this.actions = actions as Tv2Action[]
+          this.actions = actions as Tv2Binding[]
           this.updateFilteredActions('')
           this.updateSelectedActionFromFormControl()
         })
@@ -77,7 +77,7 @@ export class ActionPickerComponent implements OnInit, OnChanges {
    * Every time 'selectedAction' is updated or changed, we need to update the ActionArgumentFormControl.
    * To ensure this, we should only ever update 'selectedAction' through this method.
    */
-  private updateSelectedAction(action: Tv2Action | undefined): void {
+  private updateSelectedAction(action: Tv2Binding | undefined): void {
     this.selectedAction = action
     this.updateActionArgumentsFormControl()
   }
@@ -92,7 +92,7 @@ export class ActionPickerComponent implements OnInit, OnChanges {
     })
   }
 
-  private doesActionMatchSearchQuery(action: Tv2Action, searchQuery: string): boolean {
+  private doesActionMatchSearchQuery(action: Tv2Binding, searchQuery: string): boolean {
     if (searchQuery.length === 0) {
       return true
     }
@@ -133,7 +133,7 @@ export class ActionPickerComponent implements OnInit, OnChanges {
     this.searchQueryFormControl.setValue('')
   }
 
-  public selectAction(action: Tv2Action): void {
+  public selectAction(action: Tv2Binding): void {
     this.actionIdFormControl.setValue(action.id)
     this.updateSelectedAction(action)
   }

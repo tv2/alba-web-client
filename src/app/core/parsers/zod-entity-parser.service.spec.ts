@@ -1,5 +1,5 @@
 import { ZodEntityParser } from './zod-entity-parser.service'
-import { Tv2Action, Tv2ActionContentType } from '../../shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2BindingType } from '../../shared/models/tv2-action'
 import { Media } from '../../shared/services/media'
 import { PartActionType } from '../../shared/models/action-type'
 
@@ -7,7 +7,8 @@ describe(ZodEntityParser.name, () => {
   describe(ZodEntityParser.prototype.parseTv2Action.name, () => {
     it('parses a Tv2Action data ', () => {
       const testee: ZodEntityParser = new ZodEntityParser()
-      const expectedTv2Action: Tv2Action = {
+      const expectedTv2Action: Tv2Binding = {
+        bindingType: Tv2BindingType.ACTION_BINDING,
         metadata: {
           contentType: Tv2ActionContentType.VIDEO_CLIP,
         },
@@ -16,7 +17,7 @@ describe(ZodEntityParser.name, () => {
         name: 'somePartName',
         rank: 0,
       }
-      const parseTv2Action: Tv2Action = testee.parseTv2Action(expectedTv2Action)
+      const parseTv2Action: Tv2Binding = testee.parseTv2Action(expectedTv2Action)
       expect(parseTv2Action).toEqual(expectedTv2Action)
     })
   })

@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, HostBinding, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core'
-import { Tv2Action } from '../../../shared/models/tv2-action'
+import { Tv2Binding } from '../../../shared/models/tv2-action'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
 
 const SCROLL_VIEW_TO_ACTION_DELAY_IN_MS: number = 1000
@@ -15,7 +15,7 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   public title: string
 
   @Input()
-  public actions: Tv2Action[]
+  public actions: Tv2Binding[]
 
   @Input()
   public actionRankForOnAirPart?: number
@@ -38,7 +38,7 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   public actionsViewportRef: ElementRef<HTMLElement>
 
   @Output()
-  public executeAction: EventEmitter<Tv2Action> = new EventEmitter()
+  public executeAction: EventEmitter<Tv2Binding> = new EventEmitter()
 
   protected actionRankForPartAfterOnAirPart: number = 0
   protected actionIdNearestToOnAirPart?: string
@@ -46,7 +46,7 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
 
   constructor(private readonly actionRankService: ActionRankService) {}
 
-  public onExecuteAction(action: Tv2Action): void {
+  public onExecuteAction(action: Tv2Binding): void {
     this.executeAction.emit(action)
   }
 
@@ -128,7 +128,7 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
     return this.actionRankForOnAirPart === undefined ? 0 : this.actionRankService.getActionRankAfter(this.actionRankForOnAirPart)
   }
 
-  public trackAction(_index: number, action: Tv2Action): string {
+  public trackAction(_index: number, action: Tv2Binding): string {
     return action.id
   }
 }

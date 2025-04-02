@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core'
-import { Tv2Action } from '../../models/tv2-action'
+import { Tv2Binding } from '../../models/tv2-action'
 
 @Component({
   selector: 'sofie-action-box',
@@ -7,6 +7,6 @@ import { Tv2Action } from '../../models/tv2-action'
   styleUrls: ['./action-box.component.scss'],
 })
 export class ActionBoxComponent {
-  @Input() public action: Tv2Action
+  @Input() public action: Tv2Binding
   @Input() public highlight: boolean
 }
