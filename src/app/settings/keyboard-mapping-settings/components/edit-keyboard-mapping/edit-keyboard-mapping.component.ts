@@ -108,11 +108,14 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private addActionArgumentsFormControl(): void {
-    this.triggerDataForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.trigger.data.actionArguments, Validators.required))
+    if (this.keyboardMapping?.trigger.type === TriggerType.MACRO) {
+      return
+    }
+    this.triggerForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.trigger.actionArguments, Validators.required))
   }
 
   private removeActionArgumentsFormControl(): void {
-    this.triggerDataForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
+    this.triggerForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
   }
 
   public doesSelectedActionHaveActionArguments(): boolean {

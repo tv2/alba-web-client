@@ -56,6 +56,7 @@
         <ng-container i18n>triggers.selected-action.label</ng-container>
         <sofie-required-mark />
       </div>
+    </div>
       <ng-container *ngIf="selectedBinding; else noSelectedAction" [ngTemplateOutlet]="actionArguments" />
       <ng-container *ngIf="doesSelectedActionHaveActionArguments()">
         <ng-container [ngSwitch]="getSelectedActionArgumentType()">
@@ -73,9 +74,8 @@
             [helpText]="getSelectedArgumentDescription()"
             [isRequired]="true"
             [errorMessage]="selectedActionErrorMessage" />
-        </ng-container>
+          </ng-container>
       </ng-container>
-    </div>
   </form>
   <sofie-action-selector [selectedAction]="selectedBinding" (actionSelected)="selectAction($event)" class="ps-5" />
 </sofie-row>
