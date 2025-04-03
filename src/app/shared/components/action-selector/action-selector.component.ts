@@ -34,28 +34,23 @@ export class ActionSelectorComponent implements OnInit {
   }
 
   public selectAction(action: Tv2Binding): void {
-    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
-      throw new Error('Expects that binding is of type Tv2ActionBinding')
-    }
     this.selectedAction = action
     this.actionSelected.emit(this.selectedAction)
   }
 
   public doesActionMatchSearchQuery(action: Tv2Binding): boolean {
-    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
-      return false
-    }
-
 
     if (!this.actionSearchQuery) {
       return true
     }
     const lowerCasedSearchQuery: string = this.actionSearchQuery.toLowerCase()
     const doesNameMatch: boolean = action.binding.name.toLowerCase().includes(lowerCasedSearchQuery)
-    const doesTypeMatch = action.binding.metadata.contentType.toLowerCase().includes(lowerCasedSearchQuery)
     const isActionSelected: boolean = !!this.selectedAction && action.binding.id === this.selectedAction.binding.id
-
-    return doesNameMatch || doesTypeMatch || isActionSelected
+    if (action.bindingType === Tv2BindingType.ACTION_BINDING) {
+      const doesTypeMatch = action.binding.metadata.contentType.toLowerCase().includes(lowerCasedSearchQuery)
+      return doesNameMatch || doesTypeMatch || isActionSelected
+    }
+    return doesNameMatch || isActionSelected
   }
 
   public isSelectedAction(action: Tv2Binding): boolean {
@@ -63,6 +58,7 @@ export class ActionSelectorComponent implements OnInit {
   }
 
   public getBindings(): Tv2Binding[] {
+    debugger
     return this.actions.map((action)=> new Tv2ActionBinding(action))
   }
 }

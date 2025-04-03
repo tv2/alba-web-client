@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Trigger } from 'src/app/shared/models/trigger'
 import { TriggerStateService } from 'src/app/core/services/trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { Tv2Binding, Tv2ActionContentType, Tv2PartAction, Tv2BindingType, Tv2ActionBinding } from 'src/app/shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2PartAction, Tv2ActionBinding, Tv2Action } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -264,6 +264,10 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     return this.formatKeysPipe.transform(
       keyboardMapping.trigger.data.mappedToKeys && keyboardMapping.trigger.data.mappedToKeys.length > 0 ? keyboardMapping.trigger.data.mappedToKeys : keyboardMapping.trigger.data.keys
     )
+  }
+
+  public getContentType(action: Tv2Action): Tv2ActionContentType {
+    return action.metadata?.contentType
   }
 
   public ngOnDestroy(): void {
