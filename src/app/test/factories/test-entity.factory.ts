@@ -98,11 +98,11 @@ export class TestEntityFactory {
       type: TriggerType.ACTION,
       data: {
         keys: ['random-key'],
-        actionArguments: 100,
         label: 'random-label',
         triggerOn: KeyEventType.RELEASED,
         overrideColor: '',
       },
+      actionArguments: 100,
       ...trigger,
     }
   }

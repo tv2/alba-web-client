@@ -129,10 +129,14 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private findActionForContentPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction, trigger: Trigger): Tv2Action | undefined {
+    if (trigger.type === TriggerType.MACRO) {
+      return
+    }
+
     const filterCallback: (action: Tv2Action) => boolean = this.getActionFilterCallbackForPlaceholderAction(placeholderAction)
 
     const actionsForSegmentToSearch: Tv2Action[] = this.actions.filter(filterCallback).sort((a, b) => a.rank - b.rank)
-    const indexToSelect: number = trigger.data.actionArguments as number // We know this is a number because of Tv2ContentPlaceholderAction.
+    const indexToSelect: number = trigger.actionArguments as number // We know this is a number because of Tv2ContentPlaceholderAction.
     if (indexToSelect > actionsForSegmentToSearch.length) {
       return
     }
@@ -168,7 +172,13 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
       keys: trigger.data.keys,
       mappedKeys: trigger.data.mappedToKeys,
       label: this.getTriggerLabel(trigger, action),
-      onMatched: () => this.actionService.executeAction(action.id, rundownId, trigger.data.actionArguments).subscribe(),
+      onMatched: (): void => {
+        if (trigger.type === TriggerType.ACTION) {
+          this.actionService.executeAction(action.id, rundownId, trigger.actionArguments).subscribe()
+        } else {
+          this.actionService.executeAction(action.id, rundownId, undefined).subscribe()
+        }
+      },
       shouldMatchOnKeyRelease: true,
       useExclusiveMatching: true,
       useOrderedMatching: false,
