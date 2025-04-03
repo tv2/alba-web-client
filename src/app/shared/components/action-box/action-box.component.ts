@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core'
-import { Tv2ActionContentType, Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
+import { Tv2ActionContentType, Tv2Binding, Tv2ActionBinding, Tv2BindingType } from '../../models/tv2-action'
 
 @Component({
   selector: 'sofie-action-box',
@@ -14,6 +14,6 @@ export class ActionBoxComponent {
     if (this.action.bindingType !== Tv2BindingType.ACTION_BINDING) {
       return Tv2ActionContentType.UNKNOWN
     }
-    return this.action.metadata.contentType
+    return this.action.binding.metadata.contentType
   }
 }

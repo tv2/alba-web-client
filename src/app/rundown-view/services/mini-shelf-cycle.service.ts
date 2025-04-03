@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core'
 import { Segment } from '../../core/models/segment'
 import { ActionService } from '../../shared/abstractions/action.service'
-import { Tv2Binding, Tv2ActionContentType, Tv2VideoClipAction, Tv2BindingType } from '../../shared/models/tv2-action'
+import { Tv2ActionContentType, Tv2VideoClipAction, Tv2Action } from '../../shared/models/tv2-action'
 import { MiniShelfNavigationService } from './mini-shelf-navigation.service'
 import { Rundown } from '../../core/models/rundown'
 import { ActionStateService } from '../../shared/services/action-state.service'
@@ -24,7 +24,7 @@ export class MiniShelfCycleService {
   }
   public cycleMiniShelfForward(rundown: Rundown): void {
     try {
-      const rundownActions: Tv2Binding[] = this.actionStateService.getRundownActions(rundown.id) as Tv2Binding[]
+      const rundownActions: Tv2Action[] = this.actionStateService.getRundownActions(rundown.id) as Tv2Action[]
       const nextMiniShelfSegment: Segment = this.miniShelfNavigationService.getNextMiniShelfSegment(rundown, rundownActions)
       const nextMiniShelfAction: Action = this.getActionForMiniShelfSegment(nextMiniShelfSegment, rundownActions)
       this.actionService.executeAction(nextMiniShelfAction.id, rundown.id).subscribe()
@@ -34,16 +34,13 @@ export class MiniShelfCycleService {
     }
   }
 
-  private getActionForMiniShelfSegment(segment: Segment, rundownActions: Tv2Binding[]): Action {
+  private getActionForMiniShelfSegment(segment: Segment, rundownActions: Tv2Action[]): Action {
     const videoClipFilename: string | undefined = segment.metadata?.miniShelfVideoClipFile
     if (!videoClipFilename) {
       throw new Error('Unable to extract video clip filename.')
     }
-    const videoClipAction: Tv2Binding | undefined = rundownActions.find(
+    const videoClipAction: Tv2Action | undefined = rundownActions.find(
       action => {
-        if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
-          return undefined
-        }
         return segment.name === action.name && action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && (action as Tv2VideoClipAction).metadata.fileName === videoClipFilename
       }
     )
@@ -55,7 +52,7 @@ export class MiniShelfCycleService {
 
   public cycleMiniShelfBackward(rundown: Rundown): void {
     try {
-      const rundownActions: Tv2Binding[] = this.actionStateService.getRundownActions(rundown.id) as Tv2Binding[]
+      const rundownActions: Tv2Action[] = this.actionStateService.getRundownActions(rundown.id) as Tv2Action[]
       const nextMiniShelfSegment: Segment = this.miniShelfNavigationService.getPreviousMiniShelfSegment(rundown, rundownActions)
       const nextMiniShelfAction: Action = this.getActionForMiniShelfSegment(nextMiniShelfSegment, rundownActions)
       this.actionService.executeAction(nextMiniShelfAction.id, rundown.id).subscribe()

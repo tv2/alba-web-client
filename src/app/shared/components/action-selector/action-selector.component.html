@@ -1,8 +1,8 @@
 <sofie-text-input i18n-label label="action-selector.select-action" i18n-placeholder placeholder="action-selector.search-action" [(value)]="actionSearchQuery" />
 <div class="actions-container">
-    <ng-container *ngFor="let action of actions">
+    <ng-container *ngFor="let action of getBindings()">
         <sofie-action-box *ngIf="doesActionMatchSearchQuery(action)" [action]="action" class="m-1" [highlight]="disableHighlighting ? false : isSelectedAction(action)" (click)="selectAction(action)">
-            {{ action.name }}
+            {{ action.binding.name }}
         </sofie-action-box>
     </ng-container>
 </div>

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
-import { Tv2Binding } from '../../../../shared/models/tv2-action'
+import { Tv2Binding, Tv2Action, Tv2ActionBinding, Tv2BindingType } from '../../../../shared/models/tv2-action'
 
 @Component({
   selector: 'sofie-edit-static-buttons',
@@ -8,13 +8,13 @@ import { Tv2Binding } from '../../../../shared/models/tv2-action'
 })
 export class EditStaticButtonsComponent implements OnInit {
   @Input()
-  public selectedStaticActions?: Tv2Binding[]
+  public selectedStaticActions?: Tv2Action[]
 
-  @Output() public onSave: EventEmitter<Tv2Binding[]> = new EventEmitter()
+  @Output() public onSave: EventEmitter<Tv2Action[]> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
 
-  public updatedSelectedStaticActions: Tv2Binding[] = []
-  public selectedAction: Tv2Binding
+  public updatedSelectedStaticActions: Tv2Action[] = []
+  public selectedAction: Tv2Action
 
   public ngOnInit(): void {
     if (this.selectedStaticActions) {
@@ -23,7 +23,11 @@ export class EditStaticButtonsComponent implements OnInit {
   }
 
   public addSelectedAction(action: Tv2Binding): void {
-    this.selectedAction = action
+    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return
+    }
+
+    this.selectedAction = action.binding
     if (this.updatedSelectedStaticActions.includes(this.selectedAction)) {
       return
     }
@@ -31,7 +35,7 @@ export class EditStaticButtonsComponent implements OnInit {
   }
 
   public removeAction(actionToRemove: Tv2Binding): void {
-    this.updatedSelectedStaticActions = this.updatedSelectedStaticActions.filter(action => action.id !== actionToRemove.id)
+    this.updatedSelectedStaticActions = this.updatedSelectedStaticActions.filter(action => action.id !== actionToRemove.binding.id)
   }
 
   public save(): void {
@@ -40,5 +44,9 @@ export class EditStaticButtonsComponent implements OnInit {
 
   public cancel(): void {
     this.onCancel.emit()
+  }
+
+  public getBindings(): Tv2Binding[] {
+    return this.updatedSelectedStaticActions.map((action) => new Tv2ActionBinding(action))
   }
 }

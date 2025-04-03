@@ -3,11 +3,11 @@ import { Segment } from '../../core/models/segment'
 import { Rundown } from '../../core/models/rundown'
 import { Part } from '../../core/models/part'
 import { Tv2Part } from '../../core/models/tv2-part'
-import { Tv2Binding, Tv2ActionContentType, Tv2VideoClipAction, Tv2BindingType } from '../../shared/models/tv2-action'
+import { Tv2ActionContentType, Tv2VideoClipAction, Tv2Action } from '../../shared/models/tv2-action'
 
 @Injectable()
 export class MiniShelfNavigationService {
-  public getNextMiniShelfSegment(rundown: Rundown, rundownActions: Tv2Binding[]): Segment {
+  public getNextMiniShelfSegment(rundown: Rundown, rundownActions: Tv2Action[]): Segment {
     const currentActionId: string | undefined = this.getCurrentMiniShelfActionId(rundown)
     const miniShelfSegmentGroup: Segment[] = this.getNearestMiniShelfSegmentGroupBeneathOnAirSegment(rundown)
     const currentMiniShelfSegmentIndex: number = currentActionId ? this.getCurrentMiniShelfSegmentIndexFromActionId(currentActionId, miniShelfSegmentGroup, rundownActions) : -1
@@ -63,13 +63,10 @@ export class MiniShelfNavigationService {
     return !!segment.metadata?.miniShelfVideoClipFile && segment.isHidden
   }
 
-  private getCurrentMiniShelfSegmentIndexFromActionId(actionId: string, miniShelfSegmentGroup: Segment[], rundownActions: Tv2Binding[]): number {
+  private getCurrentMiniShelfSegmentIndexFromActionId(actionId: string, miniShelfSegmentGroup: Segment[], rundownActions: Tv2Action[]): number {
     const videoClipAction: Tv2VideoClipAction | undefined = rundownActions.find(
       (action): action is Tv2VideoClipAction => 
       {
-        if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
-          return false
-        }
         return action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && action.id === actionId
       }
     )
@@ -80,7 +77,7 @@ export class MiniShelfNavigationService {
     return miniShelfSegmentGroup.findIndex(segment => segment.name === videoClipAction.name && segment.metadata?.miniShelfVideoClipFile === videoClipAction.metadata.fileName)
   }
 
-  public getPreviousMiniShelfSegment(rundown: Rundown, rundownActions: Tv2Binding[]): Segment {
+  public getPreviousMiniShelfSegment(rundown: Rundown, rundownActions: Tv2Action[]): Segment {
     const currentActionId: string | undefined = this.getCurrentMiniShelfActionId(rundown)
     const miniShelfSegmentGroup: Segment[] = this.getNearestMiniShelfSegmentGroupBeneathOnAirSegment(rundown)
     const currentMiniShelfSegmentIndex: number = currentActionId ? this.getCurrentMiniShelfSegmentIndexFromActionId(currentActionId, miniShelfSegmentGroup, rundownActions) : 0

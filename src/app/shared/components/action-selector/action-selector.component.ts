@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
-import { Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
+import { Tv2Action, Tv2ActionBinding, Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
 
 @Component({
   selector: 'sofie-action-selector',
@@ -13,7 +13,7 @@ export class ActionSelectorComponent implements OnInit {
   @Input() public disableHighlighting?: boolean
   @Output() public actionSelected: EventEmitter<Tv2Binding> = new EventEmitter()
 
-  public actions: Tv2Binding[] = []
+  private actions: Tv2Action[] = []
 
   public actionSearchQuery: string = ''
 
@@ -29,32 +29,40 @@ export class ActionSelectorComponent implements OnInit {
   public ngOnInit(): void {
     this.actionStateService
       .subscribeToSystemActions()
-      .then(observable => observable.subscribe(actions => (this.actions = actions as Tv2Binding[])))
+      .then(observable => observable.subscribe(actions => (this.actions = actions as Tv2Action[])))
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
   }
 
   public selectAction(action: Tv2Binding): void {
+    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      throw new Error('Expects that binding is of type Tv2ActionBinding')
+    }
     this.selectedAction = action
     this.actionSelected.emit(this.selectedAction)
   }
 
   public doesActionMatchSearchQuery(action: Tv2Binding): boolean {
+    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+      return false
+    }
+
 
     if (!this.actionSearchQuery) {
       return true
     }
     const lowerCasedSearchQuery: string = this.actionSearchQuery.toLowerCase()
-    const doesNameMatch: boolean = action.name.toLowerCase().includes(lowerCasedSearchQuery)
-    let doesTypeMatch = false
-    if (action.bindingType === Tv2BindingType.ACTION_BINDING) {
-      doesTypeMatch = action.metadata.contentType.toLowerCase().includes(lowerCasedSearchQuery)
-    }
-    const isActionSelected: boolean = !!this.selectedAction && action.id === this.selectedAction.id
+    const doesNameMatch: boolean = action.binding.name.toLowerCase().includes(lowerCasedSearchQuery)
+    const doesTypeMatch = action.binding.metadata.contentType.toLowerCase().includes(lowerCasedSearchQuery)
+    const isActionSelected: boolean = !!this.selectedAction && action.binding.id === this.selectedAction.binding.id
 
     return doesNameMatch || doesTypeMatch || isActionSelected
   }
 
   public isSelectedAction(action: Tv2Binding): boolean {
-    return !!this.selectedAction && action.id === this.selectedAction.id
+    return !!this.selectedAction && action.binding.id === this.selectedAction.binding.id
+  }
+
+  public getBindings(): Tv2Binding[] {
+    return this.actions.map((action)=> new Tv2ActionBinding(action))
   }
 }

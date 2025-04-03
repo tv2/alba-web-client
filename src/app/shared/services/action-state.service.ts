@@ -119,7 +119,6 @@ export class ActionStateService {
 
   private createGraphicsContentPlaceholderAction(): Tv2ContentPlaceholderAction {
     return {
-      bindingType: Tv2BindingType.ACTION_BINDING,
       id: 'on_air_graphics_content_placeholder_action',
       name: 'Execute n-th OnAir Graphics',
       description: 'Finds and execute Graphics Actions from the OnAir Segment.',

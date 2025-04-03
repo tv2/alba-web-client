@@ -9,7 +9,7 @@ import { Tv2OutputLayer } from '../models/tv2-output-layer'
 import { Tv2Piece } from '../models/tv2-piece'
 import { RundownTimingType } from '../enums/rundown-timing-type'
 import { Tv2AudioMode } from '../enums/tv2-audio-mode'
-import { Tv2Binding, Tv2ActionContentType, Tv2BindingType } from '../../shared/models/tv2-action'
+import { Tv2Action, Tv2ActionContentType, Tv2BindingType } from '../../shared/models/tv2-action'
 import { Media } from '../../shared/services/media'
 import { PartActionType, PieceActionType } from '../../shared/models/action-type'
 import { SystemInformation } from '../../shared/models/system-information'
@@ -158,7 +158,6 @@ export class ZodEntityParser implements EntityParser {
   })
 
   private readonly tv2ActionParser = zod.object({
-    bindingType: zod.literal(Tv2BindingType.ACTION_BINDING),
     id: zod.string(),
     name: zod.string(),
     rank: zod.number(),
@@ -182,7 +181,6 @@ export class ZodEntityParser implements EntityParser {
     operations: this.zodOperationParser.array(),
   })
 
-  private readonly tv2BindingSchema = zod.discriminatedUnion('bindingType', [this.tv2ActionParser, this.tv2MacroParser])
 
   private readonly mediaAssetParser = zod.object({
     id: zod.string(),
@@ -233,8 +231,8 @@ export class ZodEntityParser implements EntityParser {
     return this.showStyleVariantParser.parse(showStyleVariant)
   }
 
-  public parseTv2Action(tv2Action: unknown): Tv2Binding {
-    return this.tv2BindingSchema.parse(tv2Action)
+  public parseTv2Action(tv2Action: unknown): Tv2Action {
+    return this.tv2ActionParser.parse(tv2Action)
   }
 
   public parseMediaAsset(mediaAsset: unknown): Media {

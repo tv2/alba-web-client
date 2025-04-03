@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
-import { Tv2Binding } from '../../../../shared/models/tv2-action'
+import { Tv2Action, Tv2ActionBinding, Tv2Binding } from '../../../../shared/models/tv2-action'
 import { ActionStateService } from '../../../../shared/services/action-state.service'
 import { Logger } from '../../../../core/abstractions/logger.service'
 import { DialogService } from '../../../../shared/services/dialog.service'
@@ -20,8 +20,8 @@ import { Subject, takeUntil } from 'rxjs'
 })
 export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestroy {
   public shelfConfiguration: ShelfConfiguration
-  public availableActions: Tv2Binding[] = []
-  public selectedStaticActions: Tv2Binding[] = []
+  public availableActions: Tv2Action[] = []
+  public selectedStaticActions: Tv2Action[] = []
 
   protected readonly IconSize = IconSize
   protected readonly Icon = Icon
@@ -56,7 +56,7 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
     this.actionStateService
       .subscribeToSystemActions()
       .then(observable => {
-        observable.pipe(takeUntil(this.destroySubject)).subscribe(actions => (this.availableActions = actions as Tv2Binding[]))
+        observable.pipe(takeUntil(this.destroySubject)).subscribe(actions => (this.availableActions = actions as Tv2Action[]))
         this.updateStaticActions()
       })
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
@@ -76,7 +76,7 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
   public openEditStaticButtons(): void {
     this.dialogService.openSidebarDialog(
       EditStaticButtonsDialogComponent,
-      (updatedSelectedStaticActions?: Tv2Binding[]) => {
+      (updatedSelectedStaticActions?: Tv2Action[]) => {
         if (!updatedSelectedStaticActions) {
           return
         }
@@ -91,5 +91,9 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
 
   public ngOnDestroy(): void {
     this.shelfConfigurationEventSubscription.unsubscribe()
+  }
+
+  public getBindings(): Tv2Binding[] {
+    return this.selectedStaticActions.map((action) => new Tv2ActionBinding(action))
   }
 }

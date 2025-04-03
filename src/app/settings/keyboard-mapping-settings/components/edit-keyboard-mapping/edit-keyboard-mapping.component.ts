@@ -4,7 +4,7 @@ import { ActionArgumentSchemaType } from '../../../../shared/models/action'
 import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { KeyEventType } from '../../../../keyboard/value-objects/key-event-type'
 import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapping-settings-page.component'
-import { Tv2Binding, Tv2PartAction } from '../../../../shared/models/tv2-action'
+import { Tv2ActionBinding, Tv2Binding, Tv2PartAction } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
@@ -45,7 +45,7 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public triggerOnOptions: SelectOption<KeyEventType>[] = []
 
-  public selectedAction?: Tv2Binding
+  public selectedBinding?: Tv2Binding
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
@@ -54,7 +54,7 @@ export class EditKeyboardMappingComponent implements OnInit {
     this.setupTriggerOnOptions()
 
     if (this.keyboardMapping) {
-      this.selectAction(this.keyboardMapping.action!)
+      this.selectAction(new Tv2ActionBinding(this.keyboardMapping.action!))
     }
   }
 
@@ -98,10 +98,10 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public selectAction(action: Tv2Binding): void {
-    this.selectedAction = action
+    this.selectedBinding = action
 
     this.triggerForm.patchValue({
-      actionId: action.id,
+      actionId: action.binding.id,
     })
 
     this.doesSelectedActionHaveActionArguments() ? this.addActionArgumentsFormControl() : this.removeActionArgumentsFormControl()
@@ -116,20 +116,20 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public doesSelectedActionHaveActionArguments(): boolean {
-    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
       return false
     }
-    return !!this.selectedAction?.argument
+    return !!this.selectedBinding?.binding.argument
   }
 
   public getSelectedActionArgumentType(): ActionArgumentSchemaType | undefined {
-    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
       return
     }
-    if (!this.selectedAction?.argument) {
+    if (!this.selectedBinding?.binding.argument) {
       return
     }
-    return this.selectedAction.argument.type
+    return this.selectedBinding.binding.argument.type
   }
 
   public saveAndRemainOpen(): void {
@@ -188,42 +188,42 @@ export class EditKeyboardMappingComponent implements OnInit {
       case KEYBOARD_ACTION_CONTROL_ID:
         return $localize`triggers.action.label`
       case KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID:
-        if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+        if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
           return ''
         }
 
-        return this.selectedAction?.argument?.name!
+        return this.selectedBinding?.binding.argument?.name!
       default:
         return controlId
     }
   }
 
   public get selectedActionErrorMessage(): string {
-    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
       return ''
     }
 
-    return $localize`${this.selectedAction?.argument?.name} action-selector.action-arguments.error`
+    return $localize`${this.selectedBinding?.binding.argument?.name} action-selector.action-arguments.error`
   }
 
   public getSelectedDescription(): string {
-    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
       return ''
     }
-    return this.selectedAction?.description ?? ''
+    return this.selectedBinding?.binding.description ?? ''
   }
 
   public getSelectedArgumentName(): string {
-    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
       return ''
     }
-    return this.selectedAction?.argument?.name ?? ''
+    return this.selectedBinding?.binding.argument?.name ?? ''
   }
 
   public getSelectedArgumentDescription(): string {
-    if (this.selectedAction?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
       return ''
     }
-    return this.selectedAction?.argument?.description ?? ''
+    return this.selectedBinding?.binding.argument?.description ?? ''
   }
 }
