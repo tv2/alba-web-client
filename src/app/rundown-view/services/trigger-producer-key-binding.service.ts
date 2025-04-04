@@ -10,7 +10,7 @@ import { RundownStateService } from '../../core/services/rundown-state.service'
 import { Rundown } from '../../core/models/rundown'
 import { Tv2ActionParser } from '../../shared/abstractions/tv2-action-parser.service'
 import { SystemKeyBindingFactory } from '../factories/system-key-binding-factory.service'
-import { Tv2Binding, Tv2Action, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction, Tv2BindingType, Tv2ActionBinding } from '../../shared/models/tv2-action'
+import { Tv2Binding, Tv2Action, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction, Tv2BindingType } from '../../shared/models/tv2-action'
 import { Logger } from '../../core/abstractions/logger.service'
 import { StyledKeyBinding } from '../../keyboard/value-objects/styled-key-binding'
 import { ActionService } from '../../shared/abstractions/action.service'
@@ -107,7 +107,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
       if (!action) {
         return
       }
-      this.triggersWithAction.set(trigger, new Tv2ActionBinding(action))
+      this.triggersWithAction.set(trigger, { bindingType: Tv2BindingType.ACTION_BINDING, binding: action } )
     })
   }
 

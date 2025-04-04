@@ -58,7 +58,6 @@ export class ActionSelectorComponent implements OnInit {
   }
 
   public getBindings(): Tv2Binding[] {
-    debugger
-    return this.actions.map((action)=> new Tv2ActionBinding(action))
+    return this.actions.map((action)=> { return { bindingType: Tv2BindingType.ACTION_BINDING, binding: action }})
   }
 }

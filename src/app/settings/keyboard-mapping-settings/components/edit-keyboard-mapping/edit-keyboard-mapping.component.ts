@@ -54,7 +54,7 @@ export class EditKeyboardMappingComponent implements OnInit {
     this.setupTriggerOnOptions()
 
     if (this.keyboardMapping) {
-      this.selectAction(new Tv2ActionBinding(this.keyboardMapping.action!))
+      this.selectAction(this.keyboardMapping.action!)
     }
   }
 
@@ -154,8 +154,10 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private createEditKeyboardMapping(): KeyboardMapping {
+    console.error(this.triggerForm.getRawValue())
+    debugger
     return {
-      action: {} as Tv2PartAction,
+      action: {} as Tv2Binding,
       trigger: {
         ...this.keyboardMapping?.trigger,
         ...this.triggerForm.getRawValue(),

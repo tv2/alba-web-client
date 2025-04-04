@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
-import { Tv2Action, Tv2ActionBinding, Tv2Binding } from '../../../../shared/models/tv2-action'
+import { Tv2Action, Tv2ActionBinding, Tv2Binding, Tv2BindingType } from '../../../../shared/models/tv2-action'
 import { ActionStateService } from '../../../../shared/services/action-state.service'
 import { Logger } from '../../../../core/abstractions/logger.service'
 import { DialogService } from '../../../../shared/services/dialog.service'
@@ -94,6 +94,6 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
   }
 
   public getBindings(): Tv2Binding[] {
-    return this.selectedStaticActions.map((action) => new Tv2ActionBinding(action))
+    return this.selectedStaticActions.map((action) => { return {bindingType: Tv2BindingType.ACTION_BINDING, binding: action}})
   }
 }

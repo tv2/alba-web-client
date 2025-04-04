@@ -11,14 +11,14 @@ export enum Tv2BindingType {
   MACRO_BINDING = 'MACRO_BINDING',
 }
 
-export class Tv2ActionBinding {
-  constructor(public binding: Tv2Action) {}
+export interface Tv2ActionBinding {
   bindingType: Tv2BindingType.ACTION_BINDING
+  binding: Tv2Action
 }
 
-export class Tv2MacroBinding {
-  constructor(public binding: Tv2Macro) {}
+export interface Tv2MacroBinding {
   bindingType: Tv2BindingType.MACRO_BINDING
+  binding: Tv2Macro
 }
 
 export interface Tv2Macro  extends Macro {

@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Trigger } from 'src/app/shared/models/trigger'
 import { TriggerStateService } from 'src/app/core/services/trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { Tv2Binding, Tv2ActionContentType, Tv2PartAction, Tv2ActionBinding, Tv2Action } from 'src/app/shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2PartAction, Tv2ActionBinding, Tv2Action, Tv2BindingType } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -20,7 +20,7 @@ import { TriggerType } from '../../../../shared/enums/trigger-type'
 
 export interface KeyboardMapping {
   trigger: Trigger
-  action: Tv2PartAction
+  action: Tv2Binding
 }
 
 @Component({
@@ -48,7 +48,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Action',
-      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.action.name.localeCompare(b.action.name),
+      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.action.binding.name.localeCompare(b.action.binding.name),
     },
   ]
 
@@ -81,16 +81,31 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     this.triggerStateService
       .getTriggerObservable()
       .pipe(takeUntil(this.unsubscribeSubject))
-      .subscribe(triggers => (this.keyboardMappings = this.mapTriggersToKeyboardMappings(triggers)))
+      .subscribe(triggers => {
+        this.keyboardMappings = this.mapTriggersToKeyboardMappings(triggers)
+      }
+      )
   }
 
   private mapTriggersToKeyboardMappings(triggers: Trigger[]): KeyboardMapping[] {
     return triggers.map(trigger => {
       return {
         trigger,
-        action: this.actions.find(action => action.id === this.getTriggerTypeId(trigger)) ?? this.createUnknownAction(),
+        action: this.findTv2Binding(trigger)
       } as KeyboardMapping
     })
+  }
+
+  private findTv2Binding(trigger: Trigger): Tv2Binding {
+      const result = this.actions.find(action => action.id === this.getTriggerTypeId(trigger)) 
+      if (result) {
+        return {
+          bindingType: Tv2BindingType.ACTION_BINDING,
+          binding: result
+        }
+
+      }
+      return this.createUnknownAction()
   }
 
   private createUnknownAction(): Tv2Binding {
@@ -104,7 +119,11 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
         contentType: Tv2ActionContentType.UNKNOWN,
       },
     }
-    return new Tv2ActionBinding(action)
+    return {
+      bindingType: Tv2BindingType.ACTION_BINDING,
+      binding: action
+    }
+
   }
 
   public deleteKeyboardMapping(trigger: KeyboardMapping): void {
@@ -248,7 +267,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     const lowerCasedQuery: string = this.searchQuery.toLowerCase()
     const doesLabelMatchQuery: boolean = keyboardMapping.trigger.data.label.toLowerCase().includes(lowerCasedQuery)
     const doesShortcutMatchQuery: boolean = this.getShortcutName(keyboardMapping).toLowerCase().includes(lowerCasedQuery)
-    const doesActionNameMatchQuery: boolean = keyboardMapping.action.name.toLowerCase().includes(lowerCasedQuery)
+    const doesActionNameMatchQuery: boolean = keyboardMapping.action.binding.name.toLowerCase().includes(lowerCasedQuery)
 
     return doesLabelMatchQuery || doesShortcutMatchQuery || doesActionNameMatchQuery
   }
@@ -257,7 +276,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     if (keyboardMapping.trigger.data.label) {
       return keyboardMapping.trigger.data.label
     }
-    return keyboardMapping.action.name
+    return keyboardMapping.action.binding.name
   }
 
   public getShortcutName(keyboardMapping: KeyboardMapping): string {
@@ -266,8 +285,12 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     )
   }
 
-  public getContentType(action: Tv2Action): Tv2ActionContentType {
-    return action.metadata?.contentType
+  public getContentType(keyboardMapping: KeyboardMapping): Tv2ActionContentType {
+    if (keyboardMapping.action.bindingType === Tv2BindingType.ACTION_BINDING){
+      return keyboardMapping.action.binding.metadata?.contentType
+
+    }
+    return Tv2ActionContentType.UNKNOWN
   }
 
   public ngOnDestroy(): void {
