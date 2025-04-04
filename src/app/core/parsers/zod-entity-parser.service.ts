@@ -167,21 +167,6 @@ export class ZodEntityParser implements EntityParser {
     }),
   })
 
-  private readonly zodOperationParser = zod.object({
-    type: zod.nativeEnum(OperationType),
-    actionId: zod.string(),
-    delayNextOperationMs: zod.number(),
-    actionArguments: zod.number().or(zod.string().optional()).optional(),
-  })
-
- private readonly tv2MacroParser = zod.object({
-    bindingType: zod.literal(Tv2BindingType.MACRO_BINDING),
-    id: zod.string(),
-    name: zod.string(),
-    operations: this.zodOperationParser.array(),
-  })
-
-
   private readonly mediaAssetParser = zod.object({
     id: zod.string(),
     sourceName: zod.string(),
