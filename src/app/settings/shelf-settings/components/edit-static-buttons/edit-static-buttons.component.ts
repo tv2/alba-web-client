@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
-import { Tv2Binding, Tv2Action, Tv2ActionBinding, Tv2BindingType } from '../../../../shared/models/tv2-action'
+import { Tv2Binding, Tv2Action, Tv2BindingType } from '../../../../shared/models/tv2-action'
 
 @Component({
   selector: 'sofie-edit-static-buttons',

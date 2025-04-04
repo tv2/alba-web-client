@@ -77,7 +77,18 @@
           </ng-container>
       </ng-container>
   </form>
-  <sofie-action-selector [selectedAction]="selectedBinding" (actionSelected)="selectAction($event)" class="ps-5" />
+  <sofie-tabs class="ps-5">
+    <sofie-tab [title]="'Action'">
+      <ng-template >
+        <sofie-action-selector [selectedAction]="selectedBinding" (actionSelected)="selectAction($event)" class="ps-5" />
+      </ng-template>
+    </sofie-tab>
+    <sofie-tab [title]="'Macro'">
+      <ng-template >
+        <sofie-macro-selector [selectedMacro]="selectedBinding" (macroSelected)="selectMacro($event)" class="ps-5" />
+      </ng-template>
+    </sofie-tab>
+  </sofie-tabs>
 </sofie-row>
 <sofie-button-group>
   <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>

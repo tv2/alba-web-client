@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
-import { Tv2Action, Tv2ActionBinding, Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
+import { Tv2Action, Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
 
 @Component({
   selector: 'sofie-action-selector',
@@ -58,6 +58,8 @@ export class ActionSelectorComponent implements OnInit {
   }
 
   public getBindings(): Tv2Binding[] {
-    return this.actions.map((action)=> { return { bindingType: Tv2BindingType.ACTION_BINDING, binding: action }})
+    return this.actions.map(action => {
+      return { bindingType: Tv2BindingType.ACTION_BINDING, binding: action }
+    })
   }
 }

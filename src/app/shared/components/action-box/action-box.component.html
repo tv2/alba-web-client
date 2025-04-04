@@ -1,3 +1,11 @@
-<div class="{{ getActionContentType() | actionColorClass }}" [ngClass]="{ highlight }">
+<ng-container *ngIf="isAction(); else macroBinding" >
+  <div class="{{ getActionContentType() | actionColorClass }}" [ngClass]="{ highlight }">
     {{ action.binding.name }}
-</div>
+  </div>
+</ng-container>
+
+<ng-template #macroBinding>
+  <div class="macro-color" [ngClass]="{ highlight }">
+    {{ action.binding.name }}
+  </div>
+</ng-template>

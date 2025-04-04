@@ -91,6 +91,7 @@ import { MacroStateService } from '../core/services/macro-state.service'
 import { MacroParser } from './abstractions/macro-parser.service'
 import { MacroPickerComponent } from './components/macro-picker/macro-picker.component'
 import { MacroHttpService } from './services/http/macro-http.service'
+import { MacroSelectorComponent } from './components/macro-selector/macro-selector.component'
 import { TabComponent } from './components/tab/tab.component'
 import { TabsComponent } from './components/tabs/tabs.component'
 
@@ -138,6 +139,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     TooltipDirective,
     TextTooltipComponent,
     ActionSelectorComponent,
+    MacroSelectorComponent,
     ErrorMessageComponent,
     RequiredMarkComponent,
     VideoHoverScrubComponent,
@@ -191,6 +193,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     TooltipDirective,
     TextTooltipComponent,
     ActionSelectorComponent,
+    MacroSelectorComponent,
     ErrorMessageComponent,
     RequiredMarkComponent,
     VideoHoverScrubComponent,

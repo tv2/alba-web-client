@@ -4,7 +4,7 @@ import { ActionArgumentSchemaType } from '../../../../shared/models/action'
 import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { KeyEventType } from '../../../../keyboard/value-objects/key-event-type'
 import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapping-settings-page.component'
-import { Tv2ActionBinding, Tv2Binding, Tv2PartAction } from '../../../../shared/models/tv2-action'
+import { Tv2Binding } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
@@ -27,7 +27,6 @@ export interface EditKeyboardMappingResponse {
 })
 export class EditKeyboardMappingComponent implements OnInit {
   protected readonly ActionArgumentSchemaType = ActionArgumentSchemaType
-
   @Input() public keyboardMapping?: KeyboardMapping
 
   @Output() public onSave: EventEmitter<EditKeyboardMappingResponse> = new EventEmitter()
@@ -66,11 +65,22 @@ export class EditKeyboardMappingComponent implements OnInit {
       triggerOn: this.formBuilder.control<KeyEventType>(this.keyboardMapping?.trigger.data.triggerOn ?? KeyEventType.RELEASED, [Validators.required]),
       mappedToKeys: this.formBuilder.control<string[]>(this.keyboardMapping?.trigger.data.mappedToKeys ?? []),
     })
+    this.setActionTriggerForm('')
+  }
 
+  private setActionTriggerForm(actionId: string): void {
     this.triggerForm = this.formBuilder.group({
-      actionId: ['', [Validators.required]],
+      actionId: [actionId, [Validators.required]],
       data: this.triggerDataForm,
       type: TriggerType.ACTION,
+    })
+  }
+
+  private setMacroTriggerForm(macroId: string): void {
+    this.triggerForm = this.formBuilder.group({
+      actionId: [macroId, [Validators.required]],
+      data: this.triggerDataForm,
+      type: TriggerType.MACRO,
     })
   }
 
@@ -99,11 +109,13 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public selectAction(action: Tv2Binding): void {
     this.selectedBinding = action
+    this.setActionTriggerForm(this.selectedBinding.binding.id)
+    this.doesSelectedActionHaveActionArguments() ? this.addActionArgumentsFormControl() : this.removeActionArgumentsFormControl()
+  }
 
-    this.triggerForm.patchValue({
-      actionId: action.binding.id,
-    })
-
+  public selectMacro(macro: Tv2Binding): void {
+    this.selectedBinding = macro
+    this.setMacroTriggerForm(this.selectedBinding.binding.id)
     this.doesSelectedActionHaveActionArguments() ? this.addActionArgumentsFormControl() : this.removeActionArgumentsFormControl()
   }
 
@@ -154,8 +166,6 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private createEditKeyboardMapping(): KeyboardMapping {
-    console.error(this.triggerForm.getRawValue())
-    debugger
     return {
       action: {} as Tv2Binding,
       trigger: {
