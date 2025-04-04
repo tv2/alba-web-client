@@ -8,7 +8,7 @@ import { TestEntityFactory } from '../../test/factories/test-entity.factory'
 import { Action } from '../../shared/models/action'
 import { Segment } from '../../core/models/segment'
 import { TestLoggerFactory } from '../../test/factories/test-logger.factory'
-import { Tv2Binding } from '../../shared/models/tv2-action'
+import { Tv2Action } from '../../shared/models/tv2-action'
 import { NotificationService } from '../../shared/services/notification.service'
 import { RundownMode } from '../../core/enums/rundown-mode'
 
@@ -17,8 +17,8 @@ describe(MiniShelfCycleService.name, () => {
     const mockedActionService: ActionService = mock<ActionService>()
     when(mockedActionService.executeAction(anyString(), anyString())).thenReturn(instance(mock<Observable<void>>()) as Observable<void>)
 
-    const firstAction: Tv2Binding = TestEntityFactory.createTv2VideoClipAction('firstMiniShelfName', 'firstMiniShelfVideoClipFile')
-    const secondAction: Tv2Binding = TestEntityFactory.createTv2VideoClipAction('secondMiniShelfName', 'secondMiniShelfVideoClipFile')
+    const firstAction: Tv2Action = TestEntityFactory.createTv2VideoClipAction('firstMiniShelfName', 'firstMiniShelfVideoClipFile')
+    const secondAction: Tv2Action = TestEntityFactory.createTv2VideoClipAction('secondMiniShelfName', 'secondMiniShelfVideoClipFile')
 
     const mockedActionStateService: ActionStateService = mock<ActionStateService>()
     when(mockedActionStateService.getRundownActions(anyString())).thenReturn([firstAction, secondAction])
@@ -78,8 +78,8 @@ describe(MiniShelfCycleService.name, () => {
     const mockedActionService: ActionService = mock<ActionService>()
     when(mockedActionService.executeAction(anyString(), anyString())).thenReturn(instance(mock<Observable<void>>()) as Observable<void>)
 
-    const firstAction: Tv2Binding = TestEntityFactory.createTv2VideoClipAction('firstMiniShelfName', 'firstMiniShelfVideoClipFile')
-    const secondAction: Tv2Binding = TestEntityFactory.createTv2VideoClipAction('secondMiniShelfName', 'secondMiniShelfVideoClipFile')
+    const firstAction: Tv2Action = TestEntityFactory.createTv2VideoClipAction('firstMiniShelfName', 'firstMiniShelfVideoClipFile')
+    const secondAction: Tv2Action = TestEntityFactory.createTv2VideoClipAction('secondMiniShelfName', 'secondMiniShelfVideoClipFile')
 
     const mockedActionStateService: ActionStateService = mock<ActionStateService>()
     when(mockedActionStateService.getRundownActions(anyString())).thenReturn([firstAction, secondAction])
