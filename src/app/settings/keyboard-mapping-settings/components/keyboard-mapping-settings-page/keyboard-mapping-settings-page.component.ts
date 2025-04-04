@@ -107,7 +107,6 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   }
 
   private createUnknownAction(): Tv2Binding {
-
     const action = {
       id: 'UNKNOWN',
       name: 'UNKNOWN',

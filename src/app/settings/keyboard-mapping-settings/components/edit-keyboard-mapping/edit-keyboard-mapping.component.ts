@@ -78,7 +78,7 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   private setMacroTriggerForm(macroId: string): void {
     this.triggerForm = this.formBuilder.group({
-      actionId: [macroId, [Validators.required]],
+      macroId: [macroId, [Validators.required]],
       data: this.triggerDataForm,
       type: TriggerType.MACRO,
     })
