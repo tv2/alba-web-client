@@ -108,7 +108,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private addActionArgumentsFormControl(): void {
-    if (this.keyboardMapping?.trigger.type === TriggerType.MACRO) {
+    if (this.keyboardMapping?.trigger.type !== TriggerType.ACTION) {
       return
     }
     this.triggerForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.trigger.actionArguments, Validators.required))
