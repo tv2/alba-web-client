@@ -185,5 +185,4 @@ export class ActionPickerComponent implements OnInit, OnChanges {
   public getSelectedArgumentDescription(): string {
     return this.selectedAction?.argument?.description ?? ''
   }
-
 }

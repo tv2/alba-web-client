@@ -282,9 +282,8 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   }
 
   public getContentType(keyboardMapping: KeyboardMapping): Tv2ActionContentType {
-    if (keyboardMapping.action.bindingType === Tv2BindingType.ACTION_BINDING){
+    if (keyboardMapping.action.bindingType === Tv2BindingType.ACTION_BINDING) {
       return keyboardMapping.action.binding.metadata?.contentType
-
     }
     return Tv2ActionContentType.UNKNOWN
   }

@@ -39,7 +39,6 @@ export class ActionSelectorComponent implements OnInit {
   }
 
   public doesActionMatchSearchQuery(action: Tv2Binding): boolean {
-
     if (!this.actionSearchQuery) {
       return true
     }

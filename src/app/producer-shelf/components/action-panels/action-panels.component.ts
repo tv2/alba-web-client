@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Rundown } from '../../../core/models/rundown'
-import { Tv2Action, Tv2Binding, Tv2BindingType } from '../../../shared/models/tv2-action'
+import { Tv2Action } from '../../../shared/models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { ActionStateService } from '../../../shared/services/action-state.service'
@@ -155,15 +155,19 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
       .map(actionPanel => {
         return {
           name: actionPanel.name,
-          actions: this.sortTv2BindingsByRank(actionPanel)
+          actions: this.sortTv2BindingsByRank(actionPanel),
         }
       })
   }
 
   private sortTv2BindingsByRank(actionPanel: ShelfActionPanelConfiguration): Tv2Action[] {
-    return this.actions.filter(action => {
-      return !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.contentType)})
-      .sort((a, b) => { return a.rank - b.rank })
+    return this.actions
+      .filter(action => {
+        return !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.contentType)
+      })
+      .sort((a, b) => {
+        return a.rank - b.rank
+      })
   }
 
   private onActionsChanged(actions: Action[]): void {

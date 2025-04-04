@@ -20,7 +20,7 @@ export class EditStaticButtonsComponent implements OnInit {
     if (this.selectedStaticActions) {
       this.selectedStaticActions.forEach(action => this.updatedSelectedStaticActions.push(action))
     }
-}
+  }
 
   public addSelectedAction(action: Tv2Binding): void {
     if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
@@ -47,6 +47,8 @@ export class EditStaticButtonsComponent implements OnInit {
   }
 
   public getBindings(): Tv2Binding[] {
-    return this.updatedSelectedStaticActions.map((action) =>  { return {bindingType: Tv2BindingType.ACTION_BINDING, binding: action }})
+    return this.updatedSelectedStaticActions.map(action => {
+      return { bindingType: Tv2BindingType.ACTION_BINDING, binding: action }
+    })
   }
 }

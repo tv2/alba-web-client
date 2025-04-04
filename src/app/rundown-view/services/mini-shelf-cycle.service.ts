@@ -39,11 +39,9 @@ export class MiniShelfCycleService {
     if (!videoClipFilename) {
       throw new Error('Unable to extract video clip filename.')
     }
-    const videoClipAction: Tv2Action | undefined = rundownActions.find(
-      action => {
-        return segment.name === action.name && action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && (action as Tv2VideoClipAction).metadata.fileName === videoClipFilename
-      }
-    )
+    const videoClipAction: Tv2Action | undefined = rundownActions.find(action => {
+      return segment.name === action.name && action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && (action as Tv2VideoClipAction).metadata.fileName === videoClipFilename
+    })
     if (!videoClipAction) {
       throw new Error('Unable to find video clip action.')
     }

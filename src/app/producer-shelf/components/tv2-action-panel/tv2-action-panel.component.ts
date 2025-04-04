@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, HostBinding, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core'
-import { Tv2Action, Tv2ActionBinding, Tv2Binding } from '../../../shared/models/tv2-action'
+import { Tv2Action } from '../../../shared/models/tv2-action'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
 
 const SCROLL_VIEW_TO_ACTION_DELAY_IN_MS: number = 1000

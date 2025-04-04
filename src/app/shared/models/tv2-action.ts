@@ -21,8 +21,7 @@ export interface Tv2MacroBinding {
   binding: Tv2Macro
 }
 
-export interface Tv2Macro  extends Macro {
-}
+export interface Tv2Macro extends Macro {}
 
 export interface Tv2SystemAction extends SystemAction {
   metadata: {

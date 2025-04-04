@@ -11,7 +11,7 @@ import { RundownEventObserver } from 'src/app/core/services/rundown-event-observ
 import { EventSubscription, TypedEvent } from 'src/app/event-system/abstractions/event-observer.service'
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Action } from '../../../shared/models/action'
-import { Tv2Binding, Tv2ActionContentType, Tv2VideoClipAction, Tv2BindingType, Tv2Action } from '../../../shared/models/tv2-action'
+import { Tv2ActionContentType, Tv2VideoClipAction, Tv2Action } from '../../../shared/models/tv2-action'
 import { PartEvent } from '../../../core/models/rundown-event'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { RundownEventType } from '../../../core/models/rundown-event-type'
@@ -173,7 +173,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   private onActionsChanged(actions: Action[]): void {
-    this.videoClipActions = actions.filter((action): action is Tv2VideoClipAction =>  {
+    this.videoClipActions = actions.filter((action): action is Tv2VideoClipAction => {
       const currentAction = action as Tv2Action
       return currentAction.metadata?.contentType === Tv2ActionContentType.VIDEO_CLIP
     })

@@ -4,7 +4,7 @@ import { ActionService } from '../abstractions/action.service'
 import { Injectable } from '@angular/core'
 import { ConnectionStatusObserver } from '../../core/services/connection-status-observer.service'
 import { Logger } from '../../core/abstractions/logger.service'
-import { Tv2ActionContentType, Tv2BindingType, Tv2ContentPlaceholderAction } from '../models/tv2-action'
+import { Tv2ActionContentType, Tv2ContentPlaceholderAction } from '../models/tv2-action'
 import { PlaceholderActionScope, PlaceholderActionType } from '../models/action-type'
 import { ActionEventObserver } from '../../core/services/action-event-observer.service'
 
