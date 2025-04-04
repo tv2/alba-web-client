@@ -987,7 +987,7 @@
         <target state="new">Shelf configuration</target>
       </trans-unit>
       <trans-unit id="5044042119566392910" datatype="html">
-        <source>shelf-settings.misc.title</source>
+        <source> shelf-settings.misc.title </source>
         <target state="new">Miscellaneous</target>
       </trans-unit>
       <trans-unit id="4039356659746359517" datatype="html">
@@ -1013,6 +1013,21 @@
       <trans-unit id="4309165413592408306" datatype="html">
         <source>panel-input-configuration-section.pick-macro.placeholder</source>
         <target state="new">No macro selected</target>
+      </trans-unit>
+      <trans-unit id="6475995402262064242" datatype="html">
+        <source>panel-layout-configuration.import.info-message</source>
+        <target state="new">
+            Panel layout configurations are dependent on the correct Panel input modifiers and Macros existing in the system.
+            Before importing the layouts make sure that you have also imported the Modifiers and Macros.
+        </target>
+      </trans-unit>
+      <trans-unit id="887665208763331572" datatype="html">
+        <source>global.info.label</source>
+        <target state="new">Info</target>
+      </trans-unit>
+      <trans-unit id="300398653454205640" datatype="html">
+        <source>global.i-understand.label</source>
+        <target state="new">I understand</target>
       </trans-unit>
     </body>
   </file>

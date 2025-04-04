@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core'
-import { Tv2Action, Tv2Binding } from '../../../shared/models/tv2-action'
+import { Tv2Action } from '../../../shared/models/tv2-action'
 import { Rundown } from '../../../core/models/rundown'
 import { ActionService } from '../../../shared/abstractions/action.service'
 import { Action } from '../../../shared/models/action'
@@ -11,6 +11,7 @@ import { ConfigurationEventObserver } from '../../../core/services/configuration
 import { ShelfConfigurationUpdatedEvent } from '../../../core/models/configuration-event'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
+import { SubscriptionLike } from 'rxjs'
 
 @Component({
   selector: 'sofie-static-actions',
@@ -29,7 +30,7 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
   private shelfConfiguration?: ShelfConfiguration
   private actions: Tv2Action[] = []
 
-  private actionsSubscription?: EventSubscription
+  private systemActionSubscription?: SubscriptionLike
   private configurationEventSubscription?: EventSubscription
 
   private readonly logger: Logger
@@ -47,15 +48,15 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.actionStateService
-      .subscribeToRundownActions(this.rundown.id)
-      .then(actionsObservable =>
-        actionsObservable.subscribe(actions => {
-          this.actions = this.getValidTv2Actions(actions)
+      .subscribeToSystemActions()
+      .then(observable =>
+        observable.subscribe(systemActions => {
+          this.actions = this.getValidTv2Actions(systemActions)
           this.updateStaticActions()
         })
       )
-      .then(actionsSubscription => (this.actionsSubscription = actionsSubscription))
-      .catch(error => this.logger.data(error).error('Failed subscribing to actions'))
+      .then(subscription => (this.systemActionSubscription = subscription))
+      .catch(error => this.logger.data(error).error('Error while listening to Action events'))
 
     this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => {
       this.shelfConfiguration = shelfConfiguration
@@ -88,7 +89,7 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
-    this.actionsSubscription?.unsubscribe()
+    this.systemActionSubscription?.unsubscribe()
     this.configurationEventSubscription?.unsubscribe()
   }
 }

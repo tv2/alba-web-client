@@ -64,12 +64,9 @@ export class MiniShelfNavigationService {
   }
 
   private getCurrentMiniShelfSegmentIndexFromActionId(actionId: string, miniShelfSegmentGroup: Segment[], rundownActions: Tv2Action[]): number {
-    const videoClipAction: Tv2VideoClipAction | undefined = rundownActions.find(
-      (action): action is Tv2VideoClipAction => 
-      {
-        return action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && action.id === actionId
-      }
-    )
+    const videoClipAction: Tv2VideoClipAction | undefined = rundownActions.find((action): action is Tv2VideoClipAction => {
+      return action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && action.id === actionId
+    })
     if (!videoClipAction) {
       return -1
     }

@@ -6,6 +6,7 @@
   border-radius: 8px;
   background-color: var(--scrollbar-color);
   overflow: hidden;
+  user-select: none;
 
   .title {
     color: var(--text-color);

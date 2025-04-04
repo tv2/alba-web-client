@@ -7,10 +7,12 @@ import { CoreModule } from './core/core.module'
 import { SharedModule } from './shared/shared.module'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { CommonModule } from '@angular/common'
+import { DeviceDetectorService } from './shared/services/device-detector.service'
 
 @NgModule({
   declarations: [AppComponent],
   imports: [CommonModule, BrowserModule, BrowserAnimationsModule, AppRoutingModule, CoreModule, SharedModule],
   bootstrap: [AppComponent],
+  providers: [DeviceDetectorService],
 })
 export class AppModule {}

@@ -107,7 +107,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
       if (!action) {
         return
       }
-      this.triggersWithAction.set(trigger, { bindingType: Tv2BindingType.ACTION_BINDING, binding: action } )
+      this.triggersWithAction.set(trigger, { bindingType: Tv2BindingType.ACTION_BINDING, binding: action })
     })
   }
 
@@ -242,7 +242,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     const overrideColor: string | undefined = trigger.data.overrideColor
     if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
       return ''
-    } 
+    }
 
     if (this.isInsertIntoSplitScreenAction(action.binding)) {
       return this.createSplitScreenGradient(overrideColor || this.getActionContentTypeBackgroundColor(action.binding.metadata.insertedContentType), SPLIT_SCREEN_BOTTOM_COLOR)

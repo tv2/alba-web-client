@@ -7,6 +7,7 @@ import { CreatePanelLayoutConfigurationDialogComponent } from '../create-panel-l
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { EditPanelLayoutConfigurationDialogComponent } from '../edit-panel-layout-configuration-dialog/edit-panel-layout-configuration-dialog.component'
+import { PanelLayoutConfigurationParser } from '../../services/panel-layout-configuration-parser.service'
 
 @Component({
   selector: 'sofie-panel-layout-configurations',
@@ -16,10 +17,12 @@ import { EditPanelLayoutConfigurationDialogComponent } from '../edit-panel-layou
 export class PanelLayoutConfigurationsComponent implements OnInit {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
+  protected readonly panelLayoutConfigurationFileName: string = 'panel-layout-configurations'
 
-  public editTooltipMessage: string = $localize`panel-layout-configuration.edit.tooltip`
-  public deleteTooltipMessage: string = $localize`panel-layout-configuration.delete.tooltip`
-  public disabledDeleteTooltipMessage: string = $localize`panel-layout-configuration.delete.disabled.tooltip`
+  protected readonly importInfoMessage: string = $localize`panel-layout-configuration.import.info-message`
+  protected readonly editTooltipMessage: string = $localize`panel-layout-configuration.edit.tooltip`
+  protected readonly deleteTooltipMessage: string = $localize`panel-layout-configuration.delete.tooltip`
+  protected readonly disabledDeleteTooltipMessage: string = $localize`panel-layout-configuration.delete.disabled.tooltip`
 
   public panelLayoutConfigurations: PanelLayoutConfiguration[] = []
   private nonDeletablePanelLayoutConfigurations: PanelLayoutConfiguration[] = []
@@ -37,7 +40,8 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
 
   constructor(
     private readonly panelLayoutConfigurationStateService: PanelLayoutConfigurationStateService,
-    private readonly dialogService: DialogService
+    private readonly dialogService: DialogService,
+    private readonly panelLayoutConfigurationParser: PanelLayoutConfigurationParser
   ) {}
 
   public ngOnInit(): void {
@@ -82,5 +86,26 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
       },
       panelLayoutConfiguration
     )
+  }
+
+  public saveImportedPanelLayoutConfigurations(panelLayoutConfigurations: PanelLayoutConfiguration[]): void {
+    panelLayoutConfigurations.forEach(panelLayoutConfiguration => {
+      const doesPanelLayoutConfigurationAlreadyExist: boolean = this.panelLayoutConfigurations.some(
+        existingPanelLayoutConfiguration => existingPanelLayoutConfiguration.id === panelLayoutConfiguration.id
+      )
+      if (doesPanelLayoutConfigurationAlreadyExist) {
+        this.panelLayoutConfigurationStateService.updatePanelLayoutConfiguration(panelLayoutConfiguration)
+      } else {
+        this.panelLayoutConfigurationStateService.createPanelLayoutConfiguration(panelLayoutConfiguration)
+      }
+    })
+  }
+
+  public validatePanelLayoutConfigurations(panelLayoutConfigurations: PanelLayoutConfiguration[]): boolean {
+    try {
+      return !!this.panelLayoutConfigurationParser.parsePanelLayoutConfigurations(panelLayoutConfigurations)
+    } catch {
+      return false
+    }
   }
 }

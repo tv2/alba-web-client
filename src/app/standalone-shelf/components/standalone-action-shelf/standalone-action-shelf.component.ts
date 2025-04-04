@@ -36,7 +36,10 @@ export class StandaloneActionShelfComponent implements OnInit, OnDestroy {
     })
 
     this.rundownEventObserver.subscribeToRundownActivation((event: RundownActivatedEvent) => this.fetchRundown(event.rundownId))
-    this.rundownEventObserver.subscribeToRundownDeactivation(() => (this.rundown = undefined))
+    this.rundownEventObserver.subscribeToRundownDeactivation(() => {
+      this.rundown = undefined
+      this.rundownSubscription?.unsubscribe()
+    })
   }
 
   private fetchRundown(rundownId: string): void {

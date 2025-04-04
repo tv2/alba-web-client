@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Trigger } from 'src/app/shared/models/trigger'
 import { TriggerStateService } from 'src/app/core/services/trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { Tv2Binding, Tv2ActionContentType, Tv2PartAction, Tv2ActionBinding, Tv2Action, Tv2BindingType } from 'src/app/shared/models/tv2-action'
+import { Tv2Binding, Tv2ActionContentType, Tv2PartAction, Tv2BindingType } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -83,29 +83,27 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(triggers => {
         this.keyboardMappings = this.mapTriggersToKeyboardMappings(triggers)
-      }
-      )
+      })
   }
 
   private mapTriggersToKeyboardMappings(triggers: Trigger[]): KeyboardMapping[] {
     return triggers.map(trigger => {
       return {
         trigger,
-        action: this.findTv2Binding(trigger)
+        action: this.findTv2Binding(trigger),
       } as KeyboardMapping
     })
   }
 
   private findTv2Binding(trigger: Trigger): Tv2Binding {
-      const result = this.actions.find(action => action.id === this.getTriggerTypeId(trigger)) 
-      if (result) {
-        return {
-          bindingType: Tv2BindingType.ACTION_BINDING,
-          binding: result
-        }
-
+    const result = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
+    if (result) {
+      return {
+        bindingType: Tv2BindingType.ACTION_BINDING,
+        binding: result,
       }
-      return this.createUnknownAction()
+    }
+    return this.createUnknownAction()
   }
 
   private createUnknownAction(): Tv2Binding {
@@ -121,9 +119,8 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     }
     return {
       bindingType: Tv2BindingType.ACTION_BINDING,
-      binding: action
+      binding: action,
     }
-
   }
 
   public deleteKeyboardMapping(trigger: KeyboardMapping): void {
