@@ -35,7 +35,10 @@ export class EditPanelInputModifierComponent implements OnInit {
     if (!this.form.valid) {
       return
     }
-    this.onSave.emit(this.form.value)
+    this.onSave.emit({
+      ...this.form.value,
+      id: undefined,
+    })
   }
 
   public cancel(): void {

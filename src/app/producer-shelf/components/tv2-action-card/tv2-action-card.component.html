@@ -11,5 +11,5 @@
 >
 
 <ng-template #videoClipTooltip>
-    <sofie-video-hover-scrub [filename]="getVideoClipFilename()" [positionInVideoInMs]="positionInVideoInMs" />
+    <sofie-video-hover-scrub *ngIf="isDesktop()" [filename]="getVideoClipFilename()" [positionInVideoInMs]="positionInVideoInMs" />
 </ng-template>

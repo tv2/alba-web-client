@@ -7,6 +7,7 @@ import { SofieTableHeader } from '../../../../shared/components/table/table.comp
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditMacroDialogComponent } from '../edit-macro-dialog/edit-macro-dialog.component'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
+import { MacroParser } from '../../../../shared/abstractions/macro-parser.service'
 
 @Component({
   selector: 'sofie-macros',
@@ -15,6 +16,8 @@ import { DialogColorScheme, DialogSeverity } from '../../../../shared/components
 export class MacrosComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
+  protected readonly macroFileName: string = 'macros'
+
   public macros: Macro[] = []
 
   public readonly headers: SofieTableHeader<Macro>[] = [
@@ -28,7 +31,8 @@ export class MacrosComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly macroStateService: MacroStateService,
-    private readonly dialogService: DialogService
+    private readonly dialogService: DialogService,
+    private readonly macroParser: MacroParser
   ) {}
 
   public ngOnInit(): void {
@@ -73,6 +77,25 @@ export class MacrosComponent implements OnInit, OnDestroy {
       },
       macro
     )
+  }
+
+  public saveImportedMacros(macros: Macro[]): void {
+    macros.forEach(macro => {
+      const macroAlreadyExist: boolean = this.macros.some(existingMacro => existingMacro.id === macro.id)
+      if (macroAlreadyExist) {
+        this.macroStateService.updateMacro(macro)
+      } else {
+        this.macroStateService.createMacro(macro)
+      }
+    })
+  }
+
+  public validateMacros(macros: Macro[]): boolean {
+    try {
+      return !!this.macroParser.parseMacros(macros)
+    } catch {
+      return false
+    }
   }
 
   public ngOnDestroy(): void {

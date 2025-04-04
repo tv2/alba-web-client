@@ -23,8 +23,8 @@ describe(ZodTriggerEventParser.name, () => {
             keys: ['randomKey'],
             label: 'randomLabel',
             triggerOn: KeyEventType.PRESSED,
-            actionArguments: 100,
           },
+          actionArguments: 100,
         },
       }
       const result: TriggerCreatedEvent = testee.parseTriggerCreatedEvent(event)
@@ -48,8 +48,8 @@ describe(ZodTriggerEventParser.name, () => {
             keys: ['randomKey'],
             label: 'randomLabel',
             triggerOn: KeyEventType.PRESSED,
-            actionArguments: 100,
           },
+          actionArguments: 100,
         },
       }
       const result: TriggerUpdatedEvent = testee.parseTriggerUpdatedEvent(event)

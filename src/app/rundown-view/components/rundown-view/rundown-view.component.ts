@@ -33,7 +33,7 @@ export class RundownViewComponent implements OnInit, OnDestroy {
   private readonly logger: Logger
   private readonly destroySubject: Subject<void> = new Subject()
 
-  public shelfConfiguration: ShelfConfiguration
+  public shelfConfiguration?: ShelfConfiguration
 
   @HostBinding('tabindex')
   public get tabindex(): string {
