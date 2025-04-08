@@ -4,10 +4,10 @@ import { ActionArgumentSchemaType } from '../../../../shared/models/action'
 import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { KeyEventType } from '../../../../keyboard/value-objects/key-event-type'
 import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapping-settings-page.component'
-import { Tv2Binding } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
+import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../../../shared/models/keyboard-shortcut-bindings'
 
 const KEYBOARD_ACTION_CONTROL_ID: string = 'actionId'
 const KEYBOARD_KEYS_CONTROL_ID: string = 'keys'
@@ -44,7 +44,7 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public triggerOnOptions: SelectOption<KeyEventType>[] = []
 
-  public selectedBinding?: Tv2Binding
+  public selectedBinding?: KeyboardShortcutBinding
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
@@ -53,7 +53,7 @@ export class EditKeyboardMappingComponent implements OnInit {
     this.setupTriggerOnOptions()
 
     if (this.keyboardMapping) {
-      this.selectAction(this.keyboardMapping.action!)
+      this.selectAction(this.keyboardMapping.shortcut!)
     }
   }
 
@@ -107,20 +107,20 @@ export class EditKeyboardMappingComponent implements OnInit {
     })
   }
 
-  public selectAction(action: Tv2Binding): void {
+  public selectAction(action: KeyboardShortcutBinding): void {
     this.selectedBinding = action
     this.setActionTriggerForm(this.selectedBinding.binding.id)
     this.doesSelectedActionHaveActionArguments() ? this.addActionArgumentsFormControl() : this.removeActionArgumentsFormControl()
   }
 
-  public selectMacro(macro: Tv2Binding): void {
+  public selectMacro(macro: KeyboardShortcutBinding): void {
     this.selectedBinding = macro
     this.setMacroTriggerForm(this.selectedBinding.binding.id)
     this.doesSelectedActionHaveActionArguments() ? this.addActionArgumentsFormControl() : this.removeActionArgumentsFormControl()
   }
 
   private addActionArgumentsFormControl(): void {
-    if (this.keyboardMapping?.trigger.type === TriggerType.MACRO) {
+    if (this.keyboardMapping?.trigger.type !== TriggerType.ACTION) {
       return
     }
     this.triggerForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.trigger.actionArguments, Validators.required))
@@ -131,14 +131,14 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public doesSelectedActionHaveActionArguments(): boolean {
-    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return false
     }
     return !!this.selectedBinding?.binding.argument
   }
 
   public getSelectedActionArgumentType(): ActionArgumentSchemaType | undefined {
-    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return
     }
     if (!this.selectedBinding?.binding.argument) {
@@ -167,7 +167,7 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   private createEditKeyboardMapping(): KeyboardMapping {
     return {
-      action: {} as Tv2Binding,
+      shortcut: {} as KeyboardShortcutBinding,
       trigger: {
         ...this.keyboardMapping?.trigger,
         ...this.triggerForm.getRawValue(),
@@ -203,7 +203,7 @@ export class EditKeyboardMappingComponent implements OnInit {
       case KEYBOARD_ACTION_CONTROL_ID:
         return $localize`triggers.action.label`
       case KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID:
-        if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
+        if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
           return ''
         }
 
@@ -214,7 +214,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public get selectedActionErrorMessage(): string {
-    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''
     }
 
@@ -222,21 +222,21 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public getSelectedDescription(): string {
-    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''
     }
     return this.selectedBinding?.binding.description ?? ''
   }
 
   public getSelectedArgumentName(): string {
-    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''
     }
     return this.selectedBinding?.binding.argument?.name ?? ''
   }
 
   public getSelectedArgumentDescription(): string {
-    if (this.selectedBinding?.bindingType !== 'ACTION_BINDING') {
+    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''
     }
     return this.selectedBinding?.binding.argument?.description ?? ''

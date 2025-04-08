@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
-import { Tv2Action, Tv2Binding, Tv2BindingType } from '../../../../shared/models/tv2-action'
+import { Tv2Action } from '../../../../shared/models/tv2-action'
 import { ActionStateService } from '../../../../shared/services/action-state.service'
 import { Logger } from '../../../../core/abstractions/logger.service'
 import { DialogService } from '../../../../shared/services/dialog.service'
@@ -12,6 +12,7 @@ import { ShelfConfigurationUpdatedEvent } from '../../../../core/models/configur
 import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
 import { ConfigurationEventObserver } from '../../../../core/services/configuration-event-observer'
 import { Subject, takeUntil } from 'rxjs'
+import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../../../shared/models/keyboard-shortcut-bindings'
 
 @Component({
   selector: 'sofie-static-buttons-configuration-card',
@@ -93,9 +94,9 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
     this.shelfConfigurationEventSubscription.unsubscribe()
   }
 
-  public getBindings(): Tv2Binding[] {
+  public getSelectedStaticActionsAsKeyboardShortcuts(): KeyboardShortcutBinding[] {
     return this.selectedStaticActions.map(action => {
-      return { bindingType: Tv2BindingType.ACTION_BINDING, binding: action }
+      return { bindingType: KeyboardShortcutBindingType.ACTION_BINDING, binding: action }
     })
   }
 }

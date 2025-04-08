@@ -5,7 +5,7 @@
     </ng-container>
         <div class="static-actions-display">
             <div class="action-container" *ngIf="selectedStaticActions.length !== 0 else noStaticButtons">
-                <sofie-action-box *ngFor="let action of getBindings()" [action]="action" />
+                <sofie-macro-box *ngFor="let action of getSelectedStaticActionsAsKeyboardShortcuts()" [action]="action" />
             </div>
         </div>
 </sofie-card>

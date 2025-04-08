@@ -131,8 +131,4 @@ export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   public trackAction(_index: number, action: Tv2Action): string {
     return action.id
   }
-
-  public getActionRank(action: Tv2Action): number {
-    return action.rank
-  }
 }

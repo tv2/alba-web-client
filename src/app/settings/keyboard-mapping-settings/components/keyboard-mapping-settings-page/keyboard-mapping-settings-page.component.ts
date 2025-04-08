@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Trigger } from 'src/app/shared/models/trigger'
 import { TriggerStateService } from 'src/app/core/services/trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { Tv2Binding, Tv2ActionContentType, Tv2PartAction, Tv2BindingType } from 'src/app/shared/models/tv2-action'
+import { Tv2ActionContentType, Tv2PartAction } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -17,10 +17,11 @@ import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/con
 import { EditKeyboardMappingResponse } from '../edit-keyboard-mapping/edit-keyboard-mapping.component'
 import { PartActionType } from '../../../../shared/models/action-type'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
+import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../../../shared/models/keyboard-shortcut-bindings'
 
 export interface KeyboardMapping {
   trigger: Trigger
-  action: Tv2Binding
+  shortcut: KeyboardShortcutBinding
 }
 
 @Component({
@@ -48,7 +49,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Action',
-      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.action.binding.name.localeCompare(b.action.binding.name),
+      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.shortcut.binding.name.localeCompare(b.shortcut.binding.name),
     },
   ]
 
@@ -90,23 +91,23 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     return triggers.map(trigger => {
       return {
         trigger,
-        action: this.findTv2Binding(trigger),
+        shortcut: this.findTv2ActionPart(trigger),
       } as KeyboardMapping
     })
   }
 
-  private findTv2Binding(trigger: Trigger): Tv2Binding {
-    const result = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
+  private findTv2ActionPart(trigger: Trigger): KeyboardShortcutBinding {
+    const result: Tv2PartAction | undefined = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
     if (result) {
       return {
-        bindingType: Tv2BindingType.ACTION_BINDING,
+        bindingType: KeyboardShortcutBindingType.ACTION_BINDING,
         binding: result,
       }
     }
     return this.createUnknownAction()
   }
 
-  private createUnknownAction(): Tv2Binding {
+  private createUnknownAction(): KeyboardShortcutBinding {
     const action = {
       id: 'UNKNOWN',
       name: 'UNKNOWN',
@@ -117,7 +118,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       },
     }
     return {
-      bindingType: Tv2BindingType.ACTION_BINDING,
+      bindingType: KeyboardShortcutBindingType.ACTION_BINDING,
       binding: action,
     }
   }
@@ -263,7 +264,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     const lowerCasedQuery: string = this.searchQuery.toLowerCase()
     const doesLabelMatchQuery: boolean = keyboardMapping.trigger.data.label.toLowerCase().includes(lowerCasedQuery)
     const doesShortcutMatchQuery: boolean = this.getShortcutName(keyboardMapping).toLowerCase().includes(lowerCasedQuery)
-    const doesActionNameMatchQuery: boolean = keyboardMapping.action.binding.name.toLowerCase().includes(lowerCasedQuery)
+    const doesActionNameMatchQuery: boolean = keyboardMapping.shortcut.binding.name.toLowerCase().includes(lowerCasedQuery)
 
     return doesLabelMatchQuery || doesShortcutMatchQuery || doesActionNameMatchQuery
   }
@@ -272,7 +273,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     if (keyboardMapping.trigger.data.label) {
       return keyboardMapping.trigger.data.label
     }
-    return keyboardMapping.action.binding.name
+    return keyboardMapping.shortcut.binding.name
   }
 
   public getShortcutName(keyboardMapping: KeyboardMapping): string {
@@ -282,8 +283,8 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   }
 
   public getContentType(keyboardMapping: KeyboardMapping): Tv2ActionContentType {
-    if (keyboardMapping.action.bindingType === Tv2BindingType.ACTION_BINDING) {
-      return keyboardMapping.action.binding.metadata?.contentType
+    if (keyboardMapping.shortcut.bindingType === KeyboardShortcutBindingType.ACTION_BINDING) {
+      return keyboardMapping.shortcut.binding.metadata?.contentType
     }
     return Tv2ActionContentType.UNKNOWN
   }

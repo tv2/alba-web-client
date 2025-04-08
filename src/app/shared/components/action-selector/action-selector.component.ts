@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
-import { Tv2Action, Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
+import { Tv2Action } from '../../models/tv2-action'
+import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../models/keyboard-shortcut-bindings'
 
 @Component({
   selector: 'sofie-action-selector',
@@ -9,9 +10,9 @@ import { Tv2Action, Tv2Binding, Tv2BindingType } from '../../models/tv2-action'
   styleUrls: ['./action-selector.component.scss'],
 })
 export class ActionSelectorComponent implements OnInit {
-  @Input() public selectedAction?: Tv2Binding
+  @Input() public selectedAction?: KeyboardShortcutBinding
   @Input() public disableHighlighting?: boolean
-  @Output() public actionSelected: EventEmitter<Tv2Binding> = new EventEmitter()
+  @Output() public actionSelected: EventEmitter<KeyboardShortcutBinding> = new EventEmitter()
 
   private actions: Tv2Action[] = []
 
@@ -33,32 +34,32 @@ export class ActionSelectorComponent implements OnInit {
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
   }
 
-  public selectAction(action: Tv2Binding): void {
+  public selectAction(action: KeyboardShortcutBinding): void {
     this.selectedAction = action
     this.actionSelected.emit(this.selectedAction)
   }
 
-  public doesActionMatchSearchQuery(action: Tv2Binding): boolean {
+  public doesActionMatchSearchQuery(action: KeyboardShortcutBinding): boolean {
     if (!this.actionSearchQuery) {
       return true
     }
     const lowerCasedSearchQuery: string = this.actionSearchQuery.toLowerCase()
     const doesNameMatch: boolean = action.binding.name.toLowerCase().includes(lowerCasedSearchQuery)
     const isActionSelected: boolean = !!this.selectedAction && action.binding.id === this.selectedAction.binding.id
-    if (action.bindingType === Tv2BindingType.ACTION_BINDING) {
+    if (action.bindingType === KeyboardShortcutBindingType.ACTION_BINDING) {
       const doesTypeMatch = action.binding.metadata.contentType.toLowerCase().includes(lowerCasedSearchQuery)
       return doesNameMatch || doesTypeMatch || isActionSelected
     }
     return doesNameMatch || isActionSelected
   }
 
-  public isSelectedAction(action: Tv2Binding): boolean {
+  public isSelectedAction(action: KeyboardShortcutBinding): boolean {
     return !!this.selectedAction && action.binding.id === this.selectedAction.binding.id
   }
 
-  public getBindings(): Tv2Binding[] {
+  public getBindings(): KeyboardShortcutBinding[] {
     return this.actions.map(action => {
-      return { bindingType: Tv2BindingType.ACTION_BINDING, binding: action }
+      return { bindingType: KeyboardShortcutBindingType.ACTION_BINDING, binding: action }
     })
   }
 }

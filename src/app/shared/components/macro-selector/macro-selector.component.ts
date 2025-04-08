@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core'
-import { Logger } from '../../../core/abstractions/logger.service'
-import { Tv2Binding, Tv2BindingType, Tv2Macro } from '../../models/tv2-action'
+import { Macro } from '../../models/macro'
 import { MacroStateService } from '../../../core/services/macro-state.service'
 import { Subject, takeUntil } from 'rxjs'
+import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../models/keyboard-shortcut-bindings'
 
 @Component({
   selector: 'sofie-macro-selector',
@@ -10,27 +10,19 @@ import { Subject, takeUntil } from 'rxjs'
   styleUrls: ['./macro-selector.component.scss'],
 })
 export class MacroSelectorComponent implements OnInit, OnDestroy {
-  @Input() public selectedMacro?: Tv2Binding
+  @Input() public selectedMacro?: KeyboardShortcutBinding
   @Input() public disableHighlighting?: boolean
-  @Output() public macroSelected: EventEmitter<Tv2Binding> = new EventEmitter()
+  @Output() public macroSelected: EventEmitter<KeyboardShortcutBinding> = new EventEmitter()
 
-  public macros: Tv2Macro[] = []
+  public macros: Macro[] = []
 
   public macroSearchQuery: string = ''
 
-  private readonly logger: Logger
-
   private readonly unsubscribeSubject: Subject<void> = new Subject()
 
-  constructor(
-    private readonly macroStateService: MacroStateService,
-    logger: Logger
-  ) {
-    this.logger = logger.tag('MacroSelector')
-  }
+  constructor(private readonly macroStateService: MacroStateService) {}
 
   public ngOnInit(): void {
-    this.logger.debug('Initialize macro selector')
     this.macroStateService
       .subscribeToMacros()
       .pipe(takeUntil(this.unsubscribeSubject))
@@ -39,28 +31,28 @@ export class MacroSelectorComponent implements OnInit, OnDestroy {
       })
   }
 
-  public selectMacro(action: Tv2Binding): void {
+  public selectMacro(action: KeyboardShortcutBinding): void {
     this.selectedMacro = action
     this.macroSelected.emit(this.selectedMacro)
   }
 
-  public doesMacroMatchSearchQuery(action: Tv2Binding): boolean {
+  public doesMacroMatchSearchQuery(macro: KeyboardShortcutBinding): boolean {
     if (!this.macroSearchQuery) {
       return true
     }
     const lowerCasedSearchQuery: string = this.macroSearchQuery.toLowerCase()
-    const doesNameMatch: boolean = action.binding.name.toLowerCase().includes(lowerCasedSearchQuery)
-    const isActionSelected: boolean = !!this.selectedMacro && action.binding.id === this.selectedMacro.binding.id
-    return doesNameMatch || isActionSelected
+    const doesNameMatch: boolean = macro.binding.name.toLowerCase().includes(lowerCasedSearchQuery)
+    const isMacroSelected: boolean = !!this.selectedMacro && macro.binding.id === this.selectedMacro.binding.id
+    return doesNameMatch || isMacroSelected
   }
 
-  public isSelectedMacro(action: Tv2Binding): boolean {
-    return !!this.selectedMacro && action.binding.id === this.selectedMacro.binding.id
+  public isSelectedMacro(macro: KeyboardShortcutBinding): boolean {
+    return !!this.selectedMacro && macro.binding.id === this.selectedMacro.binding.id
   }
 
-  public getBindings(): Tv2Binding[] {
+  public getBindings(): KeyboardShortcutBinding[] {
     return this.macros.map(macro => {
-      return { bindingType: Tv2BindingType.MACRO_BINDING, binding: macro }
+      return { bindingType: KeyboardShortcutBindingType.MACRO_BINDING, binding: macro }
     })
   }
 

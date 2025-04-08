@@ -403,8 +403,8 @@
         <target>Please select how the shortcut should trigger.</target>
       </trans-unit>
       <trans-unit id="2681623047552625544" datatype="html">
-        <source><x id="PH" equiv-text="this.selectedAction?.argument?.name"/> action-selector.action-arguments.error</source>
-        <target><x id="PH" equiv-text="this.selectedAction?.argument?.name!"/> is required.</target>
+        <source><x id="PH" equiv-text="this.selectedBinding?.binding.argument?.name"/> action-selector.action-arguments.error</source>
+        <target state="new"><x id="PH" equiv-text="this.selectedAction?.argument?.name!"/> is required.</target>
       </trans-unit>
       <trans-unit id="979335411678822239" datatype="html">
         <source>action-panel.name.error</source>
@@ -1016,10 +1016,7 @@
       </trans-unit>
       <trans-unit id="6475995402262064242" datatype="html">
         <source>panel-layout-configuration.import.info-message</source>
-        <target state="new">
-            Panel layout configurations are dependent on the correct Panel input modifiers and Macros existing in the system.
-            Before importing the layouts make sure that you have also imported the Modifiers and Macros.
-        </target>
+        <target state="new"> Panel layout configurations are dependent on the correct Panel input modifiers and Macros existing in the system. Before importing the layouts make sure that you have also imported the Modifiers and Macros. </target>
       </trans-unit>
       <trans-unit id="887665208763331572" datatype="html">
         <source>global.info.label</source>
@@ -1028,6 +1025,14 @@
       <trans-unit id="300398653454205640" datatype="html">
         <source>global.i-understand.label</source>
         <target state="new">I understand</target>
+      </trans-unit>
+      <trans-unit id="3600478487215792659" datatype="html">
+        <source>macro-selector.select-macro</source>
+        <target state="new">Select a Macro</target>
+      </trans-unit>
+      <trans-unit id="2824480138867205552" datatype="html">
+        <source>macro-selector.search-macro</source>
+        <target state="new">Search for a Macro</target>
       </trans-unit>
     </body>
   </file>

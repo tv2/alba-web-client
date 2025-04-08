@@ -1,8 +1,8 @@
-<sofie-text-input i18n-label label="action-selector.select-action" i18n-placeholder placeholder="action-selector.search-action" [(value)]="macroSearchQuery" />
-<div class="actions-container">
+<sofie-text-input i18n-label label="macro-selector.select-macro" i18n-placeholder placeholder="macro-selector.search-macro" [(value)]="macroSearchQuery" />
+<div class="macros-container">
   <ng-container *ngFor="let macro of getBindings()">
-    <sofie-action-box *ngIf="doesMacroMatchSearchQuery(macro)" [action]="macro" class="m-1" [highlight]="disableHighlighting ? false : isSelectedMacro(macro)" (click)="selectMacro(macro)">
+    <sofie-macro-box *ngIf="doesMacroMatchSearchQuery(macro)" [action]="macro" class="m-1" [highlight]="disableHighlighting ? false : isSelectedMacro(macro)" (click)="selectMacro(macro)">
       {{ macro.binding.name }}
-    </sofie-action-box>
+    </sofie-macro-box>
   </ng-container>
 </div>

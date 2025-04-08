@@ -1,27 +1,7 @@
 import { ActionArgumentSchemaType, PartAction, PieceAction, PlaceholderAction, SystemAction } from './action'
 import { PlaceholderActionScope, PlaceholderActionType } from './action-type'
-import { Macro } from './macro'
-
-export type Tv2Binding = Tv2ActionBinding | Tv2MacroBinding
 
 export type Tv2Action = Tv2SystemAction | Tv2PartAction | Tv2PieceAction | Tv2PlaceholderAction
-
-export enum Tv2BindingType {
-  ACTION_BINDING = 'ACTION_BINDING',
-  MACRO_BINDING = 'MACRO_BINDING',
-}
-
-export interface Tv2ActionBinding {
-  bindingType: Tv2BindingType.ACTION_BINDING
-  binding: Tv2Action
-}
-
-export interface Tv2MacroBinding {
-  bindingType: Tv2BindingType.MACRO_BINDING
-  binding: Tv2Macro
-}
-
-export interface Tv2Macro extends Macro {}
 
 export interface Tv2SystemAction extends SystemAction {
   metadata: {

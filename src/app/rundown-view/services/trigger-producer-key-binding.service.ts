@@ -10,7 +10,7 @@ import { RundownStateService } from '../../core/services/rundown-state.service'
 import { Rundown } from '../../core/models/rundown'
 import { Tv2ActionParser } from '../../shared/abstractions/tv2-action-parser.service'
 import { SystemKeyBindingFactory } from '../factories/system-key-binding-factory.service'
-import { Tv2Binding, Tv2Action, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction, Tv2BindingType } from '../../shared/models/tv2-action'
+import { Tv2Action, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
 import { Logger } from '../../core/abstractions/logger.service'
 import { StyledKeyBinding } from '../../keyboard/value-objects/styled-key-binding'
 import { ActionService } from '../../shared/abstractions/action.service'
@@ -18,6 +18,7 @@ import { RundownMode } from '../../core/enums/rundown-mode'
 import { PlaceholderActionScope, PlaceholderActionType } from '../../shared/models/action-type'
 import { Segment } from '../../core/models/segment'
 import { TriggerType } from '../../shared/enums/trigger-type'
+import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../shared/models/keyboard-shortcut-bindings'
 
 const CAMERA_COLOR: string = 'var(--tv2-camera-color)'
 const REMOTE_COLOR: string = 'var(--tv2-remote-color)'
@@ -38,7 +39,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   private keyBindingsSubject: BehaviorSubject<KeyBinding[]> = new BehaviorSubject(this.systemKeyBindings)
 
   private triggers: Trigger[] = []
-  private readonly triggersWithAction: Map<Trigger, Tv2Binding> = new Map()
+  private readonly triggersWithAction: Map<Trigger, KeyboardShortcutBinding> = new Map()
 
   private triggerSubscription?: SubscriptionLike
   private actionSubscription?: SubscriptionLike
@@ -107,7 +108,10 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
       if (!action) {
         return
       }
-      this.triggersWithAction.set(trigger, { bindingType: Tv2BindingType.ACTION_BINDING, binding: action })
+      this.triggersWithAction.set(trigger, {
+        bindingType: KeyboardShortcutBindingType.ACTION_BINDING,
+        binding: action,
+      })
     })
   }
 
@@ -168,7 +172,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     this.keyBindingsSubject.next([...this.systemKeyBindings, ...this.triggerKeyBindings])
   }
 
-  private createBinding(action: Tv2Binding, trigger: Trigger, rundownId: string): StyledKeyBinding {
+  private createBinding(action: KeyboardShortcutBinding, trigger: Trigger, rundownId: string): StyledKeyBinding {
     return {
       keys: trigger.data.keys,
       mappedKeys: trigger.data.mappedToKeys,
@@ -187,15 +191,15 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private getTriggerLabel(trigger: Trigger, action: Tv2Binding): string {
+  private getTriggerLabel(trigger: Trigger, action: KeyboardShortcutBinding): string {
     if (trigger.data.label) {
       return trigger.data.label
     }
     return action.binding.name
   }
 
-  private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Binding): string {
-    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+  private getKeyBindingBackgroundColour(trigger: Trigger, action: KeyboardShortcutBinding): string {
+    if (action.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''
     }
 
@@ -238,9 +242,9 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private getBackgroundColorForSplitScreen(trigger: Trigger, action: Tv2Binding): string {
+  private getBackgroundColorForSplitScreen(trigger: Trigger, action: KeyboardShortcutBinding): string {
     const overrideColor: string | undefined = trigger.data.overrideColor
-    if (action.bindingType !== Tv2BindingType.ACTION_BINDING) {
+    if (action.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''
     }
 
