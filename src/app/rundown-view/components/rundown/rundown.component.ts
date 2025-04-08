@@ -173,10 +173,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   private onActionsChanged(actions: Action[]): void {
-    this.videoClipActions = actions.filter((action): action is Tv2VideoClipAction => {
-      const currentAction = action as Tv2Action
-      return currentAction.metadata?.contentType === Tv2ActionContentType.VIDEO_CLIP
-    })
+    this.videoClipActions = actions.filter((action): action is Tv2VideoClipAction => (action as Tv2Action).metadata?.contentType === Tv2ActionContentType.VIDEO_CLIP)
     this.updateMiniShelfSegmentActionMappings()
   }
 

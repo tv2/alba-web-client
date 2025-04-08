@@ -18,7 +18,7 @@ import { RundownMode } from '../../core/enums/rundown-mode'
 import { PlaceholderActionScope, PlaceholderActionType } from '../../shared/models/action-type'
 import { Segment } from '../../core/models/segment'
 import { TriggerType } from '../../shared/enums/trigger-type'
-import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../shared/models/keyboard-shortcut-bindings'
+import { ActionKeyboardShortcutBinding, KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../shared/models/keyboard-shortcut-bindings'
 
 const CAMERA_COLOR: string = 'var(--tv2-camera-color)'
 const REMOTE_COLOR: string = 'var(--tv2-remote-color)'
@@ -242,7 +242,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private getBackgroundColorForSplitScreen(trigger: Trigger, action: KeyboardShortcutBinding): string {
+  private getBackgroundColorForSplitScreen(trigger: Trigger, action: ActionKeyboardShortcutBinding): string {
     const overrideColor: string | undefined = trigger.data.overrideColor
     if (action.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''

@@ -155,12 +155,12 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
       .map(actionPanel => {
         return {
           name: actionPanel.name,
-          actions: this.sortTv2BindingsByRank(actionPanel),
+          actions: this.sortActionsByRankWithRespectToShelfConfiguration(actionPanel),
         }
       })
   }
 
-  private sortTv2BindingsByRank(actionPanel: ShelfActionPanelConfiguration): Tv2Action[] {
+  private sortActionsByRankWithRespectToShelfConfiguration(actionPanel: ShelfActionPanelConfiguration): Tv2Action[] {
     return this.actions
       .filter(action => {
         return !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.contentType)
