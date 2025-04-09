@@ -1,4 +1,4 @@
-.macros-container {
+.actions-container {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
   grid-template-rows: min-content min-content min-content min-content min-content;
@@ -8,6 +8,6 @@
   overflow-x: hidden;
 }
 
-sofie-macro-box {
+sofie-keyboard-shortcut-box {
   cursor: pointer;
 }

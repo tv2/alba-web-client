@@ -50,7 +50,7 @@ export class MacroSelectorComponent implements OnInit, OnDestroy {
     return !!this.selectedMacro && macro.binding.id === this.selectedMacro.binding.id
   }
 
-  public getBindings(): KeyboardShortcutBinding[] {
+  public getMacroShortcuts(): KeyboardShortcutBinding[] {
     return this.macros.map(macro => {
       return { bindingType: KeyboardShortcutBindingType.MACRO_BINDING, binding: macro }
     })

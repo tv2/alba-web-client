@@ -1,6 +1,6 @@
 <div class="edit-static-buttons-menu">
-    <div class="selected-actions">
-        <sofie-macro-box *ngFor="let action of getUpdatedSelectedStaticActionsAsKeyboardShortcuts()" [action]="action" class="p-1" (click)="removeAction(action)" sofieTooltip [sofieTooltipTemplate]="tooltipRef" />
+    <div class="selected-shortcuts">
+        <sofie-keyboard-shortcut-box *ngFor="let action of getUpdatedSelectedStaticActionsAsKeyboardShortcuts()" [shortcut]="action" class="p-1" (click)="removeAction(action)" sofieTooltip [sofieTooltipTemplate]="tooltipRef" />
     </div>
     <sofie-button-group class="mt-4 width-full">
         <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>

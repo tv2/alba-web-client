@@ -4,7 +4,7 @@
   .edit-static-buttons-menu {
     margin-top: 75px;
 
-    .selected-actions {
+    .selected-shortcuts {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       grid-template-rows: min-content min-content min-content min-content;
@@ -16,10 +16,6 @@
 
       overflow-y: auto;
       overflow-x: hidden;
-
-      sofie-macro-box {
-        cursor: pointer;
-      }
     }
   }
 }

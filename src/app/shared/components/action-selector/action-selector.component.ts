@@ -57,7 +57,7 @@ export class ActionSelectorComponent implements OnInit {
     return !!this.selectedAction && action.binding.id === this.selectedAction.binding.id
   }
 
-  public getBindings(): KeyboardShortcutBinding[] {
+  public getActionsAsKeyboardShorcuts(): KeyboardShortcutBinding[] {
     return this.actions.map(action => {
       return { bindingType: KeyboardShortcutBindingType.ACTION_BINDING, binding: action }
     })

@@ -1,11 +1,11 @@
 <ng-container *ngIf="isAction(); else macroBinding" >
   <div class="{{ getActionContentType() | actionColorClass }}" [ngClass]="{ highlight }">
-    {{ action.binding.name }}
+    {{ shortcut.binding.name }}
   </div>
 </ng-container>
 
 <ng-template #macroBinding>
   <div class="macro-color" [ngClass]="{ highlight }">
-    {{ action.binding.name }}
+    {{ shortcut.binding.name }}
   </div>
 </ng-template>
