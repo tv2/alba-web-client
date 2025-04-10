@@ -17,11 +17,11 @@ import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/con
 import { EditKeyboardMappingResponse } from '../edit-keyboard-mapping/edit-keyboard-mapping.component'
 import { PartActionType } from '../../../../shared/models/action-type'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
-import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../../../shared/models/keyboard-shortcut-bindings'
+import { ShortcutBinding, ShortcutBindingType } from '../../../../shared/models/shortcut-bindings'
 
 export interface KeyboardMapping {
   trigger: Trigger
-  shortcut: KeyboardShortcutBinding
+  shortcut: ShortcutBinding
 }
 
 @Component({
@@ -96,18 +96,18 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     })
   }
 
-  private findTv2ActionPart(trigger: Trigger): KeyboardShortcutBinding {
+  private findTv2ActionPart(trigger: Trigger): ShortcutBinding {
     const result: Tv2PartAction | undefined = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
     if (result) {
       return {
-        bindingType: KeyboardShortcutBindingType.ACTION_BINDING,
+        bindingType: ShortcutBindingType.ACTION_BINDING,
         binding: result,
       }
     }
     return this.createUnknownAction()
   }
 
-  private createUnknownAction(): KeyboardShortcutBinding {
+  private createUnknownAction(): ShortcutBinding {
     const action = {
       id: 'UNKNOWN',
       name: 'UNKNOWN',
@@ -118,7 +118,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       },
     }
     return {
-      bindingType: KeyboardShortcutBindingType.ACTION_BINDING,
+      bindingType: ShortcutBindingType.ACTION_BINDING,
       binding: action,
     }
   }
@@ -283,7 +283,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   }
 
   public getContentType(keyboardMapping: KeyboardMapping): Tv2ActionContentType {
-    if (keyboardMapping.shortcut.bindingType === KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (keyboardMapping.shortcut.bindingType === ShortcutBindingType.ACTION_BINDING) {
       return keyboardMapping.shortcut.binding.metadata?.contentType
     }
     return Tv2ActionContentType.UNKNOWN

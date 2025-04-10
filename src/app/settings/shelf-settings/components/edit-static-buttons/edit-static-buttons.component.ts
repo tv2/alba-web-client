@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { Tv2Action } from '../../../../shared/models/tv2-action'
-import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../../../shared/models/keyboard-shortcut-bindings'
+import { ShortcutBinding, ShortcutBindingType } from '../../../../shared/models/shortcut-bindings'
 
 @Component({
   selector: 'sofie-edit-static-buttons',
@@ -23,8 +23,8 @@ export class EditStaticButtonsComponent implements OnInit {
     }
   }
 
-  public addSelectedAction(action: KeyboardShortcutBinding): void {
-    if (action.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+  public addSelectedAction(action: ShortcutBinding): void {
+    if (action.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return
     }
 
@@ -35,7 +35,7 @@ export class EditStaticButtonsComponent implements OnInit {
     this.updatedSelectedStaticActions.push(this.selectedAction)
   }
 
-  public removeAction(actionToRemove: KeyboardShortcutBinding): void {
+  public removeAction(actionToRemove: ShortcutBinding): void {
     this.updatedSelectedStaticActions = this.updatedSelectedStaticActions.filter(action => action.id !== actionToRemove.binding.id)
   }
 
@@ -47,9 +47,9 @@ export class EditStaticButtonsComponent implements OnInit {
     this.onCancel.emit()
   }
 
-  public getUpdatedSelectedStaticActionsAsKeyboardShortcuts(): KeyboardShortcutBinding[] {
+  public getUpdatedSelectedStaticActionsAsKeyboardShortcuts(): ShortcutBinding[] {
     return this.updatedSelectedStaticActions.map(action => {
-      return { bindingType: KeyboardShortcutBindingType.ACTION_BINDING, binding: action }
+      return { bindingType: ShortcutBindingType.ACTION_BINDING, binding: action }
     })
   }
 }

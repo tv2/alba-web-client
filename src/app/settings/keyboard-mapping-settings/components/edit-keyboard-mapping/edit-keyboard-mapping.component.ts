@@ -7,7 +7,7 @@ import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapp
 import { SelectOption } from '../../../../shared/models/select-option'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
-import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../../../shared/models/keyboard-shortcut-bindings'
+import { ShortcutBinding, ShortcutBindingType } from '../../../../shared/models/shortcut-bindings'
 
 const KEYBOARD_ACTION_CONTROL_ID: string = 'actionId'
 const KEYBOARD_KEYS_CONTROL_ID: string = 'keys'
@@ -44,7 +44,7 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public triggerOnOptions: SelectOption<KeyEventType>[] = []
 
-  public selectedBinding?: KeyboardShortcutBinding
+  public selectedBinding?: ShortcutBinding
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
@@ -107,13 +107,13 @@ export class EditKeyboardMappingComponent implements OnInit {
     })
   }
 
-  public selectAction(action: KeyboardShortcutBinding): void {
+  public selectAction(action: ShortcutBinding): void {
     this.selectedBinding = action
     this.setActionTriggerForm(this.selectedBinding.binding.id)
     this.doesSelectedActionHaveActionArguments() ? this.addActionArgumentsFormControl() : this.removeActionArgumentsFormControl()
   }
 
-  public selectMacro(macro: KeyboardShortcutBinding): void {
+  public selectMacro(macro: ShortcutBinding): void {
     this.selectedBinding = macro
     this.setMacroTriggerForm(this.selectedBinding.binding.id)
     this.doesSelectedActionHaveActionArguments() ? this.addActionArgumentsFormControl() : this.removeActionArgumentsFormControl()
@@ -131,14 +131,14 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public doesSelectedActionHaveActionArguments(): boolean {
-    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (this.selectedBinding?.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return false
     }
     return !!this.selectedBinding?.binding.argument
   }
 
   public getSelectedActionArgumentType(): ActionArgumentSchemaType | undefined {
-    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (this.selectedBinding?.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return
     }
     if (!this.selectedBinding?.binding.argument) {
@@ -167,7 +167,7 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   private createEditKeyboardMapping(): KeyboardMapping {
     return {
-      shortcut: {} as KeyboardShortcutBinding,
+      shortcut: {} as ShortcutBinding,
       trigger: {
         ...this.keyboardMapping?.trigger,
         ...this.triggerForm.getRawValue(),
@@ -203,7 +203,7 @@ export class EditKeyboardMappingComponent implements OnInit {
       case KEYBOARD_ACTION_CONTROL_ID:
         return $localize`triggers.action.label`
       case KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID:
-        if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+        if (this.selectedBinding?.bindingType !== ShortcutBindingType.ACTION_BINDING) {
           return ''
         }
 
@@ -214,7 +214,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public get selectedActionErrorMessage(): string {
-    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (this.selectedBinding?.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return ''
     }
 
@@ -222,21 +222,21 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public getSelectedDescription(): string {
-    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (this.selectedBinding?.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return ''
     }
     return this.selectedBinding?.binding.description ?? ''
   }
 
   public getSelectedArgumentName(): string {
-    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (this.selectedBinding?.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return ''
     }
     return this.selectedBinding?.binding.argument?.name ?? ''
   }
 
   public getSelectedArgumentDescription(): string {
-    if (this.selectedBinding?.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (this.selectedBinding?.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return ''
     }
     return this.selectedBinding?.binding.argument?.description ?? ''

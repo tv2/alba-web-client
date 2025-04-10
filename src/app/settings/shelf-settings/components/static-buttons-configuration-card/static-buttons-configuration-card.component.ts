@@ -12,7 +12,7 @@ import { ShelfConfigurationUpdatedEvent } from '../../../../core/models/configur
 import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
 import { ConfigurationEventObserver } from '../../../../core/services/configuration-event-observer'
 import { Subject, takeUntil } from 'rxjs'
-import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../../../shared/models/keyboard-shortcut-bindings'
+import { ShortcutBinding, ShortcutBindingType } from '../../../../shared/models/shortcut-bindings'
 
 @Component({
   selector: 'sofie-static-buttons-configuration-card',
@@ -94,9 +94,9 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
     this.shelfConfigurationEventSubscription.unsubscribe()
   }
 
-  public getSelectedStaticActionsAsKeyboardShortcuts(): KeyboardShortcutBinding[] {
+  public getSelectedStaticActionsAsKeyboardShortcuts(): ShortcutBinding[] {
     return this.selectedStaticActions.map(action => {
-      return { bindingType: KeyboardShortcutBindingType.ACTION_BINDING, binding: action }
+      return { bindingType: ShortcutBindingType.ACTION_BINDING, binding: action }
     })
   }
 }

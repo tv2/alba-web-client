@@ -18,7 +18,7 @@ import { RundownMode } from '../../core/enums/rundown-mode'
 import { PlaceholderActionScope, PlaceholderActionType } from '../../shared/models/action-type'
 import { Segment } from '../../core/models/segment'
 import { TriggerType } from '../../shared/enums/trigger-type'
-import { ActionKeyboardShortcutBinding, KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../shared/models/keyboard-shortcut-bindings'
+import { ActionShortcutBinding, ShortcutBinding, ShortcutBindingType } from '../../shared/models/shortcut-bindings'
 
 const CAMERA_COLOR: string = 'var(--tv2-camera-color)'
 const REMOTE_COLOR: string = 'var(--tv2-remote-color)'
@@ -39,7 +39,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   private keyBindingsSubject: BehaviorSubject<KeyBinding[]> = new BehaviorSubject(this.systemKeyBindings)
 
   private triggers: Trigger[] = []
-  private readonly triggersWithAction: Map<Trigger, KeyboardShortcutBinding> = new Map()
+  private readonly triggersWithAction: Map<Trigger, ShortcutBinding> = new Map()
 
   private triggerSubscription?: SubscriptionLike
   private actionSubscription?: SubscriptionLike
@@ -109,7 +109,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
         return
       }
       this.triggersWithAction.set(trigger, {
-        bindingType: KeyboardShortcutBindingType.ACTION_BINDING,
+        bindingType: ShortcutBindingType.ACTION_BINDING,
         binding: action,
       })
     })
@@ -172,7 +172,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     this.keyBindingsSubject.next([...this.systemKeyBindings, ...this.triggerKeyBindings])
   }
 
-  private createBinding(shortcut: KeyboardShortcutBinding, trigger: Trigger, rundownId: string): StyledKeyBinding {
+  private createBinding(shortcut: ShortcutBinding, trigger: Trigger, rundownId: string): StyledKeyBinding {
     return {
       keys: trigger.data.keys,
       mappedKeys: trigger.data.mappedToKeys,
@@ -191,15 +191,15 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private getTriggerLabel(trigger: Trigger, shortcut: KeyboardShortcutBinding): string {
+  private getTriggerLabel(trigger: Trigger, shortcut: ShortcutBinding): string {
     if (trigger.data.label) {
       return trigger.data.label
     }
     return shortcut.binding.name
   }
 
-  private getKeyBindingBackgroundColour(trigger: Trigger, shortcut: KeyboardShortcutBinding): string {
-    if (shortcut.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+  private getKeyBindingBackgroundColour(trigger: Trigger, shortcut: ShortcutBinding): string {
+    if (shortcut.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return ''
     }
 
@@ -242,9 +242,9 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private getBackgroundColorForSplitScreen(trigger: Trigger, shortcut: ActionKeyboardShortcutBinding): string {
+  private getBackgroundColorForSplitScreen(trigger: Trigger, shortcut: ActionShortcutBinding): string {
     const overrideColor: string | undefined = trigger.data.overrideColor
-    if (shortcut.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (shortcut.bindingType !== ShortcutBindingType.ACTION_BINDING) {
       return ''
     }
 

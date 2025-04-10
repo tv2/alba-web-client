@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angu
 import { Macro } from '../../models/macro'
 import { MacroStateService } from '../../../core/services/macro-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../models/keyboard-shortcut-bindings'
+import { ShortcutBinding, ShortcutBindingType } from '../../models/shortcut-bindings'
 
 @Component({
   selector: 'sofie-macro-selector',
@@ -10,9 +10,9 @@ import { KeyboardShortcutBinding, KeyboardShortcutBindingType } from '../../mode
   styleUrls: ['./macro-selector.component.scss'],
 })
 export class MacroSelectorComponent implements OnInit, OnDestroy {
-  @Input() public selectedMacro?: KeyboardShortcutBinding
+  @Input() public selectedMacro?: ShortcutBinding
   @Input() public disableHighlighting?: boolean
-  @Output() public macroSelected: EventEmitter<KeyboardShortcutBinding> = new EventEmitter()
+  @Output() public macroSelected: EventEmitter<ShortcutBinding> = new EventEmitter()
 
   public macros: Macro[] = []
 
@@ -31,12 +31,12 @@ export class MacroSelectorComponent implements OnInit, OnDestroy {
       })
   }
 
-  public selectMacro(action: KeyboardShortcutBinding): void {
+  public selectMacro(action: ShortcutBinding): void {
     this.selectedMacro = action
     this.macroSelected.emit(this.selectedMacro)
   }
 
-  public doesMacroMatchSearchQuery(macro: KeyboardShortcutBinding): boolean {
+  public doesMacroMatchSearchQuery(macro: ShortcutBinding): boolean {
     if (!this.macroSearchQuery) {
       return true
     }
@@ -46,13 +46,13 @@ export class MacroSelectorComponent implements OnInit, OnDestroy {
     return doesNameMatch || isMacroSelected
   }
 
-  public isSelectedMacro(macro: KeyboardShortcutBinding): boolean {
+  public isSelectedMacro(macro: ShortcutBinding): boolean {
     return !!this.selectedMacro && macro.binding.id === this.selectedMacro.binding.id
   }
 
-  public getMacroShortcuts(): KeyboardShortcutBinding[] {
+  public getMacroShortcuts(): ShortcutBinding[] {
     return this.macros.map(macro => {
-      return { bindingType: KeyboardShortcutBindingType.MACRO_BINDING, binding: macro }
+      return { bindingType: ShortcutBindingType.MACRO_BINDING, binding: macro }
     })
   }
 
