@@ -172,45 +172,45 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     this.keyBindingsSubject.next([...this.systemKeyBindings, ...this.triggerKeyBindings])
   }
 
-  private createBinding(action: KeyboardShortcutBinding, trigger: Trigger, rundownId: string): StyledKeyBinding {
+  private createBinding(shortcut: KeyboardShortcutBinding, trigger: Trigger, rundownId: string): StyledKeyBinding {
     return {
       keys: trigger.data.keys,
       mappedKeys: trigger.data.mappedToKeys,
-      label: this.getTriggerLabel(trigger, action),
+      label: this.getTriggerLabel(trigger, shortcut),
       onMatched: (): void => {
         if (trigger.type === TriggerType.ACTION) {
-          this.actionService.executeAction(action.binding.id, rundownId, trigger.actionArguments).subscribe()
+          this.actionService.executeAction(shortcut.binding.id, rundownId, trigger.actionArguments).subscribe()
         } else {
-          this.actionService.executeAction(action.binding.id, rundownId, undefined).subscribe()
+          this.actionService.executeAction(shortcut.binding.id, rundownId, undefined).subscribe()
         }
       },
       shouldMatchOnKeyRelease: true,
       useExclusiveMatching: true,
       useOrderedMatching: false,
-      background: this.getKeyBindingBackgroundColour(trigger, action),
+      background: this.getKeyBindingBackgroundColour(trigger, shortcut),
     }
   }
 
-  private getTriggerLabel(trigger: Trigger, action: KeyboardShortcutBinding): string {
+  private getTriggerLabel(trigger: Trigger, shortcut: KeyboardShortcutBinding): string {
     if (trigger.data.label) {
       return trigger.data.label
     }
-    return action.binding.name
+    return shortcut.binding.name
   }
 
-  private getKeyBindingBackgroundColour(trigger: Trigger, action: KeyboardShortcutBinding): string {
-    if (action.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+  private getKeyBindingBackgroundColour(trigger: Trigger, shortcut: KeyboardShortcutBinding): string {
+    if (shortcut.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''
     }
 
-    if (action.binding.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN) {
-      return this.getBackgroundColorForSplitScreen(trigger, action)
+    if (shortcut.binding.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN) {
+      return this.getBackgroundColorForSplitScreen(trigger, shortcut)
     }
 
     if (trigger.data.overrideColor) {
       return trigger.data.overrideColor
     }
-    return this.getActionContentTypeBackgroundColor(action.binding.metadata.contentType)
+    return this.getActionContentTypeBackgroundColor(shortcut.binding.metadata.contentType)
   }
 
   private getActionContentTypeBackgroundColor(contentType: Tv2ActionContentType): string {
@@ -242,14 +242,14 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     }
   }
 
-  private getBackgroundColorForSplitScreen(trigger: Trigger, action: ActionKeyboardShortcutBinding): string {
+  private getBackgroundColorForSplitScreen(trigger: Trigger, shortcut: ActionKeyboardShortcutBinding): string {
     const overrideColor: string | undefined = trigger.data.overrideColor
-    if (action.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
+    if (shortcut.bindingType !== KeyboardShortcutBindingType.ACTION_BINDING) {
       return ''
     }
 
-    if (this.isInsertIntoSplitScreenAction(action.binding)) {
-      return this.createSplitScreenGradient(overrideColor || this.getActionContentTypeBackgroundColor(action.binding.metadata.insertedContentType), SPLIT_SCREEN_BOTTOM_COLOR)
+    if (this.isInsertIntoSplitScreenAction(shortcut.binding)) {
+      return this.createSplitScreenGradient(overrideColor || this.getActionContentTypeBackgroundColor(shortcut.binding.metadata.insertedContentType), SPLIT_SCREEN_BOTTOM_COLOR)
     }
     const topColor: string = overrideColor || SPLIT_SCREEN_TOP_COLOR
     return this.createSplitScreenGradient(topColor, SPLIT_SCREEN_BOTTOM_COLOR)
