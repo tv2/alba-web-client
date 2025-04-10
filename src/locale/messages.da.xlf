@@ -1016,7 +1016,7 @@
       </trans-unit>
       <trans-unit id="6475995402262064242" datatype="html">
         <source>panel-layout-configuration.import.info-message</source>
-        <target state="new"> Panel layout konfigurationer er afhængige af, at de rigtige Panel input modifikatorer og Makroer er tilgængelige i systemet. Sørg for at Modifikatorne og Makroerne er importeret før importering af Layoutsne. </target>
+        <target state="new"> Panel layout konfigurationer er afhængige af, at de rigtige Panel input modifikatorer og Makroer er tilgængelige i systemet. Sørg for at Modifikatorne og Makroerne er importeret før importering af Layouts. </target>
       </trans-unit>
       <trans-unit id="887665208763331572" datatype="html">
         <source>global.info.label</source>

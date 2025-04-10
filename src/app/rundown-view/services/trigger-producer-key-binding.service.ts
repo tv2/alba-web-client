@@ -134,7 +134,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private findActionForContentPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction, trigger: Trigger): Tv2Action | undefined {
-    if (trigger.type === TriggerType.MACRO) {
+    if (trigger.type !== TriggerType.ACTION) {
       return
     }
 
