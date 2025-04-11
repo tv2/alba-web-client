@@ -31,6 +31,8 @@ const TRANSITION_COLOR: string = 'var(--tv2-transition-color)'
 
 @Injectable()
 export class TriggerProducerKeyBindingService implements KeyBindingService {
+  private systemActions: Tv2Action[] = []
+  private rundownActions: Tv2Action[] = []
   private actions: Tv2Action[] = []
   private rundown?: Rundown
   private systemKeyBindings: KeyBinding[] = []
@@ -68,13 +70,23 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
 
     this.actionStateService
       .subscribeToRundownActions(rundownId)
-      .then(observable => observable.subscribe(actions => this.onActionsChanged(actions)))
+      .then(observable =>
+        observable.subscribe(actions => {
+          this.rundownActions = this.setValidActions(actions)
+          this.onActionsChanged()
+        })
+      )
       .then(subscription => (this.actionSubscription = subscription))
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
 
     this.actionStateService
       .subscribeToSystemActions()
-      .then(observable => observable.subscribe(systemActions => this.onActionsChanged(systemActions)))
+      .then(observable =>
+        observable.subscribe(systemActions => {
+          this.systemActions = this.setValidActions(systemActions)
+          this.onActionsChanged()
+        })
+      )
       .then(subscription => (this.systemActionSubscription = subscription))
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
 
@@ -250,9 +262,11 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     return action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
   }
 
-  private onActionsChanged(actions: Action[]): void {
-    const newActions: Tv2Action[] = this.getActionsWithoutExistingActions(this.setValidActions(actions))
-    this.actions = [...this.actions, ...newActions]
+  private onActionsChanged(): void {
+    // const newActions: Tv2Action[] = this.getActionsWithoutExistingActions(this.setValidActions(actions))
+    // this.actions = [...this.actions, ...newActions]
+
+    this.actions = [...this.rundownActions, ...this.systemActions]
 
     this.mapTriggersToActions()
     this.updateTriggerKeybindings()
