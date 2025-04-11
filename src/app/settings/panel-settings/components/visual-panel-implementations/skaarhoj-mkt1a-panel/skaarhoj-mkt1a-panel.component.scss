@@ -1,0 +1,28 @@
+.skaarhoj-panel {
+  background: var(--skaarhoj-blue);
+  border: 1rem solid var(--black-color);
+  border-top: 2rem solid var(--black-color);
+  border-bottom: 2rem solid var(--black-color);
+  padding: 10px;
+  border-radius: 3% / 30%;
+  max-width: 1000px;
+  display: flex;
+  margin: auto;
+}
+
+.flex-1 {
+  flex-grow: 1;
+}
+
+.flex-2 {
+  flex-grow: 2;
+}
+
+.display-section {
+  background: var(--black-color);
+  cursor: pointer;
+}
+
+.space-evenly {
+  justify-content: space-evenly;
+}

@@ -1,0 +1,322 @@
+import { Injectable } from '@angular/core'
+import { BehaviorSubject, Observable, SubscriptionLike } from 'rxjs'
+import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
+import { KeyBindingService } from '../abstractions/key-binding.service'
+import { TriggerStateService } from '../../core/services/trigger-state.service'
+import { ActionStateService } from '../../shared/services/action-state.service'
+import { Trigger } from '../../shared/models/trigger'
+import { Action } from '../../shared/models/action'
+import { RundownStateService } from '../../core/services/rundown-state.service'
+import { Rundown } from '../../core/models/rundown'
+import { Tv2ActionParser } from '../../shared/abstractions/tv2-action-parser.service'
+import { SystemKeyBindingFactory } from '../factories/system-key-binding-factory.service'
+import { Tv2Action, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
+import { Logger } from '../../core/abstractions/logger.service'
+import { StyledKeyBinding } from '../../keyboard/value-objects/styled-key-binding'
+import { ActionService } from '../../shared/abstractions/action.service'
+import { RundownMode } from '../../core/enums/rundown-mode'
+import { PlaceholderActionScope, PlaceholderActionType } from '../../shared/models/action-type'
+import { Segment } from '../../core/models/segment'
+import { TriggerType } from '../../shared/enums/trigger-type'
+
+const CAMERA_COLOR: string = 'var(--tv2-camera-color)'
+const REMOTE_COLOR: string = 'var(--tv2-remote-color)'
+const SPLIT_SCREEN_COLOR: string = 'var(--split-screen-gradient)'
+const SPLIT_SCREEN_TOP_COLOR: string = 'var(--tv2-split-screen-upper)'
+const SPLIT_SCREEN_BOTTOM_COLOR: string = 'var(--tv2-split-screen-lower)'
+const REPLAY_COLOR: string = 'var(--tv2-replay-color)'
+const VIDEO_CLIP_COLOR: string = 'var(--tv2-video-clip-color)'
+const GRAPHICS_COLOR: string = 'var(--tv2-graphics-color)'
+const TRANSITION_COLOR: string = 'var(--tv2-transition-color)'
+
+@Injectable()
+export class TriggerProducerKeyBindingService implements KeyBindingService {
+  private actions: Tv2Action[] = []
+  private rundown?: Rundown
+  private systemKeyBindings: KeyBinding[] = []
+  private triggerKeyBindings: KeyBinding[] = []
+  private keyBindingsSubject: BehaviorSubject<KeyBinding[]> = new BehaviorSubject(this.systemKeyBindings)
+
+  private triggers: Trigger[] = []
+  private readonly triggersWithAction: Map<Trigger, Tv2Action> = new Map()
+
+  private triggerSubscription?: SubscriptionLike
+  private actionSubscription?: SubscriptionLike
+  private systemActionSubscription?: SubscriptionLike
+  private rundownSubscription?: SubscriptionLike
+
+  private readonly logger: Logger
+
+  constructor(
+    private readonly triggerStateService: TriggerStateService,
+    private readonly actionStateService: ActionStateService,
+    private readonly rundownStateService: RundownStateService,
+    private readonly actionParser: Tv2ActionParser,
+    private readonly systemKeyBindingFactory: SystemKeyBindingFactory,
+    private readonly actionService: ActionService,
+    logger: Logger
+  ) {
+    this.logger = logger.tag('TriggerProducerKeyBindingService')
+  }
+
+  public init(rundownId: string): void {
+    if (this.actionSubscription) {
+      this.logger.warn('Already initialized TriggerProducerKeyBindingService.')
+      return
+    }
+    this.triggerSubscription = this.triggerStateService.getTriggerObservable().subscribe(triggers => this.onTriggersChanged(triggers))
+
+    this.actionStateService
+      .subscribeToRundownActions(rundownId)
+      .then(observable => observable.subscribe(actions => this.onActionsChanged(actions)))
+      .then(subscription => (this.actionSubscription = subscription))
+      .catch(error => this.logger.data(error).error('Error while listening to Action events'))
+
+    this.actionStateService
+      .subscribeToSystemActions()
+      .then(observable => observable.subscribe(systemActions => this.onActionsChanged(systemActions)))
+      .then(subscription => (this.systemActionSubscription = subscription))
+      .catch(error => this.logger.data(error).error('Error while listening to Action events'))
+
+    this.rundownStateService
+      .subscribeToRundown(rundownId)
+      .then(observable => observable.subscribe(rundown => this.onRundownChanged(rundown)))
+      .then(subscription => (this.rundownSubscription = subscription))
+      .catch(error => this.logger.data(error).error('Error while listening to Rundown events'))
+  }
+
+  private onTriggersChanged(triggers: Trigger[]): void {
+    this.setValidKeyboardTriggers(triggers)
+    this.mapTriggersToActions()
+    this.updateTriggerKeybindings()
+    this.emitKeybindings()
+  }
+
+  private setValidKeyboardTriggers(triggers: Trigger[]): void {
+    this.triggers = triggers.map(trigger => trigger as Trigger).filter(trigger => 'keys' in trigger.data)
+  }
+
+  private mapTriggersToActions(): void {
+    if (this.actions.length === 0 || this.triggers.length === 0) {
+      return
+    }
+    this.triggersWithAction.clear()
+
+    this.triggers.forEach(trigger => {
+      const action: Tv2Action | undefined = this.findActionForTrigger(trigger)
+      if (!action) {
+        return
+      }
+      this.triggersWithAction.set(trigger, action)
+    })
+  }
+
+  private findActionForTrigger(trigger: Trigger): Tv2Action | undefined {
+    const action: Tv2Action | undefined = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
+    if (action?.type === PlaceholderActionType.CONTENT) {
+      return this.findActionForContentPlaceholderAction(action as Tv2ContentPlaceholderAction, trigger)
+    }
+    return action
+  }
+
+  private getTriggerTypeId(trigger: Trigger): string {
+    switch (trigger.type) {
+      case TriggerType.ACTION:
+        return trigger.actionId
+      case TriggerType.MACRO:
+        return trigger.macroId
+    }
+  }
+
+  private findActionForContentPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction, trigger: Trigger): Tv2Action | undefined {
+    if (trigger.type !== TriggerType.ACTION) {
+      return
+    }
+
+    const filterCallback: (action: Tv2Action) => boolean = this.getActionFilterCallbackForPlaceholderAction(placeholderAction)
+
+    const actionsForSegmentToSearch: Tv2Action[] = this.actions.filter(filterCallback).sort((a, b) => a.rank - b.rank)
+    const indexToSelect: number = trigger.actionArguments as number // We know this is a number because of Tv2ContentPlaceholderAction.
+    if (indexToSelect > actionsForSegmentToSearch.length) {
+      return
+    }
+    return actionsForSegmentToSearch[indexToSelect - 1] // indexToSelect is one-indexed, so we need to subtract one to get the correct index.
+  }
+
+  private getActionFilterCallbackForPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction): (action: Tv2Action) => boolean {
+    switch (placeholderAction.metadata.scope) {
+      case PlaceholderActionScope.ON_AIR_SEGMENT: {
+        const onAirSegment: Segment | undefined = this.rundown?.segments.find(segment => segment.isOnAir)
+        if (!onAirSegment) {
+          break
+        }
+        return action => Math.floor(action.rank) === onAirSegment.rank && placeholderAction.metadata.allowedContentTypes.includes(action.metadata.contentType)
+      }
+      default: {
+        this.logger.warn(`Placeholder scope ${placeholderAction.metadata.scope} is not supported.`)
+      }
+    }
+    return () => false
+  }
+
+  private updateTriggerKeybindings(): void {
+    this.triggerKeyBindings = Array.from(this.triggersWithAction, ([trigger, action]) => this.createBinding(action, trigger, this.rundown!.id))
+  }
+
+  private emitKeybindings(): void {
+    this.keyBindingsSubject.next([...this.systemKeyBindings, ...this.triggerKeyBindings])
+  }
+
+  private createBinding(action: Tv2Action, trigger: Trigger, rundownId: string): StyledKeyBinding {
+    return {
+      keys: trigger.data.keys,
+      mappedKeys: trigger.data.mappedToKeys,
+      label: this.getTriggerLabel(trigger, action),
+      onMatched: (): void => {
+        if (trigger.type === TriggerType.ACTION) {
+          this.actionService.executeAction(action.id, rundownId, trigger.actionArguments).subscribe()
+        } else {
+          this.actionService.executeAction(action.id, rundownId, undefined).subscribe()
+        }
+      },
+      shouldMatchOnKeyRelease: true,
+      useExclusiveMatching: true,
+      useOrderedMatching: false,
+      background: this.getKeyBindingBackgroundColour(trigger, action),
+    }
+  }
+
+  private getTriggerLabel(trigger: Trigger, action: Tv2Action): string {
+    if (trigger.data.label) {
+      return trigger.data.label
+    }
+    return action.name
+  }
+
+  private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Action): string {
+    if (action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN) {
+      return this.getBackgroundColorForSplitScreen(trigger, action)
+    }
+
+    if (trigger.data.overrideColor) {
+      return trigger.data.overrideColor
+    }
+    return this.getActionContentTypeBackgroundColor(action.metadata.contentType)
+  }
+
+  private getActionContentTypeBackgroundColor(contentType: Tv2ActionContentType): string {
+    switch (contentType) {
+      case Tv2ActionContentType.CAMERA: {
+        return CAMERA_COLOR
+      }
+      case Tv2ActionContentType.REMOTE: {
+        return REMOTE_COLOR
+      }
+      case Tv2ActionContentType.SPLIT_SCREEN: {
+        return SPLIT_SCREEN_COLOR
+      }
+      case Tv2ActionContentType.REPLAY: {
+        return REPLAY_COLOR
+      }
+      case Tv2ActionContentType.VIDEO_CLIP: {
+        return VIDEO_CLIP_COLOR
+      }
+      case Tv2ActionContentType.GRAPHICS: {
+        return GRAPHICS_COLOR
+      }
+      case Tv2ActionContentType.TRANSITION: {
+        return TRANSITION_COLOR
+      }
+      default: {
+        return ''
+      }
+    }
+  }
+
+  private getBackgroundColorForSplitScreen(trigger: Trigger, action: Tv2Action): string {
+    const overrideColor: string | undefined = trigger.data.overrideColor
+    if (this.isInsertIntoSplitScreenAction(action)) {
+      return this.createSplitScreenGradient(overrideColor || this.getActionContentTypeBackgroundColor(action.metadata.insertedContentType), SPLIT_SCREEN_BOTTOM_COLOR)
+    }
+    const topColor: string = overrideColor || SPLIT_SCREEN_TOP_COLOR
+    return this.createSplitScreenGradient(topColor, SPLIT_SCREEN_BOTTOM_COLOR)
+  }
+
+  private createSplitScreenGradient(topColor: string, bottomColor: string): string {
+    return `linear-gradient(to bottom, ${topColor} 50%, ${bottomColor} 50%)`
+  }
+
+  private isInsertIntoSplitScreenAction(action: Tv2Action): action is Tv2InsertIntoSplitScreenAction {
+    return action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
+  }
+
+  private onActionsChanged(actions: Action[]): void {
+    this.actions = [...this.actions, ...this.setValidActions(actions)]
+    this.mapTriggersToActions()
+    this.updateTriggerKeybindings()
+    this.emitKeybindings()
+  }
+
+  private setValidActions(actions: Action[]): Tv2Action[] {
+    return actions.reduce((tv2Actions: Tv2Action[], action: Action) => {
+      try {
+        return [...tv2Actions, this.actionParser.parseTv2Action(action)]
+      } catch (error) {
+        this.logger.data({ error, action }).warn('Received invalid Tv2Action')
+      }
+      return tv2Actions
+    }, [] as Tv2Action[])
+  }
+
+  private onRundownChanged(rundown?: Rundown): void {
+    if (!rundown) {
+      return
+    }
+    this.rundown = rundown
+    this.mapTriggersToActions()
+    this.updateTriggerKeybindings()
+    this.updateSystemKeyBindings()
+    this.emitKeybindings()
+  }
+
+  private updateSystemKeyBindings(): void {
+    this.systemKeyBindings = this.createSystemKeyBindings()
+  }
+
+  private createSystemKeyBindings(): KeyBinding[] {
+    if (!this.rundown) {
+      return []
+    }
+
+    switch (this.rundown.mode) {
+      case RundownMode.ACTIVE: {
+        return this.systemKeyBindingFactory.createActiveRundownKeyBindings(this.rundown)
+      }
+      case RundownMode.REHEARSAL: {
+        return this.systemKeyBindingFactory.createRehearsalRundownKeyBindings(this.rundown)
+      }
+      case RundownMode.INACTIVE: {
+        return this.systemKeyBindingFactory.createInactiveRundownKeyBindings(this.rundown)
+      }
+    }
+  }
+
+  public subscribeToKeyBindings(): Observable<KeyBinding[]> {
+    return this.keyBindingsSubject.asObservable()
+  }
+
+  public destroy(): void {
+    this.systemKeyBindings = []
+    this.keyBindingsSubject.complete()
+    this.keyBindingsSubject = new BehaviorSubject(this.systemKeyBindings)
+
+    this.triggerSubscription?.unsubscribe()
+    delete this.triggerSubscription
+    this.actionSubscription?.unsubscribe()
+    delete this.actionSubscription
+    this.systemActionSubscription?.unsubscribe()
+    delete this.systemActionSubscription
+    this.rundownSubscription?.unsubscribe()
+    delete this.rundownSubscription
+  }
+}

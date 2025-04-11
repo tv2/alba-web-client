@@ -1,12 +1,12 @@
 import { ActionParser } from '../abstractions/action-parser.service'
 import { Action, ActionArgumentSchemaType } from '../models/action'
 import * as zod from 'zod'
-import { PartActionType, PieceActionType } from '../models/action-type'
+import { PartActionType, PieceActionType, SystemActionType } from '../models/action-type'
 
 export class ZodActionParser implements ActionParser {
   private readonly actionParser = zod.object({
     id: zod.string().min(1),
-    type: zod.nativeEnum(PartActionType).or(zod.nativeEnum(PieceActionType)),
+    type: zod.nativeEnum(SystemActionType).or(zod.nativeEnum(PartActionType).or(zod.nativeEnum(PieceActionType))),
     name: zod.string(),
     rank: zod.number(),
     description: zod.string().optional(),

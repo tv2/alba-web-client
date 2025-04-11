@@ -7,6 +7,7 @@ import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapp
 import { Tv2Action, Tv2PartAction } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
+import { TriggerType } from '../../../../shared/enums/trigger-type'
 
 const KEYBOARD_ACTION_CONTROL_ID: string = 'actionId'
 const KEYBOARD_KEYS_CONTROL_ID: string = 'keys'
@@ -39,8 +40,8 @@ export class EditKeyboardMappingComponent implements OnInit {
   public keystrokes: string[] = []
   public keyBindings: KeyBinding[] = []
 
-  public actionTriggerForm: FormGroup
-  public actionTriggerDataForm: FormGroup
+  public triggerForm: FormGroup
+  public triggerDataForm: FormGroup
 
   public triggerOnOptions: SelectOption<KeyEventType>[] = []
 
@@ -58,17 +59,18 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private initializeForms(): void {
-    this.actionTriggerDataForm = this.formBuilder.group({
-      label: this.formBuilder.control<string>(this.keyboardMapping?.actionTrigger.data.label ?? ''),
-      keys: this.formBuilder.control<string[] | undefined>(this.keyboardMapping?.actionTrigger.data.keys, [Validators.required]),
-      overrideColor: this.formBuilder.control<string>(this.keyboardMapping?.actionTrigger.data.overrideColor ?? ''),
-      triggerOn: this.formBuilder.control<KeyEventType>(this.keyboardMapping?.actionTrigger.data.triggerOn ?? KeyEventType.RELEASED, [Validators.required]),
-      mappedToKeys: this.formBuilder.control<string[]>(this.keyboardMapping?.actionTrigger.data.mappedToKeys ?? []),
+    this.triggerDataForm = this.formBuilder.group({
+      label: this.formBuilder.control<string>(this.keyboardMapping?.trigger.data.label ?? ''),
+      keys: this.formBuilder.control<string[] | undefined>(this.keyboardMapping?.trigger.data.keys, [Validators.required]),
+      overrideColor: this.formBuilder.control<string>(this.keyboardMapping?.trigger.data.overrideColor ?? ''),
+      triggerOn: this.formBuilder.control<KeyEventType>(this.keyboardMapping?.trigger.data.triggerOn ?? KeyEventType.RELEASED, [Validators.required]),
+      mappedToKeys: this.formBuilder.control<string[]>(this.keyboardMapping?.trigger.data.mappedToKeys ?? []),
     })
 
-    this.actionTriggerForm = this.formBuilder.group({
+    this.triggerForm = this.formBuilder.group({
       actionId: ['', [Validators.required]],
-      data: this.actionTriggerDataForm,
+      data: this.triggerDataForm,
+      type: TriggerType.ACTION,
     })
   }
 
@@ -86,11 +88,11 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public updateKeys($keys: string[]): void {
-    const currentValue: string[] = this.actionTriggerDataForm.get('keys')?.value ?? []
+    const currentValue: string[] = this.triggerDataForm.get('keys')?.value ?? []
 
     $keys.forEach(item => {
       if (!currentValue.includes(item)) {
-        this.actionTriggerDataForm.get('keys')?.setValue([...currentValue, item])
+        this.triggerDataForm.get('keys')?.setValue([...currentValue, item])
       }
     })
   }
@@ -98,7 +100,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   public selectAction(action: Tv2Action): void {
     this.selectedAction = action
 
-    this.actionTriggerForm.patchValue({
+    this.triggerForm.patchValue({
       actionId: action.id,
     })
 
@@ -106,11 +108,14 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private addActionArgumentsFormControl(): void {
-    this.actionTriggerDataForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.actionTrigger.data.actionArguments, Validators.required))
+    if (this.keyboardMapping?.trigger.type !== TriggerType.ACTION) {
+      return
+    }
+    this.triggerForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.trigger.actionArguments, Validators.required))
   }
 
   private removeActionArgumentsFormControl(): void {
-    this.actionTriggerDataForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
+    this.triggerForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
   }
 
   public doesSelectedActionHaveActionArguments(): boolean {
@@ -145,9 +150,9 @@ export class EditKeyboardMappingComponent implements OnInit {
   private createEditKeyboardMapping(): KeyboardMapping {
     return {
       action: {} as Tv2PartAction,
-      actionTrigger: {
-        ...this.keyboardMapping?.actionTrigger,
-        ...this.actionTriggerForm.getRawValue(),
+      trigger: {
+        ...this.keyboardMapping?.trigger,
+        ...this.triggerForm.getRawValue(),
       },
     }
   }
@@ -166,7 +171,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private findInvalidControlsLabels(): string[] {
-    return Object.entries({ ...this.actionTriggerForm.controls, ...this.actionTriggerDataForm.controls })
+    return Object.entries({ ...this.triggerForm.controls, ...this.triggerDataForm.controls })
       .filter(([controlId, control]) => !control.valid && controlId !== KEYBOARD_DATA_CONTROL_ID)
       .map(([controlId]) => this.translateControl(controlId))
   }
@@ -174,11 +179,11 @@ export class EditKeyboardMappingComponent implements OnInit {
   private translateControl(controlId: string): string {
     switch (controlId) {
       case KEYBOARD_TRIGGER_ON_CONTROL_ID:
-        return $localize`action-triggers.trigger-on.label`
+        return $localize`triggers.trigger-on.label`
       case KEYBOARD_KEYS_CONTROL_ID:
-        return $localize`action-triggers.shortcut.label`
+        return $localize`triggers.shortcut.label`
       case KEYBOARD_ACTION_CONTROL_ID:
-        return $localize`action-triggers.action.label`
+        return $localize`triggers.action.label`
       case KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID:
         return this.selectedAction?.argument?.name!
       default:
@@ -187,6 +192,6 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public get selectedActionErrorMessage(): string {
-    return $localize`${this.selectedAction?.argument?.name} action-triggers.action-arguments.error`
+    return $localize`${this.selectedAction?.argument?.name} action-selector.action-arguments.error`
   }
 }

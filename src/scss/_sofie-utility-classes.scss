@@ -285,3 +285,9 @@
 .text-right {
   text-align: right;
 }
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

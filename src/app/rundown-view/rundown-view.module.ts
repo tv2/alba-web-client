@@ -6,7 +6,6 @@ import { RundownViewRoutesModule } from './rundown-view-routes.module'
 import { TimelineMarkersComponent } from './components/timeline-markers/timeline-markers.component'
 import { TimelinePlayheadComponent } from './components/timeline-playhead/timeline-playhead.component'
 import { RundownHeaderComponent } from './components/rundown-header/rundown-header.component'
-import { MatButtonModule } from '@angular/material/button'
 import { RundownHeaderContextMenuComponent } from './components/rundown-header-context-menu/rundown-header-context-menu.component'
 import { CdkMenuModule } from '@angular/cdk/menu'
 import { SegmentEndIndicatorComponent } from './components/segment-end-indicator/segment-end-indicator.component'
@@ -17,7 +16,6 @@ import { OffsetablePartComponent } from './components/offsetable-part/offsetable
 import { Tv2PieceGroupService } from './services/tv2-piece-group.service'
 import { OffsetablePieceComponent } from './components/offsetable-piece/offsetable-piece.component'
 import { EditorialLineComponent } from './components/editorial-line/editorial-line.component'
-import { MatCardModule } from '@angular/material/card'
 import { ProducerShelfModule } from '../producer-shelf/producer-shelf.module'
 import { RundownHeaderPanelComponent } from './components/rundown-header-panel/rundown-header-panel.component'
 import { RundownViewComponent } from './components/rundown-view/rundown-view.component'
@@ -29,16 +27,19 @@ import { ProducerKeyboardConfigurationService } from './services/producer-keyboa
 import { SystemKeyBindingFactory } from './factories/system-key-binding-factory.service'
 import { OnAirDetailsPanelComponent } from './components/on-air-details-panel/on-air-details-panel.component'
 import { CountdownLabelComponent } from './components/countdown-label/countdown-label.component'
-import { ActionTriggerProducerKeyBindingService } from './services/action-trigger-producer-key-binding.service'
+import { TriggerProducerKeyBindingService } from './services/trigger-producer-key-binding.service'
 import { MiniShelfComponent } from './components/mini-shelf/mini-shelf.component'
 import { PieceTooltipComponent } from './components/rundown-tooltips/piece-tooltip/piece-tooltip.component'
 import { MiniShelfCycleService } from './services/mini-shelf-cycle.service'
 import { MiniShelfNavigationService } from './services/mini-shelf-navigation.service'
 import { Tv2PieceTooltipContentFieldService } from './services/tv2-piece-tooltip-content-field.service'
 import { InvalidSegmentComponent } from './components/invalid-segment/invalid-segment.component'
+import { StickySegmentComponent } from './components/sticky-segment/sticky-segment.component'
 import { AttentionBannerComponent } from './components/attention-banner/attention-banner.component'
 import { InvalidPartTooltipComponent } from './components/rundown-tooltips/invalid-part-tooltip/invalid-part-tooltip.component'
 import { UnfocusedComponent } from './components/unfocused/unfocused.component'
+import { RecallModeToggleComponent } from './components/toggle-recall-mode-button/recall-mode-toggle.component'
+import { TakeModeStatusBarComponent } from './components/take-mode-status-bar/take-mode-status-bar.component'
 
 @NgModule({
   declarations: [
@@ -64,20 +65,23 @@ import { UnfocusedComponent } from './components/unfocused/unfocused.component'
     MiniShelfComponent,
     PieceTooltipComponent,
     InvalidSegmentComponent,
+    StickySegmentComponent,
     AttentionBannerComponent,
     InvalidPartTooltipComponent,
     UnfocusedComponent,
+    RecallModeToggleComponent,
+    TakeModeStatusBarComponent,
   ],
   exports: [SegmentComponent],
   providers: [
     Tv2PieceGroupService,
-    { provide: KeyBindingService, useClass: ActionTriggerProducerKeyBindingService },
+    { provide: KeyBindingService, useClass: TriggerProducerKeyBindingService },
     Tv2PieceTooltipContentFieldService,
     { provide: KeyboardConfigurationService, useClass: ProducerKeyboardConfigurationService },
     MiniShelfCycleService,
     MiniShelfNavigationService,
     SystemKeyBindingFactory,
   ],
-  imports: [SharedModule, RundownViewRoutesModule, MatCardModule, MatButtonModule, CdkMenuModule, ProducerShelfModule],
+  imports: [SharedModule, RundownViewRoutesModule, CdkMenuModule, ProducerShelfModule],
 })
 export class RundownViewModule {}

@@ -1,7 +1,7 @@
 import { Component, HostBinding, Inject } from '@angular/core'
 import { StronglyTypedDialog } from '../../directives/strongly-typed-dialog.directive'
-import { ThemePalette } from '@angular/material/core'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
+import { Icon, IconSize } from '../../enums/icon'
 
 export enum DialogSeverity {
   INFO = 'INFO',
@@ -37,19 +37,29 @@ export class ConfirmationDialogComponent extends StronglyTypedDialog<Confirmatio
   public theme: DialogColorScheme
   public severity: DialogSeverity
 
-  protected readonly DialogColorScheme = DialogColorScheme
+  protected readonly Icon = Icon
+  protected readonly IconSize = IconSize
 
   @HostBinding('class')
   public get severityClass(): string {
     return this.severity.toLowerCase()
   }
 
-  public get buttonColor(): ThemePalette {
+  public get confirmButtonColor(): 'PRIMARY' | 'DANGER' {
     switch (this.severity) {
       case DialogSeverity.DANGER:
-        return 'warn'
+        return 'DANGER'
       default:
-        return 'primary'
+        return 'PRIMARY'
+    }
+  }
+
+  public get cancelButtonColor(): 'STANDARD' | 'DARK' {
+    switch (this.theme) {
+      case DialogColorScheme.DARK:
+        return 'DARK'
+      default:
+        return 'STANDARD'
     }
   }
 
@@ -64,5 +74,13 @@ export class ConfirmationDialogComponent extends StronglyTypedDialog<Confirmatio
     this.cancelButtonText = data.buttonText?.cancel ?? this.cancelButtonText
     this.severity = data.severity ?? DialogSeverity.INFO
     this.theme = data.theme ?? DialogColorScheme.LIGHT
+  }
+
+  public confirmDialog(): void {
+    this.dialogRef.close(true)
+  }
+
+  public cancelDialog(): void {
+    this.dialogRef.close(false)
   }
 }

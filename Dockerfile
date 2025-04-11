@@ -6,7 +6,7 @@ RUN yarn install --frozen-lockfile
 RUN yarn build
 
 # Configuration phase
-FROM nginx:1.25-alpine-slim
+FROM nginx:1.27-alpine-slim
 WORKDIR /usr/share/nginx/html
 
 COPY --from=BUILD_PHASE /opt/alba-web-client/dist/ng-sofie .

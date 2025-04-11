@@ -27,7 +27,7 @@ export class ActionEventObserver {
         const activationEvent: T = parser(event)
         consumer(activationEvent)
       } catch (error) {
-        this.logger.data({ error, event }).error('Failed to parse ActionTrigger event.')
+        this.logger.data({ error, event }).error('Failed to parse Trigger event.')
       }
     }
   }

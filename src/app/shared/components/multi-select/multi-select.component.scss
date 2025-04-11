@@ -45,7 +45,7 @@ label {
   box-shadow: 0 0 15px 1px var(--gray-color);
   clip-path: inset(0 -15px -15px -15px);
   background: var(--white-color);
-  z-index: 1;
+  z-index: 100;
 }
 
 .multi-select-dropdown-item {

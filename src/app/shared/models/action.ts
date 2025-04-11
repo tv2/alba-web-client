@@ -1,4 +1,4 @@
-import { ActionType, PartActionType, PieceActionType, PlaceholderActionType } from './action-type'
+import { ActionType, PartActionType, PieceActionType, PlaceholderActionType, SystemActionType } from './action-type'
 
 export interface Action {
   id: string
@@ -20,6 +20,10 @@ export interface ActionArgumentSchema {
 export enum ActionArgumentSchemaType {
   STRING = 'STRING',
   NUMBER = 'NUMBER',
+}
+
+export interface SystemAction extends Action {
+  type: SystemActionType
 }
 
 export interface PieceAction extends Action {

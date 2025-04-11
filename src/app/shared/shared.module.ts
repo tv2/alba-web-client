@@ -1,15 +1,7 @@
 import { NgModule } from '@angular/core'
-import { MatToolbarModule } from '@angular/material/toolbar'
-import { MatIconModule } from '@angular/material/icon'
-import { MatButtonModule } from '@angular/material/button'
 import { HeaderComponent } from './components/header/header.component'
 import { CommonModule } from '@angular/common'
-import { MatGridListModule } from '@angular/material/grid-list'
-import { MatCardModule } from '@angular/material/card'
-import { MatButtonToggleModule } from '@angular/material/button-toggle'
-import { MatListModule } from '@angular/material/list'
 import { ConfirmationDialogComponent } from './components/confirmation-dialog/confirmation-dialog.component'
-import { MatDialogModule } from '@angular/material/dialog'
 import { DialogService } from './services/dialog.service'
 import { ConnectionErrorService } from './services/connection-error.service'
 import { Tv2OutputLayerService } from './services/tv2-output-layer.service'
@@ -31,11 +23,10 @@ import { Tv2ActionParser } from './abstractions/tv2-action-parser.service'
 import { ZodTv2ActionParser } from './services/zod-tv2-action-parser.service'
 import { RundownNavigationService } from './services/rundown-navigation.service'
 import { TimerPipe } from './pipes/timer/timer.pipe'
-import { MatSelectModule } from '@angular/material/select'
-import { ActionTriggerService } from './abstractions/action-trigger.service'
-import { HttpActionTriggerService } from './services/http/http-action-trigger.service'
-import { ActionTriggerParser } from './abstractions/action-trigger-parser.service'
-import { ZodActionTriggerParser } from './services/zod-action-trigger-parser.service'
+import { TriggerService } from './abstractions/trigger.service'
+import { HttpTriggerService } from './services/http/http-trigger.service'
+import { TriggerParser } from './abstractions/trigger-parser.service'
+import { ZodTriggerParser } from './services/zod-trigger-parser.service'
 import { HttpClientModule } from '@angular/common/http'
 import { HttpErrorService } from './services/http/http-error.service'
 import { Logger } from '../core/abstractions/logger.service'
@@ -45,9 +36,7 @@ import { HttpConfigurationService } from './services/http/http-configuration-ser
 import { MediaService } from './services/media.service'
 import { HttpMediaService } from './services/http/http-media.service'
 import { MediaStateService } from './services/media-state.service'
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'
 import { LoadingComponent } from './components/loading/loading.component'
-import { MatMenuModule } from '@angular/material/menu'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { ButtonComponent } from './components/button/button.component'
 import { FormatKeyboardKeysPipe } from './pipes/format-keyboard-keys.pipe'
@@ -93,6 +82,15 @@ import { VideoHoverScrubComponent } from './components/video-hover-scrub/video-h
 import { ColorPickerComponent } from './components/color-picker/color-picker.component'
 import { NgxColorsModule } from 'ngx-colors'
 import { ActionRankService } from './services/action-rank.service'
+import { MatDialogModule } from '@angular/material/dialog'
+import { ActionPickerComponent } from './components/action-picker/action-picker.component'
+import { SlideToggleComponent } from './components/slide-toggle/slide-toggle.component'
+import { MatSlideToggleModule } from '@angular/material/slide-toggle'
+import { ZodMacroParser } from './services/zod-macro-parser.service'
+import { MacroStateService } from '../core/services/macro-state.service'
+import { MacroParser } from './abstractions/macro-parser.service'
+import { MacroPickerComponent } from './components/macro-picker/macro-picker.component'
+import { MacroHttpService } from './services/http/macro-http.service'
 
 @NgModule({
   declarations: [
@@ -142,28 +140,11 @@ import { ActionRankService } from './services/action-rank.service'
     RequiredMarkComponent,
     VideoHoverScrubComponent,
     ColorPickerComponent,
+    ActionPickerComponent,
+    SlideToggleComponent,
+    MacroPickerComponent,
   ],
-  imports: [
-    CommonModule,
-    HttpClientModule,
-    MatToolbarModule,
-    MatIconModule,
-    MatButtonModule,
-    MatGridListModule,
-    MatCardModule,
-    MatButtonToggleModule,
-    MatListModule,
-    MatDialogModule,
-    FontAwesomeModule,
-    CdkMenuModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatSelectModule,
-    MatProgressSpinnerModule,
-    MatMenuModule,
-    RouterModule,
-    NgxColorsModule,
-  ],
+  imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
     CommonModule,
     HeaderComponent,
@@ -210,13 +191,18 @@ import { ActionRankService } from './services/action-rank.service'
     RequiredMarkComponent,
     VideoHoverScrubComponent,
     ColorPickerComponent,
+    ColumnComponent,
+    ActionPickerComponent,
+    SlideToggleComponent,
+    MacroPickerComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
     { provide: ActionService, useClass: HttpActionService },
-    { provide: ActionTriggerService, useClass: HttpActionTriggerService },
+    { provide: TriggerService, useClass: HttpTriggerService },
     { provide: ActionParser, useClass: ZodActionParser },
-    { provide: ActionTriggerParser, useClass: ZodActionTriggerParser },
+    { provide: TriggerParser, useClass: ZodTriggerParser },
+    { provide: MacroParser, useClass: ZodMacroParser },
     { provide: Tv2ActionParser, useClass: ZodTv2ActionParser },
     { provide: ConfigurationParser, useClass: ZodConfigurationParser },
     { provide: ConfigurationService, useClass: HttpConfigurationService },
@@ -230,6 +216,8 @@ import { ActionRankService } from './services/action-rank.service'
     ConnectionErrorService,
     Tv2OutputLayerService,
     ActionStateService,
+    MacroStateService,
+    MacroHttpService,
     MediaStateService,
     RundownNavigationService,
     TimerPipe,

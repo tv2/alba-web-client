@@ -7,9 +7,9 @@ import { LogLevel } from '../app/core/abstractions/logger.service'
 
 export const environment: Environment = {
   production: false,
-  apiBaseUrl: 'http://localhost:3005/api',
+  apiBaseUrl: 'http://localhost:3010/tv2-server/api',
   logLevel: LogLevel.DEBUG,
-  eventStreamUrl: 'ws://localhost:3006',
+  eventStreamUrl: 'ws://localhost:3010/tv2-server/ws',
   sofieBaseUrl: 'http://localhost:3000',
 }
 

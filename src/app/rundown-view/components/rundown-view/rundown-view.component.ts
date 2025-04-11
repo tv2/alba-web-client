@@ -10,6 +10,9 @@ import { EventSubscription } from '../../../event-system/abstractions/event-obse
 import { Subject, takeUntil } from 'rxjs'
 import { NotificationService } from '../../../shared/services/notification.service'
 import { RundownMode } from '../../../core/enums/rundown-mode'
+import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
+import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
+import { ConfigurationService } from '../../../shared/services/configuration.service'
 
 @Component({
   selector: 'sofie-rundown-view',
@@ -30,6 +33,8 @@ export class RundownViewComponent implements OnInit, OnDestroy {
   private readonly logger: Logger
   private readonly destroySubject: Subject<void> = new Subject()
 
+  public shelfConfiguration?: ShelfConfiguration
+
   @HostBinding('tabindex')
   public get tabindex(): string {
     return '0'
@@ -41,6 +46,8 @@ export class RundownViewComponent implements OnInit, OnDestroy {
     private readonly connectionStatusObserver: ConnectionStatusObserver,
     private readonly keyboardConfigurationService: KeyboardConfigurationService,
     private readonly notificationStateService: NotificationService,
+    private readonly configurationService: ConfigurationService,
+    private readonly configurationEventObserver: ConfigurationEventObserver,
     logger: Logger,
     private readonly hostElement: ElementRef
   ) {
@@ -60,6 +67,8 @@ export class RundownViewComponent implements OnInit, OnDestroy {
       .subscribeToNotificationPanelIsOpen()
       .pipe(takeUntil(this.destroySubject))
       .subscribe(isNotificationPanelOpen => (this.shouldShowPopupNotifications = !isNotificationPanelOpen))
+
+    this.subscribeToShelfConfiguration()
   }
 
   private subscribeToRundown(rundownId: string): void {
@@ -82,6 +91,11 @@ export class RundownViewComponent implements OnInit, OnDestroy {
     this.isLoadingRundown = false
     this.rundownWasRemoved = !!this.rundown && !rundown
     this.rundown = rundown
+  }
+
+  private subscribeToShelfConfiguration(): void {
+    this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => (this.shelfConfiguration = shelfConfiguration))
+    this.configurationEventObserver.subscribeToShelfUpdated(event => (this.shelfConfiguration = event.shelfConfiguration))
   }
 
   public ngOnDestroy(): void {

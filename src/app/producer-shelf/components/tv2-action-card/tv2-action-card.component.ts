@@ -6,6 +6,8 @@ import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { Subject, takeUntil } from 'rxjs'
+import { DeviceType } from '../../../shared/enums/device-type'
+import { DeviceDetectorService } from '../../../shared/services/device-detector.service'
 
 const ASPECT_RATIO: number = 16 / 9
 const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
@@ -30,6 +32,8 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   public videoClipThumbnailUrl: string = ''
   public positionInVideoInMs: number = 0
 
+  protected deviceType: DeviceType
+
   private media?: Media
   private studioConfiguration?: StudioConfiguration
 
@@ -39,7 +43,8 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     private readonly configurationService: ConfigurationService,
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly elementRef: ElementRef,
-    private readonly mediateStateService: MediaStateService
+    private readonly mediateStateService: MediaStateService,
+    private readonly deviceDetectorService: DeviceDetectorService
   ) {}
 
   public ngOnInit(): void {
@@ -53,6 +58,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
         })
     }
     this.subscribeToMedia()
+    this.setDeviceType()
   }
 
   private updateVideoClipThumbnailUrl(): void {
@@ -102,6 +108,10 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     throw new Error("Trying to fetch Media SourceName from an Action that doesn't have Media")
   }
 
+  private setDeviceType(): void {
+    this.deviceType = this.deviceDetectorService.getDeviceType()
+  }
+
   public getThumbnailHeight(): number {
     return this.elementRef.nativeElement.offsetHeight - this.titleRef.nativeElement.offsetHeight
   }
@@ -139,6 +149,10 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     const videoLengthInPixels: number = this.elementRef.nativeElement.offsetWidth
     const positionInVideoInPercent: number = tooltipMetadata.horizontalOffsetInPixels / videoLengthInPixels
     this.positionInVideoInMs = Math.round((this.media?.duration ?? 0) * positionInVideoInPercent)
+  }
+
+  protected isDesktop(): boolean {
+    return this.deviceType === DeviceType.DESKTOP
   }
 
   public ngOnDestroy(): void {

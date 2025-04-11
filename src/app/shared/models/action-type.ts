@@ -1,4 +1,8 @@
-export type ActionType = PartActionType | PieceActionType | PlaceholderActionType
+export type ActionType = SystemActionType | PartActionType | PieceActionType | PlaceholderActionType
+
+export enum SystemActionType {
+  SYSTEM_ACTION = 'SYSTEM_ACTION',
+}
 
 export enum PartActionType {
   INSERT_PART_AS_ON_AIR = 'INSERT_PART_AS_ON_AIR',

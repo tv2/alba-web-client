@@ -30,6 +30,7 @@ export class ZodConfigurationParser extends ConfigurationParser {
     id: zod.string(),
     actionPanelConfigurations: zod.array(this.shelfActionPanelConfigurationParser),
     staticActionIds: zod.string().array(),
+    shouldShowShelf: zod.boolean(),
   })
 
   public parseShelfConfiguration(shelfConfiguration: unknown): ShelfConfiguration {

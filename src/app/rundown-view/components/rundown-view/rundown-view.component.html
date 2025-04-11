@@ -1,6 +1,6 @@
 <ng-container *ngIf="isLoadingRundown; else rundownLoaded">
     <div class="loading-rundown">
-        <mat-card-title class="mb-4">Loading the rundown...</mat-card-title>
+        <span class="mb-4">Loading the rundown...</span>
         <a href="/">
             <sofie-button>Go back to rundown overview</sofie-button>
         </a>
@@ -9,27 +9,28 @@
 
 <ng-template #rundownLoaded>
     <ng-container *ngIf="rundown; else rundownRemoved">
-        <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE"></sofie-unfocused>
-        <sofie-rundown-header [rundown]="rundown"></sofie-rundown-header>
-        <sofie-on-air-details-panel [rundown]="rundown"></sofie-on-air-details-panel>
+        <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
+        <sofie-rundown-header [rundown]="rundown" />
+        <sofie-on-air-details-panel [rundown]="rundown" />
+        <sofie-take-mode-status-bar [rundown]="rundown" />
         <div class="rundown-viewport">
-           <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications"></sofie-notification-popup-container>
-           <sofie-rundown [rundown]="rundown"></sofie-rundown>
-           <sofie-notification-panel></sofie-notification-panel>
+           <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications" />
+           <sofie-rundown [rundown]="rundown" />
+           <sofie-notification-panel />
         </div>
-        <sofie-draggable-shelf localStorageKey="producer-shelf">
+        <sofie-draggable-shelf *ngIf="shelfConfiguration?.shouldShowShelf" localStorageKey="producer-shelf">
             <sofie-producer-shelf
                     [keyBindings]="keyBindings"
                     [keystrokes]="keystrokes"
                     [rundown]="rundown"
-            ></sofie-producer-shelf>
+            />
         </sofie-draggable-shelf>
     </ng-container>
 </ng-template>
 
 <ng-template #rundownRemoved>
     <div class="loading-rundown" *ngIf="rundownWasRemoved; else rundownDoesNotExist">
-        <mat-card-title class="mb-4">Rundown was removed.</mat-card-title>
+        <span class="mb-4">Rundown was removed.</span>
         <a href="/">
             <sofie-button>Go to rundowns</sofie-button>
         </a>
@@ -38,7 +39,7 @@
 
 <ng-template #rundownDoesNotExist>
     <div class="loading-rundown">
-        <mat-card-title class="mb-4">Rundown does not exist.</mat-card-title>
+        <span class="mb-4">Rundown does not exist.</span>
         <a href="/">
             <sofie-button>Go to rundowns</sofie-button>
         </a>
