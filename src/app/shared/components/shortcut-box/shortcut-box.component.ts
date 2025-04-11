@@ -4,10 +4,10 @@ import { ShortcutBinding, ShortcutBindingType } from '../../models/shortcut-bind
 
 @Component({
   selector: 'sofie-keyboard-shortcut-box',
-  templateUrl: './keyboard-shortcut-box.component.html',
-  styleUrls: ['./keyboard-shortcut-box.component.scss'],
+  templateUrl: './shortcut-box.component.html',
+  styleUrls: ['./shortcut-box.component.scss'],
 })
-export class KeyboardShortcutBoxComponent {
+export class ShortcutBoxComponent {
   @Input() public shortcut: ShortcutBinding
   @Input() public highlight: boolean
 

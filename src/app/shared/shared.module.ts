@@ -67,7 +67,7 @@ import { CheckboxComponent } from './components/checkbox/checkbox.component'
 import { EmptyTableComponent } from './components/empty-table/empty-table.component'
 import { SelectComponent } from './components/select/select.component'
 import { KeyboardInputComponent } from './components/keyboard-input/keyboard-input.component'
-import { KeyboardShortcutBoxComponent } from './components/keyboard-shortcut-box/keyboard-shortcut-box.component'
+import { ShortcutBoxComponent } from './components/shortcut-box/shortcut-box.component'
 import { RoundedBoxComponent } from './components/rounded-box/rounded-box.component'
 import { RowComponent } from './components/row/row.component'
 import { ColumnComponent } from './components/column/column.component'
@@ -132,7 +132,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     EmptyTableComponent,
     SelectComponent,
     KeyboardInputComponent,
-    KeyboardShortcutBoxComponent,
+    ShortcutBoxComponent,
     RowComponent,
     ColumnComponent,
     PageComponent,
@@ -187,7 +187,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     EmptyTableComponent,
     SelectComponent,
     KeyboardInputComponent,
-    KeyboardShortcutBoxComponent,
+    ShortcutBoxComponent,
     RowComponent,
     PageComponent,
     TooltipDirective,
