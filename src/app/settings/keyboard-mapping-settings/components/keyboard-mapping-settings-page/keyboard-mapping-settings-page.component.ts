@@ -91,12 +91,12 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     return triggers.map(trigger => {
       return {
         trigger,
-        shortcut: this.findTv2ActionPart(trigger),
+        shortcut: this.findShortcutBinding(trigger),
       } as KeyboardMapping
     })
   }
 
-  private findTv2ActionPart(trigger: Trigger): ShortcutBinding {
+  private findShortcutBinding(trigger: Trigger): ShortcutBinding {
     const result: Tv2PartAction | undefined = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
     if (result) {
       return {
