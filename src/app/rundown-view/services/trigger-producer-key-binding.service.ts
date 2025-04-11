@@ -251,10 +251,16 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private onActionsChanged(actions: Action[]): void {
-    this.actions = [...this.actions, ...this.setValidActions(actions)]
+    const newActions: Tv2Action[] = this.getActionsWithoutExistingActions(this.setValidActions(actions))
+    this.actions = [...this.actions, ...newActions]
+
     this.mapTriggersToActions()
     this.updateTriggerKeybindings()
     this.emitKeybindings()
+  }
+
+  private getActionsWithoutExistingActions(actions: Tv2Action[]): Tv2Action[] {
+    return actions.filter(action => !this.actions.some(existingAction => existingAction.name === action.name))
   }
 
   private setValidActions(actions: Action[]): Tv2Action[] {
