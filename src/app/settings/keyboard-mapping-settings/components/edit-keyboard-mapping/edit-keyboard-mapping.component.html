@@ -52,32 +52,32 @@
         [isRequired]="true"
         i18n-errorMessage
         errorMessage="triggers.trigger-on.error" />
-      <div class="selected-action mb-1">
-        <ng-container i18n>triggers.selected-action.label</ng-container>
-        <sofie-required-mark />
+
+      <sofie-button-group>
+        <sofie-button (click)="switchToSelectAction()" [type]="isSelectingAction ? 'PRIMARY' : 'STANDARD'">Select Action</sofie-button>
+        <sofie-button (click)="switchToSelectMacro()" [type]="isSelectingAction ? 'STANDARD' : 'PRIMARY'">Select Macro</sofie-button>
+      </sofie-button-group>
+
+      <div *ngIf="isSelectingAction; else selectMacro">
+        <sofie-action-picker
+            label="Select Action"
+            placeholder="No Action selected"
+            [actionIdFormControl]="getActionIdFormControl()"
+            [actionArgumentsFormControl]="getActionArgumentsFormControl()"
+            [isRequired]="true"
+        />
       </div>
+
+      <ng-template #selectMacro>
+        <sofie-macro-picker
+            label="Select Macro"
+            placeholder="No Macro selected"
+            [macroIdFormControl]="getMacroIdFormControl()"
+            [isRequired]="true"
+        />
+      </ng-template>
     </div>
-      <ng-container *ngIf="selectedAction; else noSelectedAction" [ngTemplateOutlet]="actionArguments" />
-      <ng-container *ngIf="doesSelectedActionHaveActionArguments()">
-        <ng-container [ngSwitch]="getSelectedActionArgumentType()">
-          <sofie-text-input
-            *ngSwitchCase="ActionArgumentSchemaType.STRING"
-            [label]="selectedAction?.argument?.name!"
-            [formControlName]="'actionArguments'"
-            [helpText]="selectedAction?.argument?.description!"
-            [isRequired]="true"
-            [errorMessage]="selectedActionErrorMessage" />
-          <sofie-number-input
-            *ngSwitchCase="ActionArgumentSchemaType.NUMBER"
-            [label]="selectedAction?.argument?.name!"
-            [formControlName]="'actionArguments'"
-            [helpText]="selectedAction?.argument?.description!"
-            [isRequired]="true"
-            [errorMessage]="selectedActionErrorMessage" />
-          </ng-container>
-      </ng-container>
   </form>
-  <sofie-action-selector [selectedAction]="selectedAction" (actionSelected)="selectAction($event)" class="ps-5" />
 </sofie-row>
 <sofie-button-group>
   <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
@@ -88,18 +88,3 @@
   >
   <sofie-button (click)="saveAndClose()" [type]="'PRIMARY'" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</sofie-button>
 </sofie-button-group>
-
-<ng-template #actionArguments>
-  <sofie-row>
-    <sofie-action-box [action]="selectedAction!" />
-    <div class="selected-action-description ps-1">
-      {{ selectedAction!.description }}
-    </div>
-  </sofie-row>
-</ng-template>
-
-<ng-template #noSelectedAction>
-  <sofie-row>
-    <span i18n>triggers.no-selected-action.label</span>
-  </sofie-row>
-</ng-template>

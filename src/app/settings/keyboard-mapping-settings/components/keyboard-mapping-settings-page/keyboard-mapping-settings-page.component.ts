@@ -17,17 +17,16 @@ import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/con
 import { EditKeyboardMappingResponse } from '../edit-keyboard-mapping/edit-keyboard-mapping.component'
 import { PartActionType } from '../../../../shared/models/action-type'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
-
-export interface KeyboardMapping {
-  trigger: Trigger
-  action: Tv2PartAction
-}
+import { KeyboardMapping, KeyboardMappingType } from '../../model/keyboard-mapping'
+import { Macro } from '../../../../shared/models/macro'
+import { MacroStateService } from '../../../../core/services/macro-state.service'
 
 @Component({
   selector: 'sofie-keyboard-mapping-settings-page',
   templateUrl: './keyboard-mapping-settings-page.component.html',
 })
 export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
+  protected readonly KeyboardMappingType = KeyboardMappingType
   protected readonly IconSize = IconSize
   protected readonly Icon = Icon
   protected readonly keyboardMappingsFileName: string = 'keyboard-mappings'
@@ -48,13 +47,14 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Action',
-      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.action.name.localeCompare(b.action.name),
+      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => this.getKeyboardMappingName(a).localeCompare(this.getKeyboardMappingName(b)),
     },
   ]
 
   public searchQuery: string
 
   public actions: Tv2PartAction[]
+  public macros: Macro[]
 
   private readonly unsubscribeSubject: Subject<void> = new Subject()
 
@@ -63,6 +63,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     private readonly triggerService: TriggerService,
     private readonly triggerParser: TriggerParser,
     private readonly actionStateService: ActionStateService,
+    private readonly macroStateService: MacroStateService,
     private readonly dialogService: DialogService,
     private readonly notificationService: NotificationService,
     private readonly formatKeysPipe: FormatKeyboardKeysPipe,
@@ -75,6 +76,11 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       .then(observable => observable.subscribe(actions => (this.actions = actions as Tv2PartAction[])).unsubscribe())
       .then(() => this.subscribeForTriggerObservable())
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
+
+    this.macroStateService
+      .subscribeToMacros()
+      .pipe(takeUntil(this.unsubscribeSubject))
+      .subscribe(macros => (this.macros = macros))
   }
 
   private subscribeForTriggerObservable(): void {
@@ -86,10 +92,22 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
 
   private mapTriggersToKeyboardMappings(triggers: Trigger[]): KeyboardMapping[] {
     return triggers.map(trigger => {
-      return {
-        trigger,
-        action: this.actions.find(action => action.id === this.getTriggerTypeId(trigger)) ?? this.createUnknownAction(),
-      } as KeyboardMapping
+      switch (trigger.type) {
+        case TriggerType.ACTION: {
+          return {
+            type: KeyboardMappingType.ACTION,
+            trigger,
+            action: this.actions.find(action => action.id === trigger.actionId) ?? this.createUnknownAction(),
+          } as KeyboardMapping
+        }
+        case TriggerType.MACRO: {
+          return {
+            type: KeyboardMappingType.MACRO,
+            trigger,
+            macro: this.macros.find(macro => macro.id === trigger.macroId) ?? this.createUnknownAction(),
+          } as KeyboardMapping
+        }
+      }
     })
   }
 
@@ -246,16 +264,26 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     const lowerCasedQuery: string = this.searchQuery.toLowerCase()
     const doesLabelMatchQuery: boolean = keyboardMapping.trigger.data.label.toLowerCase().includes(lowerCasedQuery)
     const doesShortcutMatchQuery: boolean = this.getShortcutName(keyboardMapping).toLowerCase().includes(lowerCasedQuery)
-    const doesActionNameMatchQuery: boolean = keyboardMapping.action.name.toLowerCase().includes(lowerCasedQuery)
+    const doesActionNameMatchQuery: boolean = keyboardMapping.type === KeyboardMappingType.ACTION && keyboardMapping.action.name.toLowerCase().includes(lowerCasedQuery)
 
     return doesLabelMatchQuery || doesShortcutMatchQuery || doesActionNameMatchQuery
   }
 
   public getKeyboardMappingName(keyboardMapping: KeyboardMapping): string {
-    if (keyboardMapping.trigger.data.label) {
-      return keyboardMapping.trigger.data.label
+    switch (keyboardMapping.type) {
+      case KeyboardMappingType.ACTION: {
+        if (keyboardMapping.trigger.data.label) {
+          return keyboardMapping.trigger.data.label
+        }
+        return keyboardMapping.action.name
+      }
+      case KeyboardMappingType.MACRO: {
+        return keyboardMapping.macro.name
+      }
+      default: {
+        return ''
+      }
     }
-    return keyboardMapping.action.name
   }
 
   public getShortcutName(keyboardMapping: KeyboardMapping): string {
