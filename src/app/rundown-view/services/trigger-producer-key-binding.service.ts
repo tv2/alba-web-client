@@ -204,47 +204,36 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private createActionTriggerKeyBinding(action: Tv2Action, trigger: ActionTrigger<KeyboardTriggerData>, rundownId: string): StyledKeyBinding {
+    return this.createTriggerKeyBinding(
+      trigger,
+      this.getTriggerLabel(trigger, action),
+      () => this.actionService.executeAction(action.id, rundownId, trigger.actionArguments).subscribe(),
+      this.getKeyBindingBackgroundColour(trigger, action)
+    )
+  }
+
+  private createTriggerKeyBinding(trigger: Trigger, label: string, onMatchCallback: () => void, backgroundColor: string): StyledKeyBinding {
     return {
       keys: trigger.data.keys,
       mappedKeys: trigger.data.mappedToKeys,
-      label: this.getTriggerLabelFromAction(trigger, action),
-      onMatched: (): void => {
-        this.actionService.executeAction(action.id, rundownId, trigger.actionArguments).subscribe()
-      },
+      label,
+      onMatched: onMatchCallback,
       shouldMatchOnKeyRelease: true,
       useExclusiveMatching: true,
       useOrderedMatching: false,
-      background: this.getKeyBindingBackgroundColour(trigger, action),
+      background: backgroundColor,
     }
   }
 
   private createMacroTriggerKeyBinding(macro: Macro, trigger: MacroTrigger<KeyboardTriggerData>, rundownId: string): StyledKeyBinding {
-    return {
-      keys: trigger.data.keys,
-      mappedKeys: trigger.data.mappedToKeys,
-      label: this.getTriggerLabelFromMacro(trigger, macro),
-      onMatched: (): void => {
-        this.macroService.executeMacro(macro, rundownId).subscribe()
-      },
-      shouldMatchOnKeyRelease: true,
-      useExclusiveMatching: true,
-      useOrderedMatching: false,
-      background: '',
-    }
+    return this.createTriggerKeyBinding(trigger, this.getTriggerLabel(trigger, macro), () => this.macroService.executeMacro(macro, rundownId).subscribe(), trigger.data.overrideColor ?? '')
   }
 
-  private getTriggerLabelFromAction(trigger: Trigger, action: Tv2Action): string {
+  private getTriggerLabel(trigger: Trigger, entity: Tv2Action | Macro): string {
     if (trigger.data.label) {
       return trigger.data.label
     }
-    return action.name
-  }
-
-  private getTriggerLabelFromMacro(trigger: Trigger, macro: Macro): string {
-    if (trigger.data.label) {
-      return trigger.data.label
-    }
-    return macro.name
+    return entity.name
   }
 
   private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Action): string {

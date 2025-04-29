@@ -53,20 +53,19 @@
         i18n-errorMessage
         errorMessage="triggers.trigger-on.error" />
 
-      <sofie-button-group>
+      <sofie-button-group class="action-macro-selector-button-group">
         <sofie-button (click)="switchToSelectAction()" [type]="isSelectingAction ? 'PRIMARY' : 'STANDARD'">Select Action</sofie-button>
         <sofie-button (click)="switchToSelectMacro()" [type]="isSelectingAction ? 'STANDARD' : 'PRIMARY'">Select Macro</sofie-button>
       </sofie-button-group>
 
-      <div *ngIf="isSelectingAction; else selectMacro">
-        <sofie-action-picker
-            label="Select Action"
-            placeholder="No Action selected"
-            [actionIdFormControl]="getActionIdFormControl()"
-            [actionArgumentsFormControl]="getActionArgumentsFormControl()"
-            [isRequired]="true"
-        />
-      </div>
+      <sofie-action-picker
+          *ngIf="isSelectingAction; else selectMacro"
+          label="Select Action"
+          placeholder="No Action selected"
+          [actionIdFormControl]="getActionIdFormControl()"
+          [actionArgumentsFormControl]="getActionArgumentsFormControl()"
+          [isRequired]="true"
+      />
 
       <ng-template #selectMacro>
         <sofie-macro-picker
