@@ -45,7 +45,8 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public triggerOnOptions: SelectOption<KeyEventType>[] = []
 
-  protected isSelectingAction: boolean = true
+  protected keyboardMappingTypeBeingSelected: KeyboardMappingType = KeyboardMappingType.ACTION
+  protected readonly KeyboardMappingType = KeyboardMappingType
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
@@ -65,12 +66,12 @@ export class EditKeyboardMappingComponent implements OnInit {
 
     switch (this.keyboardMapping?.type) {
       case KeyboardMappingType.ACTION: {
-        this.isSelectingAction = true
+        this.keyboardMappingTypeBeingSelected = KeyboardMappingType.ACTION
         this.setupActionTriggerKeyboardForm(this.keyboardMapping)
         break
       }
       case KeyboardMappingType.MACRO: {
-        this.isSelectingAction = false
+        this.keyboardMappingTypeBeingSelected = KeyboardMappingType.MACRO
         this.setMacroTriggerKeyboardForm(this.keyboardMapping)
         break
       }
@@ -140,23 +141,26 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private createEditKeyboardMapping(): KeyboardMapping {
-    if (this.isSelectingAction) {
-      return {
-        type: KeyboardMappingType.ACTION,
-        action: {} as Tv2PartAction,
-        trigger: {
-          ...this.keyboardMapping?.trigger,
-          ...this.triggerForm.getRawValue(),
-        },
+    switch (this.keyboardMappingTypeBeingSelected) {
+      case KeyboardMappingType.ACTION: {
+        return {
+          type: KeyboardMappingType.ACTION,
+          action: {} as Tv2PartAction,
+          trigger: {
+            ...this.keyboardMapping?.trigger,
+            ...this.triggerForm.getRawValue(),
+          },
+        }
       }
-    } else {
-      return {
-        type: KeyboardMappingType.MACRO,
-        macro: {} as Macro,
-        trigger: {
-          ...this.keyboardMapping?.trigger,
-          ...this.triggerForm.getRawValue(),
-        },
+      case KeyboardMappingType.MACRO: {
+        return {
+          type: KeyboardMappingType.MACRO,
+          macro: {} as Macro,
+          trigger: {
+            ...this.keyboardMapping?.trigger,
+            ...this.triggerForm.getRawValue(),
+          },
+        }
       }
     }
   }
@@ -194,7 +198,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public switchToSelectAction(): void {
-    this.isSelectingAction = true
+    this.keyboardMappingTypeBeingSelected = KeyboardMappingType.ACTION
 
     this.triggerForm.removeControl(KEYBOARD_MACRO_CONTROL_ID)
     this.triggerForm.setControl(KEYBOARD_ACTION_CONTROL_ID, this.formBuilder.control('', Validators.required))
@@ -203,7 +207,7 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   public switchToSelectMacro(): void {
-    this.isSelectingAction = false
+    this.keyboardMappingTypeBeingSelected = KeyboardMappingType.MACRO
 
     this.triggerForm.removeControl(KEYBOARD_ACTION_CONTROL_ID)
     this.triggerForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
