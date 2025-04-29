@@ -126,6 +126,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
       return
     }
     this.triggersWithAction.clear()
+    this.triggersWithMacro.clear()
 
     this.triggers.forEach(trigger => {
       switch (trigger.type) {
