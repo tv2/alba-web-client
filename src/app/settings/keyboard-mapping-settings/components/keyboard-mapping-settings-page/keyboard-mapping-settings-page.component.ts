@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Trigger } from 'src/app/shared/models/trigger'
 import { TriggerStateService } from 'src/app/core/services/trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { Tv2Action, Tv2ActionContentType, Tv2PartAction } from 'src/app/shared/models/tv2-action'
+import { Tv2ActionContentType, Tv2PartAction } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -98,20 +98,20 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
             type: KeyboardMappingType.ACTION,
             trigger,
             action: this.actions.find(action => action.id === trigger.actionId) ?? this.createUnknownAction(),
-          } as KeyboardMapping
+          }
         }
         case TriggerType.MACRO: {
           return {
             type: KeyboardMappingType.MACRO,
             trigger,
-            macro: this.macros.find(macro => macro.id === trigger.macroId) ?? this.createUnknownAction(),
-          } as KeyboardMapping
+            macro: this.macros.find(macro => macro.id === trigger.macroId) ?? this.createUnknownMacro(),
+          }
         }
       }
     })
   }
 
-  private createUnknownAction(): Tv2Action {
+  private createUnknownAction(): Tv2PartAction {
     return {
       id: 'UNKNOWN',
       name: 'UNKNOWN',
@@ -120,6 +120,14 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       metadata: {
         contentType: Tv2ActionContentType.UNKNOWN,
       },
+    }
+  }
+
+  private createUnknownMacro(): Macro {
+    return {
+      id: 'UNKNOWN',
+      name: 'UNKNOWN',
+      operations: [],
     }
   }
 
