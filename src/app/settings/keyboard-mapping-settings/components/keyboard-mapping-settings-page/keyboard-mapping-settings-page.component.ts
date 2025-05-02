@@ -270,11 +270,12 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   }
 
   public getKeyboardMappingName(keyboardMapping: KeyboardMapping): string {
+    if (keyboardMapping.trigger.data.label) {
+      return keyboardMapping.trigger.data.label
+    }
+
     switch (keyboardMapping.type) {
       case KeyboardMappingType.ACTION: {
-        if (keyboardMapping.trigger.data.label) {
-          return keyboardMapping.trigger.data.label
-        }
         return keyboardMapping.action.name
       }
       case KeyboardMappingType.MACRO: {
