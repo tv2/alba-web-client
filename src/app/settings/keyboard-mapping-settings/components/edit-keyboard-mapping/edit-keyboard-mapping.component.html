@@ -54,23 +54,23 @@
         errorMessage="triggers.trigger-on.error" />
 
       <sofie-button-group class="action-macro-selector-button-group">
-        <sofie-button (click)="switchToSelectAction()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.ACTION ? 'PRIMARY' : 'STANDARD'">Select Action</sofie-button>
-        <sofie-button (click)="switchToSelectMacro()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.MACRO ? 'PRIMARY' : 'STANDARD'">Select Macro</sofie-button>
+        <sofie-button (click)="switchToSelectAction()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.ACTION ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-action.selector-button</sofie-button>
+        <sofie-button (click)="switchToSelectMacro()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.MACRO ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-macro.selector-button</sofie-button>
       </sofie-button-group>
 
       <ng-container [ngSwitch]="keyboardMappingTypeBeingSelected">
         <sofie-action-picker
             *ngSwitchCase="KeyboardMappingType.ACTION"
-            label="Select Action"
-            placeholder="No Action selected"
+            i18n-label label="edit-trigger.select-action.label"
+            i18n-placeholder placeholder="edit-trigger.select-action.placeholder"
             [actionIdFormControl]="getActionIdFormControl()"
             [actionArgumentsFormControl]="getActionArgumentsFormControl()"
             [isRequired]="true"
         />
         <sofie-macro-picker
             *ngSwitchCase="KeyboardMappingType.MACRO"
-            label="Select Macro"
-            placeholder="No Macro selected"
+            i18n-label label="edit-trigger.select-macro.label"
+            i18n-placeholder placeholder="edit-trigger.select-macro.placeholder"
             [macroIdFormControl]="getMacroIdFormControl()"
             [isRequired]="true"
         />

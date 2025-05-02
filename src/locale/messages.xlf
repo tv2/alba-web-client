@@ -173,9 +173,6 @@
       <trans-unit id="3334822470350587132" datatype="html">
         <source>triggers.trigger-on.error</source>
       </trans-unit>
-      <trans-unit id="7359740736604116767" datatype="html">
-        <source>triggers.selected-action.label</source>
-      </trans-unit>
       <trans-unit id="9004520789605873710" datatype="html">
         <source>global.close.button</source>
       </trans-unit>
@@ -184,9 +181,6 @@
       </trans-unit>
       <trans-unit id="5114970090218136617" datatype="html">
         <source>common.save</source>
-      </trans-unit>
-      <trans-unit id="1450801184664685229" datatype="html">
-        <source>triggers.no-selected-action.label</source>
       </trans-unit>
       <trans-unit id="719177318571875364" datatype="html">
         <source>common.form-required-field.button-tooltip</source>
@@ -769,6 +763,24 @@
       </trans-unit>
       <trans-unit id="887665208763331572" datatype="html">
         <source>global.info.label</source>
+      </trans-unit>
+      <trans-unit id="1636695325007541487" datatype="html">
+        <source>edit-trigger.select-action.label</source>
+      </trans-unit>
+      <trans-unit id="4873314852786628989" datatype="html">
+        <source>edit-trigger.select-macro.selector-button</source>
+      </trans-unit>
+      <trans-unit id="5425065927858024255" datatype="html">
+        <source>edit-trigger.select-macro.label</source>
+      </trans-unit>
+      <trans-unit id="7319282619902504541" datatype="html">
+        <source>edit-trigger.select-action.placeholder</source>
+      </trans-unit>
+      <trans-unit id="806934161904489352" datatype="html">
+        <source>edit-trigger.select-action.selector-button</source>
+      </trans-unit>
+      <trans-unit id="643329346448989940" datatype="html">
+        <source>edit-trigger.select-macro.placeholder</source>
       </trans-unit>
     </body>
   </file>
