@@ -1,8 +1,8 @@
 import { Tv2PieceGroupService } from './tv2-piece-group.service'
 import { Tv2OutputLayer } from '../../core/models/tv2-output-layer'
-import { Tv2PieceType } from '../../core/enums/tv2-piece-type'
 import { Tv2Piece } from '../../core/models/tv2-piece'
 import { TestEntityFactory } from '../../test/factories/test-entity.factory'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 describe(Tv2PieceGroupService.name, () => {
   describe(Tv2PieceGroupService.prototype.mergePiecesByStartOffset.name, () => {
@@ -137,6 +137,6 @@ function createTestee(): Tv2PieceGroupService {
   return new Tv2PieceGroupService()
 }
 
-function createTv2Piece(outputLayer: Tv2OutputLayer, pieceType: Tv2PieceType = Tv2PieceType.UNKNOWN): Tv2Piece {
-  return TestEntityFactory.createPiece({ metadata: { type: pieceType, outputLayer } }) as Tv2Piece
+function createTv2Piece(outputLayer: Tv2OutputLayer, playoutContentType: PlayoutContentType = PlayoutContentType.UNKNOWN): Tv2Piece {
+  return TestEntityFactory.createPiece({ metadata: { playoutContentType: { type: playoutContentType }, outputLayer } }) as Tv2Piece
 }

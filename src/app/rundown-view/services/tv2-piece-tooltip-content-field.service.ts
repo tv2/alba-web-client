@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core'
 import { Tv2Piece } from '../../core/models/tv2-piece'
-import { Tv2PieceType } from '../../core/enums/tv2-piece-type'
 import { TooltipContentField } from '../../shared/abstractions/tooltip-content-field'
 import { Tv2OutputLayer } from '../../core/models/tv2-output-layer'
 import { Piece } from '../../core/models/piece'
 import { Media } from '../../shared/services/media'
 import { TimerPipe } from '../../shared/pipes/timer/timer.pipe'
 import { PieceLifespan } from '../../core/models/piece-lifespan'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 const NAME_LABEL: string = $localize`piece-tooltip-content.name.label`
 const NAME_OF_CLIP_LABEL: string = $localize`piece-tooltip-content.name-of-clip.label`
@@ -33,32 +33,32 @@ export class Tv2PieceTooltipContentFieldService {
 
   public getTooltipContentForPiece(piece: Piece, media: Media | undefined, pieceDurationInMs: number): TooltipContentField[] {
     const tv2Piece: Tv2Piece = piece as Tv2Piece
-    switch (tv2Piece.metadata.type) {
-      case Tv2PieceType.VIDEO_CLIP:
+    switch (tv2Piece.metadata.playoutContent.type) {
+      case PlayoutContentType.VIDEO_CLIP:
         return [
           { label: NAME_OF_CLIP_LABEL, value: tv2Piece.name },
           { label: DURATION_LABEL, value: `${this.timerPipe.transform(pieceDurationInMs, TOOLTIP_TIME_FORMAT) ?? UNKNOWN_DATA}` },
           { label: AVAILABLE_FOR_PLAYOUT_LABEL, value: media ? YES_LABEL : NO_LABEL },
         ]
-      case Tv2PieceType.JINGLE:
+      case PlayoutContentType.JINGLE:
         return [
           { label: NAME_OF_CLIP_LABEL, value: tv2Piece.name },
           { label: DURATION_LABEL, value: `${this.timerPipe.transform(pieceDurationInMs, TOOLTIP_TIME_FORMAT) ?? UNKNOWN_DATA}` },
           { label: AVAILABLE_FOR_PLAYOUT_LABEL, value: media ? YES_LABEL : NO_LABEL },
         ]
-      case Tv2PieceType.AUDIO:
+      case PlayoutContentType.AUDIO:
         return [
           { label: NAME_LABEL, value: tv2Piece.name },
           { label: TIME_CODE_IN_PART_LABEL, value: tv2Piece.duration ? this.getTimeCodeStringForPiece(tv2Piece, TOOLTIP_TIME_FORMAT) : NO_SPECIFIC_TIME_CODE_DATA },
         ]
-      case Tv2PieceType.COMMAND:
+      case PlayoutContentType.COMMAND:
         return [
           { label: NAME_LABEL, value: tv2Piece.name },
           { label: TIME_CODE_IN_PART_LABEL, value: tv2Piece.duration ? this.getTimeCodeStringForPiece(tv2Piece, TOOLTIP_TIME_FORMAT) : NO_SPECIFIC_TIME_CODE_DATA },
         ]
-      case Tv2PieceType.GRAPHICS:
+      case PlayoutContentType.GRAPHICS:
         return this.getGraphicsTooltipContentFields(tv2Piece, media)
-      case Tv2PieceType.OVERLAY_GRAPHICS:
+      case PlayoutContentType.OVERLAY_GRAPHICS:
         return [
           { label: NAME_OF_PILOT_ELEMENT, value: tv2Piece.name },
           { label: AVAILABLE_FOR_PLAYOUT_LABEL, value: media ? YES_LABEL : NO_LABEL },
