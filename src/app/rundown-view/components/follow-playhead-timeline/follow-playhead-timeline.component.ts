@@ -95,7 +95,8 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
       const currentPieceHasSpanElement = part.pieces.some(piece => piece.lifespan === PieceLifespan.SPANNING_UNTIL_SEGMENT_END)
 
       if (previousPieceWithSpanElement >= 0 && !currentPieceHasSpanElement) {
-        part.pieces.push({ ...previousPart.pieces[previousPieceWithSpanElement], isSpanningSegment: true } as Piece)
+        const previousPieceSpanCopy: Piece = { ...previousPart.pieces[previousPieceWithSpanElement], start: 0 }
+        part.pieces.push({ ...previousPieceSpanCopy, isSpanningSegment: true } as Piece)
       }
       return part
     }, [])
