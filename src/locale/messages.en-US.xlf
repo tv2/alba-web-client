@@ -418,14 +418,6 @@
         <source>action-panel.rank.error</source>
         <target>The panel must have a rank provided.</target>
       </trans-unit>
-      <trans-unit id="7359740736604116767" datatype="html">
-        <source>triggers.selected-action.label</source>
-        <target>Selected action</target>
-      </trans-unit>
-      <trans-unit id="1450801184664685229" datatype="html">
-        <source>triggers.no-selected-action.label</source>
-        <target>No selected action</target>
-      </trans-unit>
       <trans-unit id="4104115551404451182" datatype="html">
         <source>dialog.button.activate</source>
         <target>Activate</target>
@@ -1016,10 +1008,7 @@
       </trans-unit>
       <trans-unit id="6475995402262064242" datatype="html">
         <source>panel-layout-configuration.import.info-message</source>
-        <target state="new">
-            Panel layout configurations are dependent on the correct Panel input modifiers and Macros existing in the system.
-            Before importing the layouts make sure that you have also imported the Modifiers and Macros.
-        </target>
+        <target state="new"> Panel layout configurations are dependent on the correct Panel input modifiers and Macros existing in the system. Before importing the layouts make sure that you have also imported the Modifiers and Macros. </target>
       </trans-unit>
       <trans-unit id="887665208763331572" datatype="html">
         <source>global.info.label</source>
@@ -1028,6 +1017,30 @@
       <trans-unit id="300398653454205640" datatype="html">
         <source>global.i-understand.label</source>
         <target state="new">I understand</target>
+      </trans-unit>
+      <trans-unit id="806934161904489352" datatype="html">
+        <source>edit-trigger.select-action.selector-button</source>
+        <target state="new">Action</target>
+      </trans-unit>
+      <trans-unit id="4873314852786628989" datatype="html">
+        <source>edit-trigger.select-macro.selector-button</source>
+        <target state="new">Macro</target>
+      </trans-unit>
+      <trans-unit id="1636695325007541487" datatype="html">
+        <source>edit-trigger.select-action.label</source>
+        <target state="new">Select action</target>
+      </trans-unit>
+      <trans-unit id="7319282619902504541" datatype="html">
+        <source>edit-trigger.select-action.placeholder</source>
+        <target state="new">No action selected</target>
+      </trans-unit>
+      <trans-unit id="5425065927858024255" datatype="html">
+        <source>edit-trigger.select-macro.label</source>
+        <target state="new">Select macro</target>
+      </trans-unit>
+      <trans-unit id="643329346448989940" datatype="html">
+        <source>edit-trigger.select-macro.placeholder</source>
+        <target state="new">No macro selected</target>
       </trans-unit>
     </body>
   </file>

@@ -418,14 +418,6 @@
         <source>action-panel.rank.error</source>
         <target>Panelet skal have en rank</target>
       </trans-unit>
-      <trans-unit id="7359740736604116767" datatype="html">
-        <source>triggers.selected-action.label</source>
-        <target>Valgt action</target>
-      </trans-unit>
-      <trans-unit id="1450801184664685229" datatype="html">
-        <source>triggers.no-selected-action.label</source>
-        <target>Ingen action valgt</target>
-      </trans-unit>
       <trans-unit id="4104115551404451182" datatype="html">
         <source>dialog.button.activate</source>
         <target>Aktiver</target>
@@ -1016,10 +1008,7 @@
       </trans-unit>
       <trans-unit id="6475995402262064242" datatype="html">
         <source>panel-layout-configuration.import.info-message</source>
-        <target state="new">
-            Panel layout konfigurationer er afhængige af, at de rigtige Panel input modifikatorer og Makroer er tilgængelige i systemet.
-            Sørg for at Modifikatorne og Makroerne er importeret før importering af Layoutsne.
-        </target>
+        <target state="new"> Panel layout konfigurationer er afhængige af, at de rigtige Panel input modifikatorer og Makroer er tilgængelige i systemet. Sørg for at Modifikatorne og Makroerne er importeret før importering af Layoutsne. </target>
       </trans-unit>
       <trans-unit id="887665208763331572" datatype="html">
         <source>global.info.label</source>
@@ -1028,6 +1017,30 @@
       <trans-unit id="300398653454205640" datatype="html">
         <source>global.i-understand.label</source>
         <target state="new">Jeg forstår</target>
+      </trans-unit>
+      <trans-unit id="806934161904489352" datatype="html">
+        <source>edit-trigger.select-action.selector-button</source>
+        <target state="new">Aktion</target>
+      </trans-unit>
+      <trans-unit id="4873314852786628989" datatype="html">
+        <source>edit-trigger.select-macro.selector-button</source>
+        <target state="new">Makro</target>
+      </trans-unit>
+      <trans-unit id="1636695325007541487" datatype="html">
+        <source>edit-trigger.select-action.label</source>
+        <target state="new">Vælg aktion</target>
+      </trans-unit>
+      <trans-unit id="7319282619902504541" datatype="html">
+        <source>edit-trigger.select-action.placeholder</source>
+        <target state="new">Ingen aktion er valgt</target>
+      </trans-unit>
+      <trans-unit id="5425065927858024255" datatype="html">
+        <source>edit-trigger.select-macro.label</source>
+        <target state="new">Vælg makro</target>
+      </trans-unit>
+      <trans-unit id="643329346448989940" datatype="html">
+        <source>edit-trigger.select-macro.placeholder</source>
+        <target state="new">Ingen makro valgt</target>
       </trans-unit>
     </body>
   </file>

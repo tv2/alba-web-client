@@ -52,32 +52,31 @@
         [isRequired]="true"
         i18n-errorMessage
         errorMessage="triggers.trigger-on.error" />
-      <div class="selected-action mb-1">
-        <ng-container i18n>triggers.selected-action.label</ng-container>
-        <sofie-required-mark />
-      </div>
-    </div>
-      <ng-container *ngIf="selectedAction; else noSelectedAction" [ngTemplateOutlet]="actionArguments" />
-      <ng-container *ngIf="doesSelectedActionHaveActionArguments()">
-        <ng-container [ngSwitch]="getSelectedActionArgumentType()">
-          <sofie-text-input
-            *ngSwitchCase="ActionArgumentSchemaType.STRING"
-            [label]="selectedAction?.argument?.name!"
-            [formControlName]="'actionArguments'"
-            [helpText]="selectedAction?.argument?.description!"
+
+      <sofie-button-group class="action-macro-selector-button-group">
+        <sofie-button (click)="switchToSelectAction()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.ACTION ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-action.selector-button</sofie-button>
+        <sofie-button (click)="switchToSelectMacro()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.MACRO ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-macro.selector-button</sofie-button>
+      </sofie-button-group>
+
+      <ng-container [ngSwitch]="keyboardMappingTypeBeingSelected">
+        <sofie-action-picker
+            *ngSwitchCase="KeyboardMappingType.ACTION"
+            i18n-label label="edit-trigger.select-action.label"
+            i18n-placeholder placeholder="edit-trigger.select-action.placeholder"
+            [actionIdFormControl]="getActionIdFormControl()"
+            [actionArgumentsFormControl]="getActionArgumentsFormControl()"
             [isRequired]="true"
-            [errorMessage]="selectedActionErrorMessage" />
-          <sofie-number-input
-            *ngSwitchCase="ActionArgumentSchemaType.NUMBER"
-            [label]="selectedAction?.argument?.name!"
-            [formControlName]="'actionArguments'"
-            [helpText]="selectedAction?.argument?.description!"
+        />
+        <sofie-macro-picker
+            *ngSwitchCase="KeyboardMappingType.MACRO"
+            i18n-label label="edit-trigger.select-macro.label"
+            i18n-placeholder placeholder="edit-trigger.select-macro.placeholder"
+            [macroIdFormControl]="getMacroIdFormControl()"
             [isRequired]="true"
-            [errorMessage]="selectedActionErrorMessage" />
-          </ng-container>
+        />
       </ng-container>
+    </div>
   </form>
-  <sofie-action-selector [selectedAction]="selectedAction" (actionSelected)="selectAction($event)" class="ps-5" />
 </sofie-row>
 <sofie-button-group>
   <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
@@ -88,18 +87,3 @@
   >
   <sofie-button (click)="saveAndClose()" [type]="'PRIMARY'" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</sofie-button>
 </sofie-button-group>
-
-<ng-template #actionArguments>
-  <sofie-row>
-    <sofie-action-box [action]="selectedAction!" />
-    <div class="selected-action-description ps-1">
-      {{ selectedAction!.description }}
-    </div>
-  </sofie-row>
-</ng-template>
-
-<ng-template #noSelectedAction>
-  <sofie-row>
-    <span i18n>triggers.no-selected-action.label</span>
-  </sofie-row>
-</ng-template>

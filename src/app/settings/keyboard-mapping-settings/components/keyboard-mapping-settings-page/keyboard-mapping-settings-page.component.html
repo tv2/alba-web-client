@@ -27,7 +27,10 @@
                     <sofie-rounded-box>{{ getShortcutName(keyboardMapping) }}</sofie-rounded-box>
                 </td>
                 <td>
-                    <sofie-rounded-box class="{{ keyboardMapping.action.metadata.contentType | actionColorClass }}">{{ keyboardMapping.action.name }} </sofie-rounded-box>
+                    <sofie-rounded-box *ngIf="keyboardMapping.type === KeyboardMappingType.ACTION; else macroBox" class="{{ keyboardMapping.action.metadata.contentType | actionColorClass }}">{{ keyboardMapping.action.name }} </sofie-rounded-box>
+                    <ng-template #macroBox>
+                      <sofie-rounded-box>{{ keyboardMapping.macro.name }}</sofie-rounded-box>
+                    </ng-template>
                 </td>
                 <td class="text-right">
                     <sofie-button-group>

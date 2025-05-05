@@ -1,7 +1,7 @@
 import { Component, Inject } from '@angular/core'
 import { EditKeyboardMappingResponse } from '../edit-keyboard-mapping/edit-keyboard-mapping.component'
-import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapping-settings-page.component'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
+import { KeyboardMapping } from '../../model/keyboard-mapping'
 
 @Component({
   // There is no selector because this component is only allowed to be called through the DialogService.
