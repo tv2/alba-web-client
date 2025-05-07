@@ -10,7 +10,7 @@ import { RundownStateService } from '../../core/services/rundown-state.service'
 import { Rundown } from '../../core/models/rundown'
 import { Tv2ActionParser } from '../../shared/abstractions/tv2-action-parser.service'
 import { SystemKeyBindingFactory } from '../factories/system-key-binding-factory.service'
-import { Tv2Action, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
+import { Tv2Action, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
 import { Logger } from '../../core/abstractions/logger.service'
 import { StyledKeyBinding } from '../../keyboard/value-objects/styled-key-binding'
 import { ActionService } from '../../shared/abstractions/action.service'
@@ -18,6 +18,7 @@ import { RundownMode } from '../../core/enums/rundown-mode'
 import { PlaceholderActionScope, PlaceholderActionType } from '../../shared/models/action-type'
 import { Segment } from '../../core/models/segment'
 import { TriggerType } from '../../shared/enums/trigger-type'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 const CAMERA_COLOR: string = 'var(--tv2-camera-color)'
 const REMOTE_COLOR: string = 'var(--tv2-remote-color)'
@@ -162,7 +163,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
         if (!onAirSegment) {
           break
         }
-        return action => Math.floor(action.rank) === onAirSegment.rank && placeholderAction.metadata.allowedContentTypes.includes(action.metadata.contentType)
+        return action => Math.floor(action.rank) === onAirSegment.rank && placeholderAction.metadata.allowedContentTypes.includes(action.metadata.playoutContent.type)
       }
       default: {
         this.logger.warn(`Placeholder scope ${placeholderAction.metadata.scope} is not supported.`)
@@ -206,37 +207,37 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Action): string {
-    if (action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN) {
+    if (action.metadata.playoutContent.type === PlayoutContentType.SPLIT_SCREEN) {
       return this.getBackgroundColorForSplitScreen(trigger, action)
     }
 
     if (trigger.data.overrideColor) {
       return trigger.data.overrideColor
     }
-    return this.getActionContentTypeBackgroundColor(action.metadata.contentType)
+    return this.getActionContentTypeBackgroundColor(action.metadata.playoutContent.type)
   }
 
-  private getActionContentTypeBackgroundColor(contentType: Tv2ActionContentType): string {
+  private getActionContentTypeBackgroundColor(contentType: PlayoutContentType): string {
     switch (contentType) {
-      case Tv2ActionContentType.CAMERA: {
+      case PlayoutContentType.CAMERA: {
         return CAMERA_COLOR
       }
-      case Tv2ActionContentType.REMOTE: {
+      case PlayoutContentType.REMOTE: {
         return REMOTE_COLOR
       }
-      case Tv2ActionContentType.SPLIT_SCREEN: {
+      case PlayoutContentType.SPLIT_SCREEN: {
         return SPLIT_SCREEN_COLOR
       }
-      case Tv2ActionContentType.REPLAY: {
+      case PlayoutContentType.REPLAY: {
         return REPLAY_COLOR
       }
-      case Tv2ActionContentType.VIDEO_CLIP: {
+      case PlayoutContentType.VIDEO_CLIP: {
         return VIDEO_CLIP_COLOR
       }
-      case Tv2ActionContentType.GRAPHICS: {
+      case PlayoutContentType.GRAPHICS: {
         return GRAPHICS_COLOR
       }
-      case Tv2ActionContentType.TRANSITION: {
+      case PlayoutContentType.TRANSITION: {
         return TRANSITION_COLOR
       }
       default: {
@@ -259,7 +260,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private isInsertIntoSplitScreenAction(action: Tv2Action): action is Tv2InsertIntoSplitScreenAction {
-    return action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
+    return action.metadata.playoutContent.type === PlayoutContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
   }
 
   private onActionsChanged(): void {

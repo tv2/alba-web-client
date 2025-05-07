@@ -50,10 +50,10 @@ import { NotificationPanelComponent } from './components/notification-panel/noti
 import { NotificationCardComponent } from './components/notification-card/notification-card.component'
 import { NotificationPopupContainerComponent } from './components/notification-popup-container/notification-popup-container.component'
 import { NotificationIconComponent } from './components/notification-icon/notification-icon.component'
-import { TranslateActionTypePipe } from './pipes/translate-action-type.pipe'
+import { TranslatePlayoutContentTypePipe } from './pipes/translate-action-type.pipe'
 import { CardComponent } from './components/card/card.component'
 import { TableComponent } from './components/table/table.component'
-import { ActionColorClassPipe } from './pipes/action-color.pipe'
+import { PlayoutContentColorClassPipe } from './pipes/action-color.pipe'
 import { SidebarContainerComponent } from './components/sidebar-container/sidebar-container.component'
 import { TextInputComponent } from './components/text-input/text-input.component'
 import { NumberInputComponent } from './components/number-input/number-input.component'
@@ -100,7 +100,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     ConfirmationDialogComponent,
     MinimumPipe,
     MaximumPipe,
-    TranslateActionTypePipe,
+    TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
     SofieLogoComponent,
     SpacerComponent,
@@ -120,7 +120,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     CardComponent,
     TableComponent,
     RoundedBoxComponent,
-    ActionColorClassPipe,
+    PlayoutContentColorClassPipe,
     SidebarContainerComponent,
     TextInputComponent,
     NumberInputComponent,
@@ -153,7 +153,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     CommonModule,
     HeaderComponent,
     MinimumPipe,
-    TranslateActionTypePipe,
+    TranslatePlayoutContentTypePipe,
     MaximumPipe,
     FormatKeyboardKeysPipe,
     TimerPipe,
@@ -174,7 +174,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     CardComponent,
     TableComponent,
     RoundedBoxComponent,
-    ActionColorClassPipe,
+    PlayoutContentColorClassPipe,
     ButtonGroupComponent,
     MultiSelectComponent,
     JsonImportButtonComponent,
@@ -227,7 +227,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MediaStateService,
     RundownNavigationService,
     TimerPipe,
-    TranslateActionTypePipe,
+    TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
     ActionRankService,
   ],

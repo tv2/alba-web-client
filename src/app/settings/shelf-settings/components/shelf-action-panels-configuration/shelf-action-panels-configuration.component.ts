@@ -3,14 +3,14 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { ShelfActionPanelConfiguration, ShelfConfiguration } from '../../../../shared/models/shelf-configuration'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { SelectOption } from '../../../../shared/models/select-option'
-import { Tv2ActionContentType } from '../../../../shared/models/tv2-action'
 import { ConfigurationService } from '../../../../shared/services/configuration.service'
 import { ConfigurationParser } from '../../../../shared/abstractions/configuration-parser.service'
 import { DialogService } from '../../../../shared/services/dialog.service'
-import { TranslateActionTypePipe } from '../../../../shared/pipes/translate-action-type.pipe'
+import { TranslatePlayoutContentTypePipe } from '../../../../shared/pipes/translate-action-type.pipe'
 import { NotificationService } from '../../../../shared/services/notification.service'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { EditShelfActionPanelConfigurationDialogComponent } from '../edit-shelf-action-panel-confinguration-dialog/edit-shelf-action-panel-configuration-dialog.component'
+import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 
 @Component({
   selector: 'sofie-shelf-action-panels-configuration',
@@ -44,15 +44,15 @@ export class ShelfActionPanelsConfigurationComponent implements OnInit {
   ]
 
   public actionPanelNameSearchQuery: string
-  public actionContentMultiSelectOptions: SelectOption<Tv2ActionContentType>[] = []
+  public actionContentMultiSelectOptions: SelectOption<PlayoutContentType>[] = []
 
-  private actionContentSearchQuery: Tv2ActionContentType[] = []
+  private playoutContentSearchQuery: PlayoutContentType[] = []
 
   constructor(
     private readonly configurationService: ConfigurationService,
     private readonly configurationParser: ConfigurationParser,
     private readonly dialogService: DialogService,
-    private readonly translationActionTypePipe: TranslateActionTypePipe,
+    private readonly translationActionTypePipe: TranslatePlayoutContentTypePipe,
     private readonly notificationService: NotificationService
   ) {}
 
@@ -60,11 +60,11 @@ export class ShelfActionPanelsConfigurationComponent implements OnInit {
     this.actionContentMultiSelectOptions = this.createActionContentMultiSelectOptions()
   }
 
-  private createActionContentMultiSelectOptions(): SelectOption<Tv2ActionContentType>[] {
-    return Object.values(Tv2ActionContentType).map(actionContent => {
+  private createActionContentMultiSelectOptions(): SelectOption<PlayoutContentType>[] {
+    return Object.values(PlayoutContentType).map(playoutContentType => {
       return {
-        name: this.translationActionTypePipe.transform(actionContent),
-        value: actionContent,
+        name: this.translationActionTypePipe.transform(playoutContentType),
+        value: playoutContentType,
       }
     })
   }
@@ -165,8 +165,8 @@ export class ShelfActionPanelsConfigurationComponent implements OnInit {
     )
   }
 
-  public updateActionContentQuery(actionContentQuery: Tv2ActionContentType[]): void {
-    this.actionContentSearchQuery = actionContentQuery
+  public updateActionContentQuery(playoutContentQuery: PlayoutContentType[]): void {
+    this.playoutContentSearchQuery = playoutContentQuery
   }
 
   public doesActionPanelMatchSearchFilter(actionPanel: ShelfActionPanelConfiguration): boolean {
@@ -183,9 +183,9 @@ export class ShelfActionPanelsConfigurationComponent implements OnInit {
   }
 
   private doesActionPanelMatchActionContentSearchQuery(actionPanel: ShelfActionPanelConfiguration): boolean {
-    if (this.actionContentSearchQuery.length === 0) {
+    if (this.playoutContentSearchQuery.length === 0) {
       return true
     }
-    return actionPanel.actionFilter.some(filter => this.actionContentSearchQuery.includes(filter))
+    return actionPanel.actionFilter.some(filter => this.playoutContentSearchQuery.includes(filter))
   }
 }

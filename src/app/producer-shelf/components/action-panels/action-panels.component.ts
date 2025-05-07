@@ -155,7 +155,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
       .map(actionPanel => {
         return {
           name: actionPanel.name,
-          actions: this.actions.filter(action => !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.contentType)).sort((a, b) => a.rank - b.rank),
+          actions: this.actions.filter(action => !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.playoutContent.type)).sort((a, b) => a.rank - b.rank),
         }
       })
   }

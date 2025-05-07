@@ -4,9 +4,10 @@ import { ActionService } from '../abstractions/action.service'
 import { Injectable } from '@angular/core'
 import { ConnectionStatusObserver } from '../../core/services/connection-status-observer.service'
 import { Logger } from '../../core/abstractions/logger.service'
-import { Tv2ActionContentType, Tv2ContentPlaceholderAction } from '../models/tv2-action'
 import { PlaceholderActionScope, PlaceholderActionType } from '../models/action-type'
 import { ActionEventObserver } from '../../core/services/action-event-observer.service'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
+import { Tv2ContentPlaceholderAction } from '../models/tv2-action'
 
 const SYSTEM_ACTIONS_ID: string = 'SYSTEM_ACTIONS_ID'
 
@@ -130,9 +131,11 @@ export class ActionStateService {
         description: 'The n-th Graphics in the OnAir Segment to select. 1 = first, 2 = second etc...',
       },
       metadata: {
-        contentType: Tv2ActionContentType.PLACEHOLDER,
+        playoutContent: {
+          type: PlayoutContentType.PLACEHOLDER,
+        },
         scope: PlaceholderActionScope.ON_AIR_SEGMENT,
-        allowedContentTypes: [Tv2ActionContentType.GRAPHICS],
+        allowedContentTypes: [PlayoutContentType.GRAPHICS],
       },
     }
   }

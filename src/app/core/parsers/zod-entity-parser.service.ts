@@ -8,7 +8,7 @@ import { Tv2OutputLayer } from '../models/tv2-output-layer'
 import { Tv2Piece } from '../models/tv2-piece'
 import { RundownTimingType } from '../enums/rundown-timing-type'
 import { Tv2AudioMode } from '../enums/tv2-audio-mode'
-import { Tv2Action, Tv2ActionContentType } from '../../shared/models/tv2-action'
+import { Tv2Action } from '../../shared/models/tv2-action'
 import { Media } from '../../shared/services/media'
 import { PartActionType, PieceActionType } from '../../shared/models/action-type'
 import { SystemInformation } from '../../shared/models/system-information'
@@ -164,7 +164,9 @@ export class ZodEntityParser implements EntityParser {
     rank: zod.number(),
     type: zod.nativeEnum(PartActionType).or(zod.nativeEnum(PieceActionType)),
     metadata: zod.object({
-      contentType: zod.nativeEnum(Tv2ActionContentType),
+      playoutContent: zod.object({
+        type: zod.nativeEnum(PlayoutContentType),
+      }),
     }),
   })
 

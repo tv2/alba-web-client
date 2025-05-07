@@ -3,7 +3,7 @@ import { KeyEventType } from 'src/app/keyboard/value-objects/key-event-type'
 import { ActionTrigger } from 'src/app/shared/models/trigger'
 import { PartActionType } from 'src/app/shared/models/action-type'
 import { KeyboardTriggerData } from 'src/app/shared/models/keyboard-trigger-data'
-import { Tv2ActionContentType, Tv2PartAction, Tv2VideoClipAction } from 'src/app/shared/models/tv2-action'
+import { Tv2PartAction, Tv2VideoClipAction } from 'src/app/shared/models/tv2-action'
 import { RundownMode } from '../../core/enums/rundown-mode'
 import { RundownTimingType } from '../../core/enums/rundown-timing-type'
 import { Part } from '../../core/models/part'
@@ -17,6 +17,7 @@ import { StudioConfiguration } from '../../shared/models/studio-configuration'
 import { Media } from '../../shared/services/media'
 import { TakeMode } from 'src/app/core/enums/take-mode'
 import { TriggerType } from '../../shared/enums/trigger-type'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 type AugmentedPiece = Piece & {
   isSpanningSegment?: boolean
@@ -115,7 +116,9 @@ export class TestEntityFactory {
       type: PartActionType.INSERT_PART_AS_ON_AIR,
       description: 'action-description',
       metadata: {
-        contentType: Tv2ActionContentType.CAMERA,
+        playoutContent: {
+          type: PlayoutContentType.CAMERA,
+        },
       },
       ...trigger,
     }
@@ -138,7 +141,9 @@ export class TestEntityFactory {
       id: `actionId_${fileName ?? 'someFileName'}`,
       name: name ?? 'actionName',
       metadata: {
-        contentType: Tv2ActionContentType.VIDEO_CLIP,
+        playoutContent: {
+          type: PlayoutContentType.VIDEO_CLIP,
+        },
         fileName: fileName ?? 'someFileName',
       },
     } as Tv2VideoClipAction
