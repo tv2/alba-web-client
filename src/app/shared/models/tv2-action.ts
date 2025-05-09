@@ -27,21 +27,6 @@ export interface Tv2PieceAction extends PieceAction {
   }
 }
 
-// export enum Tv2ActionContentType {
-//   SYSTEM = 'SYSTEM',
-//   CAMERA = 'CAMERA',
-//   REMOTE = 'REMOTE',
-//   VIDEO_CLIP = 'VIDEO_CLIP',
-//   TRANSITION = 'TRANSITION',
-//   GRAPHICS = 'GRAPHICS',
-//   AUDIO = 'AUDIO',
-//   SPLIT_SCREEN = 'SPLIT_SCREEN',
-//   REPLAY = 'REPLAY',
-//   ROBOT = 'ROBOT',
-//   PLACEHOLDER = 'PLACEHOLDER',
-//   UNKNOWN = 'UNKNOWN',
-// }
-
 export interface Tv2VideoClipAction extends Tv2PartAction {
   metadata: {
     playoutContent: {
