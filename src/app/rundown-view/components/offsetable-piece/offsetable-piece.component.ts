@@ -136,7 +136,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
   public get pieceTypeModifierClass(): string {
     const piece: Tv2Piece = this.piece as Tv2Piece
-    return [piece.metadata.type.toLowerCase().replace(/_/g, '-'), (piece.metadata.audioMode ?? Tv2AudioMode.FULL).toLowerCase().replace('_', '-')].join(' ')
+    return [piece.metadata.playoutContent.type.toLowerCase().replace(/_/g, '-'), (piece.metadata.audioMode ?? Tv2AudioMode.FULL).toLowerCase().replace('_', '-')].join(' ')
   }
 
   public isMediaUnavailable(): boolean {
