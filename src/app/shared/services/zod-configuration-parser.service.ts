@@ -2,7 +2,7 @@ import { ConfigurationParser } from '../abstractions/configuration-parser.servic
 import { ShelfConfiguration } from '../models/shelf-configuration'
 import { StudioConfiguration } from '../models/studio-configuration'
 import * as zod from 'zod'
-import { Tv2ActionContentType } from '../models/tv2-action'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 export class ZodConfigurationParser extends ConfigurationParser {
   private readonly studioConfigurationParser = zod.object({
@@ -23,7 +23,7 @@ export class ZodConfigurationParser extends ConfigurationParser {
     id: zod.string(),
     name: zod.string(),
     rank: zod.number(),
-    actionFilter: zod.nativeEnum(Tv2ActionContentType).array(),
+    actionFilter: zod.nativeEnum(PlayoutContentType).array(),
   })
 
   private readonly shelfConfigurationParser = zod.object({

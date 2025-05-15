@@ -1,31 +1,31 @@
 import { Pipe, PipeTransform } from '@angular/core'
-import { Tv2ActionContentType } from '../models/tv2-action'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 @Pipe({
-  name: 'translateActionType',
+  name: 'translatePlayoutContentType',
 })
-export class TranslateActionTypePipe implements PipeTransform {
-  public transform(value: Tv2ActionContentType): string {
+export class TranslatePlayoutContentTypePipe implements PipeTransform {
+  public transform(value: PlayoutContentType): string {
     switch (value) {
-      case Tv2ActionContentType.AUDIO:
+      case PlayoutContentType.AUDIO:
         return $localize`global.audio.label`
-      case Tv2ActionContentType.REMOTE:
+      case PlayoutContentType.REMOTE:
         return $localize`global.remote.label`
-      case Tv2ActionContentType.CAMERA:
+      case PlayoutContentType.CAMERA:
         return $localize`global.camera.label`
-      case Tv2ActionContentType.GRAPHICS:
+      case PlayoutContentType.GRAPHICS:
         return $localize`global.graphics.label`
-      case Tv2ActionContentType.REPLAY:
+      case PlayoutContentType.REPLAY:
         return $localize`global.replay.label`
-      case Tv2ActionContentType.ROBOT:
+      case PlayoutContentType.ROBOT:
         return $localize`global.robot.label`
-      case Tv2ActionContentType.SPLIT_SCREEN:
+      case PlayoutContentType.SPLIT_SCREEN:
         return $localize`global.split-screen.label`
-      case Tv2ActionContentType.TRANSITION:
+      case PlayoutContentType.TRANSITION:
         return $localize`global.transition.label`
-      case Tv2ActionContentType.UNKNOWN:
+      case PlayoutContentType.UNKNOWN:
         return $localize`global.unknown.label`
-      case Tv2ActionContentType.VIDEO_CLIP:
+      case PlayoutContentType.VIDEO_CLIP:
         return $localize`global.video-clip.label`
       default:
         return value

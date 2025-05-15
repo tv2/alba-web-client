@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core'
 import { Segment } from '../../core/models/segment'
 import { ActionService } from '../../shared/abstractions/action.service'
-import { Tv2Action, Tv2ActionContentType, Tv2VideoClipAction } from '../../shared/models/tv2-action'
+import { Tv2Action, Tv2VideoClipAction } from '../../shared/models/tv2-action'
 import { MiniShelfNavigationService } from './mini-shelf-navigation.service'
 import { Rundown } from '../../core/models/rundown'
 import { ActionStateService } from '../../shared/services/action-state.service'
 import { Action } from '../../shared/models/action'
 import { Logger } from '../../core/abstractions/logger.service'
 import { NotificationService } from '../../shared/services/notification.service'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 @Injectable()
 export class MiniShelfCycleService {
@@ -40,7 +41,7 @@ export class MiniShelfCycleService {
       throw new Error('Unable to extract video clip filename.')
     }
     const videoClipAction: Action | undefined = rundownActions.find(
-      action => segment.name === action.name && action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP && (action as Tv2VideoClipAction).metadata.fileName === videoClipFilename
+      action => segment.name === action.name && action.metadata.playoutContent.type === PlayoutContentType.VIDEO_CLIP && (action as Tv2VideoClipAction).metadata.fileName === videoClipFilename
     )
     if (!videoClipAction) {
       throw new Error('Unable to find video clip action.')

@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Trigger } from 'src/app/shared/models/trigger'
 import { TriggerStateService } from 'src/app/core/services/trigger-state.service'
 import { Subject, takeUntil } from 'rxjs'
-import { Tv2ActionContentType, Tv2PartAction } from 'src/app/shared/models/tv2-action'
+import { Tv2PartAction } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
 import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -20,6 +20,7 @@ import { TriggerType } from '../../../../shared/enums/trigger-type'
 import { KeyboardMapping, KeyboardMappingType } from '../../model/keyboard-mapping'
 import { Macro } from '../../../../shared/models/macro'
 import { MacroStateService } from '../../../../core/services/macro-state.service'
+import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 
 @Component({
   selector: 'sofie-keyboard-mapping-settings-page',
@@ -118,7 +119,9 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       rank: 0,
       type: PartActionType.INSERT_PART_AS_NEXT,
       metadata: {
-        contentType: Tv2ActionContentType.UNKNOWN,
+        playoutContent: {
+          type: PlayoutContentType.UNKNOWN,
+        },
       },
     }
   }

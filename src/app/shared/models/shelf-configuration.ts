@@ -1,4 +1,4 @@
-import { Tv2ActionContentType } from './tv2-action'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 export interface ShelfConfiguration {
   id: string
@@ -11,5 +11,5 @@ export interface ShelfActionPanelConfiguration {
   id: string
   name: string
   rank: number
-  actionFilter: Tv2ActionContentType[]
+  actionFilter: PlayoutContentType[]
 }
