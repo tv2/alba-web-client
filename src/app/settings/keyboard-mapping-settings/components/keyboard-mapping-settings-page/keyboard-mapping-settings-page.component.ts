@@ -47,7 +47,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.trigger.data.mappedToKeys?.toString().localeCompare(b.trigger.data.mappedToKeys?.toString() ?? '') ?? 0,
     },
     {
-      name: 'Action',
+      name: 'Action/Macro',
       sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => this.getKeyboardMappingName(a).localeCompare(this.getKeyboardMappingName(b)),
     },
   ]

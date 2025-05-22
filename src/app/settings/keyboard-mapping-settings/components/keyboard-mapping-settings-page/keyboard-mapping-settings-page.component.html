@@ -29,7 +29,7 @@
                 <td>
                     <sofie-rounded-box *ngIf="keyboardMapping.type === KeyboardMappingType.ACTION; else macroBox" class="{{ keyboardMapping.action.metadata.playoutContent.type | playoutContentColorClass }}">{{ keyboardMapping.action.name }} </sofie-rounded-box>
                     <ng-template #macroBox>
-                      <sofie-rounded-box>{{ keyboardMapping.macro.name }}</sofie-rounded-box>
+                      <sofie-rounded-box class="macro-color">{{ keyboardMapping.macro.name }}</sofie-rounded-box>
                     </ng-template>
                 </td>
                 <td class="text-right">

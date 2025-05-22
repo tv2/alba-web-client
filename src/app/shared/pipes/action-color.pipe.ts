@@ -6,7 +6,6 @@ import { PlayoutContentType } from '../../core/enums/playout-content-type'
 })
 export class PlayoutContentColorClassPipe implements PipeTransform {
   public transform(value: PlayoutContentType): string {
-    console.log(value)
     switch (value) {
       case PlayoutContentType.CAMERA: {
         return 'camera-color'
