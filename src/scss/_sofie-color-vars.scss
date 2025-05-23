@@ -14,6 +14,7 @@ body {
   --yellow-color: #ffea00;
   --blue-color: #0f5be9;
   --purple-color: #7042c5;
+  --brown-color: #8A5A45FF;
   --attention-color: #ffba00;
   --info-color: var(--blue-color);
   --orangered-color: orangered;
@@ -39,7 +40,7 @@ body {
   --tv2-video-clip-color: #1769ff;
   --tv2-manus-color: #370020;
   --tv2-video-missing-source-gradient-color: #9c2720;
-  --tv2-macro-color: #8a5a45;
+  --tv2-macro-color: var(--brown-color);
 
   --scrollbar-color: inherit;
   --scrollbar-thumb-color: var(--gray-color);
