@@ -16,6 +16,7 @@ export class PlayoutContentColorClassPipe implements PipeTransform {
       case PlayoutContentType.REPLAY: {
         return 'replay-color'
       }
+      case PlayoutContentType.SPLIT_SCREEN_INPUT:
       case PlayoutContentType.SPLIT_SCREEN: {
         return 'split-screen-color'
       }
