@@ -14,7 +14,7 @@ import { Icon, IconSize } from '../../../shared/enums/icon'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 
 @Component({
-  selector: 'sofie-on-air-details-panel',
+  selector: 'alba-on-air-details-panel',
   templateUrl: './on-air-details-panel.component.html',
   styleUrls: ['./on-air-details-panel.component.scss'],
 })

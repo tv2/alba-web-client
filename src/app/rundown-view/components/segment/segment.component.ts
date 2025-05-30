@@ -15,7 +15,7 @@ const PIXELS_PER_SECOND_STEP_FACTOR: number = 1.5
 const INITIAL_PIXELS_PER_SECOND: number = MINIMUM_PIXELS_PER_SECOND * Math.pow(PIXELS_PER_SECOND_STEP_FACTOR, 3)
 
 @Component({
-  selector: 'sofie-segment',
+  selector: 'alba-segment',
   templateUrl: './segment.component.html',
   styleUrls: ['./segment.component.scss'],
 })

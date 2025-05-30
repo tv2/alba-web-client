@@ -9,7 +9,7 @@
 
   &.ng-valid,
   &.ng-untouched {
-    sofie-error-message {
+    alba-error-message {
       display: none;
     }
   }
@@ -37,7 +37,7 @@ input {
 .input {
   position: relative;
 
-  sofie-icon-button {
+  alba-icon-button {
     position: absolute;
     right: 10px;
     top: 8px;

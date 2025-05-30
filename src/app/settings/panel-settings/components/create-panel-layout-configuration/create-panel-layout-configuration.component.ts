@@ -5,7 +5,7 @@ import { PanelModel, PanelType, SkaarhojModel } from '../../models/panel-enums'
 import { SelectOption } from '../../../../shared/models/select-option'
 
 @Component({
-  selector: 'sofie-create-panel-layout-configuration',
+  selector: 'alba-create-panel-layout-configuration',
   templateUrl: './create-panel-layout-configuration.component.html',
 })
 export class CreatePanelLayoutConfigurationComponent implements OnInit {

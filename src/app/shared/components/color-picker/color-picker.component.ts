@@ -6,7 +6,7 @@ const DEFAULT_COLOR: string = '#FFFFFF00'
 const NO_COLOR: string = ''
 
 @Component({
-  selector: 'sofie-color-picker',
+  selector: 'alba-color-picker',
   templateUrl: './color-picker.component.html',
   styleUrls: ['./color-picker.component.scss'],
   providers: [

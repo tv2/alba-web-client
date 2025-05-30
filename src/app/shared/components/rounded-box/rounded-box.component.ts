@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core'
 
 @Component({
-  selector: 'sofie-rounded-box',
+  selector: 'alba-rounded-box',
   templateUrl: './rounded-box.component.html',
   styleUrls: ['./rounded-box.component.scss'],
 })

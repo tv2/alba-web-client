@@ -4,7 +4,7 @@ import { ContextMenuOption } from '../../../shared/models/context-menu-option'
 import { RundownService } from '../../../core/abstractions/rundown.service'
 
 @Component({
-  selector: 'sofie-part-context-menu',
+  selector: 'alba-part-context-menu',
   templateUrl: './part-context-menu.component.html',
 })
 export class PartContextMenuComponent {

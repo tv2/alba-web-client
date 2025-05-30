@@ -7,7 +7,7 @@ import { ConnectionErrorService } from './services/connection-error.service'
 import { Tv2OutputLayerService } from './services/tv2-output-layer.service'
 import { MinimumPipe } from './pipes/minimum.pipe'
 import { MaximumPipe } from './pipes/maximum.pipe'
-import { SofieLogoComponent } from './components/sofie-logo/sofie-logo.component'
+import { AlbaLogoComponent } from './components/alba-logo/alba-logo.component'
 import { SpacerComponent } from './components/spacer/spacer.component'
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome'
 import { IconButtonComponent } from './components/icon-button/icon-button.component'
@@ -102,7 +102,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MaximumPipe,
     TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
-    SofieLogoComponent,
+    AlbaLogoComponent,
     SpacerComponent,
     IconButtonComponent,
     DraggableShelfComponent,
@@ -157,7 +157,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MaximumPipe,
     FormatKeyboardKeysPipe,
     TimerPipe,
-    SofieLogoComponent,
+    AlbaLogoComponent,
     SpacerComponent,
     IconButtonComponent,
     DraggableShelfComponent,

@@ -1,7 +1,7 @@
 import { Component, ContentChild, Input, TemplateRef } from '@angular/core'
 
 @Component({
-  selector: 'sofie-tab',
+  selector: 'alba-tab',
   template: '',
 })
 export class TabComponent {

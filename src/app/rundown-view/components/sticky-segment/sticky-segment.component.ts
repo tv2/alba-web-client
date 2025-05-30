@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ElementRef, Input, OnDestroy } from '@angular
 import { Segment } from '../../../core/models/segment'
 
 @Component({
-  selector: 'sofie-sticky-segment',
+  selector: 'alba-sticky-segment',
   templateUrl: './sticky-segment.component.html',
   styleUrls: ['./sticky-segment.component.scss'],
 })

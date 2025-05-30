@@ -1,12 +1,12 @@
 <form [formGroup]="form" class="mb-3">
-  <sofie-text-input
+  <alba-text-input
     i18n-label
     label="action-panel.panel-name.label"
     [formControlName]="'name'"
     [isRequired]="true"
     i18n-errorMessage
     errorMessage="action-panel.name.error" />
-  <sofie-multi-select
+  <alba-multi-select
     i18n-label
     label="global.filters.label"
     [formControlName]="'actionFilter'"
@@ -14,7 +14,7 @@
     [isRequired]="true"
     i18n-errorMessage
     errorMessage="action-panel.action-filter.error" />
-  <sofie-number-input
+  <alba-number-input
     i18n-label
     label="action-panel.rank.label"
     [formControlName]="'rank'"
@@ -23,8 +23,8 @@
     errorMessage="action-panel.rank.error" />
 </form>
 
-<sofie-button-group>
-  <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
-  <sofie-spacer />
-  <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" i18n [tooltip]="invalidControlsErrorMessage">common.save</sofie-button>
-</sofie-button-group>
+<alba-button-group>
+  <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
+  <alba-spacer />
+  <alba-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" i18n [tooltip]="invalidControlsErrorMessage">common.save</alba-button>
+</alba-button-group>

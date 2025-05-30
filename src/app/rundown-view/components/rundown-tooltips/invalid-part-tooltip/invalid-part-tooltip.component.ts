@@ -3,7 +3,7 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { Invalidity } from '../../../../core/models/invalidity'
 
 @Component({
-  selector: 'sofie-invalid-part-tooltip',
+  selector: 'alba-invalid-part-tooltip',
   templateUrl: './invalid-part-tooltip.component.html',
   styleUrls: ['./invalid-part-tooltip.component.scss'],
 })

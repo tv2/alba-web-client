@@ -6,5 +6,5 @@ export const environment: Environment = {
   apiBaseUrl: `http://${window.location.hostname}:3010/tv2-server/api`,
   logLevel: LogLevel.DEBUG,
   eventStreamUrl: `ws://${window.location.hostname}:3010/tv2-server/ws`,
-  sofieBaseUrl: 'http://localhost:3000',
+  sofieCoreBaseUrl: 'http://localhost:3000',
 }

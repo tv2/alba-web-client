@@ -5,7 +5,7 @@ import { StudioConfiguration } from 'src/app/shared/models/studio-configuration'
 import { Icon, IconSize } from 'src/app/shared/enums/icon'
 
 @Component({
-  selector: 'sofie-video-hover-scrub',
+  selector: 'alba-video-hover-scrub',
   templateUrl: './video-hover-scrub.component.html',
   styleUrls: ['./video-hover-scrub.component.scss'],
 })

@@ -8,7 +8,7 @@ import { PanelInputModifierStateService } from '../../services/panel-input-modif
 import { SelectOption } from '../../../../shared/models/select-option'
 
 @Component({
-  selector: 'sofie-edit-panel-layout-configuration',
+  selector: 'alba-edit-panel-layout-configuration',
   templateUrl: './edit-panel-layout-configuration.component.html',
   styleUrls: ['./edit-panel-layout-configuration.component.scss'],
 })

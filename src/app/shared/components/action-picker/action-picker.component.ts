@@ -6,7 +6,7 @@ import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@ang
 import { ActionArgumentSchemaType } from '../../models/action'
 
 @Component({
-  selector: 'sofie-action-picker',
+  selector: 'alba-action-picker',
   templateUrl: './action-picker.component.html',
   styleUrls: ['./action-picker.component.scss'],
 })

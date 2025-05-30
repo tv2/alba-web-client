@@ -10,7 +10,7 @@ import { TimeService } from '../../../core/abstractions/time-service'
 const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
 
 @Component({
-  selector: 'sofie-scrollable-timeline',
+  selector: 'alba-scrollable-timeline',
   templateUrl: './scrollable-timeline.component.html',
   styleUrls: ['./scrollable-timeline.component.scss'],
 })

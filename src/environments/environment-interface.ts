@@ -5,5 +5,5 @@ export interface Environment {
   apiBaseUrl: string
   logLevel: LogLevel
   eventStreamUrl: string
-  sofieBaseUrl: string
+  sofieCoreBaseUrl: string
 }

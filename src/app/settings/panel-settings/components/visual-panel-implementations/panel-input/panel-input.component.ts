@@ -2,7 +2,7 @@ import { Component, EventEmitter, HostListener, Input, Output } from '@angular/c
 import { PanelInputConfiguration, PanelInputType } from '../../../models/panel-input-configuration'
 
 @Component({
-  selector: 'sofie-panel-input',
+  selector: 'alba-panel-input',
   templateUrl: './panel-input.component.html',
   styleUrls: ['./panel-input.component.scss'],
 })

@@ -8,7 +8,7 @@ import { ConnectionStatusObserver } from '../../../core/services/connection-stat
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 
 @Component({
-  selector: 'sofie-notification-panel',
+  selector: 'alba-notification-panel',
   templateUrl: './notification-panel.component.html',
   styleUrls: ['./notification-panel.component.scss'],
   animations: [

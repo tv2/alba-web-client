@@ -1,10 +1,10 @@
-<sofie-timeline-markers
+<alba-timeline-markers
     [time]="time - prePlayheadDurationInMs | maximum: 0"
     [pixelsPerSecond]="pixelsPerSecond"
 />
 
 <div class="parts">
-    <sofie-offsetable-part
+    <alba-offsetable-part
             *ngFor="let previousPart of previousParts; trackBy: trackPart"
             [part]="previousPart"
             [outputLayers]="outputLayers"
@@ -15,7 +15,7 @@
             [isAutoNextStarted]="isAutoNextStarted"
     />
 
-    <sofie-offsetable-part
+    <alba-offsetable-part
             *ngIf="onAirPart"
             [part]="onAirPart"
             [outputLayers]="outputLayers"
@@ -28,7 +28,7 @@
             [isAutoNextStarted]="isAutoNextStarted"
     />
 
-    <sofie-offsetable-part
+    <alba-offsetable-part
             *ngFor="let futurePart of futureParts; trackBy: trackPart"
             [part]="futurePart"
             [outputLayers]="outputLayers"
@@ -39,18 +39,18 @@
             [isAutoNextStarted]="isAutoNextStarted"
     />
 
-    <sofie-segment-end-indicator
+    <alba-segment-end-indicator
             [lastPartInSegment]="segment.parts[segment.parts.length - 1]"
     />
 </div>
 
-<sofie-timeline-playhead
+<alba-timeline-playhead
         [time]="time | minimum: prePlayheadDurationInMs"
         [pixelsPerSecond]="pixelsPerSecond"
         [timerDurationInMs]="shouldShowPartCountdown && remainingDurationInMsForOnAirPart !== undefined ? -remainingDurationInMsForOnAirPart! : undefined"
 />
 
-<sofie-editorial-line
+<alba-editorial-line
     *ngIf="segment.expectedDurationInMs !== undefined && time - prePlayheadDurationInMs <= segment.expectedDurationInMs"
     [expectedDurationInMs]="segment.expectedDurationInMs"
     [pixelsPerSecond]="pixelsPerSecond"

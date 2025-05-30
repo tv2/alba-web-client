@@ -14,7 +14,7 @@ const ACTION_ID_FORM_CONTROL: string = 'actionId'
 const ACTION_ARGUMENTS_FORM_CONTROL: string = 'actionArguments'
 
 @Component({
-  selector: 'sofie-edit-macro',
+  selector: 'alba-edit-macro',
   templateUrl: './edit-macro.component.html',
   styleUrls: ['./edit-macro.component.scss'],
 })

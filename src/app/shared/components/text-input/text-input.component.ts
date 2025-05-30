@@ -3,7 +3,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { Icon, IconSize } from '../../enums/icon'
 
 @Component({
-  selector: 'sofie-text-input',
+  selector: 'alba-text-input',
   templateUrl: './text-input.component.html',
   styleUrls: ['text-input.component.scss'],
   providers: [

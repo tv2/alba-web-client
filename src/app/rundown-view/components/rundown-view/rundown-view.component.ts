@@ -15,7 +15,7 @@ import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 
 @Component({
-  selector: 'sofie-rundown-view',
+  selector: 'alba-rundown-view',
   templateUrl: './rundown-view.component.html',
   styleUrls: ['./rundown-view.component.scss'],
 })

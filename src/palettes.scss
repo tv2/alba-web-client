@@ -1,6 +1,6 @@
 @use '@angular/material' as mat;
 
-$sofie-blue: (
+$alba-blue: (
     50 : #e3edff,
     100 : #b9d2ff,
     200 : #8bb4ff,
@@ -33,16 +33,16 @@ $sofie-blue: (
     )
 );
 
-$sofie-primary: mat.define-palette($sofie-blue, 500);
-$sofie-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
-$sofie-danger: mat.define-palette(mat.$red-palette, 800);
+$alba-primary: mat.define-palette($alba-blue, 500);
+$alba-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+$alba-danger: mat.define-palette(mat.$red-palette, 800);
 
-$sofie-theme: mat.define-light-theme((
+$alba-theme: mat.define-light-theme((
   color: (
-    primary: $sofie-primary,
-    accent: $sofie-accent,
-    warn: $sofie-danger,
+    primary: $alba-primary,
+    accent: $alba-accent,
+    warn: $alba-danger,
   ),
   density: 0,
 ));
-@include mat.button-theme($sofie-theme);
+@include mat.button-theme($alba-theme);

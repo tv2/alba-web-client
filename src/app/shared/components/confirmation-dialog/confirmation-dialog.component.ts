@@ -25,7 +25,7 @@ export interface ConfirmationDialogData {
 }
 
 @Component({
-  selector: 'sofie-confirmation-dialog',
+  selector: 'alba-confirmation-dialog',
   templateUrl: './confirmation-dialog.component.html',
   styleUrls: ['./confirmation-dialog.component.scss'],
 })

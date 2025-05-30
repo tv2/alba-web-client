@@ -13,7 +13,7 @@ type AugmentedPiece = Piece & {
 }
 
 @Component({
-  selector: 'sofie-offsetable-piece',
+  selector: 'alba-offsetable-piece',
   templateUrl: './offsetable-piece.component.html',
   styleUrls: ['./offsetable-piece.component.scss'],
 })

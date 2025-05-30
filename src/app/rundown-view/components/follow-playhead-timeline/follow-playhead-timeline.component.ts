@@ -14,7 +14,7 @@ const PRE_PLAYHEAD_INSET_IN_PIXELS: number = 40
 const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
 
 @Component({
-  selector: 'sofie-follow-playhead-timeline',
+  selector: 'alba-follow-playhead-timeline',
   templateUrl: './follow-playhead-timeline.component.html',
   styleUrls: ['./follow-playhead-timeline.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

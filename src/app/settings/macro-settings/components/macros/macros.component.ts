@@ -3,14 +3,14 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { Macro } from '../../../../shared/models/macro'
 import { Subject, takeUntil } from 'rxjs'
 import { MacroStateService } from '../../../../core/services/macro-state.service'
-import { SofieTableHeader } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader } from '../../../../shared/components/table/table.component'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditMacroDialogComponent } from '../edit-macro-dialog/edit-macro-dialog.component'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { MacroParser } from '../../../../shared/abstractions/macro-parser.service'
 
 @Component({
-  selector: 'sofie-macros',
+  selector: 'alba-macros',
   templateUrl: './macros.component.html',
 })
 export class MacrosComponent implements OnInit, OnDestroy {
@@ -20,7 +20,7 @@ export class MacrosComponent implements OnInit, OnDestroy {
 
   public macros: Macro[] = []
 
-  public readonly headers: SofieTableHeader<Macro>[] = [
+  public readonly headers: AlbaTableHeader<Macro>[] = [
     {
       name: $localize`settings.macro.name`,
       sortCallback: (a: Macro, b: Macro): number => `${a.name}-${a.name}`.localeCompare(`${b.name}-${b.name}`),

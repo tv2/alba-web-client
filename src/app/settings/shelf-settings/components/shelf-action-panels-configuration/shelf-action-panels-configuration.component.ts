@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { ShelfActionPanelConfiguration, ShelfConfiguration } from '../../../../shared/models/shelf-configuration'
-import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { ConfigurationService } from '../../../../shared/services/configuration.service'
 import { ConfigurationParser } from '../../../../shared/abstractions/configuration-parser.service'
@@ -13,7 +13,7 @@ import { EditShelfActionPanelConfigurationDialogComponent } from '../edit-shelf-
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 
 @Component({
-  selector: 'sofie-shelf-action-panels-configuration',
+  selector: 'alba-shelf-action-panels-configuration',
   templateUrl: './shelf-action-panels-configuration.component.html',
   styleUrls: ['./shelf-action-panels-configuration.component.scss'],
 })
@@ -27,7 +27,7 @@ export class ShelfActionPanelsConfigurationComponent implements OnInit {
 
   public selectedActionPanels: Set<ShelfActionPanelConfiguration> = new Set()
 
-  public readonly headers: SofieTableHeader<ShelfActionPanelConfiguration>[] = [
+  public readonly headers: AlbaTableHeader<ShelfActionPanelConfiguration>[] = [
     {
       name: $localize`action-panel.panel-name.label`,
       sortCallback: (a: ShelfActionPanelConfiguration, b: ShelfActionPanelConfiguration): number => a.name.localeCompare(b.name),
