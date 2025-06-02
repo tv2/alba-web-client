@@ -50,10 +50,10 @@ import { NotificationPanelComponent } from './components/notification-panel/noti
 import { NotificationCardComponent } from './components/notification-card/notification-card.component'
 import { NotificationPopupContainerComponent } from './components/notification-popup-container/notification-popup-container.component'
 import { NotificationIconComponent } from './components/notification-icon/notification-icon.component'
-import { TranslateActionTypePipe } from './pipes/translate-action-type.pipe'
+import { TranslatePlayoutContentTypePipe } from './pipes/translate-action-type.pipe'
 import { CardComponent } from './components/card/card.component'
 import { TableComponent } from './components/table/table.component'
-import { ActionColorClassPipe } from './pipes/action-color.pipe'
+import { PlayoutContentColorClassPipe } from './pipes/action-color.pipe'
 import { SidebarContainerComponent } from './components/sidebar-container/sidebar-container.component'
 import { TextInputComponent } from './components/text-input/text-input.component'
 import { NumberInputComponent } from './components/number-input/number-input.component'
@@ -91,6 +91,8 @@ import { MacroStateService } from '../core/services/macro-state.service'
 import { MacroParser } from './abstractions/macro-parser.service'
 import { MacroPickerComponent } from './components/macro-picker/macro-picker.component'
 import { MacroHttpService } from './services/http/macro-http.service'
+import { TabComponent } from './components/tab/tab.component'
+import { TabsComponent } from './components/tabs/tabs.component'
 
 @NgModule({
   declarations: [
@@ -98,7 +100,7 @@ import { MacroHttpService } from './services/http/macro-http.service'
     ConfirmationDialogComponent,
     MinimumPipe,
     MaximumPipe,
-    TranslateActionTypePipe,
+    TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
     SofieLogoComponent,
     SpacerComponent,
@@ -118,7 +120,7 @@ import { MacroHttpService } from './services/http/macro-http.service'
     CardComponent,
     TableComponent,
     RoundedBoxComponent,
-    ActionColorClassPipe,
+    PlayoutContentColorClassPipe,
     SidebarContainerComponent,
     TextInputComponent,
     NumberInputComponent,
@@ -143,13 +145,15 @@ import { MacroHttpService } from './services/http/macro-http.service'
     ActionPickerComponent,
     SlideToggleComponent,
     MacroPickerComponent,
+    TabComponent,
+    TabsComponent,
   ],
   imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
     CommonModule,
     HeaderComponent,
     MinimumPipe,
-    TranslateActionTypePipe,
+    TranslatePlayoutContentTypePipe,
     MaximumPipe,
     FormatKeyboardKeysPipe,
     TimerPipe,
@@ -170,7 +174,7 @@ import { MacroHttpService } from './services/http/macro-http.service'
     CardComponent,
     TableComponent,
     RoundedBoxComponent,
-    ActionColorClassPipe,
+    PlayoutContentColorClassPipe,
     ButtonGroupComponent,
     MultiSelectComponent,
     JsonImportButtonComponent,
@@ -195,6 +199,8 @@ import { MacroHttpService } from './services/http/macro-http.service'
     ActionPickerComponent,
     SlideToggleComponent,
     MacroPickerComponent,
+    TabComponent,
+    TabsComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
@@ -221,7 +227,7 @@ import { MacroHttpService } from './services/http/macro-http.service'
     MediaStateService,
     RundownNavigationService,
     TimerPipe,
-    TranslateActionTypePipe,
+    TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
     ActionRankService,
   ],

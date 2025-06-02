@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { ShelfActionPanelConfiguration } from '../../../../shared/models/shelf-configuration'
-import { Tv2ActionContentType } from '../../../../shared/models/tv2-action'
 import { FormBuilder, FormGroup, Validators } from '@angular/forms'
-import { TranslateActionTypePipe } from '../../../../shared/pipes/translate-action-type.pipe'
+import { TranslatePlayoutContentTypePipe } from '../../../../shared/pipes/translate-action-type.pipe'
 import { SelectOption } from '../../../../shared/models/select-option'
+import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 
 const PANEL_NAME_CONTROL_ID: string = 'name'
 const PANEL_ACTION_FILTER_CONTROL_ID: string = 'actionFilter'
@@ -19,13 +19,13 @@ export class EditShelfActionPanelConfigurationComponent implements OnInit {
   @Output() public onSave: EventEmitter<ShelfActionPanelConfiguration> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
 
-  public actionContentOptions: SelectOption<Tv2ActionContentType>[] = []
+  public actionContentOptions: SelectOption<PlayoutContentType>[] = []
 
   public form: FormGroup
 
   constructor(
     private readonly formBuilder: FormBuilder,
-    private readonly translationActionTypePipe: TranslateActionTypePipe
+    private readonly translationActionTypePipe: TranslatePlayoutContentTypePipe
   ) {}
 
   public ngOnInit(): void {
@@ -35,8 +35,8 @@ export class EditShelfActionPanelConfigurationComponent implements OnInit {
       rank: [this.actionPanel?.rank ?? 0, [Validators.required]],
     })
 
-    this.actionContentOptions = Object.values(Tv2ActionContentType)
-      .filter(type => type !== Tv2ActionContentType.PLACEHOLDER && type !== Tv2ActionContentType.UNKNOWN)
+    this.actionContentOptions = Object.values(PlayoutContentType)
+      .filter(type => type !== PlayoutContentType.PLACEHOLDER && type !== PlayoutContentType.UNKNOWN)
       .map(actionContentType => {
         return {
           name: this.translationActionTypePipe.transform(actionContentType),

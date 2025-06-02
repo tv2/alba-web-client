@@ -1,6 +1,7 @@
 <div #title class="title pt-1 ps-2 pe-2">{{ action.name }}</div>
 <img
     *ngIf="isVideoClipAction(action) && videoClipThumbnailUrl"
+    [style.pointer-events]="existsInStandaloneShelf() ? 'none' : 'auto'"
     [ngSrc]="videoClipThumbnailUrl"
     [width]="getThumbnailWidth()"
     [height]="getThumbnailHeight()"

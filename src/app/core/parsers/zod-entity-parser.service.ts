@@ -4,12 +4,11 @@ import { Rundown } from '../models/rundown'
 import { Segment } from '../models/segment'
 import * as zod from 'zod'
 import { ShowStyleVariant } from '../models/show-style-variant'
-import { Tv2PieceType } from '../enums/tv2-piece-type'
 import { Tv2OutputLayer } from '../models/tv2-output-layer'
 import { Tv2Piece } from '../models/tv2-piece'
 import { RundownTimingType } from '../enums/rundown-timing-type'
 import { Tv2AudioMode } from '../enums/tv2-audio-mode'
-import { Tv2Action, Tv2ActionContentType } from '../../shared/models/tv2-action'
+import { Tv2Action } from '../../shared/models/tv2-action'
 import { Media } from '../../shared/services/media'
 import { PartActionType, PieceActionType } from '../../shared/models/action-type'
 import { SystemInformation } from '../../shared/models/system-information'
@@ -19,6 +18,7 @@ import { StatusMessage } from '../../shared/models/status-message'
 import { StatusCode } from '../../shared/enums/status-code'
 import { RundownMode } from '../enums/rundown-mode'
 import { TakeMode } from '../enums/take-mode'
+import { PlayoutContentType } from '../enums/playout-content-type'
 
 export class ZodEntityParser implements EntityParser {
   private readonly blueprintConfigurationParser = zod.object({
@@ -62,7 +62,9 @@ export class ZodEntityParser implements EntityParser {
     lifespan: zod.nativeEnum(PieceLifespan),
     // TODO: Should this be less TV2 specific.
     metadata: zod.object({
-      type: zod.nativeEnum(Tv2PieceType),
+      playoutContent: zod.object({
+        type: zod.nativeEnum(PlayoutContentType),
+      }),
       outputLayer: zod.nativeEnum(Tv2OutputLayer).optional(),
       audioMode: zod.nativeEnum(Tv2AudioMode).optional(),
       sourceName: zod.string().optional(),
@@ -162,7 +164,9 @@ export class ZodEntityParser implements EntityParser {
     rank: zod.number(),
     type: zod.nativeEnum(PartActionType).or(zod.nativeEnum(PieceActionType)),
     metadata: zod.object({
-      contentType: zod.nativeEnum(Tv2ActionContentType),
+      playoutContent: zod.object({
+        type: zod.nativeEnum(PlayoutContentType),
+      }),
     }),
   })
 

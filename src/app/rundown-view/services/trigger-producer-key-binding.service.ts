@@ -4,13 +4,13 @@ import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
 import { KeyBindingService } from '../abstractions/key-binding.service'
 import { TriggerStateService } from '../../core/services/trigger-state.service'
 import { ActionStateService } from '../../shared/services/action-state.service'
-import { Trigger } from '../../shared/models/trigger'
+import { ActionTrigger, MacroTrigger, Trigger } from '../../shared/models/trigger'
 import { Action } from '../../shared/models/action'
 import { RundownStateService } from '../../core/services/rundown-state.service'
 import { Rundown } from '../../core/models/rundown'
 import { Tv2ActionParser } from '../../shared/abstractions/tv2-action-parser.service'
 import { SystemKeyBindingFactory } from '../factories/system-key-binding-factory.service'
-import { Tv2Action, Tv2ActionContentType, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
+import { Tv2Action, Tv2ContentPlaceholderAction, Tv2InsertIntoSplitScreenAction } from '../../shared/models/tv2-action'
 import { Logger } from '../../core/abstractions/logger.service'
 import { StyledKeyBinding } from '../../keyboard/value-objects/styled-key-binding'
 import { ActionService } from '../../shared/abstractions/action.service'
@@ -18,6 +18,11 @@ import { RundownMode } from '../../core/enums/rundown-mode'
 import { PlaceholderActionScope, PlaceholderActionType } from '../../shared/models/action-type'
 import { Segment } from '../../core/models/segment'
 import { TriggerType } from '../../shared/enums/trigger-type'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
+import { Macro } from '../../shared/models/macro'
+import { MacroStateService } from '../../core/services/macro-state.service'
+import { KeyboardTriggerData } from '../../shared/models/keyboard-trigger-data'
+import { MacroHttpService } from '../../shared/services/http/macro-http.service'
 
 const CAMERA_COLOR: string = 'var(--tv2-camera-color)'
 const REMOTE_COLOR: string = 'var(--tv2-remote-color)'
@@ -34,16 +39,19 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   private systemActions: Tv2Action[] = []
   private rundownActions: Tv2Action[] = []
   private actions: Tv2Action[] = []
+  private macros: Macro[] = []
   private rundown?: Rundown
   private systemKeyBindings: KeyBinding[] = []
   private triggerKeyBindings: KeyBinding[] = []
   private keyBindingsSubject: BehaviorSubject<KeyBinding[]> = new BehaviorSubject(this.systemKeyBindings)
 
   private triggers: Trigger[] = []
-  private readonly triggersWithAction: Map<Trigger, Tv2Action> = new Map()
+  private readonly triggersWithAction: Map<ActionTrigger<KeyboardTriggerData>, Tv2Action> = new Map()
+  private readonly triggersWithMacro: Map<MacroTrigger<KeyboardTriggerData>, Macro> = new Map()
 
   private triggerSubscription?: SubscriptionLike
   private actionSubscription?: SubscriptionLike
+  private macroSubscription?: SubscriptionLike
   private systemActionSubscription?: SubscriptionLike
   private rundownSubscription?: SubscriptionLike
 
@@ -52,10 +60,12 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   constructor(
     private readonly triggerStateService: TriggerStateService,
     private readonly actionStateService: ActionStateService,
+    private readonly macroStateService: MacroStateService,
     private readonly rundownStateService: RundownStateService,
     private readonly actionParser: Tv2ActionParser,
     private readonly systemKeyBindingFactory: SystemKeyBindingFactory,
     private readonly actionService: ActionService,
+    private readonly macroService: MacroHttpService,
     logger: Logger
   ) {
     this.logger = logger.tag('TriggerProducerKeyBindingService')
@@ -90,6 +100,10 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
       .then(subscription => (this.systemActionSubscription = subscription))
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
 
+    this.macroSubscription = this.macroStateService.subscribeToMacros().subscribe(macros => {
+      this.macros = macros
+    })
+
     this.rundownStateService
       .subscribeToRundown(rundownId)
       .then(observable => observable.subscribe(rundown => this.onRundownChanged(rundown)))
@@ -99,7 +113,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
 
   private onTriggersChanged(triggers: Trigger[]): void {
     this.setValidKeyboardTriggers(triggers)
-    this.mapTriggersToActions()
+    this.mapTriggersToActionsAndMacros()
     this.updateTriggerKeybindings()
     this.emitKeybindings()
   }
@@ -108,39 +122,48 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     this.triggers = triggers.map(trigger => trigger as Trigger).filter(trigger => 'keys' in trigger.data)
   }
 
-  private mapTriggersToActions(): void {
-    if (this.actions.length === 0 || this.triggers.length === 0) {
+  private mapTriggersToActionsAndMacros(): void {
+    if ((this.actions.length === 0 && this.macros.length === 0) || this.triggers.length === 0) {
       return
     }
     this.triggersWithAction.clear()
+    this.triggersWithMacro.clear()
 
     this.triggers.forEach(trigger => {
-      const action: Tv2Action | undefined = this.findActionForTrigger(trigger)
-      if (!action) {
-        return
+      switch (trigger.type) {
+        case TriggerType.ACTION: {
+          const action: Tv2Action | undefined = this.findActionForTrigger(trigger)
+          if (!action) {
+            return
+          }
+          this.triggersWithAction.set(trigger, action)
+          break
+        }
+        case TriggerType.MACRO: {
+          const macro: Macro | undefined = this.findMacroForTrigger(trigger)
+          if (!macro) {
+            return
+          }
+          this.triggersWithMacro.set(trigger, macro)
+          break
+        }
       }
-      this.triggersWithAction.set(trigger, action)
     })
   }
 
-  private findActionForTrigger(trigger: Trigger): Tv2Action | undefined {
-    const action: Tv2Action | undefined = this.actions.find(action => action.id === this.getTriggerTypeId(trigger))
+  private findActionForTrigger(actionTrigger: ActionTrigger): Tv2Action | undefined {
+    const action: Tv2Action | undefined = this.actions.find(action => action.id === actionTrigger.actionId)
     if (action?.type === PlaceholderActionType.CONTENT) {
-      return this.findActionForContentPlaceholderAction(action as Tv2ContentPlaceholderAction, trigger)
+      return this.findActionForContentPlaceholderAction(action as Tv2ContentPlaceholderAction, actionTrigger)
     }
     return action
   }
 
-  private getTriggerTypeId(trigger: Trigger): string {
-    switch (trigger.type) {
-      case TriggerType.ACTION:
-        return trigger.actionId
-      case TriggerType.MACRO:
-        return trigger.macroId
-    }
+  private findMacroForTrigger(macroTrigger: MacroTrigger): Macro | undefined {
+    return this.macros.find(macro => macro.id === macroTrigger.macroId)
   }
 
-  private findActionForContentPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction, trigger: Trigger): Tv2Action | undefined {
+  private findActionForContentPlaceholderAction(placeholderAction: Tv2ContentPlaceholderAction, trigger: ActionTrigger): Tv2Action | undefined {
     if (trigger.type !== TriggerType.ACTION) {
       return
     }
@@ -162,7 +185,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
         if (!onAirSegment) {
           break
         }
-        return action => Math.floor(action.rank) === onAirSegment.rank && placeholderAction.metadata.allowedContentTypes.includes(action.metadata.contentType)
+        return action => Math.floor(action.rank) === onAirSegment.rank && placeholderAction.metadata.allowedContentTypes.includes(action.metadata.playoutContent.type)
       }
       default: {
         this.logger.warn(`Placeholder scope ${placeholderAction.metadata.scope} is not supported.`)
@@ -172,71 +195,80 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private updateTriggerKeybindings(): void {
-    this.triggerKeyBindings = Array.from(this.triggersWithAction, ([trigger, action]) => this.createBinding(action, trigger, this.rundown!.id))
+    const actionTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithAction, ([trigger, action]) => this.createActionTriggerKeyBinding(action, trigger, this.rundown!.id))
+    const macroTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithMacro, ([trigger, macro]) => this.createMacroTriggerKeyBinding(macro, trigger, this.rundown!.id))
+    this.triggerKeyBindings = [...actionTriggerKeybindings, ...macroTriggerKeybindings]
   }
 
   private emitKeybindings(): void {
     this.keyBindingsSubject.next([...this.systemKeyBindings, ...this.triggerKeyBindings])
   }
 
-  private createBinding(action: Tv2Action, trigger: Trigger, rundownId: string): StyledKeyBinding {
+  private createActionTriggerKeyBinding(action: Tv2Action, trigger: ActionTrigger<KeyboardTriggerData>, rundownId: string): StyledKeyBinding {
+    return this.createTriggerKeyBinding(
+      trigger,
+      this.getTriggerLabel(trigger, action),
+      () => this.actionService.executeAction(action.id, rundownId, trigger.actionArguments).subscribe(),
+      this.getKeyBindingBackgroundColour(trigger, action)
+    )
+  }
+
+  private createTriggerKeyBinding(trigger: Trigger, label: string, onMatchCallback: () => void, backgroundColor: string): StyledKeyBinding {
     return {
       keys: trigger.data.keys,
       mappedKeys: trigger.data.mappedToKeys,
-      label: this.getTriggerLabel(trigger, action),
-      onMatched: (): void => {
-        if (trigger.type === TriggerType.ACTION) {
-          this.actionService.executeAction(action.id, rundownId, trigger.actionArguments).subscribe()
-        } else {
-          this.actionService.executeAction(action.id, rundownId, undefined).subscribe()
-        }
-      },
+      label,
+      onMatched: onMatchCallback,
       shouldMatchOnKeyRelease: true,
       useExclusiveMatching: true,
       useOrderedMatching: false,
-      background: this.getKeyBindingBackgroundColour(trigger, action),
+      background: backgroundColor,
     }
   }
 
-  private getTriggerLabel(trigger: Trigger, action: Tv2Action): string {
+  private createMacroTriggerKeyBinding(macro: Macro, trigger: MacroTrigger<KeyboardTriggerData>, rundownId: string): StyledKeyBinding {
+    return this.createTriggerKeyBinding(trigger, this.getTriggerLabel(trigger, macro), () => this.macroService.executeMacro(macro, rundownId).subscribe(), trigger.data.overrideColor ?? '')
+  }
+
+  private getTriggerLabel(trigger: Trigger, entity: Tv2Action | Macro): string {
     if (trigger.data.label) {
       return trigger.data.label
     }
-    return action.name
+    return entity.name
   }
 
   private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Action): string {
-    if (action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN) {
+    if (action.metadata.playoutContent.type === PlayoutContentType.SPLIT_SCREEN) {
       return this.getBackgroundColorForSplitScreen(trigger, action)
     }
 
     if (trigger.data.overrideColor) {
       return trigger.data.overrideColor
     }
-    return this.getActionContentTypeBackgroundColor(action.metadata.contentType)
+    return this.getActionContentTypeBackgroundColor(action.metadata.playoutContent.type)
   }
 
-  private getActionContentTypeBackgroundColor(contentType: Tv2ActionContentType): string {
+  private getActionContentTypeBackgroundColor(contentType: PlayoutContentType): string {
     switch (contentType) {
-      case Tv2ActionContentType.CAMERA: {
+      case PlayoutContentType.CAMERA: {
         return CAMERA_COLOR
       }
-      case Tv2ActionContentType.REMOTE: {
+      case PlayoutContentType.REMOTE: {
         return REMOTE_COLOR
       }
-      case Tv2ActionContentType.SPLIT_SCREEN: {
+      case PlayoutContentType.SPLIT_SCREEN: {
         return SPLIT_SCREEN_COLOR
       }
-      case Tv2ActionContentType.REPLAY: {
+      case PlayoutContentType.REPLAY: {
         return REPLAY_COLOR
       }
-      case Tv2ActionContentType.VIDEO_CLIP: {
+      case PlayoutContentType.VIDEO_CLIP: {
         return VIDEO_CLIP_COLOR
       }
-      case Tv2ActionContentType.GRAPHICS: {
+      case PlayoutContentType.GRAPHICS: {
         return GRAPHICS_COLOR
       }
-      case Tv2ActionContentType.TRANSITION: {
+      case PlayoutContentType.TRANSITION: {
         return TRANSITION_COLOR
       }
       default: {
@@ -259,13 +291,13 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private isInsertIntoSplitScreenAction(action: Tv2Action): action is Tv2InsertIntoSplitScreenAction {
-    return action.metadata.contentType === Tv2ActionContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
+    return action.metadata.playoutContent.type === PlayoutContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
   }
 
   private onActionsChanged(): void {
     this.actions = [...this.rundownActions, ...this.systemActions]
 
-    this.mapTriggersToActions()
+    this.mapTriggersToActionsAndMacros()
     this.updateTriggerKeybindings()
     this.emitKeybindings()
   }
@@ -286,7 +318,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
       return
     }
     this.rundown = rundown
-    this.mapTriggersToActions()
+    this.mapTriggersToActionsAndMacros()
     this.updateTriggerKeybindings()
     this.updateSystemKeyBindings()
     this.emitKeybindings()
@@ -327,6 +359,8 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
     delete this.triggerSubscription
     this.actionSubscription?.unsubscribe()
     delete this.actionSubscription
+    this.macroSubscription?.unsubscribe()
+    delete this.macroSubscription
     this.systemActionSubscription?.unsubscribe()
     delete this.systemActionSubscription
     this.rundownSubscription?.unsubscribe()

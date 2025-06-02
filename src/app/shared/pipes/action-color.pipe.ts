@@ -1,34 +1,35 @@
 import { Pipe, PipeTransform } from '@angular/core'
-import { Tv2ActionContentType } from '../models/tv2-action'
+import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 @Pipe({
-  name: 'actionColorClass',
+  name: 'playoutContentColorClass',
 })
-export class ActionColorClassPipe implements PipeTransform {
-  public transform(value: Tv2ActionContentType): string {
+export class PlayoutContentColorClassPipe implements PipeTransform {
+  public transform(value: PlayoutContentType): string {
     switch (value) {
-      case Tv2ActionContentType.CAMERA: {
+      case PlayoutContentType.CAMERA: {
         return 'camera-color'
       }
-      case Tv2ActionContentType.VIDEO_CLIP: {
+      case PlayoutContentType.VIDEO_CLIP: {
         return 'video-clip-color'
       }
-      case Tv2ActionContentType.REPLAY: {
+      case PlayoutContentType.REPLAY: {
         return 'replay-color'
       }
-      case Tv2ActionContentType.SPLIT_SCREEN: {
+      case PlayoutContentType.SPLIT_SCREEN_INPUT:
+      case PlayoutContentType.SPLIT_SCREEN: {
         return 'split-screen-color'
       }
-      case Tv2ActionContentType.GRAPHICS: {
+      case PlayoutContentType.GRAPHICS: {
         return 'graphics-color'
       }
-      case Tv2ActionContentType.REMOTE: {
+      case PlayoutContentType.REMOTE: {
         return 'remote-color'
       }
-      case Tv2ActionContentType.AUDIO:
-      case Tv2ActionContentType.ROBOT:
-      case Tv2ActionContentType.TRANSITION:
-      case Tv2ActionContentType.UNKNOWN:
+      case PlayoutContentType.AUDIO:
+      case PlayoutContentType.ROBOT:
+      case PlayoutContentType.TRANSITION:
+      case PlayoutContentType.UNKNOWN:
       default: {
         return ''
       }

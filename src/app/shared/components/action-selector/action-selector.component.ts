@@ -44,7 +44,7 @@ export class ActionSelectorComponent implements OnInit {
     }
     const lowerCasedSearchQuery: string = this.actionSearchQuery.toLowerCase()
     const doesNameMatch: boolean = action.name.toLowerCase().includes(lowerCasedSearchQuery)
-    const doesTypeMatch: boolean = action.metadata.contentType.toLowerCase().includes(lowerCasedSearchQuery)
+    const doesTypeMatch: boolean = action.metadata.playoutContent.type.toLowerCase().includes(lowerCasedSearchQuery)
     const isActionSelected: boolean = !!this.selectedAction && action.id === this.selectedAction.id
 
     return doesNameMatch || doesTypeMatch || isActionSelected

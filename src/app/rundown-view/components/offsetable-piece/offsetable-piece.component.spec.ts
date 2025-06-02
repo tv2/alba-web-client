@@ -25,7 +25,7 @@ describe(OffsetablePieceComponent.name, () => {
   })
 
   it('should NOT render text inside label div when isSpanningSegment is true', () => {
-    const mockedPiece = TestEntityFactory.createAugmentedPiece({ metadata: { type: 'testing' } })
+    const mockedPiece = TestEntityFactory.createAugmentedPiece({ metadata: { playoutContent: { type: 'testing' } } })
     component.piece = mockedPiece
     fixture.detectChanges()
 
@@ -37,7 +37,7 @@ describe(OffsetablePieceComponent.name, () => {
   })
 
   it('should render text inside label div when isSpanningSegment is undefined', () => {
-    const mockedPiece = TestEntityFactory.createPiece({ metadata: { type: 'testing' } })
+    const mockedPiece = TestEntityFactory.createPiece({ metadata: { playoutContent: { type: 'testing' } } })
     component.piece = mockedPiece
     fixture.detectChanges()
 
