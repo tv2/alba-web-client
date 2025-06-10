@@ -1,10 +1,10 @@
 /* You can add global styles to this file, and also import other style files */
 @import './scss/fonts/roboto';
 @import './scss/fonts/material-icons';
-@import './scss/sofie-color-vars';
-@import './scss/sofie-utility-classes';
-@import './scss/sofie-colors';
-@import './scss/sofie-dialog';
+@import 'scss/alba-color-vars';
+@import 'scss/alba-utility-classes';
+@import 'scss/alba-colors';
+@import 'scss/alba-dialog';
 @import './palettes.scss';
 
 * {

@@ -17,7 +17,7 @@ const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Ma
 ])
 
 @Component({
-  selector: 'sofie-panel-input-configuration-section',
+  selector: 'alba-panel-input-configuration-section',
   templateUrl: './panel-input-configuration-section.component.html',
   styleUrls: ['./panel-input-configuration-section.component.scss'],
 })

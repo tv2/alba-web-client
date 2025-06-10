@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "ng-sofie": {
+    "ng-alba": {
       "i18n": {
         "sourceLocale": "en-x-source",
         "locales": {
@@ -24,7 +24,7 @@
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "sofie",
+      "prefix": "alba",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
@@ -32,7 +32,7 @@
             "localize": true,
             "aot": true,
             "i18nMissingTranslation": "error",
-            "outputPath": "dist/ng-sofie",
+            "outputPath": "dist/ng-alba",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
@@ -92,10 +92,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "ng-sofie:build:production,en-US"
+              "browserTarget": "ng-alba:build:production,en-US"
             },
             "development": {
-              "browserTarget": "ng-sofie:build:development,en-US"
+              "browserTarget": "ng-alba:build:development,en-US"
             }
           },
           "defaultConfiguration": "development"
@@ -103,7 +103,7 @@
         "extract-i18n": {
           "builder": "ng-extract-i18n-merge:ng-extract-i18n-merge",
           "options": {
-            "browserTarget": "ng-sofie:build",
+            "browserTarget": "ng-alba:build",
             "format": "xlf",
             "outputPath": "src/locale",
             "targetFiles": ["messages.da.xlf", "messages.en-US.xlf"]

@@ -11,7 +11,7 @@ import { DialogColorScheme, DialogSeverity } from '../../../shared/components/co
   styleUrls: ['./sofie-settings.component.scss'],
 })
 export class SofieSettingsComponent {
-  public readonly sofieSettingsUrl: SafeResourceUrl
+  public readonly sofieCoreSettingsUrl: SafeResourceUrl
 
   constructor(
     private readonly configurationService: ConfigurationService,
@@ -19,7 +19,7 @@ export class SofieSettingsComponent {
     private readonly notificationService: NotificationService,
     domSanitizer: DomSanitizer
   ) {
-    this.sofieSettingsUrl = domSanitizer.bypassSecurityTrustResourceUrl(`${environment.sofieBaseUrl}/settings/?admin=1`)
+    this.sofieCoreSettingsUrl = domSanitizer.bypassSecurityTrustResourceUrl(`${environment.sofieCoreBaseUrl}/settings/?admin=1`)
   }
 
   protected showClearCacheConfirmModal(): void {

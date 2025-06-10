@@ -1,17 +1,17 @@
-<sofie-page i18n-pageTitle pageTitle="settings.keyboard-mappings.title">
-    <sofie-card *ngIf="keyboardMappings; else loading">
+<alba-page i18n-pageTitle pageTitle="settings.keyboard-mappings.title">
+    <alba-card *ngIf="keyboardMappings; else loading">
         <ng-container cardHeader>
-            <sofie-text-input i18n-placeholder placeholder="common-search" [(value)]="searchQuery" />
-            <sofie-spacer />
-            <sofie-button-group>
-                <sofie-button i18n (click)="openCreateKeyboardMapping()">global.create.label</sofie-button>
-                <sofie-json-export-button [data]="getTriggersFromKeyboardMappings()" [fileName]="keyboardMappingsFileName" />
-                <sofie-json-import-button (onUpload)="triggersUploaded($event)" [validator]="validateTriggers.bind(this)" />
-                <sofie-button *ngIf="selectedKeyboardMappings.size > 0" [type]="'DANGER'" (click)="deleteSelectedKeyboardMapping()" i18n>global.delete-selected.label</sofie-button>
-            </sofie-button-group>
+            <alba-text-input i18n-placeholder placeholder="common-search" [(value)]="searchQuery" />
+            <alba-spacer />
+            <alba-button-group>
+                <alba-button i18n (click)="openCreateKeyboardMapping()">global.create.label</alba-button>
+                <alba-json-export-button [data]="getTriggersFromKeyboardMappings()" [fileName]="keyboardMappingsFileName" />
+                <alba-json-import-button (onUpload)="triggersUploaded($event)" [validator]="validateTriggers.bind(this)" />
+                <alba-button *ngIf="selectedKeyboardMappings.size > 0" [type]="'DANGER'" (click)="deleteSelectedKeyboardMapping()" i18n>global.delete-selected.label</alba-button>
+            </alba-button-group>
         </ng-container>
 
-        <sofie-table
+        <alba-table
             [entities]="keyboardMappings"
             [headers]="headers"
             [rowTemplate]="tableRowTemplate"
@@ -24,26 +24,26 @@
                     {{ getKeyboardMappingName(keyboardMapping) }}
                 </td>
                 <td>
-                    <sofie-rounded-box>{{ getShortcutName(keyboardMapping) }}</sofie-rounded-box>
+                    <alba-rounded-box>{{ getShortcutName(keyboardMapping) }}</alba-rounded-box>
                 </td>
                 <td>
-                    <sofie-rounded-box *ngIf="keyboardMapping.type === KeyboardMappingType.ACTION; else macroBox" class="{{ keyboardMapping.action.metadata.playoutContent.type | playoutContentColorClass }}">{{ keyboardMapping.action.name }} </sofie-rounded-box>
+                    <alba-rounded-box *ngIf="keyboardMapping.type === KeyboardMappingType.ACTION; else macroBox" class="{{ keyboardMapping.action.metadata.playoutContent.type | playoutContentColorClass }}">{{ keyboardMapping.action.name }} </alba-rounded-box>
                     <ng-template #macroBox>
-                      <sofie-rounded-box class="macro-color">{{ keyboardMapping.macro.name }}</sofie-rounded-box>
+                      <alba-rounded-box class="macro-color">{{ keyboardMapping.macro.name }}</alba-rounded-box>
                     </ng-template>
                 </td>
                 <td class="text-right">
-                    <sofie-button-group>
-                        <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.edit-action-panel" (click)="openEditKeyboardMapping(keyboardMapping)" />
-                        <sofie-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.copy-action-panel" (click)="duplicateKeyboardMapping(keyboardMapping)" />
-                        <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.delete-action-panel" (click)="deleteKeyboardMapping(keyboardMapping)" />
-                    </sofie-button-group>
+                    <alba-button-group>
+                        <alba-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.edit-action-panel" (click)="openEditKeyboardMapping(keyboardMapping)" />
+                        <alba-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.copy-action-panel" (click)="duplicateKeyboardMapping(keyboardMapping)" />
+                        <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.delete-action-panel" (click)="deleteKeyboardMapping(keyboardMapping)" />
+                    </alba-button-group>
                 </td>
             </ng-template>
-        </sofie-table>
-    </sofie-card>
+        </alba-table>
+    </alba-card>
 
     <ng-template #loading>
-        <sofie-loading />
+        <alba-loading />
     </ng-template>
-</sofie-page>
+</alba-page>

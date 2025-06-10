@@ -9,7 +9,7 @@ interface MenuItem {
 }
 
 @Component({
-  selector: 'sofie-settings-menu',
+  selector: 'alba-settings-menu',
   templateUrl: './settings-menu.component.html',
   styleUrls: ['./settings-menu.component.scss'],
 })

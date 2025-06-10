@@ -8,7 +8,7 @@ import { Tv2Piece } from '../../../core/models/tv2-piece'
 import { TimeService } from '../../../core/abstractions/time-service'
 
 @Component({
-  selector: 'sofie-offsetable-part',
+  selector: 'alba-offsetable-part',
   templateUrl: './offsetable-part.component.html',
   styleUrls: ['./offsetable-part.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -9,10 +9,10 @@ export interface TooltipMetadata {
 }
 
 @Directive({
-  selector: '[sofieTooltip]',
+  selector: '[albaTooltip]',
 })
 export class TooltipDirective implements OnDestroy {
-  @Input() public sofieTooltipTemplate: TemplateRef<unknown>
+  @Input() public albaTooltipTemplate: TemplateRef<unknown>
 
   @Output() public tooltipMetadataChange: EventEmitter<TooltipMetadata> = new EventEmitter()
 
@@ -34,7 +34,7 @@ export class TooltipDirective implements OnDestroy {
       environmentInjector: this.applicationRef.injector,
     })
 
-    this.tooltipComponentRef.instance.templateRef = this.sofieTooltipTemplate
+    this.tooltipComponentRef.instance.templateRef = this.albaTooltipTemplate
     this.tooltipComponentRef.changeDetectorRef.detectChanges()
 
     document.body.append(this.tooltipComponentRef.location.nativeElement)

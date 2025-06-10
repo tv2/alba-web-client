@@ -12,7 +12,7 @@ import { Tv2Part } from '../../../core/models/tv2-part'
 import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
 
 @Component({
-  selector: 'sofie-mini-shelf',
+  selector: 'alba-mini-shelf',
   styleUrls: ['./mini-shelf.component.scss'],
   templateUrl: './mini-shelf.component.html',
 })

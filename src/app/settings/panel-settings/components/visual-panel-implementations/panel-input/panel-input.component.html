@@ -1,7 +1,7 @@
 <ng-container [ngSwitch]="panelInputConfiguration.type">
-    <sofie-panel-button-input *ngSwitchCase="PanelInputType.BUTTON" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-    <sofie-panel-display-input *ngSwitchCase="PanelInputType.DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-    <sofie-panel-led-display *ngSwitchCase="PanelInputType.LED_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-    <sofie-panel-button-with-display *ngSwitchCase="PanelInputType.BUTTON_WITH_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-    <sofie-panel-t-bar-input *ngSwitchCase="PanelInputType.FADER" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+    <alba-panel-button-input *ngSwitchCase="PanelInputType.BUTTON" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+    <alba-panel-display-input *ngSwitchCase="PanelInputType.DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+    <alba-panel-led-display *ngSwitchCase="PanelInputType.LED_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+    <alba-panel-button-with-display *ngSwitchCase="PanelInputType.BUTTON_WITH_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+    <alba-panel-t-bar-input *ngSwitchCase="PanelInputType.FADER" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
 </ng-container>

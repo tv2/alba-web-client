@@ -1,13 +1,13 @@
-<sofie-row class="dialog-header">
+<alba-row class="dialog-header">
     <h2 class="m-0">{{title}}</h2>
-    <sofie-spacer />
-    <sofie-icon-button [icon]="Icon.X_MARK" [iconSize]="IconSize.XL" (click)="cancelDialog()" />
-</sofie-row>
+    <alba-spacer />
+    <alba-icon-button [icon]="Icon.X_MARK" [iconSize]="IconSize.XL" (click)="cancelDialog()" />
+</alba-row>
 <div class="dialog-body" [ngClass]="theme.toLowerCase()">
     <mat-dialog-content class="dialog-content">{{message}}</mat-dialog-content>
     <mat-dialog-actions class="dialog-actions">
-        <sofie-button [type]="cancelButtonColor" (click)="cancelDialog()" class="me-3">{{cancelButtonText}}</sofie-button>
-        <sofie-spacer />
-        <sofie-button [type]="confirmButtonColor" (click)="confirmDialog()" cdkFocusInitial>{{okButtonText}}</sofie-button>
+        <alba-button [type]="cancelButtonColor" (click)="cancelDialog()" class="me-3">{{cancelButtonText}}</alba-button>
+        <alba-spacer />
+        <alba-button [type]="confirmButtonColor" (click)="confirmDialog()" cdkFocusInitial>{{okButtonText}}</alba-button>
     </mat-dialog-actions>
 </div>

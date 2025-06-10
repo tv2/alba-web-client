@@ -22,7 +22,7 @@ const DEBOUNCE_EVENT_THRESHOLD_IN_MS: number = 200
 const SCROLL_MARGIN_IN_PX: number = 140
 
 @Component({
-  selector: 'sofie-rundown',
+  selector: 'alba-rundown',
   templateUrl: './rundown.component.html',
   styleUrls: ['./rundown.component.scss'],
 })
@@ -139,7 +139,7 @@ export class RundownComponent implements OnInit, OnDestroy, OnChanges {
       return
     }
 
-    const segmentElement: HTMLElement | null = document.querySelector(`sofie-segment[data-segment-id="${segmentId}"]`)
+    const segmentElement: HTMLElement | null = document.querySelector(`alba-segment[data-segment-id="${segmentId}"]`)
     if (!segmentElement || this.isInsideViewport(segmentElement, hostElement)) {
       return
     }

@@ -1,20 +1,20 @@
-<sofie-page i18n-pageTitle pageTitle="settings.shelf.page.title">
+<alba-page i18n-pageTitle pageTitle="settings.shelf.page.title">
   <ng-container *ngIf="shelfConfiguration; else loading">
-    <sofie-shelf-action-panels-configuration [shelfConfiguration]="shelfConfiguration" />
+    <alba-shelf-action-panels-configuration [shelfConfiguration]="shelfConfiguration" />
     <div class="mt-5">
-      <sofie-static-buttons-configuration-card />
+      <alba-static-buttons-configuration-card />
     </div>
-    <sofie-card class="mt-5 pb-3">
+    <alba-card class="mt-5 pb-3">
       <ng-container cardHeader i18n>
         shelf-settings.misc.title
       </ng-container>
       <div>
         <span i18n>shelf-configuration.show-shelf.label</span>:
-        <sofie-slide-toggle [isChecked]="shelfConfiguration.shouldShowShelf" (click)="updateShouldShowShelf()" />
+        <alba-slide-toggle [isChecked]="shelfConfiguration.shouldShowShelf" (click)="updateShouldShowShelf()" />
       </div>
-    </sofie-card>
+    </alba-card>
   </ng-container>
   <ng-template #loading>
-    <sofie-loading />
+    <alba-loading />
   </ng-template>
-</sofie-page>
+</alba-page>

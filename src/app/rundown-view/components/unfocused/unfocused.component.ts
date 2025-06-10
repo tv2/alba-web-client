@@ -1,7 +1,7 @@
 import { Component, HostBinding, HostListener } from '@angular/core'
 
 @Component({
-  selector: 'sofie-unfocused',
+  selector: 'alba-unfocused',
   templateUrl: './unfocused.component.html',
   styleUrls: ['./unfocused.component.scss'],
 })

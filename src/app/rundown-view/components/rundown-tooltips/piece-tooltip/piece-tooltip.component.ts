@@ -8,7 +8,7 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 
 @Component({
-  selector: 'sofie-piece-tooltip',
+  selector: 'alba-piece-tooltip',
   templateUrl: './piece-tooltip.component.html',
   styleUrls: ['./piece-tooltip.component.scss'],
 })

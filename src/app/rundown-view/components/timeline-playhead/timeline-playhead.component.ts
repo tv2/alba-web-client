@@ -1,7 +1,7 @@
 import { Component, HostBinding, Input } from '@angular/core'
 
 @Component({
-  selector: 'sofie-timeline-playhead',
+  selector: 'alba-timeline-playhead',
   templateUrl: './timeline-playhead.component.html',
   styleUrls: ['./timeline-playhead.component.scss'],
 })

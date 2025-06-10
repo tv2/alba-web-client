@@ -10,13 +10,13 @@ import { Logger } from '../../../core/abstractions/logger.service'
 import { RundownTimingType } from '../../../core/enums/rundown-timing-type'
 import { BackwardRundownTiming } from '../../../core/models/rundown-timing'
 import { RundownMode } from '../../../core/enums/rundown-mode'
-import { SofieTableHeader } from '../../../shared/components/table/table.component'
+import { AlbaTableHeader } from '../../../shared/components/table/table.component'
 import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/confirmation-dialog/confirmation-dialog.component'
 
 const ACTIVATION_INDICATOR_COLUMN_NAME: string = ''
 
 @Component({
-  selector: 'sofie-rundown-overview',
+  selector: 'alba-rundown-overview',
   templateUrl: './rundown-overview.component.html',
   styleUrls: ['rundown-overview.component.scss'],
 })
@@ -26,7 +26,7 @@ export class RundownOverviewComponent implements OnInit, OnDestroy {
   protected readonly RundownMode = RundownMode
   protected readonly Paths = Paths
 
-  public readonly headers: SofieTableHeader<BasicRundown>[] = [
+  public readonly headers: AlbaTableHeader<BasicRundown>[] = [
     {
       name: ACTIVATION_INDICATOR_COLUMN_NAME,
       sortCallback: (): number => 0,

@@ -3,7 +3,7 @@ import { PanelInputModifier } from '../../models/panel-input-modifier'
 import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 
 @Component({
-  selector: 'sofie-edit-panel-input-modifier',
+  selector: 'alba-edit-panel-input-modifier',
   templateUrl: './edit-panel-input-modifier.component.html',
 })
 export class EditPanelInputModifierComponent implements OnInit {

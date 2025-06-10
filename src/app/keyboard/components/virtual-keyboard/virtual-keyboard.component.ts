@@ -9,7 +9,7 @@ import { KeyboardKeyLabelService } from '../../abstractions/keyboard-key-label.s
 import { KeyBinding } from '../../value-objects/key-binding'
 
 @Component({
-  selector: 'sofie-virtual-keyboard',
+  selector: 'alba-virtual-keyboard',
   templateUrl: './virtual-keyboard.component.html',
   styleUrls: ['./virtual-keyboard.component.scss'],
 })

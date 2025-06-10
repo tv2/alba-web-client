@@ -9,7 +9,7 @@
 
   &.ng-valid,
   &.ng-untouched {
-    sofie-error-message {
+    alba-error-message {
       display: none;
     }
   }
@@ -29,7 +29,7 @@
   border: 1px solid var(--gray-color);
   cursor: pointer;
 
-  sofie-icon-button {
+  alba-icon-button {
     position: absolute;
     right: 10px;
     top: 8px;

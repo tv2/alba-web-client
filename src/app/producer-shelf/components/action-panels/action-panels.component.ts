@@ -29,7 +29,7 @@ interface ActionPanel {
 const CHECK_ON_AIR_PIECES_INTERVAL_IN_MS: number = 200
 
 @Component({
-  selector: 'sofie-action-panels',
+  selector: 'alba-action-panels',
   templateUrl: './action-panels.component.html',
   styleUrls: ['./action-panels.component.scss'],
 })

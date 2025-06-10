@@ -3,7 +3,7 @@ import { FileDownloadService } from '../../abstractions/file-download.service'
 import { NotificationService } from '../../services/notification.service'
 
 @Component({
-  selector: 'sofie-json-export-button',
+  selector: 'alba-json-export-button',
   templateUrl: './json-export-button.component.html',
 })
 export class JsonExportButtonComponent {

@@ -5,7 +5,7 @@ import { TriggerStateService } from 'src/app/core/services/trigger-state.service
 import { Subject, takeUntil } from 'rxjs'
 import { Tv2PartAction } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
-import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { TriggerService } from '../../../../shared/abstractions/trigger.service'
@@ -23,7 +23,7 @@ import { MacroStateService } from '../../../../core/services/macro-state.service
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 
 @Component({
-  selector: 'sofie-keyboard-mapping-settings-page',
+  selector: 'alba-keyboard-mapping-settings-page',
   templateUrl: './keyboard-mapping-settings-page.component.html',
 })
 export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
@@ -36,7 +36,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
 
   public selectedKeyboardMappings: Set<KeyboardMapping> = new Set()
 
-  public readonly headers: SofieTableHeader<KeyboardMapping>[] = [
+  public readonly headers: AlbaTableHeader<KeyboardMapping>[] = [
     {
       name: 'Label',
       sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.trigger.data.label.localeCompare(b.trigger.data.label),

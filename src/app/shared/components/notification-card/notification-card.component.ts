@@ -3,7 +3,7 @@ import { Icon, IconSize } from '../../enums/icon'
 import { Notification } from '../../models/notification'
 
 @Component({
-  selector: 'sofie-notification-card',
+  selector: 'alba-notification-card',
   templateUrl: './notification-card.component.html',
   styleUrls: ['./notification-card.component.scss'],
 })

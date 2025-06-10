@@ -5,7 +5,7 @@ import { RundownService } from '../../../core/abstractions/rundown.service'
 import { Segment } from '../../../core/models/segment'
 
 @Component({
-  selector: 'sofie-segment-context-menu',
+  selector: 'alba-segment-context-menu',
   templateUrl: './segment-context-menu.component.html',
 })
 export class SegmentContextMenuComponent {

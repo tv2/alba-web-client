@@ -1,5 +1,5 @@
 <div class="container pt-2">
-  <label *ngIf="label">{{ label }}<sofie-required-mark *ngIf="isRequired" /></label>
+  <label *ngIf="label">{{ label }}<alba-required-mark *ngIf="isRequired" /></label>
   <div class="action-picker">
     <div class="display-area pb-2" (click)="toggleActionPicker()">
       <div class="display-text">
@@ -16,13 +16,13 @@
       </div>
     </div>
   </div>
-  <sofie-error-message *ngIf="errorMessage">{{ errorMessage }}</sofie-error-message>
+  <alba-error-message *ngIf="errorMessage">{{ errorMessage }}</alba-error-message>
   <ng-container *ngIf="doesSelectedActionHaveActionArguments()" [ngTemplateOutlet]="actionArgumentsTemplateRef" />
 </div>
 
 <ng-template #actionArgumentsTemplateRef>
   <ng-container [ngSwitch]="getSelectedActionArgumentType()">
-    <sofie-text-input
+    <alba-text-input
         *ngSwitchCase="ActionArgumentSchemaType.STRING"
         [label]="selectedAction?.argument?.name!"
         [value]="getActionArgumentsAsString()"
@@ -30,7 +30,7 @@
         [helpText]="selectedAction?.argument?.description!"
         [isRequired]="true"
         [errorMessage]="selectedActionErrorMessage" />
-    <sofie-number-input
+    <alba-number-input
         *ngSwitchCase="ActionArgumentSchemaType.NUMBER"
         [label]="selectedAction?.argument?.name!"
         [value]="getActionArgumentAsNumber()"

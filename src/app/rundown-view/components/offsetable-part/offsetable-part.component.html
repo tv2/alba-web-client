@@ -1,6 +1,6 @@
-<div [cdkContextMenuTriggerFor]="contextMenu" class="piece-layers" [class.unsynced]="part.isUnsynced" [class.invalid]="part.invalidity" sofieTooltip [sofieTooltipTemplate]="tooltipTemplate">
+<div [cdkContextMenuTriggerFor]="contextMenu" class="piece-layers" [class.unsynced]="part.isUnsynced" [class.invalid]="part.invalidity" albaTooltip [albaTooltipTemplate]="tooltipTemplate">
   <div *ngFor="let outputLayer of outputLayers" class="piece-layer">
-    <sofie-offsetable-piece
+    <alba-offsetable-piece
       *ngFor="let piece of piecesGroupedByOutputLayer[outputLayer]; trackBy: trackPiece"
       [piece]="piece"
       [pixelsPerSecond]="pixelsPerSecond"
@@ -10,12 +10,12 @@
       [postPlayheadDurationInMs]="postPlayheadDurationInMs" />
   </div>
 </div>
-<sofie-timeline-flag [label]="part.isNext ? (isAutoNextStarted ? autoLabel : nextLabel) : undefined" [turnedOn]="part.isNext" />
+<alba-timeline-flag [label]="part.isNext ? (isAutoNextStarted ? autoLabel : nextLabel) : undefined" [turnedOn]="part.isNext" />
 
 <ng-template #contextMenu>
-  <sofie-part-context-menu *ngIf="isRundownActiveOrRehearsal && !part.invalidity" [part]="part" [rundownId]="rundownId" />
+  <alba-part-context-menu *ngIf="isRundownActiveOrRehearsal && !part.invalidity" [part]="part" [rundownId]="rundownId" />
 </ng-template>
 
 <ng-template #tooltipTemplate>
-  <sofie-invalid-part-tooltip *ngIf="part.invalidity" [invalidity]="part.invalidity" />
+  <alba-invalid-part-tooltip *ngIf="part.invalidity" [invalidity]="part.invalidity" />
 </ng-template>

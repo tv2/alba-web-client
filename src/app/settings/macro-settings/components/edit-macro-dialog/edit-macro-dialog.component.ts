@@ -3,7 +3,7 @@ import { Macro } from '../../../../shared/models/macro'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 
 @Component({
-  selector: 'sofie-edit-macro-dialog',
+  selector: 'alba-edit-macro-dialog',
   templateUrl: './edit-macro-dialog.component.html',
 })
 export class EditMacroDialogComponent {

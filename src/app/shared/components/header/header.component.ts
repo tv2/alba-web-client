@@ -4,7 +4,7 @@ import { TitleService } from '../../../core/services/title-service'
 import { Subject, takeUntil } from 'rxjs'
 
 @Component({
-  selector: 'sofie-header',
+  selector: 'alba-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
 })

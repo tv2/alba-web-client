@@ -2,7 +2,7 @@ import { Component, HostBinding, Input } from '@angular/core'
 import { Part } from '../../../core/models/part'
 
 @Component({
-  selector: 'sofie-segment-end-indicator',
+  selector: 'alba-segment-end-indicator',
   templateUrl: './segment-end-indicator.component.html',
   styleUrls: ['./segment-end-indicator.component.scss'],
 })
