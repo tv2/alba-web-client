@@ -35,6 +35,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   public keyboardMappings: KeyboardMapping[]
 
   public selectedKeyboardMappings: Set<KeyboardMapping> = new Set()
+  public excludedKeyboardSymbols = ['-', '+', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '_', '=', '{', '}', '[', ']', ':', ';', '"', "'", '<', '>', '?', '/', '§', '~', '`', ',','.']
 
   public readonly headers: AlbaTableHeader<KeyboardMapping>[] = [
     {
@@ -44,7 +45,12 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Shortcut',
-      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.trigger.data.mappedToKeys?.toString().localeCompare(b.trigger.data.mappedToKeys?.toString() ?? '') ?? 0,
+      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => {
+        const actualKeysOfA: string[] = a.trigger.data.keys.map(key => this.getActualKey(key.toString()))
+        const actualKeysOfB: string[] = b.trigger.data.keys.map(key => this.getActualKey(key.toString()))
+
+        return this.compareKeys(actualKeysOfA, actualKeysOfB)
+      }
     },
     {
       name: 'Action/Macro',
@@ -52,12 +58,25 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
   ]
 
+  private compareKeys(aKeys: string[], bKeys: string[]): number {
+    for (let i = 0; i < Math.max(aKeys.length, bKeys.length); i++) {
+      const aKey = aKeys[i] ?? ''
+      const bKey = bKeys[i] ?? ''
+
+      const cmp = aKey.localeCompare(bKey)
+      if (cmp !== 0) return cmp
+  }
+
+  return 0
+}
+
   public searchQuery: string
 
   public actions: Tv2PartAction[]
   public macros: Macro[]
 
   private readonly unsubscribeSubject: Subject<void> = new Subject()
+  private keyCodeToActualKey: KeyboardLayoutMap = new Map()
 
   constructor(
     private readonly triggerStateService: TriggerStateService,
@@ -71,7 +90,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     private readonly logger: Logger
   ) {}
 
-  public ngOnInit(): void {
+  public async ngOnInit(): Promise<void> {
     this.actionStateService
       .subscribeToSystemActions()
       .then(observable => observable.subscribe(actions => (this.actions = actions as Tv2PartAction[])).unsubscribe())
@@ -82,6 +101,24 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       .subscribeToMacros()
       .pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(macros => (this.macros = macros))
+
+      this.extractKeyboardLayoutMap()
+  }
+
+  private async extractKeyboardLayoutMap(): Promise<void> {
+      if (window.navigator.keyboard && typeof window.navigator.keyboard.getLayoutMap === 'function') {
+        const entries: KeyboardLayoutMap = (await window.navigator.keyboard.getLayoutMap())
+        for (const [keyCode, actualKey] of entries) {
+          if (this.excludedKeyboardSymbols.includes(actualKey)) {
+            continue // Skip symbols that are not actual keys
+          }
+          this.keyCodeToActualKey.set(keyCode, actualKey)
+        }
+      }
+  }
+
+  private getActualKey(keyCode: string): string {
+    return this.keyCodeToActualKey.get(keyCode) ?? keyCode
   }
 
   private subscribeForTriggerObservable(): void {
@@ -299,9 +336,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   }
 
   public getShortcutName(keyboardMapping: KeyboardMapping): string {
-    return this.formatKeysPipe.transform(
-      keyboardMapping.trigger.data.mappedToKeys && keyboardMapping.trigger.data.mappedToKeys.length > 0 ? keyboardMapping.trigger.data.mappedToKeys : keyboardMapping.trigger.data.keys
-    )
+    return this.formatKeysPipe.transform(keyboardMapping.trigger.data.keys)
   }
 
   public ngOnDestroy(): void {
