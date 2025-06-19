@@ -13,8 +13,6 @@ export class FormatKeyboardKeysPipe implements PipeTransform {
       return key.replace(/Key/g, '')
     } else if (/Digit/g.test(key)) {
       return `${key.replace(/Digit/g, '')} (Digit)`
-    } else if (/Numpad/g.test(key)) {
-      return `${key.replace(/Numpad/g, '')} (Numpad)`
     }
     return key
   }
