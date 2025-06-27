@@ -11,12 +11,18 @@ export class FormatKeyboardKeysPipe implements PipeTransform {
   }
 
   private formatKey(key: string): string {
+    if (/Key/g.test(key)) {
+      return key.replace(/Key/g, '')
+    }
+
     if (/Digit/g.test(key)) {
       return `${key.replace(/Digit/g, '')} (Digit)`
     }
+
     if (/Numpad/g.test(key)) {
       return `${key.replace(/Numpad/g, '')} (Numpad)`
     }
+
     return this.keyboardKeyService.getActualPhysicalKey(key)
   }
 }
