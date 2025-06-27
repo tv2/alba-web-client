@@ -21,6 +21,7 @@ import { KeyboardMapping, KeyboardMappingType } from '../../model/keyboard-mappi
 import { Macro } from '../../../../shared/models/macro'
 import { MacroStateService } from '../../../../core/services/macro-state.service'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
+import { KeyboardKeyComparerService } from '../../../../shared/services/keyboard-key-comparer.service'
 
 @Component({
   selector: 'alba-keyboard-mapping-settings-page',
@@ -35,7 +36,6 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   public keyboardMappings: KeyboardMapping[]
 
   public selectedKeyboardMappings: Set<KeyboardMapping> = new Set()
-  public excludedKeyboardSymbols = ['-', '+', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '_', '=', '{', '}', '[', ']', ':', ';', '"', "'", '<', '>', '?', '/', '§', '~', '`', ',','.']
 
   public readonly headers: AlbaTableHeader<KeyboardMapping>[] = [
     {
@@ -45,12 +45,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Shortcut',
-      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => {
-        const actualKeysOfA: string[] = a.trigger.data.keys.map(key => this.getActualKey(key.toString()))
-        const actualKeysOfB: string[] = b.trigger.data.keys.map(key => this.getActualKey(key.toString()))
-
-        return this.compareKeys(actualKeysOfA, actualKeysOfB)
-      }
+      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => this.keyboardKeyComparer.compareKeys(a.trigger.data.keys, b.trigger.data.keys),
     },
     {
       name: 'Action/Macro',
@@ -58,25 +53,12 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
   ]
 
-  private compareKeys(aKeys: string[], bKeys: string[]): number {
-    for (let i = 0; i < Math.max(aKeys.length, bKeys.length); i++) {
-      const aKey = aKeys[i] ?? ''
-      const bKey = bKeys[i] ?? ''
-
-      const cmp = aKey.localeCompare(bKey)
-      if (cmp !== 0) return cmp
-  }
-
-  return 0
-}
-
   public searchQuery: string
 
   public actions: Tv2PartAction[]
   public macros: Macro[]
 
   private readonly unsubscribeSubject: Subject<void> = new Subject()
-  private keyCodeToActualKey: KeyboardLayoutMap = new Map()
 
   constructor(
     private readonly triggerStateService: TriggerStateService,
@@ -87,10 +69,11 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     private readonly dialogService: DialogService,
     private readonly notificationService: NotificationService,
     private readonly formatKeysPipe: FormatKeyboardKeysPipe,
+    private readonly keyboardKeyComparer: KeyboardKeyComparerService,
     private readonly logger: Logger
   ) {}
 
-  public async ngOnInit(): Promise<void> {
+  public ngOnInit(): void {
     this.actionStateService
       .subscribeToSystemActions()
       .then(observable => observable.subscribe(actions => (this.actions = actions as Tv2PartAction[])).unsubscribe())
@@ -101,24 +84,6 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
       .subscribeToMacros()
       .pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(macros => (this.macros = macros))
-
-      this.extractKeyboardLayoutMap()
-  }
-
-  private async extractKeyboardLayoutMap(): Promise<void> {
-      if (window.navigator.keyboard && typeof window.navigator.keyboard.getLayoutMap === 'function') {
-        const entries: KeyboardLayoutMap = (await window.navigator.keyboard.getLayoutMap())
-        for (const [keyCode, actualKey] of entries) {
-          if (this.excludedKeyboardSymbols.includes(actualKey)) {
-            continue // Skip symbols that are not actual keys
-          }
-          this.keyCodeToActualKey.set(keyCode, actualKey)
-        }
-      }
-  }
-
-  private getActualKey(keyCode: string): string {
-    return this.keyCodeToActualKey.get(keyCode) ?? keyCode
   }
 
   private subscribeForTriggerObservable(): void {
