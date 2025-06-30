@@ -1,15 +1,13 @@
 import { Logger } from 'src/app/core/abstractions/logger.service'
 import { KeyboardKeyService } from './keyboard-key.service'
 import { Injectable } from '@angular/core'
+
 @Injectable()
 export class ApiKeyboardKeyService implements KeyboardKeyService {
   private keyboardEntries: KeyboardLayoutMap = new Map<string, string>()
   constructor(logger: Logger) {
     this.getKeyboardEntries()
-      .then(() => {})
-      .catch(error => {
-        logger.error('Failed to load keyboard entries:', error)
-      })
+      .catch(error => logger.data(error).error('Failed to load keyboard entries. Using empty key mapping table.'))
   }
 
   private async getKeyboardEntries(): Promise<void> {
@@ -18,7 +16,7 @@ export class ApiKeyboardKeyService implements KeyboardKeyService {
     }
   }
 
-  public getActualPhysicalKey(keyCode: string): string {
+  public getPhysicalKey(keyCode: string): string {
     return this.keyboardEntries.get(keyCode) || keyCode
   }
 }

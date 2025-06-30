@@ -23,6 +23,6 @@ export class FormatKeyboardKeysPipe implements PipeTransform {
       return `${key.replace(/Numpad/g, '')} (Numpad)`
     }
 
-    return this.keyboardKeyService.getActualPhysicalKey(key)
+    return this.keyboardKeyService.getPhysicalKey(key)
   }
 }

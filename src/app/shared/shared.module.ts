@@ -94,7 +94,7 @@ import { MacroHttpService } from './services/http/macro-http.service'
 import { TabComponent } from './components/tab/tab.component'
 import { TabsComponent } from './components/tabs/tabs.component'
 import { ApiKeyboardKeyService } from './services/api-keyboard-key.service'
-import { KeyboardKeyComparerService } from './services/keyboard-key-comparer.service'
+import { KeyboardKeyComparer } from './services/keyboard-key-comparer.service'
 import { KeyboardKeyService } from './services/keyboard-key.service'
 
 @NgModule({
@@ -234,7 +234,7 @@ import { KeyboardKeyService } from './services/keyboard-key.service'
     TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
     ActionRankService,
-    KeyboardKeyComparerService,
+    KeyboardKeyComparer,
   ],
 })
 export class SharedModule {}

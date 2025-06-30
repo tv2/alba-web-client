@@ -21,7 +21,7 @@ import { KeyboardMapping, KeyboardMappingType } from '../../model/keyboard-mappi
 import { Macro } from '../../../../shared/models/macro'
 import { MacroStateService } from '../../../../core/services/macro-state.service'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
-import { KeyboardKeyComparerService } from '../../../../shared/services/keyboard-key-comparer.service'
+import { KeyboardKeyComparer } from '../../../../shared/services/keyboard-key-comparer.service'
 
 @Component({
   selector: 'alba-keyboard-mapping-settings-page',
@@ -69,7 +69,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     private readonly dialogService: DialogService,
     private readonly notificationService: NotificationService,
     private readonly formatKeysPipe: FormatKeyboardKeysPipe,
-    private readonly keyboardKeyComparer: KeyboardKeyComparerService,
+    private readonly keyboardKeyComparer: KeyboardKeyComparer,
     private readonly logger: Logger
   ) {}
 
