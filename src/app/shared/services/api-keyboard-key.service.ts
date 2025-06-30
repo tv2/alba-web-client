@@ -6,8 +6,7 @@ import { Injectable } from '@angular/core'
 export class ApiKeyboardKeyService implements KeyboardKeyService {
   private keyboardEntries: KeyboardLayoutMap = new Map<string, string>()
   constructor(logger: Logger) {
-    this.getKeyboardEntries()
-      .catch(error => logger.data(error).error('Failed to load keyboard entries. Using empty key mapping table.'))
+    this.getKeyboardEntries().catch(error => logger.data(error).error('Failed to load keyboard entries. Using empty key mapping table.'))
   }
 
   private async getKeyboardEntries(): Promise<void> {
