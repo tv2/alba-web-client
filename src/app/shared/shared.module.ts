@@ -93,6 +93,7 @@ import { MacroPickerComponent } from './components/macro-picker/macro-picker.com
 import { MacroHttpService } from './services/http/macro-http.service'
 import { TabComponent } from './components/tab/tab.component'
 import { TabsComponent } from './components/tabs/tabs.component'
+import { PillComponent } from './components/pill/pill.component'
 
 @NgModule({
   declarations: [
@@ -147,6 +148,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MacroPickerComponent,
     TabComponent,
     TabsComponent,
+    PillComponent,
   ],
   imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
@@ -201,6 +203,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MacroPickerComponent,
     TabComponent,
     TabsComponent,
+    PillComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
