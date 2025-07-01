@@ -830,6 +830,21 @@
       <trans-unit id="927174191937804228" datatype="html">
         <source>inews-ingest-configuration.delete-dialog.message</source>
       </trans-unit>
+      <trans-unit id="286698503445217988" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-health-status.good.tooltip</source>
+      </trans-unit>
+      <trans-unit id="3017679143693042953" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-gateway-connection.not-connected</source>
+      </trans-unit>
+      <trans-unit id="4815332209398388460" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-health-status.bad.tooltip</source>
+      </trans-unit>
+      <trans-unit id="487016061336411097" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-health-status.unknown.tooltip</source>
+      </trans-unit>
+      <trans-unit id="7972316761361076126" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-gateway-connection.connected</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

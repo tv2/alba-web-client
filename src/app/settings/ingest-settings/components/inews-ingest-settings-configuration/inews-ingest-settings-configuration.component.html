@@ -2,6 +2,7 @@
   <ng-container cardHeader>
     <span i18n>inews-ingest-configuration.card-title</span>
     <alba-spacer />
+    <alba-pill class="me-3" [text]="ingestGatewayStatusText" [tooltip]="ingestGatewayStatusTooltip" [color]="ingestGatewayStatusColor" />
     <alba-button-group>
       <alba-button (click)="openCreateInewsIngestQueueSubscription()" i18n>inews-ingest-configuration.create-button.text</alba-button>
     </alba-button-group>

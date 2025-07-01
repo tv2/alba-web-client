@@ -1106,6 +1106,26 @@
         <source>inews-ingest-configuration.delete-dialog.message</source>
         <target state="new">Are you sure you want to delete the queue?</target>
       </trans-unit>
+      <trans-unit id="7972316761361076126" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-gateway-connection.connected</source>
+        <target state="new">Connected</target>
+      </trans-unit>
+      <trans-unit id="3017679143693042953" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-gateway-connection.not-connected</source>
+        <target state="new">Not connected</target>
+      </trans-unit>
+      <trans-unit id="286698503445217988" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-health-status.good.tooltip</source>
+        <target state="new">The ingest-gateway is connected</target>
+      </trans-unit>
+      <trans-unit id="4815332209398388460" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-health-status.bad.tooltip</source>
+        <target state="new">Check the ingest-gateway to troubleshoot</target>
+      </trans-unit>
+      <trans-unit id="487016061336411097" datatype="html">
+        <source>inews-ingest-settings-configuration.ingest-health-status.unknown.tooltip</source>
+        <target state="new">The ingest-gateway is not connected</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

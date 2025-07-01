@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
-import { InewsIngestConfigurationService } from '../../services/inews-ingest-configuration-service'
+import { IngestHttpService } from '../../services/ingest-http.service'
 import { InewsIngestQueueSubscription } from '../../models/inews-ingest-queue-subscription'
 import { InewsIngestConfiguration } from '../../models/inews-ingest-configuration'
 import { AlbaTableHeader } from '../../../../shared/components/table/table.component'
@@ -9,7 +9,9 @@ import { EditInewsIngestQueueSubscriptionDialogComponent } from '../edit-inews-i
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { IngestEventObserver } from '../../services/ingest-event-observer.service'
 import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
-import { InewsIngestConfigurationUpdatedEvent } from '../../models/ingest-event'
+import { InewsIngestConfigurationUpdatedEvent, IngestHealthStatusEvent } from '../../models/ingest-event'
+import { IngestHealthStatus } from '../../models/ingest-health-status'
+import { Color } from '../../../../shared/enums/color'
 
 @Component({
   selector: 'alba-inews-ingest-settings-configuration',
@@ -19,6 +21,8 @@ import { InewsIngestConfigurationUpdatedEvent } from '../../models/ingest-event'
 export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
+
+  public ingestHealthStatus: IngestHealthStatus = IngestHealthStatus.UNKNOWN
 
   public inewsIngestQueueSubscriptions: InewsIngestQueueSubscription[] = []
 
@@ -36,15 +40,17 @@ export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDest
   private readonly eventSubscriptions: EventSubscription[] = []
 
   constructor(
-    private readonly inewsIngestConfigurationService: InewsIngestConfigurationService,
+    private readonly ingestHttpService: IngestHttpService,
     private readonly ingestEventObserver: IngestEventObserver,
     private readonly dialogService: DialogService
   ) {}
 
   public ngOnInit(): void {
-    this.inewsIngestConfigurationService.getInewsIngestConfiguration().subscribe((inewsIngestConfiguration: InewsIngestConfiguration) => {
+    this.ingestHttpService.getInewsIngestConfiguration().subscribe((inewsIngestConfiguration: InewsIngestConfiguration) => {
       this.inewsIngestQueueSubscriptions = inewsIngestConfiguration.queueSubscriptions
     })
+
+    this.ingestHttpService.getIngestHealthStatus().subscribe((ingestHealthStatus: IngestHealthStatus) => (this.ingestHealthStatus = ingestHealthStatus))
 
     this.subscribeToIngestEvents()
   }
@@ -55,7 +61,12 @@ export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDest
         this.inewsIngestQueueSubscriptions = inewsIngestConfigurationUpdatedEvent.inewsIngestConfiguration.queueSubscriptions
       }
     )
-    this.eventSubscriptions.push(ingestConfigurationUpdatedEventSubscription)
+
+    const ingestHealthStatusEventSubscription: EventSubscription = this.ingestEventObserver.subscribeToIngestHealthStatusEvents((ingestHealthStatusEvent: IngestHealthStatusEvent) => {
+      this.ingestHealthStatus = ingestHealthStatusEvent.healthStatusCode
+    })
+
+    this.eventSubscriptions.push(ingestConfigurationUpdatedEventSubscription, ingestHealthStatusEventSubscription)
   }
 
   public openCreateInewsIngestQueueSubscription(): void {
@@ -69,7 +80,7 @@ export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDest
   }
 
   private saveInewsIngestConfiguration(): void {
-    this.inewsIngestConfigurationService
+    this.ingestHttpService
       .saveInewsIngestConfiguration({
         queueSubscriptions: this.inewsIngestQueueSubscriptions,
       })
@@ -106,5 +117,44 @@ export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDest
 
   public ngOnDestroy(): void {
     this.eventSubscriptions.forEach(subscription => subscription.unsubscribe)
+  }
+
+  public get ingestGatewayStatusText(): string {
+    switch (this.ingestHealthStatus) {
+      case IngestHealthStatus.GOOD: {
+        return $localize`inews-ingest-settings-configuration.ingest-gateway-connection.connected`
+      }
+      default: {
+        return $localize`inews-ingest-settings-configuration.ingest-gateway-connection.not-connected`
+      }
+    }
+  }
+
+  public get ingestGatewayStatusTooltip(): string {
+    switch (this.ingestHealthStatus) {
+      case IngestHealthStatus.GOOD: {
+        return $localize`inews-ingest-settings-configuration.ingest-health-status.good.tooltip`
+      }
+      case IngestHealthStatus.BAD: {
+        return $localize`inews-ingest-settings-configuration.ingest-health-status.bad.tooltip`
+      }
+      default: {
+        return $localize`inews-ingest-settings-configuration.ingest-health-status.unknown.tooltip`
+      }
+    }
+  }
+
+  public get ingestGatewayStatusColor(): Color {
+    switch (this.ingestHealthStatus) {
+      case IngestHealthStatus.GOOD: {
+        return Color.SUCCESS
+      }
+      case IngestHealthStatus.BAD: {
+        return Color.DANGER
+      }
+      default: {
+        return Color.UNKNOWN
+      }
+    }
   }
 }

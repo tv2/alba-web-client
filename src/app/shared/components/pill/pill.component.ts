@@ -11,7 +11,7 @@ import { Color } from '../../enums/color'
 })
 export class PillComponent implements OnChanges {
   @Input() @HostBinding('style.color') public textColor: Color = Color.WHITE
-  @Input() @HostBinding('style.background-color') public color: Color = Color.SUCCESS
+  @Input() @HostBinding('style.background-color') public color: Color = Color.UNKNOWN
 
   @Input() public text: string = ''
   @Input() public tooltip: string = ''

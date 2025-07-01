@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core'
 import { EventConsumer, EventObserver, EventSubscription, TypedEvent } from '../../../event-system/abstractions/event-observer.service'
 import { IngestEventParser } from './ingest-event-parser.service'
-import { InewsIngestConfigurationUpdatedEvent } from '../models/ingest-event'
+import { InewsIngestConfigurationUpdatedEvent, IngestHealthStatusEvent } from '../models/ingest-event'
 import { IngestEventType } from '../models/ingest-event-type'
 import { Logger } from '../../../core/abstractions/logger.service'
 
@@ -21,6 +21,13 @@ export class IngestEventObserver {
     return this.eventObserver.subscribe(
       IngestEventType.INEWS_INGEST_CONFIGURATION_UPDATED,
       this.createEventValidatingConsumer(onUpdated, this.ingestEventParser.parseInewsIngestConfigurationUpdatedEvent.bind(this.ingestEventParser))
+    )
+  }
+
+  public subscribeToIngestHealthStatusEvents(onHealthStatusEvent: (event: IngestHealthStatusEvent) => void): EventSubscription {
+    return this.eventObserver.subscribe(
+      IngestEventType.HEALTH_STATUS,
+      this.createEventValidatingConsumer(onHealthStatusEvent, this.ingestEventParser.parseIngestHealthStatusEvent.bind(this.ingestEventParser))
     )
   }
 

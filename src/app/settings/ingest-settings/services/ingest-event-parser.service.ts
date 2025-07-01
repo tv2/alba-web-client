@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core'
-import { InewsIngestConfigurationParser } from './inews-ingest-configuration-parser'
-import { InewsIngestConfigurationUpdatedEvent } from '../models/ingest-event'
+import { IngestParser } from './ingest-parser.service'
+import { InewsIngestConfigurationUpdatedEvent, IngestHealthStatusEvent } from '../models/ingest-event'
 import * as zod from 'zod'
 import { IngestEventType } from '../models/ingest-event-type'
+import { IngestHealthStatus } from '../models/ingest-health-status'
 
 @Injectable()
 export class IngestEventParser {
-  constructor(private readonly inewsIngestConfigurationParser: InewsIngestConfigurationParser) {}
+  constructor(private readonly inewsIngestConfigurationParser: IngestParser) {}
 
   public parseInewsIngestConfigurationUpdatedEvent(event: unknown): InewsIngestConfigurationUpdatedEvent {
     return zod
@@ -17,6 +18,16 @@ export class IngestEventParser {
           .object({})
           .passthrough()
           .transform((inewsIngestConfiguration: unknown) => this.inewsIngestConfigurationParser.parseInewsIngestConfiguration(inewsIngestConfiguration)),
+      })
+      .parse(event)
+  }
+
+  public parseIngestHealthStatusEvent(event: unknown): IngestHealthStatusEvent {
+    return zod
+      .object({
+        type: zod.literal(IngestEventType.HEALTH_STATUS),
+        timestamp: zod.number(),
+        healthStatusCode: zod.nativeEnum(IngestHealthStatus),
       })
       .parse(event)
   }
