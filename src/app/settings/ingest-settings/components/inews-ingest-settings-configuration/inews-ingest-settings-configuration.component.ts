@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, OnDestroy, OnInit } from '@angular/core'
 import { InewsIngestConfigurationService } from '../../services/inews-ingest-configuration-service'
 import { InewsIngestQueueSubscription } from '../../models/inews-ingest-queue-subscription'
 import { InewsIngestConfiguration } from '../../models/inews-ingest-configuration'
@@ -7,13 +7,16 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditInewsIngestQueueSubscriptionDialogComponent } from '../edit-inews-ingest-queue-subscription-dialog/edit-inews-ingest-queue-subscription-dialog.component'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
+import { IngestEventObserver } from '../../services/ingest-event-observer.service'
+import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
+import { InewsIngestConfigurationUpdatedEvent } from '../../models/ingest-event'
 
 @Component({
   selector: 'alba-inews-ingest-settings-configuration',
   templateUrl: './inews-ingest-settings-configuration.component.html',
   styleUrls: ['./inews-ingest-settings-configuration.component.scss'],
 })
-export class InewsIngestSettingsConfigurationComponent implements OnInit {
+export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
 
@@ -30,8 +33,11 @@ export class InewsIngestSettingsConfigurationComponent implements OnInit {
     },
   ]
 
+  private readonly eventSubscriptions: EventSubscription[] = []
+
   constructor(
     private readonly inewsIngestConfigurationService: InewsIngestConfigurationService,
+    private readonly ingestEventObserver: IngestEventObserver,
     private readonly dialogService: DialogService
   ) {}
 
@@ -39,6 +45,17 @@ export class InewsIngestSettingsConfigurationComponent implements OnInit {
     this.inewsIngestConfigurationService.getInewsIngestConfiguration().subscribe((inewsIngestConfiguration: InewsIngestConfiguration) => {
       this.inewsIngestQueueSubscriptions = inewsIngestConfiguration.queueSubscriptions
     })
+
+    this.subscribeToIngestEvents()
+  }
+
+  private subscribeToIngestEvents(): void {
+    const ingestConfigurationUpdatedEventSubscription: EventSubscription = this.ingestEventObserver.subscribeToInewsIngestUpdatedEvents(
+      (inewsIngestConfigurationUpdatedEvent: InewsIngestConfigurationUpdatedEvent) => {
+        this.inewsIngestQueueSubscriptions = inewsIngestConfigurationUpdatedEvent.inewsIngestConfiguration.queueSubscriptions
+      }
+    )
+    this.eventSubscriptions.push(ingestConfigurationUpdatedEventSubscription)
   }
 
   public openCreateInewsIngestQueueSubscription(): void {
@@ -85,5 +102,9 @@ export class InewsIngestSettingsConfigurationComponent implements OnInit {
       DialogColorScheme.LIGHT,
       DialogSeverity.DANGER
     )
+  }
+
+  public ngOnDestroy(): void {
+    this.eventSubscriptions.forEach(subscription => subscription.unsubscribe)
   }
 }
