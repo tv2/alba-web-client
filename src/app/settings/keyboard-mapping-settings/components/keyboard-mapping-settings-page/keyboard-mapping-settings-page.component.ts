@@ -21,6 +21,7 @@ import { KeyboardMapping, KeyboardMappingType } from '../../model/keyboard-mappi
 import { Macro } from '../../../../shared/models/macro'
 import { MacroStateService } from '../../../../core/services/macro-state.service'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
+import { KeyboardKeyComparer } from '../../../../shared/services/keyboard-key-comparer.service'
 
 @Component({
   selector: 'alba-keyboard-mapping-settings-page',
@@ -44,7 +45,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Shortcut',
-      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.trigger.data.mappedToKeys?.toString().localeCompare(b.trigger.data.mappedToKeys?.toString() ?? '') ?? 0,
+      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => this.keyboardKeyComparer.compareKeys(a.trigger.data.keys, b.trigger.data.keys),
     },
     {
       name: 'Action/Macro',
@@ -68,6 +69,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     private readonly dialogService: DialogService,
     private readonly notificationService: NotificationService,
     private readonly formatKeysPipe: FormatKeyboardKeysPipe,
+    private readonly keyboardKeyComparer: KeyboardKeyComparer,
     private readonly logger: Logger
   ) {}
 
@@ -299,9 +301,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   }
 
   public getShortcutName(keyboardMapping: KeyboardMapping): string {
-    return this.formatKeysPipe.transform(
-      keyboardMapping.trigger.data.mappedToKeys && keyboardMapping.trigger.data.mappedToKeys.length > 0 ? keyboardMapping.trigger.data.mappedToKeys : keyboardMapping.trigger.data.keys
-    )
+    return this.formatKeysPipe.transform(keyboardMapping.trigger.data.keys)
   }
 
   public ngOnDestroy(): void {

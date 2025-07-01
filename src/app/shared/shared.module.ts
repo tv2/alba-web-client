@@ -94,6 +94,9 @@ import { MacroHttpService } from './services/http/macro-http.service'
 import { TabComponent } from './components/tab/tab.component'
 import { TabsComponent } from './components/tabs/tabs.component'
 import { PillComponent } from './components/pill/pill.component'
+import { ApiKeyboardKeyService } from './services/api-keyboard-key.service'
+import { KeyboardKeyComparer } from './services/keyboard-key-comparer.service'
+import { KeyboardKeyService } from './services/keyboard-key.service'
 
 @NgModule({
   declarations: [
@@ -218,6 +221,7 @@ import { PillComponent } from './components/pill/pill.component'
     { provide: MediaService, useClass: HttpMediaService },
     { provide: SystemInformationService, useClass: HttpSystemInformationService },
     { provide: FileDownloadService, useClass: DomFileDownloadService },
+    { provide: KeyboardKeyService, useClass: ApiKeyboardKeyService },
     HttpErrorService,
     HttpClientModule,
     DialogService,
@@ -233,6 +237,7 @@ import { PillComponent } from './components/pill/pill.component'
     TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
     ActionRankService,
+    KeyboardKeyComparer,
   ],
 })
 export class SharedModule {}

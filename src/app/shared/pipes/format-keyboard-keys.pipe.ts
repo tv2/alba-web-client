@@ -1,9 +1,11 @@
 import { Pipe, PipeTransform } from '@angular/core'
+import { KeyboardKeyService } from '../services/keyboard-key.service'
 
 @Pipe({
   name: 'formatKeyboardKeys',
 })
 export class FormatKeyboardKeysPipe implements PipeTransform {
+  constructor(private readonly keyboardKeyService: KeyboardKeyService) {}
   public transform(keys: string[]): string {
     return keys.map(key => this.formatKey(key)).join(' + ')
   }
@@ -11,11 +13,16 @@ export class FormatKeyboardKeysPipe implements PipeTransform {
   private formatKey(key: string): string {
     if (/Key/g.test(key)) {
       return key.replace(/Key/g, '')
-    } else if (/Digit/g.test(key)) {
+    }
+
+    if (/Digit/g.test(key)) {
       return `${key.replace(/Digit/g, '')} (Digit)`
-    } else if (/Numpad/g.test(key)) {
+    }
+
+    if (/Numpad/g.test(key)) {
       return `${key.replace(/Numpad/g, '')} (Numpad)`
     }
-    return key
+
+    return this.keyboardKeyService.getPhysicalKey(key)
   }
 }
