@@ -1042,6 +1042,70 @@
         <source>edit-trigger.select-macro.placeholder</source>
         <target state="new">No macro selected</target>
       </trans-unit>
+      <trans-unit id="5096399961859056602" datatype="html">
+        <source>settings.ingest.label</source>
+        <target state="new">Ingest</target>
+      </trans-unit>
+      <trans-unit id="3942041880763907705" datatype="html">
+        <source>settings.ingest.title</source>
+        <target state="new">Ingest configuration</target>
+      </trans-unit>
+      <trans-unit id="3586091867643694169" datatype="html">
+        <source>edit-inews-ingest-queue-subscription-dialog.title.create</source>
+        <target state="new">Create iNews queue</target>
+      </trans-unit>
+      <trans-unit id="5902863287933277218" datatype="html">
+        <source>edit-inews-ingest-queue-subscription-dialog.title.edit</source>
+        <target state="new">Edit iNews queue</target>
+      </trans-unit>
+      <trans-unit id="4151200930341599416" datatype="html">
+        <source>edit-inews-ingest-queue-subscription.queue-id.label</source>
+        <target state="new">Queue name</target>
+      </trans-unit>
+      <trans-unit id="7854902291272113067" datatype="html">
+        <source>edit-inews-ingest-queue-subscription.queue-id.placeholder</source>
+        <target state="new">Write the name of the queue in iNews here</target>
+      </trans-unit>
+      <trans-unit id="3107911771689417826" datatype="html">
+        <source>edit-inews-ingest-queue-subscription.is-disabled.label</source>
+        <target state="new">Disable</target>
+      </trans-unit>
+      <trans-unit id="5431535610826082969" datatype="html">
+        <source>edit-inews-ingest-queue-subscription.queue-id.invalid-message</source>
+        <target state="new">Queue name</target>
+      </trans-unit>
+      <trans-unit id="1755916578227085281" datatype="html">
+        <source>inews-ingest-configuration.card-title</source>
+        <target state="new">iNews ingest configuration</target>
+      </trans-unit>
+      <trans-unit id="1423690841692835990" datatype="html">
+        <source>inews-ingest-configuration.create-button.text</source>
+        <target state="new">Create iNews queue</target>
+      </trans-unit>
+      <trans-unit id="1136353704274531971" datatype="html">
+        <source>inews-ingest-configuration.edit-icon.tooltip</source>
+        <target state="new">Edit iNews queue</target>
+      </trans-unit>
+      <trans-unit id="6084173958854094691" datatype="html">
+        <source>inews-ingest-configuration.delete-icon.tooltip</source>
+        <target state="new">Delete iNews queue</target>
+      </trans-unit>
+      <trans-unit id="8691411349471116725" datatype="html">
+        <source>inews-ingest-configuration.table.queue-id.name</source>
+        <target state="new">Queue</target>
+      </trans-unit>
+      <trans-unit id="5724120633704571535" datatype="html">
+        <source>inews-ingest-configuration.table.is-disabled.name</source>
+        <target state="new">Is disabled</target>
+      </trans-unit>
+      <trans-unit id="3441227564059145484" datatype="html">
+        <source>inews-ingest-configuration.delete-dialog.title</source>
+        <target state="new">Delete iNews queue</target>
+      </trans-unit>
+      <trans-unit id="927174191937804228" datatype="html">
+        <source>inews-ingest-configuration.delete-dialog.message</source>
+        <target state="new">Are you sure you want to delete the queue?</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

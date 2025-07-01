@@ -14,12 +14,12 @@
         </th>
     </thead>
     <tbody>
-        <ng-container *ngFor="let entity of entities">
+        <ng-container *ngFor="let entity of entities; let i = index">
             <tr *ngIf="shouldShowRowCallback(entity)">
                 <td *ngIf="showCheckboxes" class="checkbox-column">
                     <alba-checkbox [isSelected]="isEntitySelected(entity)" (onToggle)="toggleEntity($event, entity)" />
                 </td>
-                <ng-container [ngTemplateOutlet]="rowTemplate" [ngTemplateOutletContext]="getRowTemplateContext(entity)" />
+                <ng-container [ngTemplateOutlet]="rowTemplate" [ngTemplateOutletContext]="getRowTemplateContext(entity, i)" />
             </tr>
         </ng-container>
     </tbody>

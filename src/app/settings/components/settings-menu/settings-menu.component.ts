@@ -32,6 +32,10 @@ export class SettingsMenuComponent {
       routerLink: [SettingsPath.MACROS],
     },
     {
+      name: $localize`settings.ingest.label`,
+      routerLink: [SettingsPath.INGEST],
+    },
+    {
       name: $localize`settings.sofie-settings.label`,
       routerLink: [SettingsPath.SOFIE_SETTINGS],
     },
