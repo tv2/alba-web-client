@@ -31,10 +31,6 @@ export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDest
       name: $localize`inews-ingest-configuration.table.queue-id.name`,
       sortCallback: (a: InewsIngestQueueSubscription, b: InewsIngestQueueSubscription): number => a.queueId.localeCompare(b.queueId),
     },
-    {
-      name: $localize`inews-ingest-configuration.table.is-disabled.name`,
-      sortCallback: (a: InewsIngestQueueSubscription, b: InewsIngestQueueSubscription): number => (a.isDisabled !== b.isDisabled ? 1 : 0),
-    },
   ]
 
   private readonly eventSubscriptions: EventSubscription[] = []

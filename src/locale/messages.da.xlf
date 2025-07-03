@@ -1094,10 +1094,6 @@
         <source>inews-ingest-configuration.table.queue-id.name</source>
         <target state="new">Kø</target>
       </trans-unit>
-      <trans-unit id="5724120633704571535" datatype="html">
-        <source>inews-ingest-configuration.table.is-disabled.name</source>
-        <target state="new">Er slået fra</target>
-      </trans-unit>
       <trans-unit id="3441227564059145484" datatype="html">
         <source>inews-ingest-configuration.delete-dialog.title</source>
         <target state="new">Slet iNews kø</target>

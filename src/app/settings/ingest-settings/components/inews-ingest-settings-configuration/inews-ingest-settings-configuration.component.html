@@ -10,8 +10,10 @@
 
   <alba-table [headers]="headers" [entities]="inewsIngestQueueSubscriptions" [rowTemplate]="tableRowTemplate">
     <ng-template #tableRowTemplate let-inewsConfigurationQueueSubscription="tableRowData" let-index="index">
-      <td class="td-width">{{inewsConfigurationQueueSubscription.queueId}}</td>
-      <td class="td-width">{{inewsConfigurationQueueSubscription.isDisabled}}</td>
+      <td class="td-width">
+        {{inewsConfigurationQueueSubscription.queueId}}
+        <label class="disabled-label" *ngIf="inewsConfigurationQueueSubscription.isDisabled">(Disabled)</label>
+      </td>
       <td class="text-right td-width">
         <alba-button-group>
           <alba-icon-button
