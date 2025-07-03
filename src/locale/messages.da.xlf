@@ -1076,11 +1076,11 @@
       </trans-unit>
       <trans-unit id="1755916578227085281" datatype="html">
         <source>inews-ingest-configuration.card-title</source>
-        <target state="new">iNews ingest konfiguration</target>
+        <target state="new">iNews konfiguration</target>
       </trans-unit>
       <trans-unit id="1423690841692835990" datatype="html">
         <source>inews-ingest-configuration.create-button.text</source>
-        <target state="new">Opret iNews kø</target>
+        <target state="new">Tilføj iNews kø</target>
       </trans-unit>
       <trans-unit id="1136353704274531971" datatype="html">
         <source>inews-ingest-configuration.edit-icon.tooltip</source>
@@ -1120,7 +1120,7 @@
       </trans-unit>
       <trans-unit id="4815332209398388460" datatype="html">
         <source>inews-ingest-settings-configuration.ingest-health-status.bad.tooltip</source>
-        <target state="new">Tjeck ingest-gateway'en for at fejlsøge</target>
+        <target state="new">Tjek Ingest Gateway for at fejlsøge</target>
       </trans-unit>
       <trans-unit id="487016061336411097" datatype="html">
         <source>inews-ingest-settings-configuration.ingest-health-status.unknown.tooltip</source>

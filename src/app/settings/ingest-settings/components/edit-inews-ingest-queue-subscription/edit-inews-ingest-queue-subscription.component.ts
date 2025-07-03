@@ -3,6 +3,7 @@ import { InewsIngestQueueSubscription } from '../../models/inews-ingest-queue-su
 import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 
 const QUEUE_ID_CONTROL_NAME: string = 'queueId'
+const IS_DISABLED_CONTROL_NAME: string = 'isDisabled'
 
 @Component({
   selector: 'alba-edit-inews-ingest-queue-subscription',
@@ -25,8 +26,8 @@ export class EditInewsIngestQueueSubscriptionComponent implements OnInit {
 
   public ngOnInit(): void {
     this.form = this.formBuilder.group({
-      queueId: this.formBuilder.control(this.inewsIngestQueueSubscription?.queueId ?? '', Validators.required),
-      isDisabled: this.formBuilder.control(this.inewsIngestQueueSubscription?.isDisabled ?? false),
+      [QUEUE_ID_CONTROL_NAME]: this.formBuilder.control(this.inewsIngestQueueSubscription?.queueId ?? '', Validators.required),
+      [IS_DISABLED_CONTROL_NAME]: this.formBuilder.control(this.inewsIngestQueueSubscription?.isDisabled ?? false),
     })
 
     this.updateSaveButtonTooltip()
@@ -41,9 +42,8 @@ export class EditInewsIngestQueueSubscriptionComponent implements OnInit {
     const invalidControlsLabels: string[] = this.findInvalidControlsLabels()
     if (invalidControlsLabels.length > 0) {
       return $localize`common.form-required-field.button-tooltip` + ` ${invalidControlsLabels.join(', ')}`
-    } else {
-      return undefined
     }
+    return undefined
   }
 
   private findInvalidControlsLabels(): string[] {

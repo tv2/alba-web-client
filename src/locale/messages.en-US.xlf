@@ -1064,7 +1064,7 @@
       </trans-unit>
       <trans-unit id="7854902291272113067" datatype="html">
         <source>edit-inews-ingest-queue-subscription.queue-id.placeholder</source>
-        <target state="new">Write the name of the queue in iNews here</target>
+        <target state="new">Write the name of the iNews queue here</target>
       </trans-unit>
       <trans-unit id="3107911771689417826" datatype="html">
         <source>edit-inews-ingest-queue-subscription.is-disabled.label</source>
@@ -1076,11 +1076,11 @@
       </trans-unit>
       <trans-unit id="1755916578227085281" datatype="html">
         <source>inews-ingest-configuration.card-title</source>
-        <target state="new">iNews ingest configuration</target>
+        <target state="new">iNews configuration</target>
       </trans-unit>
       <trans-unit id="1423690841692835990" datatype="html">
         <source>inews-ingest-configuration.create-button.text</source>
-        <target state="new">Create iNews queue</target>
+        <target state="new">Add iNews queue</target>
       </trans-unit>
       <trans-unit id="1136353704274531971" datatype="html">
         <source>inews-ingest-configuration.edit-icon.tooltip</source>
