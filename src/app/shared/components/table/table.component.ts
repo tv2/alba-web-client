@@ -51,9 +51,10 @@ export class TableComponent<T> implements OnChanges {
     }
   }
 
-  public getRowTemplateContext(entity: T): { tableRowData: T } {
+  public getRowTemplateContext(entity: T, index: number): { tableRowData: T; index: number } {
     return {
       tableRowData: entity,
+      index,
     }
   }
 

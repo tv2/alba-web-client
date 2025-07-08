@@ -93,9 +93,11 @@ import { MacroPickerComponent } from './components/macro-picker/macro-picker.com
 import { MacroHttpService } from './services/http/macro-http.service'
 import { TabComponent } from './components/tab/tab.component'
 import { TabsComponent } from './components/tabs/tabs.component'
+import { PillComponent } from './components/pill/pill.component'
 import { ApiKeyboardKeyService } from './services/api-keyboard-key.service'
 import { KeyboardKeyComparer } from './services/keyboard-key-comparer.service'
 import { KeyboardKeyService } from './services/keyboard-key.service'
+import { UnderDevelopmentBannerComponent } from './components/banner/under-development-banner.component'
 
 @NgModule({
   declarations: [
@@ -150,6 +152,8 @@ import { KeyboardKeyService } from './services/keyboard-key.service'
     MacroPickerComponent,
     TabComponent,
     TabsComponent,
+    PillComponent,
+    UnderDevelopmentBannerComponent,
   ],
   imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
@@ -204,6 +208,8 @@ import { KeyboardKeyService } from './services/keyboard-key.service'
     MacroPickerComponent,
     TabComponent,
     TabsComponent,
+    PillComponent,
+    UnderDevelopmentBannerComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },

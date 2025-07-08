@@ -23,7 +23,7 @@ export class MacrosComponent implements OnInit, OnDestroy {
   public readonly headers: AlbaTableHeader<Macro>[] = [
     {
       name: $localize`settings.macro.name`,
-      sortCallback: (a: Macro, b: Macro): number => `${a.name}-${a.name}`.localeCompare(`${b.name}-${b.name}`),
+      sortCallback: (a: Macro, b: Macro): number => a.name.localeCompare(b.name),
     },
   ]
 

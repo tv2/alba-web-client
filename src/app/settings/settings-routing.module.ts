@@ -9,6 +9,7 @@ export enum SettingsPath {
   SHELF = 'shelf',
   PANEL = 'panel',
   MACROS = 'macros',
+  INGEST = 'ingest',
   SOFIE_SETTINGS = 'sofie-settings',
 }
 
@@ -22,6 +23,7 @@ const routes: Routes = [
       { path: SettingsPath.SHELF, loadChildren: () => import('./shelf-settings/shelf-settings.module').then(module => module.ShelfSettingsModule) },
       { path: SettingsPath.PANEL, loadChildren: () => import('./panel-settings/panel-settings.module').then(module => module.PanelSettingsModule) },
       { path: SettingsPath.MACROS, loadChildren: () => import('./macro-settings/macro-settings.module').then(module => module.MacroSettingsModule) },
+      { path: SettingsPath.INGEST, loadChildren: () => import('./ingest-settings/ingest-settings.module').then(module => module.IngestSettingsModule) },
       { path: SettingsPath.SOFIE_SETTINGS, component: SofieSettingsComponent },
     ],
   },
