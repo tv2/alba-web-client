@@ -3,9 +3,12 @@ import { StandaloneActionShelfComponent } from './components/standalone-action-s
 import { StandaloneRoutingModule } from './standalone-routing.module'
 import { ProducerShelfModule } from '../producer-shelf/producer-shelf.module'
 import { CommonModule } from '@angular/common'
+import { RundownClockComponent } from './components/rundown-clock/rundown-clock.component'
+import { OnAirRundownClockComponent } from './components/on-air-rundown-clock/on-air-rundown-clock.component'
+import { OffAirRundownClockComponent } from './components/off-air-rundown-clock/off-air-rundown-clock.component'
 
 @NgModule({
-  declarations: [StandaloneActionShelfComponent],
+  declarations: [StandaloneActionShelfComponent, RundownClockComponent, OnAirRundownClockComponent, OffAirRundownClockComponent],
   imports: [CommonModule, StandaloneRoutingModule, ProducerShelfModule],
 })
 export class StandaloneModule {}
