@@ -1080,7 +1080,7 @@
       </trans-unit>
       <trans-unit id="1423690841692835990" datatype="html">
         <source>inews-ingest-configuration.create-button.text</source>
-        <target>Add iNews queue</target>
+        <target>Add queue</target>
       </trans-unit>
       <trans-unit id="1136353704274531971" datatype="html">
         <source>inews-ingest-configuration.edit-icon.tooltip</source>
