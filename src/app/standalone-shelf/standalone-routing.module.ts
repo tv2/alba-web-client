@@ -2,13 +2,13 @@ import { RouterModule, Routes } from '@angular/router'
 import { StandaloneActionShelfComponent } from './components/standalone-action-shelf/standalone-action-shelf.component'
 import { NgModule } from '@angular/core'
 
-export enum StandaloneShelfPaths {
-  ACTION_SHELF = 'ACTION_SHELF',
+export enum StandalonePaths {
+  ACTION_SHELF = 'action-shelf',
 }
 
 const routes: Routes = [
   {
-    path: '',
+    path: StandalonePaths.ACTION_SHELF,
     component: StandaloneActionShelfComponent,
   },
 ]
@@ -17,4 +17,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class StandaloneShelfRoutingModule {}
+export class StandaloneRoutingModule {}

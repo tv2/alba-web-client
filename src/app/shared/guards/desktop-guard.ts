@@ -15,7 +15,7 @@ class RedirectToStandaloneShelfGuard {
       return true
     }
 
-    return router.parseUrl(Paths.STANDALONE_SHELF)
+    return router.parseUrl(Paths.STANDALONE)
   }
 }
 

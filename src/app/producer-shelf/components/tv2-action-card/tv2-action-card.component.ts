@@ -162,7 +162,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   }
 
   public existsInStandaloneShelf(): boolean {
-    return this.currentRoute === `/${Paths.STANDALONE_SHELF}`
+    return this.currentRoute === `/${Paths.STANDALONE}`
   }
 
   public ngOnDestroy(): void {
