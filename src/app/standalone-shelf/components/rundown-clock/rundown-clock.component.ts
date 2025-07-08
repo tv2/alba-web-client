@@ -20,7 +20,7 @@ export class RundownClockComponent implements OnInit, OnDestroy {
     private readonly rundownService: RundownService,
     private readonly rundownEventObserver: RundownEventObserver,
     private readonly rundownStateService: RundownStateService,
-    logger: Logger,
+    logger: Logger
   ) {
     this.logger = logger.tag('RundownClockComponent')
   }
