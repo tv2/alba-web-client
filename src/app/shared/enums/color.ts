@@ -1,7 +1,7 @@
 export enum Color {
-  SUCCESS = '#00ac17',
-  WARNING = '#ffc302',
-  DANGER = '#ef0000',
-  WHITE = 'white',
-  UNKNOWN = 'grey',
+  SUCCESS = 'var(--green-color)',
+  WARNING = 'var(--attention-color)',
+  DANGER = 'var(--danger-color)',
+  WHITE = 'var(--white-color)',
+  UNKNOWN = 'var(--dark-gray-color)',
 }
