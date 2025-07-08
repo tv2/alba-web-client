@@ -842,6 +842,15 @@
       <trans-unit id="7972316761361076126" datatype="html">
         <source>inews-ingest-settings-configuration.ingest-gateway-connection.connected</source>
       </trans-unit>
+      <trans-unit id="1481049391597509261" datatype="html">
+        <source>shared.under-development-banner.title</source>
+      </trans-unit>
+      <trans-unit id="954787874291060931" datatype="html">
+        <source>shared.under-development-banner.description</source>
+      </trans-unit>
+      <trans-unit id="2323675912019058081" datatype="html">
+        <source>inews-ingest-configuration.ingest-health-card-title</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

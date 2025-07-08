@@ -1122,6 +1122,18 @@
         <source>inews-ingest-settings-configuration.ingest-health-status.unknown.tooltip</source>
         <target>The ingest-gateway is not connected</target>
       </trans-unit>
+      <trans-unit id="1481049391597509261" datatype="html">
+        <source>shared.under-development-banner.title</source>
+        <target>Under development</target>
+      </trans-unit>
+      <trans-unit id="954787874291060931" datatype="html">
+        <source>shared.under-development-banner.description</source>
+        <target>This is under development and has no effect on the system.</target>
+      </trans-unit>
+      <trans-unit id="2323675912019058081" datatype="html">
+        <source>inews-ingest-configuration.ingest-health-card-title</source>
+        <target>Connection status</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
