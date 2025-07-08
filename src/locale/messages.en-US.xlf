@@ -360,7 +360,7 @@
       </trans-unit>
       <trans-unit id="976917377731196434" datatype="html">
         <source>shelf-action-panel-settings-page.create-action-panel.success <x id="PH" equiv-text="createdActionPanel.name"/></source>
-        <target state="new">Successfully created Action Panel: <x id="PH" equiv-text="result.name"/></target>
+        <target>Successfully created Action Panel: <x id="PH" equiv-text="result.name"/></target>
       </trans-unit>
       <trans-unit id="4084730079945397668" datatype="html">
         <source>shelf-action-panel-settings.page.update-action-panel.success <x id="PH" equiv-text="updatedActionPanel.name"/></source>
@@ -528,15 +528,15 @@
       </trans-unit>
       <trans-unit id="4560056047999898108" datatype="html">
         <source>json-import-button.import-warning</source>
-        <target state="new">Unable to import file.</target>
+        <target>Unable to import file.</target>
       </trans-unit>
       <trans-unit id="4305218913701476331" datatype="html">
         <source>json-import-button.import-warning.no-file.message</source>
-        <target state="new">No file found!</target>
+        <target>No file found!</target>
       </trans-unit>
       <trans-unit id="1567121164100968024" datatype="html">
         <source>json-import-button.import-warning.validation.message</source>
-        <target state="new">Imported file does not parse validation!</target>
+        <target>Imported file does not parse validation!</target>
       </trans-unit>
       <trans-unit id="866194785441556734" datatype="html">
         <source>mini-shelf-cycle.error.forwards-cycle</source>
@@ -564,563 +564,563 @@
       </trans-unit>
       <trans-unit id="2960513318516317555" datatype="html">
         <source>settings.panel.label</source>
-        <target state="new">Panel</target>
+        <target>Panel</target>
       </trans-unit>
       <trans-unit id="5588278383591111363" datatype="html">
         <source>settings.panels.title</source>
-        <target state="new">Panel configuration</target>
+        <target>Panel configuration</target>
       </trans-unit>
       <trans-unit id="5557177260558931242" datatype="html">
         <source>panel-configuration.deleted.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
-        <target state="new">Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; was deleted</target>
+        <target>Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; was deleted</target>
       </trans-unit>
       <trans-unit id="2729261175025459241" datatype="html">
         <source>panel-configuration.delete.tooltip</source>
-        <target state="new">Delete panel</target>
+        <target>Delete panel</target>
       </trans-unit>
       <trans-unit id="1259335892828062745" datatype="html">
         <source>settings.panel-configuration.type-model</source>
-        <target state="new">Type - Model</target>
+        <target>Type - Model</target>
       </trans-unit>
       <trans-unit id="1169054157248364943" datatype="html">
         <source>settings.panel-configuration.hostname</source>
-        <target state="new">Hostname</target>
+        <target>Hostname</target>
       </trans-unit>
       <trans-unit id="1522284228875825889" datatype="html">
         <source>settings.panel-configuration.panel-layout-configuration</source>
-        <target state="new">Panel layout</target>
+        <target>Panel layout</target>
       </trans-unit>
       <trans-unit id="2060364215539761135" datatype="html">
         <source>panel-configuration.confirm-delete.title</source>
-        <target state="new">Confirm delete</target>
+        <target>Confirm delete</target>
       </trans-unit>
       <trans-unit id="8163291844674584631" datatype="html">
         <source>panel-configuration.confirm-delete.message</source>
-        <target state="new">Are you sure you want to the delete the panel?</target>
+        <target>Are you sure you want to the delete the panel?</target>
       </trans-unit>
       <trans-unit id="3397377135502436398" datatype="html">
         <source>edit-panel-configuration.title.edit</source>
-        <target state="new">Edit Panel</target>
+        <target>Edit Panel</target>
       </trans-unit>
       <trans-unit id="20428623269451803" datatype="html">
         <source>edit-panel-configuration.title.create</source>
-        <target state="new">Create Panel</target>
+        <target>Create Panel</target>
       </trans-unit>
       <trans-unit id="9172667811820445315" datatype="html">
         <source>edit-panel-configuration.type.label</source>
-        <target state="new">Type</target>
+        <target>Type</target>
       </trans-unit>
       <trans-unit id="386049582932855852" datatype="html">
         <source>edit-panel-configuration.model.label</source>
-        <target state="new">Model</target>
+        <target>Model</target>
       </trans-unit>
       <trans-unit id="4768596882060209565" datatype="html">
         <source>edit-panel-configuration.hostname.label</source>
-        <target state="new">Hostname</target>
+        <target>Hostname</target>
       </trans-unit>
       <trans-unit id="3682458682312107518" datatype="html">
         <source>edit-panel-configuration.panel-layout-configuration.label</source>
-        <target state="new">Panel layout</target>
+        <target>Panel layout</target>
       </trans-unit>
       <trans-unit id="3644642825615244892" datatype="html">
         <source>panel-configuration.created.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
-        <target state="new">Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; was created</target>
+        <target>Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; was created</target>
       </trans-unit>
       <trans-unit id="7127184495809969990" datatype="html">
         <source>panel-configuration.updated.message &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot;</source>
-        <target state="new">Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; was updated</target>
+        <target>Panel &quot;<x id="PH" equiv-text="panelConfiguration.type"/> - <x id="PH_1" equiv-text="panelConfiguration.model"/> <x id="PH_2" equiv-text="panelConfiguration.hostname"/>&quot; was updated</target>
       </trans-unit>
       <trans-unit id="8241109126798015101" datatype="html">
         <source>panel-configuration.edit.tooltip</source>
-        <target state="new">Edit Panel</target>
+        <target>Edit Panel</target>
       </trans-unit>
       <trans-unit id="1144406098650646151" datatype="html">
         <source>panel-input-modifiers.card-header</source>
-        <target state="new">Modifiers</target>
+        <target>Modifiers</target>
       </trans-unit>
       <trans-unit id="8478562020839370066" datatype="html">
         <source>panel-input-modifier.column-title.name</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="7995071698216066662" datatype="html">
         <source>edit-panel-input-modifier.title.edit</source>
-        <target state="new">Edit modifier</target>
+        <target>Edit modifier</target>
       </trans-unit>
       <trans-unit id="8746940701096782736" datatype="html">
         <source>edit-panel-input-modifier.title.create</source>
-        <target state="new">Create modifier</target>
+        <target>Create modifier</target>
       </trans-unit>
       <trans-unit id="1994353980707053585" datatype="html">
         <source>edit-panel-input-modifier.name.label</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="416671948027018138" datatype="html">
         <source>panel-input-modifier.created.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
-        <target state="new">Modifier &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; was created</target>
+        <target>Modifier &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; was created</target>
       </trans-unit>
       <trans-unit id="5000060717666839733" datatype="html">
         <source>panel-input-modifier.deleted.message &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot;</source>
-        <target state="new">Modifier &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; was deleted</target>
+        <target>Modifier &quot;<x id="PH" equiv-text="panelInputModifier.name"/>&quot; was deleted</target>
       </trans-unit>
       <trans-unit id="6672632916396225015" datatype="html">
         <source>panel-input-modifier.delete.tooltip</source>
-        <target state="new">Delete modifier</target>
+        <target>Delete modifier</target>
       </trans-unit>
       <trans-unit id="6070968992184664396" datatype="html">
         <source>panel-input-modifier.confirm-delete.title</source>
-        <target state="new">Confirm delete</target>
+        <target>Confirm delete</target>
       </trans-unit>
       <trans-unit id="1330468015828284976" datatype="html">
         <source>panel-input-modifier.confirm-delete.message</source>
-        <target state="new">Are you sure you want to delete the modifier?</target>
+        <target>Are you sure you want to delete the modifier?</target>
       </trans-unit>
       <trans-unit id="3438356766589437105" datatype="html">
         <source>panel-input-modifier.delete.disabled.tooltip</source>
-        <target state="new">Unable to delete the modifier since it is being used by a panel layout</target>
+        <target>Unable to delete the modifier since it is being used by a panel layout</target>
       </trans-unit>
       <trans-unit id="8742518879596993494" datatype="html">
         <source>panel-layout-configuration.card-header</source>
-        <target state="new">Panel Layouts</target>
+        <target>Panel Layouts</target>
       </trans-unit>
       <trans-unit id="852260323492210123" datatype="html">
         <source>panel-layout-configuration.column-title.name</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="7596569280249107871" datatype="html">
         <source>panel-layout-configuration.column-title.type-model</source>
-        <target state="new">Type - model</target>
+        <target>Type - model</target>
       </trans-unit>
       <trans-unit id="7803238796679111148" datatype="html">
         <source>panel-configuration.card-header</source>
-        <target state="new">Panels</target>
+        <target>Panels</target>
       </trans-unit>
       <trans-unit id="2824487692304790424" datatype="html">
         <source>edit-panel-layout-configuration.title.create</source>
-        <target state="new">Create panel layout</target>
+        <target>Create panel layout</target>
       </trans-unit>
       <trans-unit id="3082643118302780153" datatype="html">
         <source>panel-layout-configuration.created.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
-        <target state="new">Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; was created</target>
+        <target>Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; was created</target>
       </trans-unit>
       <trans-unit id="425549278464423676" datatype="html">
         <source>create-panel-layout-configuration.type.label</source>
-        <target state="new">Type</target>
+        <target>Type</target>
       </trans-unit>
       <trans-unit id="6801883777032313003" datatype="html">
         <source>create-panel-layout-configuration.model.label</source>
-        <target state="new">Model</target>
+        <target>Model</target>
       </trans-unit>
       <trans-unit id="245233698620815793" datatype="html">
         <source>create-panel-layout-configuration.name.label</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="648311264643035217" datatype="html">
         <source>panel-layout-configuration.confirm-delete.title</source>
-        <target state="new">Confirm delete</target>
+        <target>Confirm delete</target>
       </trans-unit>
       <trans-unit id="4967350349464540309" datatype="html">
         <source>panel-layout-configuration.confirm-delete.message</source>
-        <target state="new">Are you sure you want to delete the panel layout?</target>
+        <target>Are you sure you want to delete the panel layout?</target>
       </trans-unit>
       <trans-unit id="2286969613320348641" datatype="html">
         <source>panel-layout-configuration.deleted.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
-        <target state="new">Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; was deleted</target>
+        <target>Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; was deleted</target>
       </trans-unit>
       <trans-unit id="5206259845825023313" datatype="html">
         <source>panel-layout-configuration.delete.tooltip</source>
-        <target state="new">Delete panel layout</target>
+        <target>Delete panel layout</target>
       </trans-unit>
       <trans-unit id="5927007552521513336" datatype="html">
         <source>panel-layout-configuration.delete.disabled.tooltip</source>
-        <target state="new">Unable to delete the panel layout since it is being used by a panel</target>
+        <target>Unable to delete the panel layout since it is being used by a panel</target>
       </trans-unit>
       <trans-unit id="7413209760281578430" datatype="html">
         <source>panel-layout-configuration.edit.tooltip</source>
-        <target state="new">Edit panel layout</target>
+        <target>Edit panel layout</target>
       </trans-unit>
       <trans-unit id="8129372847991809263" datatype="html">
         <source>panel-layout-configuration.update.message &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot;</source>
-        <target state="new">Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; was updated</target>
+        <target>Panel layout &quot;<x id="PH" equiv-text="panelLayoutConfiguration.name"/>&quot; was updated</target>
       </trans-unit>
       <trans-unit id="928794856945915948" datatype="html">
         <source>edit-panel-layout-configuration.name.label</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="479514522330688780" datatype="html">
         <source>edit.selected.panel-input-configuration.title.no-input-selected</source>
-        <target state="new">Select an input</target>
+        <target>Select an input</target>
       </trans-unit>
       <trans-unit id="1164871319411677287" datatype="html">
         <source>panel-layout-configuration.invalid.name</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="1036014805727948581" datatype="html">
         <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.action</source>
-        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Missing action</target>
+        <target><x id="PH" equiv-text="inputConfigurationName"/>: Missing action</target>
       </trans-unit>
       <trans-unit id="8878665557472612684" datatype="html">
         <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.action-argument</source>
-        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Missing action arguments</target>
+        <target><x id="PH" equiv-text="inputConfigurationName"/>: Missing action arguments</target>
       </trans-unit>
       <trans-unit id="7665560772246601840" datatype="html">
         <source>panel-input-configuration-section.pick-color.label</source>
-        <target state="new">Select color</target>
+        <target>Select color</target>
       </trans-unit>
       <trans-unit id="7296863907790843269" datatype="html">
         <source>panel-input-configuration-section.pick-color.placeholder</source>
-        <target state="new">No color selected</target>
+        <target>No color selected</target>
       </trans-unit>
       <trans-unit id="658879422347315140" datatype="html">
         <source>panel-input-configuration-section.pick-color.help-text</source>
-        <target state="new">Click to select a color</target>
+        <target>Click to select a color</target>
       </trans-unit>
       <trans-unit id="3884861718560073629" datatype="html">
         <source>panel-input-configuration-section.pick-action.label</source>
-        <target state="new">Select action</target>
+        <target>Select action</target>
       </trans-unit>
       <trans-unit id="4235949176386118761" datatype="html">
         <source>panel-input-configuration-section.pick-action.placeholder</source>
-        <target state="new">No action selected</target>
+        <target>No action selected</target>
       </trans-unit>
       <trans-unit id="1534322302461073401" datatype="html">
         <source>panel-input-configuration-section.display.label</source>
-        <target state="new">Text</target>
+        <target>Text</target>
       </trans-unit>
       <trans-unit id="3347278299332519710" datatype="html">
         <source>panel-input-configuration-section.display.placeholder</source>
-        <target state="new">Write text here</target>
+        <target>Write text here</target>
       </trans-unit>
       <trans-unit id="3104367409650961253" datatype="html">
         <source>panel-input-configuration-section.clear-input.title</source>
-        <target state="new">Confirm clear input</target>
+        <target>Confirm clear input</target>
       </trans-unit>
       <trans-unit id="6361604491274891181" datatype="html">
         <source>panel-input-configuration-section.clear-input.message</source>
-        <target state="new">This will clear the configurations of the selected input. Are you sure?</target>
+        <target>This will clear the configurations of the selected input. Are you sure?</target>
       </trans-unit>
       <trans-unit id="8974620180045255802" datatype="html">
         <source>panel-input-configuration-section.clear-input.confirm-button</source>
-        <target state="new">Clear</target>
+        <target>Clear</target>
       </trans-unit>
       <trans-unit id="5636185293883423126" datatype="html">
         <source>panel-input-configuration-section.clear-input.tooltip</source>
-        <target state="new">Clear input</target>
+        <target>Clear input</target>
       </trans-unit>
       <trans-unit id="559864134317744455" datatype="html">
         <source>panel-input-configuration-section.modifier.label</source>
-        <target state="new">Modifier</target>
+        <target>Modifier</target>
       </trans-unit>
       <trans-unit id="5823736586722737250" datatype="html">
         <source>panel-input-configuration-section.modifier.placeholder</source>
-        <target state="new">Select modifier here</target>
+        <target>Select modifier here</target>
       </trans-unit>
       <trans-unit id="1265277791493154937" datatype="html">
         <source><x id="PH" equiv-text="inputConfigurationName"/>panel-layout-configuration.input-configuration.invalid.modifier</source>
-        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Missing modifier</target>
+        <target><x id="PH" equiv-text="inputConfigurationName"/>: Missing modifier</target>
       </trans-unit>
       <trans-unit id="4714488180263004808" datatype="html">
         <source>panel-input-configuration-section.select-modifier.label</source>
-        <target state="new">Modifiers</target>
+        <target>Modifiers</target>
       </trans-unit>
       <trans-unit id="781446192724774280" datatype="html">
         <source>panel-input-configuration-section.select-modifier.placeholder</source>
-        <target state="new">Select modifiers</target>
+        <target>Select modifiers</target>
       </trans-unit>
       <trans-unit id="4085714197007370764" datatype="html">
         <source><x id="PH" equiv-text="inputConfigurationName"/>panel-input-configuration.invalid.modifier-id</source>
-        <target state="new"><x id="PH" equiv-text="inputConfigurationName"/>: Missing modifiers</target>
+        <target><x id="PH" equiv-text="inputConfigurationName"/>: Missing modifiers</target>
       </trans-unit>
       <trans-unit id="5915583677884164476" datatype="html">
         <source>panel-input-configuration.modifier-prefix<x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></source>
-        <target state="new">Modifier <x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></target>
+        <target>Modifier <x id="PH" equiv-text="type"/> <x id="PH_1" equiv-text="id.split(MODIFIER_ID_DELIMITER)[1]"/></target>
       </trans-unit>
       <trans-unit id="6715876115118947243" datatype="html">
         <source>panel-input-configuration-section.add-modifier.button-text</source>
-        <target state="new">Add modifier</target>
+        <target>Add modifier</target>
       </trans-unit>
       <trans-unit id="1382960972149986920" datatype="html">
         <source>edit-panel-layout-configuration.modifier-select.label</source>
-        <target state="new">Modifier layer</target>
+        <target>Modifier layer</target>
       </trans-unit>
       <trans-unit id="1026127897466351049" datatype="html">
         <source>edit-panel-layout-configuration.modifier-select.placeholder</source>
-        <target state="new">No modifiers selected</target>
+        <target>No modifiers selected</target>
       </trans-unit>
       <trans-unit id="1720875086109974998" datatype="html">
         <source>toggle-recall-mode-button.tooltip.activate-recall</source>
-        <target state="new">Activate Recall Mode. Will continuously swap PGM and PRV on Take</target>
+        <target>Activate Recall Mode. Will continuously swap PGM and PRV on Take</target>
       </trans-unit>
       <trans-unit id="882110689301320543" datatype="html">
         <source>toggle-recall-mode-button.tooltip.deactivate-recall</source>
-        <target state="new">Deactivate Recall Mode</target>
+        <target>Deactivate Recall Mode</target>
       </trans-unit>
       <trans-unit id="3794671814471520178" datatype="html">
         <source>take-mode-status-bar.recall-activated.message</source>
-        <target state="new">Recall Mode Activated. Will continuously swap PGM and PRV on Take</target>
+        <target>Recall Mode Activated. Will continuously swap PGM and PRV on Take</target>
       </trans-unit>
       <trans-unit id="2279313533944125932" datatype="html">
         <source>settings.panel-configuration.is-disabled</source>
-        <target state="new">Is disabled</target>
+        <target>Is disabled</target>
       </trans-unit>
       <trans-unit id="3927384234538618954" datatype="html">
         <source>edit-panel-configuration.is-disabled.label</source>
-        <target state="new">Disable</target>
+        <target>Disable</target>
       </trans-unit>
       <trans-unit id="2851935488267626084" datatype="html">
         <source>settings.macros.label</source>
-        <target state="new">Macros</target>
+        <target>Macros</target>
       </trans-unit>
       <trans-unit id="3784074223911232308" datatype="html">
         <source>settings.macro.name</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="7038986869406682679" datatype="html">
         <source>settings.macros.title</source>
-        <target state="new">Macro configuration</target>
+        <target>Macro configuration</target>
       </trans-unit>
       <trans-unit id="5644525453395887224" datatype="html">
         <source>macros.update.error</source>
-        <target state="new">Failed to update macro</target>
+        <target>Failed to update macro</target>
       </trans-unit>
       <trans-unit id="8355393615756645718" datatype="html">
         <source>macro.card-header</source>
-        <target state="new">Macros</target>
+        <target>Macros</target>
       </trans-unit>
       <trans-unit id="3155518379121629041" datatype="html">
         <source>macro.created.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
-        <target state="new">The macro was created: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
+        <target>The macro was created: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
       </trans-unit>
       <trans-unit id="4542122298570351903" datatype="html">
         <source>edit-macro.dialog.title.create</source>
-        <target state="new">Create Macro</target>
+        <target>Create Macro</target>
       </trans-unit>
       <trans-unit id="9013785096677932524" datatype="html">
         <source>edit-macro.operation.name.label</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="3517872412390960448" datatype="html">
         <source>edit-macro.operation.name.placeholder</source>
-        <target state="new">Write name</target>
+        <target>Write name</target>
       </trans-unit>
       <trans-unit id="2552664716866173064" datatype="html">
         <source>edit-macro.operation.add-operation.tooltip</source>
-        <target state="new">Add operation</target>
+        <target>Add operation</target>
       </trans-unit>
       <trans-unit id="4402631335687131499" datatype="html">
         <source>edit-macro.select-operation-action.label</source>
-        <target state="new">Select action</target>
+        <target>Select action</target>
       </trans-unit>
       <trans-unit id="9109511192739645720" datatype="html">
         <source>edit-macro.select-operation-action.placeholder</source>
-        <target state="new">Click to select action</target>
+        <target>Click to select action</target>
       </trans-unit>
       <trans-unit id="2275642051724609462" datatype="html">
         <source>edit-macro.operation.delay-next-operation.label</source>
-        <target state="new">Delay next operation (ms)</target>
+        <target>Delay next operation (ms)</target>
       </trans-unit>
       <trans-unit id="8704462351977191456" datatype="html">
         <source>edit-macro.operation.move-up.tooltip</source>
-        <target state="new">Move operation up</target>
+        <target>Move operation up</target>
       </trans-unit>
       <trans-unit id="2614804128484112477" datatype="html">
         <source>edit-macro.operation.move-down.tooltip</source>
-        <target state="new">Move operation down</target>
+        <target>Move operation down</target>
       </trans-unit>
       <trans-unit id="4524414630252619898" datatype="html">
         <source>edit-macro.operation.delete.tooltip</source>
-        <target state="new">Delete operation</target>
+        <target>Delete operation</target>
       </trans-unit>
       <trans-unit id="964136799865960270" datatype="html">
         <source>edit-macro.invalid.name.message</source>
-        <target state="new">Name</target>
+        <target>Name</target>
       </trans-unit>
       <trans-unit id="438606610126491763" datatype="html">
         <source>edit-macro.operation.invalid.action-id.message</source>
-        <target state="new">Action</target>
+        <target>Action</target>
       </trans-unit>
       <trans-unit id="7617865828683009767" datatype="html">
         <source>edit-macro.operation.invalid.action-arguments.message</source>
-        <target state="new">Action argument</target>
+        <target>Action argument</target>
       </trans-unit>
       <trans-unit id="9039455515279025293" datatype="html">
         <source>macros-page.delete-macro</source>
-        <target state="new">Remove macro.</target>
+        <target>Remove macro.</target>
       </trans-unit>
       <trans-unit id="4136819087870983707" datatype="html">
         <source>macro-page.confirm-delete.title</source>
-        <target state="new">Confirm removal of macro</target>
+        <target>Confirm removal of macro</target>
       </trans-unit>
       <trans-unit id="6465155597783506161" datatype="html">
         <source>macro-page.confirm-delete.message</source>
-        <target state="new">Are you sure you wish to remove this macro?</target>
+        <target>Are you sure you wish to remove this macro?</target>
       </trans-unit>
       <trans-unit id="6566094286931282527" datatype="html">
         <source>macro.deleted.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
-        <target state="new">Macro &quot;<x id="PH" equiv-text="macro.name"/>&quot; was deleted</target>
+        <target>Macro &quot;<x id="PH" equiv-text="macro.name"/>&quot; was deleted</target>
       </trans-unit>
       <trans-unit id="4880555149309720099" datatype="html">
         <source>macro.updated.message &quot;<x id="PH" equiv-text="macro.name"/>&quot;</source>
-        <target state="new">The Macro was updated: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
+        <target>The Macro was updated: &quot;<x id="PH" equiv-text="macro.name"/>&quot;</target>
       </trans-unit>
       <trans-unit id="413321936762944856" datatype="html">
         <source>edit-macro.dialog.title.edit</source>
-        <target state="new">Edit Macro</target>
+        <target>Edit Macro</target>
       </trans-unit>
       <trans-unit id="7877069832896095212" datatype="html">
         <source>standalone-action-shelf.no-active-rundown.title</source>
-        <target state="new">No active Rundown</target>
+        <target>No active Rundown</target>
       </trans-unit>
       <trans-unit id="3102942479482727432" datatype="html">
         <source>standalone-action-shelf.no-active-rundown.sub-title</source>
-        <target state="new">Activate a Rundown to continue</target>
+        <target>Activate a Rundown to continue</target>
       </trans-unit>
       <trans-unit id="1131606779944242418" datatype="html">
         <source>settings.shelf.page.title</source>
-        <target state="new">Shelf configuration</target>
+        <target>Shelf configuration</target>
       </trans-unit>
       <trans-unit id="5044042119566392910" datatype="html">
         <source> shelf-settings.misc.title </source>
-        <target state="new">Miscellaneous</target>
+        <target>Miscellaneous</target>
       </trans-unit>
       <trans-unit id="4039356659746359517" datatype="html">
         <source>shelf-configuration.show-shelf.label</source>
-        <target state="new">Show Shelf in Rundown view</target>
+        <target>Show Shelf in Rundown view</target>
       </trans-unit>
       <trans-unit id="1797188069850281270" datatype="html">
         <source>static-actions.title</source>
-        <target state="new">STATIC ACTIONS</target>
+        <target>STATIC ACTIONS</target>
       </trans-unit>
       <trans-unit id="1457870456266998604" datatype="html">
         <source> panel-input-configuration-section.select-type.action </source>
-        <target state="new">Action</target>
+        <target>Action</target>
       </trans-unit>
       <trans-unit id="590916856318638765" datatype="html">
         <source> panel-input-configuration-section.select-type.macro </source>
-        <target state="new">Macro</target>
+        <target>Macro</target>
       </trans-unit>
       <trans-unit id="4670144682069348652" datatype="html">
         <source>panel-input-configuration-section.pick-macro.label</source>
-        <target state="new">Select macro</target>
+        <target>Select macro</target>
       </trans-unit>
       <trans-unit id="4309165413592408306" datatype="html">
         <source>panel-input-configuration-section.pick-macro.placeholder</source>
-        <target state="new">No macro selected</target>
+        <target>No macro selected</target>
       </trans-unit>
       <trans-unit id="6475995402262064242" datatype="html">
         <source>panel-layout-configuration.import.info-message</source>
-        <target state="new"> Panel layout configurations are dependent on the correct Panel input modifiers and Macros existing in the system. Before importing the layouts make sure that you have also imported the Modifiers and Macros. </target>
+        <target> Panel layout configurations are dependent on the correct Panel input modifiers and Macros existing in the system. Before importing the layouts make sure that you have also imported the Modifiers and Macros. </target>
       </trans-unit>
       <trans-unit id="887665208763331572" datatype="html">
         <source>global.info.label</source>
-        <target state="new">Info</target>
+        <target>Info</target>
       </trans-unit>
       <trans-unit id="300398653454205640" datatype="html">
         <source>global.i-understand.label</source>
-        <target state="new">I understand</target>
+        <target>I understand</target>
       </trans-unit>
       <trans-unit id="806934161904489352" datatype="html">
         <source>edit-trigger.select-action.selector-button</source>
-        <target state="new">Action</target>
+        <target>Action</target>
       </trans-unit>
       <trans-unit id="4873314852786628989" datatype="html">
         <source>edit-trigger.select-macro.selector-button</source>
-        <target state="new">Macro</target>
+        <target>Macro</target>
       </trans-unit>
       <trans-unit id="1636695325007541487" datatype="html">
         <source>edit-trigger.select-action.label</source>
-        <target state="new">Select action</target>
+        <target>Select action</target>
       </trans-unit>
       <trans-unit id="7319282619902504541" datatype="html">
         <source>edit-trigger.select-action.placeholder</source>
-        <target state="new">No action selected</target>
+        <target>No action selected</target>
       </trans-unit>
       <trans-unit id="5425065927858024255" datatype="html">
         <source>edit-trigger.select-macro.label</source>
-        <target state="new">Select macro</target>
+        <target>Select macro</target>
       </trans-unit>
       <trans-unit id="643329346448989940" datatype="html">
         <source>edit-trigger.select-macro.placeholder</source>
-        <target state="new">No macro selected</target>
+        <target>No macro selected</target>
       </trans-unit>
       <trans-unit id="5096399961859056602" datatype="html">
         <source>settings.ingest.label</source>
-        <target state="new">Ingest</target>
+        <target>Ingest</target>
       </trans-unit>
       <trans-unit id="3942041880763907705" datatype="html">
         <source>settings.ingest.title</source>
-        <target state="new">Ingest configuration</target>
+        <target>Ingest configuration</target>
       </trans-unit>
       <trans-unit id="3586091867643694169" datatype="html">
         <source>edit-inews-ingest-queue-subscription-dialog.title.create</source>
-        <target state="new">Create iNews queue</target>
+        <target>Create iNews queue</target>
       </trans-unit>
       <trans-unit id="5902863287933277218" datatype="html">
         <source>edit-inews-ingest-queue-subscription-dialog.title.edit</source>
-        <target state="new">Edit iNews queue</target>
+        <target>Edit iNews queue</target>
       </trans-unit>
       <trans-unit id="4151200930341599416" datatype="html">
         <source>edit-inews-ingest-queue-subscription.queue-id.label</source>
-        <target state="new">Queue name</target>
+        <target>Queue name</target>
       </trans-unit>
       <trans-unit id="7854902291272113067" datatype="html">
         <source>edit-inews-ingest-queue-subscription.queue-id.placeholder</source>
-        <target state="new">Write the name of the iNews queue here</target>
+        <target>Write the name of the iNews queue here</target>
       </trans-unit>
       <trans-unit id="3107911771689417826" datatype="html">
         <source>edit-inews-ingest-queue-subscription.is-disabled.label</source>
-        <target state="new">Disable</target>
+        <target>Disable</target>
       </trans-unit>
       <trans-unit id="5431535610826082969" datatype="html">
         <source>edit-inews-ingest-queue-subscription.queue-id.invalid-message</source>
-        <target state="new">Queue name</target>
+        <target>Queue name</target>
       </trans-unit>
       <trans-unit id="1755916578227085281" datatype="html">
         <source>inews-ingest-configuration.card-title</source>
-        <target state="new">iNews configuration</target>
+        <target>iNews configuration</target>
       </trans-unit>
       <trans-unit id="1423690841692835990" datatype="html">
         <source>inews-ingest-configuration.create-button.text</source>
-        <target state="new">Add iNews queue</target>
+        <target>Add iNews queue</target>
       </trans-unit>
       <trans-unit id="1136353704274531971" datatype="html">
         <source>inews-ingest-configuration.edit-icon.tooltip</source>
-        <target state="new">Edit iNews queue</target>
+        <target>Edit iNews queue</target>
       </trans-unit>
       <trans-unit id="6084173958854094691" datatype="html">
         <source>inews-ingest-configuration.delete-icon.tooltip</source>
-        <target state="new">Delete iNews queue</target>
+        <target>Delete iNews queue</target>
       </trans-unit>
       <trans-unit id="8691411349471116725" datatype="html">
         <source>inews-ingest-configuration.table.queue-id.name</source>
-        <target state="new">Queue</target>
+        <target>Queue</target>
       </trans-unit>
       <trans-unit id="3441227564059145484" datatype="html">
         <source>inews-ingest-configuration.delete-dialog.title</source>
-        <target state="new">Delete iNews queue</target>
+        <target>Delete iNews queue</target>
       </trans-unit>
       <trans-unit id="927174191937804228" datatype="html">
         <source>inews-ingest-configuration.delete-dialog.message</source>
-        <target state="new">Are you sure you want to delete the queue?</target>
+        <target>Are you sure you want to delete the queue?</target>
       </trans-unit>
       <trans-unit id="7972316761361076126" datatype="html">
         <source>inews-ingest-settings-configuration.ingest-gateway-connection.connected</source>
-        <target state="new">Connected</target>
+        <target>Connected</target>
       </trans-unit>
       <trans-unit id="3017679143693042953" datatype="html">
         <source>inews-ingest-settings-configuration.ingest-gateway-connection.not-connected</source>
-        <target state="new">Not connected</target>
+        <target>Not connected</target>
       </trans-unit>
       <trans-unit id="286698503445217988" datatype="html">
         <source>inews-ingest-settings-configuration.ingest-health-status.good.tooltip</source>
-        <target state="new">The ingest-gateway is connected</target>
+        <target>The ingest-gateway is connected</target>
       </trans-unit>
       <trans-unit id="4815332209398388460" datatype="html">
         <source>inews-ingest-settings-configuration.ingest-health-status.bad.tooltip</source>
-        <target state="new">Check the ingest-gateway to troubleshoot</target>
+        <target>Check the ingest-gateway to troubleshoot</target>
       </trans-unit>
       <trans-unit id="487016061336411097" datatype="html">
         <source>inews-ingest-settings-configuration.ingest-health-status.unknown.tooltip</source>
-        <target state="new">The ingest-gateway is not connected</target>
+        <target>The ingest-gateway is not connected</target>
       </trans-unit>
     </body>
   </file>
