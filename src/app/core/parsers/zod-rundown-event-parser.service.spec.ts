@@ -231,6 +231,7 @@ describe(ZodRundownEventParser.name, () => {
         part: {
           executedAt: 0,
           id: '',
+          name: 'part',
           rank: 1,
           isNext: false,
           isOnAir: false,
@@ -275,6 +276,7 @@ describe(ZodRundownEventParser.name, () => {
         part: {
           executedAt: 0,
           id: '',
+          name: 'part',
           rank: 1,
           isNext: false,
           isOnAir: false,

@@ -23,7 +23,7 @@
 
     <div class="box filled large bordered">
       <div class="label">Current segment</div>
-      <div class="value">{{ onAirSegment?.name }}</div>
+      <div class="value">{{ onAirSegmentName }}</div>
     </div>
 
     <div class="box filled large bordered">
@@ -35,7 +35,7 @@
 
   <div class="row">
 
-    <div class="box filled" [class]="onAirPartPlayoutContentType | playoutContentColorClass">
+    <div class="box filled" [class]="onAirPartPlayoutContentType | playoutContentColorClass" [class.voice-over]="isOnAirPartVoiceOver">
       <div class="label">Current part</div>
       <div class="value">{{ onAirPartName }}</div>
     </div>
@@ -45,7 +45,7 @@
       <div class="value" [class.overtime]="remainingDurationInMsForOnAirPart > 0">{{ remainingDurationInMsForOnAirPart | timer: '#+HH?:mm:ss' }}</div>
     </div>
 
-    <div class="box filled" [class]="nextPartPlayoutContentType | playoutContentColorClass">
+    <div class="box filled" [class]="nextPartPlayoutContentType | playoutContentColorClass" [class.voice-over]="isNextPartVoiceOver">
       <div class="label">Next part</div>
       <div class="value">{{ nextPartName }}</div>
     </div>

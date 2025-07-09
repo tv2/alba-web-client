@@ -76,6 +76,7 @@ export class ZodEntityParser implements EntityParser {
 
   private readonly partParser = zod.object({
     id: zod.string().min(1),
+    name: zod.string().min(1),
     rank: zod.number(),
     segmentId: zod.string().min(1),
     isOnAir: zod.boolean(),

@@ -9,6 +9,7 @@
 }
 
 .video-clip-color {
+  --voice-over-base-color: var(--tv2-video-clip-color);
   background-color: var(--tv2-video-clip-color) !important;
   color: var(--white-color);
 }
@@ -24,6 +25,7 @@
 }
 
 .replay-color {
+  --voice-over-base-color: var(--tv2-replay-color);
   background-color: var(--tv2-replay-color) !important;
   color: var(--white-color);
 }
@@ -31,4 +33,8 @@
 .macro-color {
   background-color: var(--tv2-macro-color) !important;
   color: var(--white-color);
+}
+
+.voice-over {
+  background: linear-gradient(to bottom, var(--voice-over-base-color) 0%, var(--voice-over-base-color) 50%, var(--tv2-camera-color) 50%, var(--tv2-camera-color) 50%);
 }
