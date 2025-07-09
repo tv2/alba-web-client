@@ -82,7 +82,11 @@ function createMockOfRundownEventParser(): RundownEventParser {
 
 function configureEventSubscriptionMock(subject: string, mockedEventObserver: EventObserver): EventSubscription {
   const mockedUnsubscribeObject = mock<EventSubscription>()
-  when(mockedEventObserver.subscribe(anyString(), anything())).thenReturn({ unsubscribe: () => {} })
+  when(mockedEventObserver.subscribe(anyString(), anything())).thenReturn({
+    unsubscribe: () => {
+      return
+    },
+  })
   when(mockedEventObserver.subscribe(subject, anything())).thenReturn(instance(mockedUnsubscribeObject))
   return mockedUnsubscribeObject
 }

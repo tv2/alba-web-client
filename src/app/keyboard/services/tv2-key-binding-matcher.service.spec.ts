@@ -313,7 +313,9 @@ function createKeyBinding(keyBinding: Partial<KeyBinding>): KeyBinding {
   return {
     keys: ['KeyA'],
     label: '',
-    onMatched(): void {},
+    onMatched(): void {
+      return
+    },
     shouldMatchOnKeyRelease: false,
     useExclusiveMatching: false,
     useOrderedMatching: false,
