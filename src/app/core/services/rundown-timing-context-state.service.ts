@@ -43,7 +43,6 @@ export class RundownTimingContextStateService {
       previousRundownTimingContext.expectedDurationInMsForRundown,
       currentEpochTime
     )
-    const expectedEndEpochTimeForRundown: number = this.rundownTimingService.getExpectedEndEpochTimeForRundown(rundown, previousRundownTimingContext.expectedDurationInMsForRundown, currentEpochTime)
     const playedDurationInMsForOnAirPart: number = this.rundownTimingService.getPlayedDurationInMsForOnAirPart(rundown, currentEpochTime)
     const playedDurationInMsForOnAirSegment: number = this.rundownTimingService.getPlayedDurationInMsForOnAirSegment(rundown, currentEpochTime)
     const durationInMsSpentInOnAirSegment: number = this.rundownTimingService.getDurationInMsSpentInOnAirSegment(rundown, currentEpochTime)
@@ -51,6 +50,12 @@ export class RundownTimingContextStateService {
       rundown,
       previousRundownTimingContext.expectedDurationsInMsForSegments,
       playedDurationInMsForOnAirSegment
+    )
+    const expectedEndEpochTimeForRundown: number = this.rundownTimingService.getExpectedEndEpochTimeForRundown(
+      rundown,
+      previousRundownTimingContext.expectedDurationInMsForRundown,
+      remainingDurationInMsForRundown,
+      currentEpochTime
     )
     const rundownTimingContext: RundownTimingContext = {
       ...previousRundownTimingContext,
@@ -154,11 +159,16 @@ export class RundownTimingContextStateService {
     const expectedDurationsInMsForSegments: Record<string, number> = this.rundownTimingService.getExpectedDurationInMsForSegments(rundown)
     const expectedDurationInMsForRundown: number = this.rundownTimingService.getExpectedDurationInMsForRundown(rundown, expectedDurationsInMsForSegments)
     const expectedStartEpochTimeForRundown: number = this.rundownTimingService.getExpectedStartEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
-    const expectedEndEpochTimeForRundown: number = this.rundownTimingService.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
     const playedDurationInMsForOnAirPart: number = this.rundownTimingService.getPlayedDurationInMsForOnAirPart(rundown, currentEpochTime)
     const playedDurationInMsForOnAirSegment: number = this.rundownTimingService.getPlayedDurationInMsForOnAirSegment(rundown, currentEpochTime)
     const durationInMsSpentInOnAirSegment: number = this.rundownTimingService.getDurationInMsSpentInOnAirSegment(rundown, currentEpochTime)
     const remainingDurationInMsForRundown: number = this.rundownTimingService.getRemainingDurationInMsForRundown(rundown, expectedDurationsInMsForSegments, playedDurationInMsForOnAirSegment)
+    const expectedEndEpochTimeForRundown: number = this.rundownTimingService.getExpectedEndEpochTimeForRundown(
+      rundown,
+      expectedDurationInMsForRundown,
+      remainingDurationInMsForRundown,
+      currentEpochTime
+    )
     const startOffsetsInMsFromNextCursorForSegments: Record<string, number> = this.rundownTimingService.getStartOffsetsInMsFromNextCursorForSegments(rundown, expectedDurationsInMsForSegments)
     const rundownTimingContext: RundownTimingContext = {
       onAirSegmentId: onAirSegment?.id,
