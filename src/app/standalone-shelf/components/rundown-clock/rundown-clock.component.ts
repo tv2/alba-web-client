@@ -45,7 +45,7 @@ export class RundownClockComponent implements OnInit, OnDestroy {
     this.rundownStateService
       .subscribeToRundown(rundownId)
       .then(rundownObservable => (this.rundownSubscription = rundownObservable.subscribe(rundown => (this.onAirRundown = rundown))))
-      .catch(error => this.logger.data(error).error(`Failed subscribing to rundown with id '${rundownId}'`))
+      .catch(error => this.logger.data(error).error(`Failed subscribing to rundown with id '${rundownId}'.`))
   }
 
   public ngOnDestroy(): void {
