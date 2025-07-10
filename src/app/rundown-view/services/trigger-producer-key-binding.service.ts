@@ -195,8 +195,12 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private updateTriggerKeybindings(): void {
-    const actionTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithAction, ([trigger, action]) => this.createActionTriggerKeyBinding(action, trigger, this.rundown!.id))
-    const macroTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithMacro, ([trigger, macro]) => this.createMacroTriggerKeyBinding(macro, trigger, this.rundown!.id))
+    const rundownId: string | undefined = this.rundown?.id
+    if (!rundownId) {
+      return
+    }
+    const actionTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithAction, ([trigger, action]) => this.createActionTriggerKeyBinding(action, trigger, rundownId))
+    const macroTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithMacro, ([trigger, macro]) => this.createMacroTriggerKeyBinding(macro, trigger, rundownId))
     this.triggerKeyBindings = [...actionTriggerKeybindings, ...macroTriggerKeybindings]
   }
 

@@ -55,7 +55,7 @@ export class KeyboardInputComponent implements ControlValueAccessor {
       return
     }
 
-    this.value = this.isFirstKeyAfterFocus ? [keyCode] : [...this.value!, keyCode]
+    this.value = this.isFirstKeyAfterFocus ? [keyCode] : [...(this.value ?? []), keyCode]
     this.isFirstKeyAfterFocus = false
 
     this.onChangeCallback?.(this.value)

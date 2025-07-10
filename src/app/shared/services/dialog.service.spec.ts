@@ -21,7 +21,15 @@ describe(DialogService.name, () => {
 
       const testee: DialogService = createTestee({ mockedMatDialog: mockedMatDialog })
 
-      testee.createConfirmDialog('title', 'message', 'ok', () => {}, undefined)
+      testee.createConfirmDialog(
+        'title',
+        'message',
+        'ok',
+        () => {
+          return
+        },
+        undefined
+      )
 
       expect(openSpy).toHaveBeenCalledOnceWith(jasmine.any(Function), jasmine.any(Object))
     })
