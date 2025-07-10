@@ -1,0 +1,4 @@
+<alba-on-air-rundown-clock *ngIf="onAirRundown; else offAirRundownClock" />
+<ng-template #offAirRundownClock>
+  <alba-off-air-rundown-clock />
+</ng-template>
