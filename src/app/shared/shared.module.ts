@@ -53,7 +53,7 @@ import { NotificationIconComponent } from './components/notification-icon/notifi
 import { TranslatePlayoutContentTypePipe } from './pipes/translate-action-type.pipe'
 import { CardComponent } from './components/card/card.component'
 import { TableComponent } from './components/table/table.component'
-import { PlayoutContentColorClassPipe } from './pipes/action-color.pipe'
+import { PlayoutContentColorClassPipe } from './pipes/playout-content-color-class.pipe'
 import { SidebarContainerComponent } from './components/sidebar-container/sidebar-container.component'
 import { TextInputComponent } from './components/text-input/text-input.component'
 import { NumberInputComponent } from './components/number-input/number-input.component'

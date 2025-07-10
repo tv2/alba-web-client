@@ -451,6 +451,7 @@ describe(RundownTimingService.name, () => {
   describe(RundownTimingService.prototype.getExpectedEndEpochTimeForRundown.name, () => {
     const currentEpochTime: number = Date.now()
     const expectedDurationInMsForRundown: number = 4000
+    const remainingDurationInMsForRundown: number = 42_527
 
     describe('when rundown has backward timing', () => {
       it('returns the expected end epoch time', () => {
@@ -462,7 +463,7 @@ describe(RundownTimingService.name, () => {
         const rundown: Rundown = TestEntityFactory.createRundown({ timing })
         const testee: RundownTimingService = createTestee()
 
-        const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
+        const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, remainingDurationInMsForRundown, currentEpochTime)
 
         expect(result).toBe(expectedEndEpochTime)
       })
@@ -481,7 +482,7 @@ describe(RundownTimingService.name, () => {
           const rundown: Rundown = TestEntityFactory.createRundown({ timing })
           const testee: RundownTimingService = createTestee()
 
-          const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
+          const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, remainingDurationInMsForRundown, currentEpochTime)
 
           expect(result).toBe(expectedEndEpochTime)
         })
@@ -496,7 +497,7 @@ describe(RundownTimingService.name, () => {
           const rundown: Rundown = TestEntityFactory.createRundown({ timing })
           const testee: RundownTimingService = createTestee()
 
-          const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
+          const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, remainingDurationInMsForRundown, currentEpochTime)
 
           expect(result).toBe(expectedStartEpochTime + expectedDurationInMsForRundown)
         })
@@ -504,16 +505,16 @@ describe(RundownTimingService.name, () => {
     })
 
     describe('when rundown has unscheduled timing', () => {
-      it('returns the sum of the current epoch time and the expected duration', () => {
+      it('returns the sum of the current epoch time and the remaining duration', () => {
         const timing: UnscheduledRundownTiming = {
           type: RundownTimingType.UNSCHEDULED,
         }
         const rundown: Rundown = TestEntityFactory.createRundown({ timing })
         const testee: RundownTimingService = createTestee()
 
-        const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
+        const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, remainingDurationInMsForRundown, currentEpochTime)
 
-        expect(result).toBe(currentEpochTime + expectedDurationInMsForRundown)
+        expect(result).toBe(currentEpochTime + remainingDurationInMsForRundown)
       })
     })
   })

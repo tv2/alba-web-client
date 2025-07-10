@@ -60,6 +60,7 @@ export class TestEntityFactory {
     return {
       id: 'part-id',
       segmentId: 'segment-id',
+      name: 'part',
       rank: 0,
       isNext: false,
       isOnAir: false,
