@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChange, SimpleChanges } from '@angular/core'
 import { RundownService } from '../../../core/abstractions/rundown.service'
 import { Part } from '../../../core/models/part'
-import { Piece } from '../../../core/models/piece'
+import { Piece, PieceMetadata } from '../../../core/models/piece'
 import { PieceLifespan } from '../../../core/models/piece-lifespan'
 import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
-import { Tv2PieceMetadata } from '../../../core/models/tv2-piece'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
 import { TimeService } from '../../../core/abstractions/time-service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
@@ -166,7 +165,7 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
 
   private doesPartContainVideoClipOrVoiceOver(part: Part): boolean {
     const supportedPlayoutContentTypes: (string | undefined)[] = [PlayoutContentType.VIDEO_CLIP, PlayoutContentType.VOICE_OVER]
-    return part.pieces.some(piece => supportedPlayoutContentTypes.includes((piece.metadata as Tv2PieceMetadata | undefined)?.playoutContent.type)) ?? false
+    return part.pieces.some(piece => supportedPlayoutContentTypes.includes((piece.metadata as PieceMetadata | undefined)?.playoutContent.type)) ?? false
   }
 
   public trackPart(_: number, part: Part): string {

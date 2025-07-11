@@ -5,10 +5,10 @@ import { Tv2OutputLayerService } from '../../../shared/services/tv2-output-layer
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
-import { Tv2Piece } from '../../../core/models/tv2-piece'
 import { Icon, IconSize } from '../../../shared/enums/icon'
 import { TimeService } from '../../../core/abstractions/time-service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
+import { Piece, PieceMetadata } from '../../../core/models/piece'
 
 const MINIMUM_PIXELS_PER_SECOND: number = 20
 const PIXELS_PER_SECOND_STEP_FACTOR: number = 1.5
@@ -138,8 +138,8 @@ export class SegmentComponent implements OnChanges, OnDestroy {
   }
 
   private hasPartRemotePiece(part: Part): boolean {
-    const pieces: Tv2Piece[] = part.pieces as Tv2Piece[]
-    return pieces.some(piece => piece.metadata.playoutContent.type === PlayoutContentType.REMOTE)
+    const pieces: Piece[] = part.pieces
+    return pieces.some(piece => (piece.metadata as PieceMetadata).playoutContent.type === PlayoutContentType.REMOTE)
   }
 
   public zoomIn(): void {

@@ -1,8 +1,7 @@
 import { Component, ElementRef, HostBinding, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
 import { Subscription } from 'rxjs'
 import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
-import { Piece } from '../../../core/models/piece'
-import { Tv2Piece } from '../../../core/models/tv2-piece'
+import { Piece, PieceMetadata } from '../../../core/models/piece'
 import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
@@ -81,8 +80,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   private doesPieceContainMedia(): boolean {
-    const piece: Tv2Piece = this.piece as Tv2Piece
-    return !!piece.metadata.sourceName
+    return !!(this.piece.metadata as PieceMetadata).sourceName
   }
 
   @HostBinding('style.left.px')
@@ -135,8 +133,8 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   public get pieceTypeModifierClass(): string {
-    const piece: Tv2Piece = this.piece as Tv2Piece
-    return [piece.metadata.playoutContent.type.toLowerCase().replace(/_/g, '-'), (piece.metadata.audioMode ?? Tv2AudioMode.FULL).toLowerCase().replace('_', '-')].join(' ')
+    const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
+    return [pieceMetadata.playoutContent.type.toLowerCase().replace(/_/g, '-'), (pieceMetadata.audioMode ?? Tv2AudioMode.FULL).toLowerCase().replace('_', '-')].join(' ')
   }
 
   public isMediaUnavailable(): boolean {
@@ -144,13 +142,12 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   public getPieceMediaSourceName(piece: Piece): string {
-    const tv2Piece: Tv2Piece = piece as Tv2Piece
-    return tv2Piece.metadata.sourceName ?? ''
+    return (piece.metadata as PieceMetadata).sourceName ?? ''
   }
 
   private updateMediaAvailabilityStatus(media: Media | undefined): void {
-    const piece: Tv2Piece = this.piece as Tv2Piece
-    if (!piece.metadata.sourceName) {
+    const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
+    if (pieceMetadata.sourceName) {
       return
     }
     this.media = media

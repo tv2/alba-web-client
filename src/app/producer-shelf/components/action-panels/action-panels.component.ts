@@ -6,7 +6,6 @@ import { EventSubscription } from '../../../event-system/abstractions/event-obse
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Action } from '../../../shared/models/action'
 import { ShelfConfigurationUpdatedEvent } from '../../../core/models/configuration-event'
-import { Tv2Piece } from '../../../core/models/tv2-piece'
 import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { ActionService } from '../../../shared/abstractions/action.service'
@@ -20,6 +19,7 @@ import { TimeService } from '../../../core/abstractions/time-service'
 import { Part } from '../../../core/models/part'
 import { Segment } from '../../../core/models/segment'
 import { RundownMode } from '../../../core/enums/rundown-mode'
+import { Piece } from '../../../core/models/piece'
 
 interface ActionPanel {
   name: string
@@ -38,7 +38,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
 
   public resolvedActionPanels: ActionPanel[] = []
 
-  protected actionToPieceRelations: Record<string, Tv2Piece> = {}
+  protected actionToPieceRelations: Record<string, Piece> = {}
   protected actionIdsWithPiecesOnAir: string[] = []
   protected actionRankForOnAirPart?: number
 
@@ -103,9 +103,9 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   private updateActionPieceRelations(): void {
     const onAirPart: Part | undefined = this.rundown.segments.find(segment => segment.isOnAir)?.parts.find(part => part.isOnAir)
     const now: number = this.timeService.getTime()
-    const pieces: readonly Tv2Piece[] = this.rundown.infinitePieces.concat(onAirPart?.pieces ?? []) as unknown as Tv2Piece[]
-    const onAirPieces: readonly Tv2Piece[] = pieces.filter(piece => this.pieceEntityService.isOnAir(piece, now))
-    const actionToPieceRelations: Record<string, Tv2Piece> = this.getActionToPieceRelations(onAirPieces)
+    const pieces: readonly Piece[] = this.rundown.infinitePieces.concat(onAirPart?.pieces ?? [])
+    const onAirPieces: readonly Piece[] = pieces.filter(piece => this.pieceEntityService.isOnAir(piece, now))
+    const actionToPieceRelations: Record<string, Piece> = this.getActionToPieceRelations(onAirPieces)
 
     if (!this.doActionToPieceRelationsRecordsDiffer(this.actionToPieceRelations, actionToPieceRelations)) {
       return
@@ -115,14 +115,14 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     this.actionIdsWithPiecesOnAir = Object.keys(this.actionToPieceRelations)
   }
 
-  private getActionToPieceRelations(pieces: readonly Tv2Piece[]): Record<string, Tv2Piece> {
+  private getActionToPieceRelations(pieces: readonly Piece[]): Record<string, Piece> {
     return pieces.reduce((actionIdsWithPiecesOnAir, piece) => {
       const actionId: string | undefined = piece.createdFromActionId
       return actionId ? { ...actionIdsWithPiecesOnAir, [actionId]: piece } : actionIdsWithPiecesOnAir
     }, {})
   }
 
-  private doActionToPieceRelationsRecordsDiffer(relationsA: Record<string, Tv2Piece>, relationsB: Record<string, Tv2Piece>): boolean {
+  private doActionToPieceRelationsRecordsDiffer(relationsA: Record<string, Piece>, relationsB: Record<string, Piece>): boolean {
     const keysA: ReadonlySet<string> = new Set(Object.keys(relationsA))
     const keysB: readonly string[] = Object.keys(relationsB)
     if (keysA.size !== keysB.length || !keysB.every(key => keysA.has(key))) {
@@ -194,7 +194,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   public executeOrStopActionBasedOnPiecesOnAir(action: Tv2Action): void {
-    const onAirPieceForAction: Tv2Piece | undefined = this.actionToPieceRelations[action.id]
+    const onAirPieceForAction: Piece | undefined = this.actionToPieceRelations[action.id]
     if (onAirPieceForAction) {
       this.rundownService.stopPiece(onAirPieceForAction.rundownId, onAirPieceForAction.id).subscribe()
       return

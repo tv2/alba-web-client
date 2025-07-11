@@ -4,6 +4,7 @@ import { instance, mock } from '@typestrong/ts-mockito'
 import { TestEntityFactory } from 'src/app/test/factories/test-entity.factory'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { OffsetablePieceComponent } from './offsetable-piece.component'
+import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 
 describe(OffsetablePieceComponent.name, () => {
   let component: OffsetablePieceComponent
@@ -25,7 +26,7 @@ describe(OffsetablePieceComponent.name, () => {
   })
 
   it('should NOT render text inside label div when isSpanningSegment is true', () => {
-    const mockedPiece = TestEntityFactory.createAugmentedPiece({ metadata: { playoutContent: { type: 'testing' } } })
+    const mockedPiece = TestEntityFactory.createAugmentedPiece({ metadata: { playoutContent: { type: PlayoutContentType.UNKNOWN } } })
     component.piece = mockedPiece
     fixture.detectChanges()
 
@@ -37,7 +38,7 @@ describe(OffsetablePieceComponent.name, () => {
   })
 
   it('should render text inside label div when isSpanningSegment is undefined', () => {
-    const mockedPiece = TestEntityFactory.createPiece({ metadata: { playoutContent: { type: 'testing' } } })
+    const mockedPiece = TestEntityFactory.createPiece({ metadata: { playoutContent: { type: PlayoutContentType.UNKNOWN } } })
     component.piece = mockedPiece
     fixture.detectChanges()
 

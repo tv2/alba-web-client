@@ -1,7 +1,6 @@
 import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Rundown } from '../../../core/models/rundown'
-import { Piece } from '../../../core/models/piece'
-import { Tv2PieceMetadata } from '../../../core/models/tv2-piece'
+import { Piece, PieceMetadata } from '../../../core/models/piece'
 import { Part } from '../../../core/models/part'
 import { Segment } from '../../../core/models/segment'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
@@ -71,7 +70,7 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   private doesPartContainVideoClipOrVoiceOver(part: Part): boolean {
     const supportedPlayoutContentTypes: PlayoutContentType[] = [PlayoutContentType.VIDEO_CLIP, PlayoutContentType.VOICE_OVER]
     return part.pieces.some(piece => {
-      const tv2PieceMetadata: Tv2PieceMetadata | undefined = piece.metadata as Tv2PieceMetadata | undefined
+      const tv2PieceMetadata: PieceMetadata | undefined = piece.metadata as PieceMetadata | undefined
       const playoutContentType: PlayoutContentType | undefined = tv2PieceMetadata?.playoutContent.type
       return playoutContentType !== undefined && supportedPlayoutContentTypes.includes(playoutContentType)
     })
@@ -116,12 +115,12 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   }
 
   private isVideoClipPiece(piece: Piece): boolean {
-    const pieceMetadata: Tv2PieceMetadata | undefined = piece.metadata as Tv2PieceMetadata | undefined
+    const pieceMetadata: PieceMetadata | undefined = piece.metadata as PieceMetadata | undefined
     return pieceMetadata?.playoutContent.type === PlayoutContentType.VIDEO_CLIP
   }
 
   private isManusPiece(piece: Piece): boolean {
-    const pieceMetadata: Tv2PieceMetadata | undefined = piece.metadata as Tv2PieceMetadata | undefined
+    const pieceMetadata: PieceMetadata | undefined = piece.metadata as PieceMetadata | undefined
     return pieceMetadata?.playoutContent.type === PlayoutContentType.MANUS
   }
 }
