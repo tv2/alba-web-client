@@ -4,7 +4,6 @@ import { Segment } from 'src/app/core/models/segment'
 import { Piece } from '../../core/models/piece'
 import { PieceLifespan } from '../../core/models/piece-lifespan'
 import { Part } from '../../core/models/part'
-import { first } from 'rxjs'
 
 describe(SpanningUntilSegmentEndAugmenter.name, () => {
   describe(SpanningUntilSegmentEndAugmenter.prototype.augmentSegmentWithSpanningPieces.name, () => {

@@ -1,7 +1,5 @@
 import { Component, HostListener, Input } from '@angular/core'
 import { Part } from '../../../core/models/part'
-import { Piece } from '../../../core/models/piece'
-import { PieceLifespan } from '../../../core/models/piece-lifespan'
 import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
