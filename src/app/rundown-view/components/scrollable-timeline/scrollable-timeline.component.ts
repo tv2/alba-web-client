@@ -60,20 +60,6 @@ export class ScrollableTimelineComponent {
     )
   }
 
-  private augmentPartsWithSpanningPiece(parts: readonly Part[]): Part[] {
-    return [...parts]
-    return parts.map((part, index, allParts) => {
-      const previousPart = allParts[index - 1]
-      const previousPieceWithSpanElement = previousPart?.pieces.findIndex(piece => piece.lifespan === PieceLifespan.SPANNING_UNTIL_SEGMENT_END)
-      const currentPieceHasSpanElement = part.pieces.some(piece => piece.lifespan === PieceLifespan.SPANNING_UNTIL_SEGMENT_END)
-      if (previousPieceWithSpanElement >= 0 && !currentPieceHasSpanElement) {
-        const previousPieceSpanCopy: Piece = { ...previousPart.pieces[previousPieceWithSpanElement], start: 0 }
-        part.pieces.push({ ...previousPieceSpanCopy, isSpanningSegment: true } as Piece)
-      }
-      return part
-    }, [])
-  }
-
   private isLeftButtonEvent(event: MouseEvent): boolean {
     return event.button === LEFT_MOUSE_BUTTON_IDENTIFIER
   }
