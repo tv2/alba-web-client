@@ -6,6 +6,7 @@ import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
 import { TimeService } from '../../../core/abstractions/time-service'
+import { SpanningUntilSegmentEndAugmenter } from '../../services/spanning-until-segment-end-augmenter.service'
 
 const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
 
@@ -20,7 +21,7 @@ export class ScrollableTimelineComponent {
   }
 
   @Input() public set segment(segment: Segment) {
-    this._segment = { ...segment, parts: this.augmentPartsWithSpanningPiece(segment.parts) }
+    this._segment = this.spanningUntilSegmentEndAugmenter.augmentSegmentWithSpanningPieces(segment)
   }
 
   private _segment: Segment
@@ -36,7 +37,8 @@ export class ScrollableTimelineComponent {
 
   constructor(
     private readonly partEntityService: PartEntityService,
-    private readonly timeService: TimeService
+    private readonly timeService: TimeService,
+    private readonly spanningUntilSegmentEndAugmenter: SpanningUntilSegmentEndAugmenter
   ) {}
 
   @HostListener('mousedown', ['$event'])
@@ -59,6 +61,7 @@ export class ScrollableTimelineComponent {
   }
 
   private augmentPartsWithSpanningPiece(parts: readonly Part[]): Part[] {
+    return [...parts]
     return parts.map((part, index, allParts) => {
       const previousPart = allParts[index - 1]
       const previousPieceWithSpanElement = previousPart?.pieces.findIndex(piece => piece.lifespan === PieceLifespan.SPANNING_UNTIL_SEGMENT_END)

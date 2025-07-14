@@ -40,6 +40,7 @@ import { InvalidPartTooltipComponent } from './components/rundown-tooltips/inval
 import { UnfocusedComponent } from './components/unfocused/unfocused.component'
 import { RecallModeToggleComponent } from './components/toggle-recall-mode-button/recall-mode-toggle.component'
 import { TakeModeStatusBarComponent } from './components/take-mode-status-bar/take-mode-status-bar.component'
+import { SpanningUntilSegmentEndAugmenter } from './services/spanning-until-segment-end-augmenter.service'
 
 @NgModule({
   declarations: [
@@ -81,6 +82,7 @@ import { TakeModeStatusBarComponent } from './components/take-mode-status-bar/ta
     MiniShelfCycleService,
     MiniShelfNavigationService,
     SystemKeyBindingFactory,
+    SpanningUntilSegmentEndAugmenter,
   ],
   imports: [SharedModule, RundownViewRoutesModule, CdkMenuModule, ProducerShelfModule],
 })
