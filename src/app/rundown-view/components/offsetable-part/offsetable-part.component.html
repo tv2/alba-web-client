@@ -7,7 +7,9 @@
       [partDuration]="partDurationInMs()"
       [playedDurationForPartInMs]="playedDurationInMs"
       [prePlayheadDurationInMs]="prePlayheadDurationInMs"
-      [postPlayheadDurationInMs]="postPlayheadDurationInMs" />
+      [postPlayheadDurationInMs]="postPlayheadDurationInMs"
+      [isParentPartOnAir]="part.isOnAir"
+      />
   </div>
 </div>
 <alba-timeline-flag [label]="part.isNext ? (isAutoNextStarted ? autoLabel : nextLabel) : undefined" [turnedOn]="part.isNext" />
