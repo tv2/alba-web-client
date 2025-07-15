@@ -10,6 +10,7 @@ import { Tv2Piece } from '../../../core/models/tv2-piece'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
 import { Logger } from '../../../core/abstractions/logger.service'
+import { Segment } from '../../../core/models/segment'
 
 // TODO: See if we can reduce duplication here and for on-air-details-panel.component.ts
 @Component({
@@ -74,7 +75,10 @@ export class OnAirRundownClockComponent implements OnInit {
   }
 
   private updateOnAirSegmentAndPartInformation(rundownTimingContext: RundownTimingContext): void {
-    const onAirPart: Part | undefined = this.onAirRundown.segments.find(segment => segment.id === rundownTimingContext.onAirSegmentId)?.parts.find(part => part.isOnAir)
+    const onAirSegment: Segment | undefined = this.onAirRundown.segments.find(segment => segment.id === rundownTimingContext.onAirSegmentId)
+    const onAirPart: Part | undefined = onAirSegment?.parts.find(part => part.isOnAir)
+
+    this.onAirSegmentName = onAirSegment?.name ?? ''
 
     if (!onAirPart) {
       this.onAirPartName = ''
