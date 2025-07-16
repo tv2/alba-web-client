@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core'
 import { Tv2OutputLayer } from '../../core/models/tv2-output-layer'
-import { Tv2Piece } from '../../core/models/tv2-piece'
+
+import { Piece, PieceMetadata } from '../../core/models/piece'
 
 @Injectable()
 export class Tv2PieceGroupService {
-  public groupByOutputLayer(pieces: Tv2Piece[]): Record<Tv2OutputLayer, Tv2Piece[]> {
+  public groupByOutputLayer(pieces: Piece[]): Record<Tv2OutputLayer, Piece[]> {
     return pieces.reduce(
-      (outputLayerGroups: Record<Tv2OutputLayer, Tv2Piece[]>, piece: Tv2Piece) => {
-        const outputLayer: Tv2OutputLayer | undefined = piece.metadata.outputLayer
+      (outputLayerGroups: Record<Tv2OutputLayer, Piece[]>, piece: Piece) => {
+        const outputLayer: Tv2OutputLayer | undefined = (piece.metadata as PieceMetadata).outputLayer
         if (!outputLayer) {
           return outputLayerGroups
         }
@@ -17,32 +18,32 @@ export class Tv2PieceGroupService {
         outputLayerGroups[outputLayer].push(piece)
         return outputLayerGroups
       },
-      {} as Record<Tv2OutputLayer, Tv2Piece[]>
+      {} as Record<Tv2OutputLayer, Piece[]>
     )
   }
 
-  public mergePiecesByStartOffset(pieces: Tv2Piece[]): Tv2Piece[] {
-    const piecesGroupedByStartOffset: Record<number, Tv2Piece[]> = this.groupPiecesByStartOffset(pieces)
+  public mergePiecesByStartOffset(pieces: Piece[]): Piece[] {
+    const piecesGroupedByStartOffset: Record<number, Piece[]> = this.groupPiecesByStartOffset(pieces)
     return this.combinePiecesByStartOffset(piecesGroupedByStartOffset)
   }
 
-  private groupPiecesByStartOffset(pieces: Tv2Piece[]): Record<number, Tv2Piece[]> {
+  private groupPiecesByStartOffset(pieces: Piece[]): Record<number, Piece[]> {
     return pieces.reduce(
       (startTimes, piece) => {
-        const piecesAtStartTime: Tv2Piece[] = startTimes[piece.start] ?? []
+        const piecesAtStartTime: Piece[] = startTimes[piece.start] ?? []
         return {
           ...startTimes,
           [piece.start]: [...piecesAtStartTime, piece],
         }
       },
-      {} as Record<number, Tv2Piece[]>
+      {} as Record<number, Piece[]>
     )
   }
 
-  private combinePiecesByStartOffset(piecesGroupedByStartOffset: Record<number, Tv2Piece[]>): Tv2Piece[] {
+  private combinePiecesByStartOffset(piecesGroupedByStartOffset: Record<number, Piece[]>): Piece[] {
     return Object.values(piecesGroupedByStartOffset).reduce((reducedPieces, pieces) => {
-      const sortedPieces: Tv2Piece[] = [...pieces].sort((pieceA, pieceB) => pieceB.start - pieceA.start)
-      const basePiece: Tv2Piece = sortedPieces[0]
+      const sortedPieces: Piece[] = [...pieces].sort((pieceA, pieceB) => pieceB.start - pieceA.start)
+      const basePiece: Piece = sortedPieces[0]
       return [
         ...reducedPieces,
         {

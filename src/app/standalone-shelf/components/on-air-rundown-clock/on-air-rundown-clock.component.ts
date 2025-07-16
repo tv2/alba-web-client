@@ -5,8 +5,7 @@ import { SystemInformationService } from '../../../shared/services/system-inform
 import { RundownTimingContext } from '../../../core/models/rundown-timing-context'
 import { Part } from '../../../core/models/part'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
-import { Piece } from '../../../core/models/piece'
-import { Tv2Piece } from '../../../core/models/tv2-piece'
+import { Piece, PieceMetadata } from '../../../core/models/piece'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
 import { Logger } from '../../../core/abstractions/logger.service'
@@ -128,7 +127,8 @@ export class OnAirRundownClockComponent implements OnInit {
   }
 
   private getPiecePlayoutContentType(piece: Piece | undefined): PlayoutContentType {
-    return (piece as unknown as Tv2Piece)?.metadata.playoutContent.type
+    const pieceMetadata: PieceMetadata = piece?.metadata as PieceMetadata
+    return pieceMetadata.playoutContent.type
   }
 
   private hasPartVoiceOverAudio(part: Part): boolean {
@@ -136,6 +136,6 @@ export class OnAirRundownClockComponent implements OnInit {
     if (!primaryPiece) {
       return false
     }
-    return (primaryPiece as unknown as Tv2Piece).metadata.audioMode === Tv2AudioMode.VOICE_OVER
+    return (primaryPiece.metadata as PieceMetadata).audioMode === Tv2AudioMode.VOICE_OVER
   }
 }
