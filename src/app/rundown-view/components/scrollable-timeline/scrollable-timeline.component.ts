@@ -1,11 +1,10 @@
 import { Component, HostListener, Input } from '@angular/core'
 import { Part } from '../../../core/models/part'
-import { Piece } from '../../../core/models/piece'
-import { PieceLifespan } from '../../../core/models/piece-lifespan'
 import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
 import { TimeService } from '../../../core/abstractions/time-service'
+import { SpanningUntilSegmentEndAugmenter } from '../../services/spanning-until-segment-end-augmenter.service'
 
 const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
 
@@ -20,7 +19,7 @@ export class ScrollableTimelineComponent {
   }
 
   @Input() public set segment(segment: Segment) {
-    this._segment = { ...segment, parts: this.augmentPartsWithSpanningPiece(segment.parts) }
+    this._segment = this.spanningUntilSegmentEndAugmenter.augmentSegmentWithSpanningPieces(segment)
   }
 
   private _segment: Segment
@@ -36,7 +35,8 @@ export class ScrollableTimelineComponent {
 
   constructor(
     private readonly partEntityService: PartEntityService,
-    private readonly timeService: TimeService
+    private readonly timeService: TimeService,
+    private readonly spanningUntilSegmentEndAugmenter: SpanningUntilSegmentEndAugmenter
   ) {}
 
   @HostListener('mousedown', ['$event'])
@@ -56,19 +56,6 @@ export class ScrollableTimelineComponent {
       },
       { once: true }
     )
-  }
-
-  private augmentPartsWithSpanningPiece(parts: readonly Part[]): Part[] {
-    return parts.map((part, index, allParts) => {
-      const previousPart = allParts[index - 1]
-      const previousPieceWithSpanElement = previousPart?.pieces.findIndex(piece => piece.lifespan === PieceLifespan.SPANNING_UNTIL_SEGMENT_END)
-      const currentPieceHasSpanElement = part.pieces.some(piece => piece.lifespan === PieceLifespan.SPANNING_UNTIL_SEGMENT_END)
-      if (previousPieceWithSpanElement >= 0 && !currentPieceHasSpanElement) {
-        const previousPieceSpanCopy: Piece = { ...previousPart.pieces[previousPieceWithSpanElement], start: 0 }
-        part.pieces.push({ ...previousPieceSpanCopy, isSpanningSegment: true } as Piece)
-      }
-      return part
-    }, [])
   }
 
   private isLeftButtonEvent(event: MouseEvent): boolean {

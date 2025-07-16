@@ -35,6 +35,9 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   @Input()
   public postPlayheadDurationInMs: number
 
+  @Input()
+  public isParentPartOnAir: boolean = false
+
   @ViewChild('labelTextElement')
   public labelTextElement: ElementRef<HTMLSpanElement>
 

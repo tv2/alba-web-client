@@ -7,6 +7,7 @@
 
   .badge {
     display: inline-block;
+    transform: translate3d(50%, 50%, 0.1px); // To avoid instant collision with viewport border on page load.
 
     .timestamp {
       font-size: 15vmin;
