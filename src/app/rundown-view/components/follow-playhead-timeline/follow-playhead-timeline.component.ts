@@ -165,7 +165,7 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
 
   private doesPartContainVideoClipOrVoiceOver(part: Part): boolean {
     const supportedPlayoutContentTypes: (string | undefined)[] = [PlayoutContentType.VIDEO_CLIP, PlayoutContentType.VOICE_OVER]
-    return part.pieces.some(piece => supportedPlayoutContentTypes.includes((piece.metadata as PieceMetadata | undefined)?.playoutContent.type)) ?? false
+    return part.pieces.some(piece => supportedPlayoutContentTypes.includes(piece.metadata?.playoutContent.type)) ?? false
   }
 
   public trackPart(_: number, part: Part): string {
