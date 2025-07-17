@@ -160,7 +160,7 @@
   window['remove'] = () => {}
 
   // TODO: Add configurable websocket url
-  const host = 'sofstage01-od.tv2.local'
+  const host = window.location.host
 
   window.addEventListener('DOMContentLoaded', () => {
     root = document.getElementById('root')
