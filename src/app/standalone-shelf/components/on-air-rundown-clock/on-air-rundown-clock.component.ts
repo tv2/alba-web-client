@@ -37,7 +37,7 @@ export class OnAirRundownClockComponent implements OnInit {
   protected nextPartPlayoutContentType: PlayoutContentType = PlayoutContentType.UNKNOWN
   protected isNextPartVoiceOver: boolean = false
 
-  protected onAirSegmentName: string = ''
+  protected onAirSegmentName: string = '&nbsp;'
 
   private readonly logger: Logger
 
@@ -77,7 +77,7 @@ export class OnAirRundownClockComponent implements OnInit {
     const onAirSegment: Segment | undefined = this.onAirRundown.segments.find(segment => segment.id === rundownTimingContext.onAirSegmentId)
     const onAirPart: Part | undefined = onAirSegment?.parts.find(part => part.isOnAir)
 
-    this.onAirSegmentName = onAirSegment?.name ?? ''
+    this.onAirSegmentName = onAirSegment?.name ?? '&nbsp;'
 
     if (!onAirPart) {
       this.onAirPartName = ''
