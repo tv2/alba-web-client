@@ -314,7 +314,7 @@
         const currentDate = new Date(timeService.getTime())
         this.root.innerHTML = `
             <div class="box filled large bordered">
-                <div class="label">${ this.systemName ? this.systemName : '' }</div>
+                <div class="label">${ this.systemName ? this.systemName : '&nbsp;' }</div>
                 <div class="value">${ this.formatDate(currentDate) }</div>
                 <div class="label">No active rundown</div>
             </div>`
