@@ -1,0 +1,20 @@
+.tabs {
+  display: flex;
+  border-bottom: 0.2rem solid var(--gray-color);
+}
+
+.tab {
+  cursor: pointer;
+  border: 0.1rem solid var(--gray-color);
+  border-bottom: none;
+  background: var(--light-gray-color);
+}
+
+.tab.active {
+  background: var(--white-color);
+  font-weight: bold;
+}
+
+.tab-content {
+  border: 0.1rem solid var(--gray-color);
+}

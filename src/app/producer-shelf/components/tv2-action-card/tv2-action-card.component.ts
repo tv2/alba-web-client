@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostBinding, Input, OnDestroy, OnInit, ViewChild } from '@angular/core'
-import { Tv2Action, Tv2ActionContentType, Tv2GraphicsAction, Tv2VideoClipAction } from '../../../shared/models/tv2-action'
+import { Tv2Action, Tv2GraphicsAction, Tv2VideoClipAction } from '../../../shared/models/tv2-action'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 import { StudioConfiguration } from '../../../shared/models/studio-configuration'
 import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
@@ -8,6 +8,9 @@ import { MediaStateService } from '../../../shared/services/media-state.service'
 import { Subject, takeUntil } from 'rxjs'
 import { DeviceType } from '../../../shared/enums/device-type'
 import { DeviceDetectorService } from '../../../shared/services/device-detector.service'
+import { PlayoutContentType } from '../../../core/enums/playout-content-type'
+import { Router } from '@angular/router'
+import { Paths } from '../../../app-routing.module'
 
 const ASPECT_RATIO: number = 16 / 9
 const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
@@ -33,6 +36,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   public positionInVideoInMs: number = 0
 
   protected deviceType: DeviceType
+  protected currentRoute: string
 
   private media?: Media
   private studioConfiguration?: StudioConfiguration
@@ -44,7 +48,8 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly elementRef: ElementRef,
     private readonly mediateStateService: MediaStateService,
-    private readonly deviceDetectorService: DeviceDetectorService
+    private readonly deviceDetectorService: DeviceDetectorService,
+    private readonly router: Router
   ) {}
 
   public ngOnInit(): void {
@@ -59,6 +64,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
     }
     this.subscribeToMedia()
     this.setDeviceType()
+    this.currentRoute = this.router.url
   }
 
   private updateVideoClipThumbnailUrl(): void {
@@ -95,7 +101,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   }
 
   private isGraphicsAction(action: Tv2Action): action is Tv2GraphicsAction {
-    return action.metadata.contentType === Tv2ActionContentType.GRAPHICS
+    return action.metadata.playoutContent.type === PlayoutContentType.GRAPHICS
   }
 
   private getMediaSourceName(): string {
@@ -131,11 +137,11 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   }
 
   private getActionContentType(): string {
-    return this.action.metadata.contentType.toLowerCase().replace('_', '-')
+    return this.action.metadata.playoutContent.type.toLowerCase().replace('_', '-')
   }
 
   public isVideoClipAction(action: Tv2Action): action is Tv2VideoClipAction {
-    return action.metadata.contentType === Tv2ActionContentType.VIDEO_CLIP
+    return action.metadata.playoutContent.type === PlayoutContentType.VIDEO_CLIP
   }
 
   public getVideoClipFilename(): string {
@@ -153,6 +159,10 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
 
   protected isDesktop(): boolean {
     return this.deviceType === DeviceType.DESKTOP
+  }
+
+  public existsInStandaloneShelf(): boolean {
+    return this.currentRoute === `/${Paths.STANDALONE_SHELF}`
   }
 
   public ngOnDestroy(): void {

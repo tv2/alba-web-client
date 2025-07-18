@@ -1,18 +1,20 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
-import { ActionArgumentSchemaType } from '../../../../shared/models/action'
-import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
 import { KeyEventType } from '../../../../keyboard/value-objects/key-event-type'
-import { KeyboardMapping } from '../keyboard-mapping-settings-page/keyboard-mapping-settings-page.component'
-import { Tv2Action, Tv2PartAction } from '../../../../shared/models/tv2-action'
+import { Tv2PartAction } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
+import { ActionKeyboardMapping, KeyboardMapping, KeyboardMappingType, MacroKeyboardMapping } from '../../model/keyboard-mapping'
+import { Macro } from '../../../../shared/models/macro'
 
 const KEYBOARD_ACTION_CONTROL_ID: string = 'actionId'
+const KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID: string = 'actionArguments'
+const KEYBOARD_MACRO_CONTROL_ID: string = 'macroId'
 const KEYBOARD_KEYS_CONTROL_ID: string = 'keys'
 const KEYBOARD_TRIGGER_ON_CONTROL_ID: string = 'triggerOn'
-const KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID: string = 'actionArguments'
+const KEYBOARD_TRIGGER_TYPE_CONTROL_ID: string = 'type'
 const KEYBOARD_DATA_CONTROL_ID: string = 'data'
 
 export interface EditKeyboardMappingResponse {
@@ -26,14 +28,12 @@ export interface EditKeyboardMappingResponse {
   styleUrls: ['./edit-keyboard-mapping.component.scss'],
 })
 export class EditKeyboardMappingComponent implements OnInit {
-  protected readonly ActionArgumentSchemaType = ActionArgumentSchemaType
-
   @Input() public keyboardMapping?: KeyboardMapping
 
   @Output() public onSave: EventEmitter<EditKeyboardMappingResponse> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
 
-  public isKeyboardVisible = false
+  public isKeyboardVisible: boolean = false
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
 
@@ -45,17 +45,14 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public triggerOnOptions: SelectOption<KeyEventType>[] = []
 
-  public selectedAction?: Tv2Action
+  protected keyboardMappingTypeBeingSelected: KeyboardMappingType = KeyboardMappingType.ACTION
+  protected readonly KeyboardMappingType = KeyboardMappingType
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
   public ngOnInit(): void {
     this.initializeForms()
     this.setupTriggerOnOptions()
-
-    if (this.keyboardMapping) {
-      this.selectAction(this.keyboardMapping.action!)
-    }
   }
 
   private initializeForms(): void {
@@ -67,10 +64,38 @@ export class EditKeyboardMappingComponent implements OnInit {
       mappedToKeys: this.formBuilder.control<string[]>(this.keyboardMapping?.trigger.data.mappedToKeys ?? []),
     })
 
+    switch (this.keyboardMapping?.type) {
+      case KeyboardMappingType.ACTION: {
+        this.keyboardMappingTypeBeingSelected = KeyboardMappingType.ACTION
+        this.setupActionTriggerKeyboardForm(this.keyboardMapping)
+        break
+      }
+      case KeyboardMappingType.MACRO: {
+        this.keyboardMappingTypeBeingSelected = KeyboardMappingType.MACRO
+        this.setMacroTriggerKeyboardForm(this.keyboardMapping)
+        break
+      }
+      default: {
+        this.setupActionTriggerKeyboardForm()
+        break
+      }
+    }
+  }
+
+  private setupActionTriggerKeyboardForm(actionTriggerKeyboardMapping?: ActionKeyboardMapping): void {
     this.triggerForm = this.formBuilder.group({
-      actionId: ['', [Validators.required]],
+      actionId: [actionTriggerKeyboardMapping?.action.id, [Validators.required]],
+      actionArguments: actionTriggerKeyboardMapping?.trigger?.actionArguments ?? '',
       data: this.triggerDataForm,
-      type: TriggerType.ACTION,
+      type: this.formBuilder.control(TriggerType.ACTION),
+    })
+  }
+
+  private setMacroTriggerKeyboardForm(macroTriggerKeyboardMapping: MacroKeyboardMapping): void {
+    this.triggerForm = this.formBuilder.group({
+      macroId: [macroTriggerKeyboardMapping.macro.id, [Validators.required]],
+      data: this.triggerDataForm,
+      type: this.formBuilder.control(TriggerType.MACRO),
     })
   }
 
@@ -97,38 +122,6 @@ export class EditKeyboardMappingComponent implements OnInit {
     })
   }
 
-  public selectAction(action: Tv2Action): void {
-    this.selectedAction = action
-
-    this.triggerForm.patchValue({
-      actionId: action.id,
-    })
-
-    this.doesSelectedActionHaveActionArguments() ? this.addActionArgumentsFormControl() : this.removeActionArgumentsFormControl()
-  }
-
-  private addActionArgumentsFormControl(): void {
-    if (this.keyboardMapping?.trigger.type !== TriggerType.ACTION) {
-      return
-    }
-    this.triggerForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(this.keyboardMapping?.trigger.actionArguments, Validators.required))
-  }
-
-  private removeActionArgumentsFormControl(): void {
-    this.triggerForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
-  }
-
-  public doesSelectedActionHaveActionArguments(): boolean {
-    return !!this.selectedAction?.argument
-  }
-
-  public getSelectedActionArgumentType(): ActionArgumentSchemaType | undefined {
-    if (!this.selectedAction?.argument) {
-      return
-    }
-    return this.selectedAction.argument.type
-  }
-
   public saveAndRemainOpen(): void {
     const editKeyboardMappingResponse: EditKeyboardMappingResponse = {
       keyboardMapping: this.createEditKeyboardMapping(),
@@ -148,12 +141,27 @@ export class EditKeyboardMappingComponent implements OnInit {
   }
 
   private createEditKeyboardMapping(): KeyboardMapping {
-    return {
-      action: {} as Tv2PartAction,
-      trigger: {
-        ...this.keyboardMapping?.trigger,
-        ...this.triggerForm.getRawValue(),
-      },
+    switch (this.keyboardMappingTypeBeingSelected) {
+      case KeyboardMappingType.ACTION: {
+        return {
+          type: KeyboardMappingType.ACTION,
+          action: {} as Tv2PartAction,
+          trigger: {
+            ...this.keyboardMapping?.trigger,
+            ...this.triggerForm.getRawValue(),
+          },
+        }
+      }
+      case KeyboardMappingType.MACRO: {
+        return {
+          type: KeyboardMappingType.MACRO,
+          macro: {} as Macro,
+          trigger: {
+            ...this.keyboardMapping?.trigger,
+            ...this.triggerForm.getRawValue(),
+          },
+        }
+      }
     }
   }
 
@@ -184,14 +192,38 @@ export class EditKeyboardMappingComponent implements OnInit {
         return $localize`triggers.shortcut.label`
       case KEYBOARD_ACTION_CONTROL_ID:
         return $localize`triggers.action.label`
-      case KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID:
-        return this.selectedAction?.argument?.name!
       default:
         return controlId
     }
   }
 
-  public get selectedActionErrorMessage(): string {
-    return $localize`${this.selectedAction?.argument?.name} action-selector.action-arguments.error`
+  public switchToSelectAction(): void {
+    this.keyboardMappingTypeBeingSelected = KeyboardMappingType.ACTION
+
+    this.triggerForm.removeControl(KEYBOARD_MACRO_CONTROL_ID)
+    this.triggerForm.setControl(KEYBOARD_ACTION_CONTROL_ID, this.formBuilder.control('', Validators.required))
+    this.triggerForm.setControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID, this.formBuilder.control(''))
+    this.triggerForm.get(KEYBOARD_TRIGGER_TYPE_CONTROL_ID)?.setValue(TriggerType.ACTION)
+  }
+
+  public switchToSelectMacro(): void {
+    this.keyboardMappingTypeBeingSelected = KeyboardMappingType.MACRO
+
+    this.triggerForm.removeControl(KEYBOARD_ACTION_CONTROL_ID)
+    this.triggerForm.removeControl(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID)
+    this.triggerForm.setControl(KEYBOARD_MACRO_CONTROL_ID, this.formBuilder.control('', Validators.required))
+    this.triggerForm.get(KEYBOARD_TRIGGER_TYPE_CONTROL_ID)?.setValue(TriggerType.MACRO)
+  }
+
+  public getActionIdFormControl(): FormControl {
+    return this.triggerForm.get(KEYBOARD_ACTION_CONTROL_ID) as FormControl
+  }
+
+  public getActionArgumentsFormControl(): FormControl {
+    return this.triggerForm.get(KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID) as FormControl
+  }
+
+  public getMacroIdFormControl(): FormControl {
+    return this.triggerForm.get(KEYBOARD_MACRO_CONTROL_ID) as FormControl
   }
 }

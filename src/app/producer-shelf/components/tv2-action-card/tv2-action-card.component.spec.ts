@@ -4,6 +4,7 @@ import { ConfigurationService } from '../../../shared/services/configuration.ser
 import { ChangeDetectorRef, ElementRef } from '@angular/core'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { DeviceDetectorService } from '../../../shared/services/device-detector.service'
+import { Router } from '@angular/router'
 
 describe('ActionCardComponent', () => {
   it('should create', () => {
@@ -12,7 +13,8 @@ describe('ActionCardComponent', () => {
       instance(mock(ChangeDetectorRef)),
       instance(mock(ElementRef)),
       instance(mock(MediaStateService)),
-      instance(mock(DeviceDetectorService))
+      instance(mock(DeviceDetectorService)),
+      instance(mock(Router))
     )
     expect(testee).toBeTruthy()
   })
