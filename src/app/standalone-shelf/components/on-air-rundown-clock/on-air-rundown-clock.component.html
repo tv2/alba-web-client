@@ -18,7 +18,7 @@
 
     <div class="box filled large bordered" [class.filled-overtime]="remainingDurationInMsForRundown > 0">
       <div class="label">Total diff</div>
-      <div class="value">{{ remainingDurationInMsForRundown | timer: '#+HH?:mm:ss' }}</div>
+      <div class="value">{{ remainingDurationInMsForRundown | timer: '#HH?:mm:ss' }}</div>
     </div>
 
     <div class="box filled large bordered">
