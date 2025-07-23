@@ -23,7 +23,7 @@ export interface EditKeyboardMappingResponse {
 }
 
 @Component({
-  selector: 'sofie-edit-keyboard-mapping',
+  selector: 'alba-edit-keyboard-mapping',
   templateUrl: './edit-keyboard-mapping.component.html',
   styleUrls: ['./edit-keyboard-mapping.component.scss'],
 })

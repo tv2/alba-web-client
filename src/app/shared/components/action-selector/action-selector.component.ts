@@ -4,7 +4,7 @@ import { Logger } from '../../../core/abstractions/logger.service'
 import { Tv2Action } from '../../models/tv2-action'
 
 @Component({
-  selector: 'sofie-action-selector',
+  selector: 'alba-action-selector',
   templateUrl: './action-selector.component.html',
   styleUrls: ['./action-selector.component.scss'],
 })

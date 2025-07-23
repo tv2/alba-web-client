@@ -1,9 +1,9 @@
 <div class="subpanel">
     <span [ngClass]="{'selected' : rundown.takeMode === TakeMode.RECALL}" class="subpanel__label">Recall Mode</span>
-    <sofie-recall-mode-toggle [rundown]="rundown" />
+    <alba-recall-mode-toggle [rundown]="rundown" />
 </div>
 
-<sofie-spacer />
+<alba-spacer />
 
 <div class="subpanel">
     <span class="subpanel__label">Part countdown</span>
@@ -25,5 +25,5 @@
     <span class="subpanel__value">{{ endWords }}</span>
 </div>
 
-<sofie-spacer />
-<sofie-notification-icon />
+<alba-spacer />
+<alba-notification-icon />

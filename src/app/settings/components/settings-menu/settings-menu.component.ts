@@ -9,7 +9,7 @@ interface MenuItem {
 }
 
 @Component({
-  selector: 'sofie-settings-menu',
+  selector: 'alba-settings-menu',
   templateUrl: './settings-menu.component.html',
   styleUrls: ['./settings-menu.component.scss'],
 })
@@ -30,6 +30,10 @@ export class SettingsMenuComponent {
     {
       name: $localize`settings.macros.label`,
       routerLink: [SettingsPath.MACROS],
+    },
+    {
+      name: $localize`settings.ingest.label`,
+      routerLink: [SettingsPath.INGEST],
     },
     {
       name: $localize`settings.sofie-settings.label`,

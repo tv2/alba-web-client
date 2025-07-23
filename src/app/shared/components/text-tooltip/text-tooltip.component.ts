@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core'
 
 @Component({
-  selector: 'sofie-text-tooltip',
+  selector: 'alba-text-tooltip',
   templateUrl: './text-tooltip.component.html',
   styleUrls: ['./text-tooltip.component.scss'],
 })

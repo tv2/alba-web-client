@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { Tv2Action } from '../../../../shared/models/tv2-action'
 
 @Component({
-  selector: 'sofie-edit-static-buttons',
+  selector: 'alba-edit-static-buttons',
   templateUrl: './edit-static-buttons.component.html',
   styleUrls: ['./edit-static-buttons.component.scss'],
 })

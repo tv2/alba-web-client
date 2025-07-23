@@ -6,7 +6,7 @@ import { TitleService } from './core/services/title-service'
 export const PRODUCT_NAME: string = 'Alba'
 
 @Component({
-  selector: 'sofie-root',
+  selector: 'alba-root',
   templateUrl: './app.component.html',
   styleUrls: ['app.component.scss'],
 })

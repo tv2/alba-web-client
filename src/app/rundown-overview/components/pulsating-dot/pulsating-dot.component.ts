@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core'
 
 @Component({
-  selector: 'sofie-pulsating-dot',
+  selector: 'alba-pulsating-dot',
   templateUrl: './pulsating-dot.component.html',
   styleUrls: ['./pulsating-dot.component.scss'],
 })

@@ -5,7 +5,6 @@ import { Segment } from '../models/segment'
 import * as zod from 'zod'
 import { ShowStyleVariant } from '../models/show-style-variant'
 import { Tv2OutputLayer } from '../models/tv2-output-layer'
-import { Tv2Piece } from '../models/tv2-piece'
 import { RundownTimingType } from '../enums/rundown-timing-type'
 import { Tv2AudioMode } from '../enums/tv2-audio-mode'
 import { Tv2Action } from '../../shared/models/tv2-action'
@@ -19,6 +18,7 @@ import { StatusCode } from '../../shared/enums/status-code'
 import { RundownMode } from '../enums/rundown-mode'
 import { TakeMode } from '../enums/take-mode'
 import { PlayoutContentType } from '../enums/playout-content-type'
+import { Piece } from '../models/piece'
 
 export class ZodEntityParser implements EntityParser {
   private readonly blueprintConfigurationParser = zod.object({
@@ -76,6 +76,7 @@ export class ZodEntityParser implements EntityParser {
 
   private readonly partParser = zod.object({
     id: zod.string().min(1),
+    name: zod.string().min(1),
     rank: zod.number(),
     segmentId: zod.string().min(1),
     isOnAir: zod.boolean(),
@@ -191,7 +192,7 @@ export class ZodEntityParser implements EntityParser {
 
   private readonly statusMessagesParser = this.statusMessageParser.array()
 
-  public parsePiece(piece: unknown): Tv2Piece {
+  public parsePiece(piece: unknown): Piece {
     return this.pieceParser.parse(piece)
   }
 

@@ -1,22 +1,22 @@
-<sofie-card>
+<alba-card>
     <ng-container cardHeader>
         <span i18n>panel-configuration.card-header</span>
-        <sofie-spacer />
-        <sofie-button (click)="openCreatePanel()" i18n>global.create.label</sofie-button>
+        <alba-spacer />
+        <alba-button (click)="openCreatePanel()" i18n>global.create.label</alba-button>
     </ng-container>
 
-    <sofie-table [headers]="headers" [entities]="panelConfigurations" [rowTemplate]="tableRowTemplate">
+    <alba-table [headers]="headers" [entities]="panelConfigurations" [rowTemplate]="tableRowTemplate">
         <ng-template #tableRowTemplate let-panelConfiguration="tableRowData">
             <td class="td-width">{{panelConfiguration.type}} - {{panelConfiguration.model}}</td>
             <td class="td-width">{{panelConfiguration.hostname}}</td>
             <td>{{getPanelLayoutConfigurationNameForPanelConfiguration(panelConfiguration)}}</td>
             <td class="td-width">{{getLocalizedIsDisabledText(panelConfiguration.isDisabled)}}</td>
             <td class="text-right">
-                <sofie-button-group>
-                    <sofie-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" [tooltip]="editTooltipMessage" (click)="openEditPanelConfiguration(panelConfiguration)" />
-                    <sofie-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" [tooltip]="deleteTooltipMessage" (click)="deletePanelConfiguration(panelConfiguration)" />
-                </sofie-button-group>
+                <alba-button-group>
+                    <alba-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" [tooltip]="editTooltipMessage" (click)="openEditPanelConfiguration(panelConfiguration)" />
+                    <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" [tooltip]="deleteTooltipMessage" (click)="deletePanelConfiguration(panelConfiguration)" />
+                </alba-button-group>
             </td>
         </ng-template>
-    </sofie-table>
-</sofie-card>
+    </alba-table>
+</alba-card>

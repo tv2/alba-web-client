@@ -3,8 +3,8 @@
   [ngClass]="{ 'on-air': shouldShowOnAirBorder(), 'next': shouldShowNextBorder() }"
   [title]=segment.name
   (click)="executeAction()"
-  sofieTooltip
-  [sofieTooltipTemplate]="miniShelfTooltip"
+  albaTooltip
+  [albaTooltipTemplate]="miniShelfTooltip"
   (tooltipMetadataChange)="updatePositionInVideo($event)"
 >
     <div [ngClass]="{'media-unavailable': isMediaUnavailable}">
@@ -23,7 +23,7 @@
 </div>
 
 <ng-template #miniShelfTooltip>
-    <sofie-video-hover-scrub
+    <alba-video-hover-scrub
             [filename]="mediaFilename"
             [positionInVideoInMs]="positionInVideoInMs"
     />

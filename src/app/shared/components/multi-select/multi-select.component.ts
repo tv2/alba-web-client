@@ -8,7 +8,7 @@ interface SelectableOption<T> extends SelectOption<T> {
 }
 
 @Component({
-  selector: 'sofie-multi-select',
+  selector: 'alba-multi-select',
   templateUrl: './multi-select.component.html',
   styleUrls: ['./multi-select.component.scss'],
   providers: [

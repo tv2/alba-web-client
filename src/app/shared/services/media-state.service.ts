@@ -32,10 +32,13 @@ export class MediaStateService implements OnDestroy {
 
   private getMediaSubject(sourceName: string): BehaviorSubject<Media | undefined> {
     const mediaSubjectKey: string = this.getMediaSubjectKey(sourceName)
-    if (!this.mediaSubjects.has(mediaSubjectKey)) {
-      this.mediaSubjects.set(mediaSubjectKey, new BehaviorSubject<Media | undefined>(undefined))
+    const mediaSubject: BehaviorSubject<Media | undefined> | undefined = this.mediaSubjects.get(mediaSubjectKey)
+    if (mediaSubject) {
+      return mediaSubject
     }
-    return this.mediaSubjects.get(mediaSubjectKey)!
+    const newMediaSubject: BehaviorSubject<Media | undefined> = new BehaviorSubject<Media | undefined>(undefined)
+    this.mediaSubjects.set(mediaSubjectKey, newMediaSubject)
+    return newMediaSubject
   }
 
   private getMediaSubjectKey(sourceName: string): string {

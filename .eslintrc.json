@@ -15,7 +15,7 @@
           "error",
           {
             "type": "attribute",
-            "prefix": "sofie",
+            "prefix": "alba",
             "style": "camelCase"
           }
         ],
@@ -23,7 +23,7 @@
           "error",
           {
             "type": "element",
-            "prefix": "sofie",
+            "prefix": "alba",
             "style": "kebab-case"
           }
         ],

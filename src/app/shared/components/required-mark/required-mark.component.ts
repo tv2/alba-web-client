@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 
 @Component({
-  selector: 'sofie-required-mark',
+  selector: 'alba-required-mark',
   templateUrl: './required-mark.component.html',
   styleUrls: ['./required-mark.component.scss'],
 })

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core'
 import { PanelConfiguration } from '../../models/panel-configuration'
-import { SofieTableHeader } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader } from '../../../../shared/components/table/table.component'
 import { PanelConfigurationStateService } from '../../services/panel-configuration-state.service'
 import { PanelLayoutConfigurationStateService } from '../../services/panel-layout-configuration-state.service'
 import { PanelLayoutConfiguration } from '../../models/panel-layout-configuration'
@@ -10,7 +10,7 @@ import { DialogColorScheme, DialogSeverity } from '../../../../shared/components
 import { EditPanelConfigurationDialogComponent } from '../edit-panel-configuration-dialog/edit-panel-configuration-dialog.component'
 
 @Component({
-  selector: 'sofie-panel-configurations',
+  selector: 'alba-panel-configurations',
   templateUrl: './panel-configurations.component.html',
   styleUrls: ['./panel-configurations.component.scss'],
 })
@@ -21,7 +21,7 @@ export class PanelConfigurationsComponent implements OnInit {
   public readonly editTooltipMessage: string = $localize`panel-configuration.edit.tooltip`
   public readonly deleteTooltipMessage: string = $localize`panel-configuration.delete.tooltip`
 
-  public readonly headers: SofieTableHeader<PanelConfiguration>[] = [
+  public readonly headers: AlbaTableHeader<PanelConfiguration>[] = [
     {
       name: $localize`settings.panel-configuration.type-model`,
       sortCallback: (a: PanelConfiguration, b: PanelConfiguration): number => `${a.type}-${a.model}`.localeCompare(`${b.type}-${b.model}`),

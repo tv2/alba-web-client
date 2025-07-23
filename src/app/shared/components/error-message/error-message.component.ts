@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 
 @Component({
-  selector: 'sofie-error-message',
+  selector: 'alba-error-message',
   templateUrl: './error-message.component.html',
   styleUrls: ['./error-message.component.scss'],
 })

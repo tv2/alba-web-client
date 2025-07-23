@@ -3,7 +3,7 @@ import { Segment } from '../../../core/models/segment'
 import { Icon, IconSize } from '../../../shared/enums/icon'
 
 @Component({
-  selector: 'sofie-invalid-segment',
+  selector: 'alba-invalid-segment',
   templateUrl: './invalid-segment.component.html',
   styleUrls: ['invalid-segment.component.scss'],
 })

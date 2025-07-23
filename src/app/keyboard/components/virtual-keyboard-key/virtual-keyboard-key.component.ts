@@ -4,7 +4,7 @@ import { EMPTY_KEY } from '../../value-objects/keyboard-layout'
 const EMPTY_KEY_CLASS: string = 'none'
 
 @Component({
-  selector: 'sofie-virtual-keyboard-key',
+  selector: 'alba-virtual-keyboard-key',
   templateUrl: './virtual-keyboard-key.component.html',
   styleUrls: ['./virtual-keyboard-key.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core'
 import { PanelInputModifier } from '../../models/panel-input-modifier'
 import { PanelInputModifierStateService } from '../../services/panel-input-modifier-state.service'
-import { SofieTableHeader } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader } from '../../../../shared/components/table/table.component'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditPanelInputModifierDialogComponent } from '../edit-panel-input-modifier-dialog/edit-panel-input-modifier-dialog.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -9,7 +9,7 @@ import { DialogColorScheme, DialogSeverity } from '../../../../shared/components
 import { PanelInputModifierParser } from '../../services/panel-input-modifier-parser.service'
 
 @Component({
-  selector: 'sofie-panel-input-modifiers',
+  selector: 'alba-panel-input-modifiers',
   templateUrl: './panel-input-modifiers.component.html',
   styleUrls: ['./panel-input-modifiers.component.scss'],
 })
@@ -24,7 +24,7 @@ export class PanelInputModifiersComponent implements OnInit {
   public panelInputModifiers: PanelInputModifier[] = []
   public nonDeletablePanelInputModifiers: PanelInputModifier[] = []
 
-  public readonly headers: SofieTableHeader<PanelInputModifier>[] = [
+  public readonly headers: AlbaTableHeader<PanelInputModifier>[] = [
     {
       name: $localize`panel-input-modifier.column-title.name`,
       sortCallback: (a: PanelInputModifier, b: PanelInputModifier): number => a.name.localeCompare(b.name),

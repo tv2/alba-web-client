@@ -4,7 +4,7 @@ import { DialogService } from '../../services/dialog.service'
 import { DialogColorScheme, DialogSeverity } from '../confirmation-dialog/confirmation-dialog.component'
 
 @Component({
-  selector: 'sofie-json-import-button',
+  selector: 'alba-json-import-button',
   templateUrl: './json-import-button.component.html',
   styleUrls: ['./json-import-button.component.scss'],
 })

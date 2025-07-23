@@ -7,7 +7,7 @@ import { ConnectionErrorService } from './services/connection-error.service'
 import { Tv2OutputLayerService } from './services/tv2-output-layer.service'
 import { MinimumPipe } from './pipes/minimum.pipe'
 import { MaximumPipe } from './pipes/maximum.pipe'
-import { SofieLogoComponent } from './components/sofie-logo/sofie-logo.component'
+import { AlbaLogoComponent } from './components/alba-logo/alba-logo.component'
 import { SpacerComponent } from './components/spacer/spacer.component'
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome'
 import { IconButtonComponent } from './components/icon-button/icon-button.component'
@@ -53,7 +53,7 @@ import { NotificationIconComponent } from './components/notification-icon/notifi
 import { TranslatePlayoutContentTypePipe } from './pipes/translate-action-type.pipe'
 import { CardComponent } from './components/card/card.component'
 import { TableComponent } from './components/table/table.component'
-import { PlayoutContentColorClassPipe } from './pipes/action-color.pipe'
+import { PlayoutContentColorClassPipe } from './pipes/playout-content-color-class.pipe'
 import { SidebarContainerComponent } from './components/sidebar-container/sidebar-container.component'
 import { TextInputComponent } from './components/text-input/text-input.component'
 import { NumberInputComponent } from './components/number-input/number-input.component'
@@ -93,6 +93,11 @@ import { MacroPickerComponent } from './components/macro-picker/macro-picker.com
 import { MacroHttpService } from './services/http/macro-http.service'
 import { TabComponent } from './components/tab/tab.component'
 import { TabsComponent } from './components/tabs/tabs.component'
+import { PillComponent } from './components/pill/pill.component'
+import { ApiKeyboardKeyService } from './services/api-keyboard-key.service'
+import { KeyboardKeyComparer } from './services/keyboard-key-comparer.service'
+import { KeyboardKeyService } from './services/keyboard-key.service'
+import { UnderDevelopmentBannerComponent } from './components/banner/under-development-banner.component'
 
 @NgModule({
   declarations: [
@@ -102,7 +107,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MaximumPipe,
     TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
-    SofieLogoComponent,
+    AlbaLogoComponent,
     SpacerComponent,
     IconButtonComponent,
     DraggableShelfComponent,
@@ -147,6 +152,8 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MacroPickerComponent,
     TabComponent,
     TabsComponent,
+    PillComponent,
+    UnderDevelopmentBannerComponent,
   ],
   imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
@@ -157,7 +164,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MaximumPipe,
     FormatKeyboardKeysPipe,
     TimerPipe,
-    SofieLogoComponent,
+    AlbaLogoComponent,
     SpacerComponent,
     IconButtonComponent,
     DraggableShelfComponent,
@@ -201,6 +208,8 @@ import { TabsComponent } from './components/tabs/tabs.component'
     MacroPickerComponent,
     TabComponent,
     TabsComponent,
+    PillComponent,
+    UnderDevelopmentBannerComponent,
   ],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
@@ -215,6 +224,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     { provide: MediaService, useClass: HttpMediaService },
     { provide: SystemInformationService, useClass: HttpSystemInformationService },
     { provide: FileDownloadService, useClass: DomFileDownloadService },
+    { provide: KeyboardKeyService, useClass: ApiKeyboardKeyService },
     HttpErrorService,
     HttpClientModule,
     DialogService,
@@ -230,6 +240,7 @@ import { TabsComponent } from './components/tabs/tabs.component'
     TranslatePlayoutContentTypePipe,
     FormatKeyboardKeysPipe,
     ActionRankService,
+    KeyboardKeyComparer,
   ],
 })
 export class SharedModule {}

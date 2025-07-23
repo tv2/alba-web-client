@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core'
 
 @Component({
-  selector: 'sofie-timeline-flag',
+  selector: 'alba-timeline-flag',
   templateUrl: './timeline-flag.component.html',
   styleUrls: ['./timeline-flag.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

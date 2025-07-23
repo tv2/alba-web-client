@@ -3,7 +3,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { SelectOption } from '../../models/select-option'
 
 @Component({
-  selector: 'sofie-select',
+  selector: 'alba-select',
   templateUrl: './select.component.html',
   styleUrls: ['./select.component.scss'],
   providers: [

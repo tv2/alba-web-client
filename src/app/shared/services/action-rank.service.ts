@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core'
 import { Segment } from '../../core/models/segment'
 
-const MAX_PARTS_IN_SEGMENT: number = 1000 // Notice: Must match PART_RANK_FRACTION_FACTOR from Sofie TV2 blueprints
+const MAX_PARTS_IN_SEGMENT: number = 1000 // Notice: Must match PART_RANK_FRACTION_FACTOR from Sofie Core TV2 blueprints
 
 @Injectable()
 export class ActionRankService {

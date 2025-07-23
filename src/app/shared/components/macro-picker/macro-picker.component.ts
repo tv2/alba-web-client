@@ -5,7 +5,7 @@ import { Macro } from '../../models/macro'
 import { Subject, takeUntil } from 'rxjs'
 
 @Component({
-  selector: 'sofie-macro-picker',
+  selector: 'alba-macro-picker',
   templateUrl: './macro-picker.component.html',
   styleUrls: ['./macro-picker.component.scss'],
 })

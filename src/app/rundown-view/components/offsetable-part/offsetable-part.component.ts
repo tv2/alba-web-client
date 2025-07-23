@@ -4,11 +4,10 @@ import { Part } from '../../../core/models/part'
 import { Tv2PieceGroupService } from '../../services/tv2-piece-group.service'
 import { Piece } from '../../../core/models/piece'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
-import { Tv2Piece } from '../../../core/models/tv2-piece'
 import { TimeService } from '../../../core/abstractions/time-service'
 
 @Component({
-  selector: 'sofie-offsetable-part',
+  selector: 'alba-offsetable-part',
   templateUrl: './offsetable-part.component.html',
   styleUrls: ['./offsetable-part.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -81,17 +80,16 @@ export class OffsetablePartComponent implements OnChanges {
       if (partChange.previousValue?.pieces === partChange.currentValue?.pieces) {
         return
       }
-      // TODO: How do we convert this correctly from Piece to Tv2Piece?
-      const piecesGroupedByOutputLayer: Record<Tv2OutputLayer, Tv2Piece[]> = this.pieceGroupService.groupByOutputLayer(this.part.pieces as Tv2Piece[])
+      const piecesGroupedByOutputLayer: Record<Tv2OutputLayer, Piece[]> = this.pieceGroupService.groupByOutputLayer(this.part.pieces)
 
-      const outputLayerPieceEntries: [string, Tv2Piece[]][] = Object.entries(piecesGroupedByOutputLayer).reduce(
+      const outputLayerPieceEntries: [string, Piece[]][] = Object.entries(piecesGroupedByOutputLayer).reduce(
         (reducedPieces, [outputLayer, pieces]) => {
           return [...reducedPieces, [outputLayer, this.pieceGroupService.mergePiecesByStartOffset(pieces)]]
         },
-        [] as [string, Tv2Piece[]][]
+        [] as [string, Piece[]][]
       )
 
-      this.piecesGroupedByOutputLayer = Object.fromEntries(outputLayerPieceEntries) as Record<Tv2OutputLayer, Tv2Piece[]>
+      this.piecesGroupedByOutputLayer = Object.fromEntries(outputLayerPieceEntries) as Record<Tv2OutputLayer, Piece[]>
     }
   }
 

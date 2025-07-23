@@ -6,7 +6,7 @@ import { ShelfConfigurationUpdatedEvent } from '../../../../core/models/configur
 import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
 
 @Component({
-  selector: 'sofie-settings-page',
+  selector: 'alba-settings-page',
   templateUrl: './shelf-settings-page.component.html',
 })
 export class ShelfSettingsPageComponent implements OnInit, OnDestroy {

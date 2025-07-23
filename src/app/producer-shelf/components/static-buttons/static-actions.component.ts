@@ -14,7 +14,7 @@ import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.
 import { SubscriptionLike } from 'rxjs'
 
 @Component({
-  selector: 'sofie-static-actions',
+  selector: 'alba-static-actions',
   templateUrl: './static-actions.component.html',
   styleUrls: ['./static-actions.component.scss'],
 })

@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-color: var(--black-color);
+  color: var(--white-color);
+
+  .badge {
+    display: inline-block;
+    transform: translate3d(50%, 50%, 0.1px); // To avoid instant collision with viewport border on page load.
+
+    .timestamp {
+      font-size: 15vmin;
+      font-weight: lighter;
+    }
+
+    .system-name {
+      margin-top: -4vmin;
+      font-size: 10vmin;
+      font-weight: bold;
+      text-align: right;
+    }
+  }
+}

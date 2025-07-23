@@ -10,7 +10,7 @@
       </span>
       <span class="expected-duration">{{(!segment.isUntimed ? expectedDurationInMs : 0) | timer: 'HH?:mm:ss' }}</span>
       <span class="countdown">
-        <sofie-countdown-label
+        <alba-countdown-label
           *ngIf="hasRemotePiece && roundedDurationInMsUntilSegmentIsPutOnAir !== undefined"
           [durationInMs]="roundedDurationInMsUntilSegmentIsPutOnAir"
           [currentEpochTime]="currentEpochTime"
@@ -18,7 +18,7 @@
       </span>
     </div>
 
-    <sofie-attention-banner *ngIf="segment.isUnsynced" i18n-label label="segment.unsynced.label" />
+    <alba-attention-banner *ngIf="segment.isUnsynced" i18n-label label="segment.unsynced.label" />
 
     <div class="title">
       {{ segment.name }}
@@ -26,9 +26,9 @@
   </div>
   <div class="controls">
     <div class="controls-toolbar">
-      <sofie-icon-button [icon]="Icon.MINUS" [iconSize]="IconSize.S" (click)="zoomIn()" [disabled]="isAtMinimumZoomLevel()" title="Zoom out" />
-      <sofie-icon-button [icon]="Icon.HORIZONTAL_ARROWS" [iconSize]="IconSize.S" (click)="resetZoom()" title="Reset zoom" />
-      <sofie-icon-button [icon]="Icon.PLUS" [iconSize]="IconSize.S" (click)="zoomOut()" title="Zoom in" />
+      <alba-icon-button [icon]="Icon.MINUS" [iconSize]="IconSize.S" (click)="zoomIn()" [disabled]="isAtMinimumZoomLevel()" title="Zoom out" />
+      <alba-icon-button [icon]="Icon.HORIZONTAL_ARROWS" [iconSize]="IconSize.S" (click)="resetZoom()" title="Reset zoom" />
+      <alba-icon-button [icon]="Icon.PLUS" [iconSize]="IconSize.S" (click)="zoomOut()" title="Zoom in" />
     </div>
     <div class="piece-layers">
       <div *ngFor="let outputLayer of outputLayers" class="piece-layer">
@@ -38,7 +38,7 @@
   </div>
 
 
-  <sofie-scrollable-timeline
+  <alba-scrollable-timeline
     *ngIf="!segment.isOnAir; else onAirTimeline"
     class="timeline"
     [segment]="segment"
@@ -49,7 +49,7 @@
   />
 
   <ng-template #onAirTimeline>
-    <sofie-follow-playhead-timeline
+    <alba-follow-playhead-timeline
       class="timeline"
       [time]="timeReference"
       [segment]="segment"
@@ -63,5 +63,5 @@
 </div>
 
 <ng-template #contextMenu>
-  <sofie-segment-context-menu *ngIf="isRundownActiveOrRehearsal" [segment]="this.segment" />
+  <alba-segment-context-menu *ngIf="isRundownActiveOrRehearsal" [segment]="this.segment" />
 </ng-template>

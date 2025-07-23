@@ -6,7 +6,7 @@ const SCROLL_VIEW_TO_ACTION_DELAY_IN_MS: number = 1000
 const SCROLL_MARGIN_IN_PX: number = 60
 
 @Component({
-  selector: 'sofie-tv2-action-panel',
+  selector: 'alba-tv2-action-panel',
   templateUrl: './tv2-action-panel.component.html',
   styleUrls: ['./tv2-action-panel.component.scss'],
 })

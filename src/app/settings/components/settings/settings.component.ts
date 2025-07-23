@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 
 @Component({
-  selector: 'sofie-settings',
+  selector: 'alba-settings',
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.scss'],
 })

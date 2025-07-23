@@ -8,7 +8,7 @@ import { ConnectionStatusObserver } from '../../../core/services/connection-stat
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 
 @Component({
-  selector: 'sofie-notification-panel',
+  selector: 'alba-notification-panel',
   templateUrl: './notification-panel.component.html',
   styleUrls: ['./notification-panel.component.scss'],
   animations: [
@@ -93,10 +93,10 @@ export class NotificationPanelComponent implements OnInit, OnDestroy {
   }
 
   private stopTimeout(notification: Notification): void {
-    if (!this.timeoutMap.has(notification.id)) {
+    const timeout: NodeJS.Timeout | undefined = this.timeoutMap.get(notification.id)
+    if (!timeout) {
       return
     }
-    const timeout: NodeJS.Timeout = this.timeoutMap.get(notification.id)!
     clearTimeout(timeout)
     this.timeoutMap.delete(notification.id)
   }

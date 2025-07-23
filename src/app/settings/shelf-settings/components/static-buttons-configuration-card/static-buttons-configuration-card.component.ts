@@ -14,7 +14,7 @@ import { ConfigurationEventObserver } from '../../../../core/services/configurat
 import { Subject, takeUntil } from 'rxjs'
 
 @Component({
-  selector: 'sofie-static-buttons-configuration-card',
+  selector: 'alba-static-buttons-configuration-card',
   templateUrl: './static-buttons-configuration-card.component.html',
   styleUrls: ['./static-buttons-configuration-card.component.scss'],
 })
