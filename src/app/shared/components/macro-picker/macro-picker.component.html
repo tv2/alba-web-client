@@ -8,7 +8,7 @@
     </div>
 
     <div class="macro-picker-dropdown" *ngIf="isShowingMacroPicker" [formGroup]="searchQueryForm">
-      <input [id]="inputId"  type="text" class="search-input display-text" [placeholder]="'Search...'" [formControlName]="'searchQuery'">
+      <input #searchMacroInput [id]="inputId"  type="text" class="search-input display-text" [placeholder]="'Search...'" [formControlName]="'searchQuery'">
       <div class="macro-area">
         <div *ngFor="let macro of filteredMacros" class="macro-picker-dropdown-item p-3" (click)="selectMacro(macro)">
           {{ macro.name }}
