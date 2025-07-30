@@ -150,7 +150,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
   private updateMediaAvailabilityStatus(media: Media | undefined): void {
     const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
-    if (pieceMetadata.sourceName) {
+    if (!pieceMetadata.sourceName) {
       return
     }
     this.media = media
