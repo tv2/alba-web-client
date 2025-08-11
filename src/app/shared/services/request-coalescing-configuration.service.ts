@@ -18,7 +18,7 @@ import { HttpConfigurationService } from './http/http-configuration-service'
  - The responsibility of this class is simply to minimize the calls to the API when we have many simultaneous calls.
 */
 @Injectable()
-export class TemporaryCacheConfigurationService extends ConfigurationService {
+export class RequestCoalescingConfigurationService extends ConfigurationService {
   private readonly studioConfigurationSubject: Subject<StudioConfiguration> = new Subject()
   private isCurrentlyCallingStudioConfiguration: boolean = false
 

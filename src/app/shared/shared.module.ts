@@ -98,7 +98,7 @@ import { ApiKeyboardKeyService } from './services/api-keyboard-key.service'
 import { KeyboardKeyComparer } from './services/keyboard-key-comparer.service'
 import { KeyboardKeyService } from './services/keyboard-key.service'
 import { UnderDevelopmentBannerComponent } from './components/banner/under-development-banner.component'
-import { TemporaryCacheConfigurationService } from './services/temporary-cache-configuration.service'
+import { RequestCoalescingConfigurationService } from './services/request-coalescing-configuration.service'
 
 @NgModule({
   declarations: [
@@ -221,7 +221,7 @@ import { TemporaryCacheConfigurationService } from './services/temporary-cache-c
     { provide: MacroParser, useClass: ZodMacroParser },
     { provide: Tv2ActionParser, useClass: ZodTv2ActionParser },
     { provide: ConfigurationParser, useClass: ZodConfigurationParser },
-    { provide: ConfigurationService, useClass: TemporaryCacheConfigurationService },
+    { provide: ConfigurationService, useClass: RequestCoalescingConfigurationService },
     { provide: MediaService, useClass: HttpMediaService },
     { provide: SystemInformationService, useClass: HttpSystemInformationService },
     { provide: FileDownloadService, useClass: DomFileDownloadService },
