@@ -57,6 +57,7 @@ export class ZodEntityParser implements EntityParser {
     start: zod.number(),
     duration: zod.number().optional(),
     executedAt: zod.number(),
+    takenOffAirTimestamp: zod.number(),
     isPlanned: zod.boolean(),
     createdFromActionId: zod.string().optional(),
     lifespan: zod.nativeEnum(PieceLifespan),
