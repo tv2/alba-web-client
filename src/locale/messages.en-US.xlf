@@ -1134,6 +1134,26 @@
         <source>inews-ingest-configuration.ingest-health-card-title</source>
         <target>Connection status</target>
       </trans-unit>
+      <trans-unit id="5310850867976668728" datatype="html">
+        <source>on-air-details-panel.media-countdown.label</source>
+        <target state="new">Media Countdown</target>
+      </trans-unit>
+      <trans-unit id="6793027476465173538" datatype="html">
+        <source>on-air-details-panel.part-countdown.label</source>
+        <target state="new">Part Countdown</target>
+      </trans-unit>
+      <trans-unit id="3390743384968311491" datatype="html">
+        <source>on-air-details-panel.segment-countdown.label</source>
+        <target state="new">Segment Countdown</target>
+      </trans-unit>
+      <trans-unit id="5825386907582555118" datatype="html">
+        <source>on-air-details-panel.segment-timer.label</source>
+        <target state="new">Segment Timer</target>
+      </trans-unit>
+      <trans-unit id="976573974588573020" datatype="html">
+        <source>on-air-details-panel.end-words.label</source>
+        <target state="new">End Words</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
