@@ -62,6 +62,10 @@ export class MediaStateService implements OnDestroy {
     return this.getMediaSubject(sourceName).asObservable()
   }
 
+  public getMedia(sourceName: string): Media | undefined {
+    return this.mediaSubjects.get(this.getMediaSubjectKey(sourceName))?.value
+  }
+
   public ngOnDestroy(): void {
     this.subscriptions.forEach(subscription => subscription.unsubscribe())
   }

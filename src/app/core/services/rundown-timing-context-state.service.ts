@@ -57,6 +57,7 @@ export class RundownTimingContextStateService {
       remainingDurationInMsForRundown,
       currentEpochTime
     )
+    const remainingDurationInMsForActiveMedia: number | undefined = this.rundownTimingService.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
     const rundownTimingContext: RundownTimingContext = {
       ...previousRundownTimingContext,
       currentEpochTime,
@@ -66,6 +67,7 @@ export class RundownTimingContextStateService {
       playedDurationInMsForOnAirSegment,
       durationInMsSpentInOnAirSegment,
       remainingDurationInMsForRundown,
+      remainingDurationInMsForActiveMedia,
     }
     rundownTimingContextSubject.next(rundownTimingContext)
   }
@@ -170,6 +172,7 @@ export class RundownTimingContextStateService {
       currentEpochTime
     )
     const startOffsetsInMsFromNextCursorForSegments: Record<string, number> = this.rundownTimingService.getStartOffsetsInMsFromNextCursorForSegments(rundown, expectedDurationsInMsForSegments)
+    const remainingDurationInMsForActiveMedia: number | undefined = this.rundownTimingService.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
     const rundownTimingContext: RundownTimingContext = {
       onAirSegmentId: onAirSegment?.id,
       currentEpochTime,
@@ -182,6 +185,7 @@ export class RundownTimingContextStateService {
       playedDurationInMsForOnAirPart,
       expectedDurationsInMsForSegments,
       startOffsetsInMsFromNextCursorForSegments,
+      remainingDurationInMsForActiveMedia,
     }
     rundownTimingContextSubject.next(rundownTimingContext)
     this.rundowns.set(rundown.id, rundown)

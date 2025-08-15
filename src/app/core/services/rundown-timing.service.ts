@@ -4,10 +4,20 @@ import { Segment } from '../models/segment'
 import { PartEntityService } from './models/part-entity.service'
 import { Part } from '../models/part'
 import { Injectable } from '@angular/core'
+import { MediaStateService } from '../../shared/services/media-state.service'
+import { Media } from '../../shared/services/media'
+import { Piece } from '../models/piece'
+import { Tv2OutputLayer } from '../models/tv2-output-layer'
+import { PlayoutContentType } from '../enums/playout-content-type'
+
+const VIDEO_CLIP_DURATION_CUT_OFF: number = 5000 // This is a hardcoded value decided by TV2 to subtract from the remaining duration of video clips.
 
 @Injectable()
 export class RundownTimingService {
-  constructor(private readonly partEntityService: PartEntityService) {}
+  constructor(
+    private readonly partEntityService: PartEntityService,
+    private readonly mediaStateService: MediaStateService
+  ) {}
 
   public getExpectedDurationInMsForSegments(rundown: Rundown): Record<string, number> {
     return Object.fromEntries(rundown.segments.map(segment => [segment.id, this.getExpectedDurationInMsForSegment(segment)]))
@@ -121,5 +131,40 @@ export class RundownTimingService {
       accumulatedStartOffsetInMs += expectedDurationsInMsForSegments[segment.id] ?? 0
     })
     return startOffsetsInMsForFutureSegments
+  }
+
+  public getRemainingDurationOfActiveMedia(rundown: Rundown, currentEpochTime: number): number | undefined {
+    const onAirSegment: Segment | undefined = rundown.segments.find(segment => segment.isOnAir)
+    if (!onAirSegment) {
+      return
+    }
+
+    const onAirPart: Part | undefined = onAirSegment.parts.find(part => part.isOnAir)
+    if (!onAirPart) {
+      return
+    }
+
+    const onAirVideoClipPiece: Piece | undefined = this.findVideoClipPieceOnOutputLayer(onAirPart.pieces, Tv2OutputLayer.PROGRAM)
+    if (onAirVideoClipPiece) {
+      return this.getRemainingDurationOfMediaFromPiece(onAirVideoClipPiece, currentEpochTime)
+    }
+
+    const auxiliaryVideoClipPiece: Piece | undefined = this.findVideoClipPieceOnOutputLayer(rundown.infinitePieces, Tv2OutputLayer.AUXILIARY)
+    if (auxiliaryVideoClipPiece) {
+      return this.getRemainingDurationOfMediaFromPiece(auxiliaryVideoClipPiece, currentEpochTime)
+    }
+
+    return
+  }
+
+  private findVideoClipPieceOnOutputLayer(pieces: Piece[], outputLayer: Tv2OutputLayer): Piece | undefined {
+    return pieces.find(piece => piece.metadata?.outputLayer === outputLayer && piece.metadata.playoutContent.type === PlayoutContentType.VIDEO_CLIP)
+  }
+
+  private getRemainingDurationOfMediaFromPiece(piece: Piece, currentEpochTime: number): number {
+    const media: Media | undefined = this.mediaStateService.getMedia(piece?.metadata?.sourceName + '')
+    const timeElapsedSinceExecutionOfPiece: number = currentEpochTime - (piece?.executedAt ?? 0)
+    const remainingDurationOfMedia: number = (media?.duration ?? 0) - timeElapsedSinceExecutionOfPiece - VIDEO_CLIP_DURATION_CUT_OFF
+    return Math.max(remainingDurationOfMedia, 0)
   }
 }

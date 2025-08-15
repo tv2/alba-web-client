@@ -10,4 +10,5 @@ export interface RundownTimingContext {
   readonly durationInMsSpentInOnAirSegment: number
   readonly expectedDurationsInMsForSegments: Readonly<Record<string, number>>
   readonly startOffsetsInMsFromNextCursorForSegments: Readonly<Record<string, number>>
+  readonly remainingDurationInMsForActiveMedia?: number
 }
