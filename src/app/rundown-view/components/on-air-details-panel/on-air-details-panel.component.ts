@@ -92,7 +92,7 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   private updateRemainingMediaDuration(rundownTimingContext: RundownTimingContext): void {
     this.remainingDurationInMsForActiveMedia = rundownTimingContext.remainingDurationInMsForActiveMedia
     if (this.remainingDurationInMsForActiveMedia && this.remainingDurationInMsForActiveMedia > 0) {
-      // Due to over Timer.pipe we need to negate the value to display the correct value
+      // Due to our Timer.pipe we need to negate the value to display the correct value
       this.remainingDurationInMsForActiveMedia = this.remainingDurationInMsForActiveMedia * -1
     }
   }

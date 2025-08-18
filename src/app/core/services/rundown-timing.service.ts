@@ -10,7 +10,7 @@ import { Piece } from '../models/piece'
 import { Tv2OutputLayer } from '../models/tv2-output-layer'
 import { PlayoutContentType } from '../enums/playout-content-type'
 
-const VIDEO_CLIP_DURATION_CUT_OFF: number = 5000 // This is a hardcoded value decided by TV2 to subtract from the remaining duration of video clips.
+const VIDEO_CLIP_DURATION_CUT_OFF_IN_MS: number = 5000 // This is a hardcoded value decided by TV2 to subtract from the remaining duration of video clips.
 
 @Injectable()
 export class RundownTimingService {
@@ -164,7 +164,7 @@ export class RundownTimingService {
   private getRemainingDurationOfMediaFromPiece(piece: Piece, currentEpochTime: number): number {
     const media: Media | undefined = this.mediaStateService.getMedia(piece?.metadata?.sourceName + '')
     const timeElapsedSinceExecutionOfPiece: number = currentEpochTime - (piece?.executedAt ?? 0)
-    const remainingDurationOfMedia: number = (media?.duration ?? 0) - timeElapsedSinceExecutionOfPiece - VIDEO_CLIP_DURATION_CUT_OFF
+    const remainingDurationOfMedia: number = (media?.duration ?? 0) - timeElapsedSinceExecutionOfPiece - VIDEO_CLIP_DURATION_CUT_OFF_IN_MS
     return Math.max(remainingDurationOfMedia, 0)
   }
 }
