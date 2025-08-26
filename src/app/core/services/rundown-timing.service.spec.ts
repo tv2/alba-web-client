@@ -819,6 +819,7 @@ describe(RundownTimingService.name, () => {
       beforeEach(() => {
         media = TestEntityFactory.createMedia({
           sourceName: 'someMediaName' + Math.random(), // This ensures we can't simply hardcode a value in the production code
+          duration: 5 * 60 * 1000,
         })
 
         mockMediaStateService = mock<MediaStateService>()
@@ -896,12 +897,13 @@ describe(RundownTimingService.name, () => {
 
         describe('more time has passed than the duration of the Media', () => {
           it('returns zero', () => {
-            const currentEpochTime: number = videoClipPiece.executedAt + media.duration + 10 * 1000
+            const tenSeconds: number = 10 * 1000
+            const currentEpochTime: number = videoClipPiece.executedAt + media.duration + tenSeconds
 
             const testee: RundownTimingService = createTestee({ mediaStateService })
             const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
 
-            expect(result).toBe(0)
+            expect(result).toBe(-1 * tenSeconds - fiveSecondsCutOff)
           })
         })
 
@@ -1012,13 +1014,14 @@ describe(RundownTimingService.name, () => {
           })
 
           describe('more time has passed than the duration of the Media', () => {
-            it('returns zero', () => {
-              const currentEpochTime: number = auxiliaryVideoClipPiece.executedAt + media.duration + 10 * 1000
+            it('returns how much time has passed after the end of the media', () => {
+              const tenSeconds: number = 10 * 1000
+              const currentEpochTime: number = auxiliaryVideoClipPiece.executedAt + media.duration + tenSeconds
 
               const testee: RundownTimingService = createTestee({ mediaStateService })
               const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
 
-              expect(result).toBe(0)
+              expect(result).toBe(-1 * tenSeconds - fiveSecondsCutOff)
             })
           })
         })
