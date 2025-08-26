@@ -1186,7 +1186,7 @@
         <source>rundown-clock.active-part-count-down.label</source>
         <target>Part count down</target>
       </trans-unit>
-      <trans-unit id="473692455165138627" datatype="html">
+      <trans-unit id="7509996367415910047" datatype="html">
         <source>rundown-clock.next-part.label</source>
         <target>Next part</target>
       </trans-unit>
