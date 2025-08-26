@@ -11,6 +11,8 @@ import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { Segment } from '../../../core/models/segment'
 
+const NON_BREAKING_SPACE: string = '\u00a0'
+
 // TODO: See if we can reduce duplication here and for on-air-details-panel.component.ts
 @Component({
   selector: 'alba-on-air-rundown-clock',
@@ -38,7 +40,7 @@ export class OnAirRundownClockComponent implements OnInit {
   protected nextPartPlayoutContentType: PlayoutContentType = PlayoutContentType.UNKNOWN
   protected isNextPartVoiceOver: boolean = false
 
-  protected onAirSegmentName: string = '&nbsp;'
+  protected onAirSegmentName: string = NON_BREAKING_SPACE
 
   private readonly logger: Logger
 
@@ -79,7 +81,7 @@ export class OnAirRundownClockComponent implements OnInit {
     const onAirSegment: Segment | undefined = this.onAirRundown.segments.find(segment => segment.id === rundownTimingContext.onAirSegmentId)
     const onAirPart: Part | undefined = onAirSegment?.parts.find(part => part.isOnAir)
 
-    this.onAirSegmentName = onAirSegment?.name ?? '&nbsp;'
+    this.onAirSegmentName = onAirSegment?.name ?? NON_BREAKING_SPACE
 
     if (!onAirPart) {
       this.onAirPartName = ''
