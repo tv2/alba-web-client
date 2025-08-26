@@ -164,7 +164,6 @@ export class RundownTimingService {
   private getRemainingDurationOfMediaFromPiece(piece: Piece, currentEpochTime: number): number {
     const media: Media | undefined = this.mediaStateService.getMedia(piece?.metadata?.sourceName + '')
     const timeElapsedSinceExecutionOfPiece: number = currentEpochTime - (piece?.executedAt ?? 0)
-    const remainingDurationOfMedia: number = (media?.duration ?? 0) - timeElapsedSinceExecutionOfPiece - VIDEO_CLIP_DURATION_CUT_OFF_IN_MS
-    return Math.max(remainingDurationOfMedia, 0)
+    return (media?.duration ?? 0) - timeElapsedSinceExecutionOfPiece - VIDEO_CLIP_DURATION_CUT_OFF_IN_MS
   }
 }

@@ -28,6 +28,7 @@ export class OnAirRundownClockComponent implements OnInit {
   protected remainingDurationInMsForRundown: number = 0
   protected remainingDurationInMsForOnAirSegment: number = 0
   protected remainingDurationInMsForOnAirPart: number = 0
+  protected negatedRemainingDurationInMsForActiveMedia: number | undefined = undefined
 
   protected onAirPartName: string = ''
   protected onAirPartPlayoutContentType: PlayoutContentType = PlayoutContentType.UNKNOWN
@@ -69,6 +70,7 @@ export class OnAirRundownClockComponent implements OnInit {
     this.localEpochTime = rundownTimingContext.currentEpochTime
     this.expectedEndEpochTime = rundownTimingContext.expectedEndEpochTimeForRundown
 
+    this.updateNegatedRemainingDurationForActiveMediaInMs(rundownTimingContext)
     this.updateOnAirSegmentAndPartInformation(rundownTimingContext)
     this.updateNextPartInformation()
   }
@@ -111,6 +113,11 @@ export class OnAirRundownClockComponent implements OnInit {
     this.nextPartName = nextPart.name
     this.nextPartPlayoutContentType = this.getPlayoutContentTypeForPart(nextPart)
     this.isNextPartVoiceOver = this.hasPartVoiceOverAudio(nextPart)
+  }
+
+  private updateNegatedRemainingDurationForActiveMediaInMs(rundownTimingContext: RundownTimingContext): void {
+    const remainingDurationInMsForActiveMedia: number | undefined = rundownTimingContext.remainingDurationInMsForActiveMedia
+    this.negatedRemainingDurationInMsForActiveMedia = remainingDurationInMsForActiveMedia !== undefined ? -remainingDurationInMsForActiveMedia : undefined
   }
 
   private getPlayoutContentTypeForPart(part: Part): PlayoutContentType {

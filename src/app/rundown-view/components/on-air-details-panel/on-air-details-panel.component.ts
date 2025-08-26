@@ -27,7 +27,7 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   public remainingDurationInMsForOnAirPart?: number
   public remainingDurationInMsForOnAirSegment?: number
   public durationInMsSpentInOnAirSegment?: number
-  public remainingDurationInMsForActiveMedia?: number
+  public negatedRemainingDurationInMsForActiveMedia?: number
   private rundownTimingContextSubscription?: Subscription
   private readonly logger: Logger
 
@@ -90,11 +90,8 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   }
 
   private updateRemainingMediaDuration(rundownTimingContext: RundownTimingContext): void {
-    this.remainingDurationInMsForActiveMedia = rundownTimingContext.remainingDurationInMsForActiveMedia
-    if (this.remainingDurationInMsForActiveMedia && this.remainingDurationInMsForActiveMedia > 0) {
-      // Due to our Timer.pipe we need to negate the value to display the correct value
-      this.remainingDurationInMsForActiveMedia = this.remainingDurationInMsForActiveMedia * -1
-    }
+    const remainingDurationInMsForActiveMedia: number | undefined = rundownTimingContext.remainingDurationInMsForActiveMedia
+    this.negatedRemainingDurationInMsForActiveMedia = remainingDurationInMsForActiveMedia !== undefined ? -1 * remainingDurationInMsForActiveMedia : undefined
   }
 
   public ngOnDestroy(): void {

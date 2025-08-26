@@ -8,8 +8,8 @@
 <div class="subpanel">
   <span class="subpanel__label" i18n>on-air-details-panel.media-countdown.label</span>
   <span class="subpanel__value">
-      <span *ngIf="remainingDurationInMsForActiveMedia !== undefined" [class.overtime]="remainingDurationInMsForActiveMedia >= 0" class="timer">
-        {{ remainingDurationInMsForActiveMedia | timer: 'HH?:mm:ss' }}
+      <span *ngIf="negatedRemainingDurationInMsForActiveMedia !== undefined" [class.overtime]="negatedRemainingDurationInMsForActiveMedia >= 0" class="timer">
+        {{ negatedRemainingDurationInMsForActiveMedia | timer: '#+HH?:mm:ss' }}
       </span>
     </span>
 </div>
