@@ -16,18 +16,18 @@
     transition: background-color .2s;
 
     &.filled {
-      padding: 3vmin 1vmin;
+      padding: 2vmin 1vmin;
       background-color: var(--black-color-with-alpha);
     }
 
     .label {
       opacity: 0.8;
       text-transform: uppercase;
-      font-size: 2.5vmin;
+      font-size: 2.8vmin;
     }
 
     .value {
-      font-size: 3.3vmin;
+      font-size: 4vmin;
       color: var(--white-color);
       white-space: nowrap;
       overflow: hidden;
