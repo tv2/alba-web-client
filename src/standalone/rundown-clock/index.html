@@ -261,14 +261,15 @@
       if (this.isUpdating || this.queue.length === 0) {
         return
       }
-      const lastChangeOfActiveRundownEventIndex = [...this.queue].reverse().findIndex(event => event.type === 'ACTIVATED' || event.type === 'DEACTIVATED')
+      const reversedLastChangeOfActiveRundownIndex = [...this.queue].reverse().findIndex(event => event.type === 'ACTIVATED' || event.type === 'DEACTIVATED')
+      const lastChangeOfActiveRundownEventIndex = reversedLastChangeOfActiveRundownIndex >= 0 ? this.queue.lengt - lastChangeOfActiveRundownEventIndex - 1 : -1
       const typedEvent = lastChangeOfActiveRundownEventIndex >= 0 ? this.queue[lastChangeOfActiveRundownEventIndex] : this.queue.pop()
-      if (lastChangeOfActiveRundownEventIndex) {
+      if (lastChangeOfActiveRundownEventIndex >= 0) {
         this.queue.splice(lastChangeOfActiveRundownEventIndex, 1)
       }
-      const mediaUpdates = this.queue.filter(event => new Array(MediaEventType.values()).some(type => type === event.type))
+      const mediaUpdates = this.queue.filter(event => this.isMediaEvent(event))
       mediaUpdates.forEach((mediaEvent) => this.eventObserver.emitEvent(mediaEvent))
-      this.queue = this.queue.filter(event => event.type !== 'NTP')
+      this.queue = this.queue.filter(event => event.type !== 'NTP' && !this.isMediaEvent(event))
       this.isUpdating = true
       try {
         if (typedEvent.type === 'ACTIVATED') {
@@ -287,8 +288,12 @@
         this.render()
       } finally {
         this.isUpdating = false
-        this.executeTypedEventQueue().catch(error => console.warn(error))
+        setTimeout(() => this.executeTypedEventQueue(), 0)
       }
+    }
+
+    isMediaEvent(event) {
+      return new Array(Object.values(MediaEventType)).some(type => type === event.type)
     }
 
     computeTimings() {
@@ -505,7 +510,6 @@
     updateTimeOffsetsAndTimeDrift(newTimeOffsetInMs) {
       this.timeOffsetsInMs = this.timeOffsetsInMs.concat(newTimeOffsetInMs).slice(-MAX_NTP_TIME_OFFSET_SAMPLE_SIZE)
       this.timeDriftInMs = this.timeOffsetsInMs.reduce((timeDriftSumInMs, timeOffsetInMs) => timeDriftSumInMs + timeOffsetInMs, 0) / Math.max(this.timeOffsetsInMs.length, 1)
-      console.log(this.timeDriftInMs)
     }
 
     requestNtpSamples(sampleSize) {
