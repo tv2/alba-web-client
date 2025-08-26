@@ -13,6 +13,7 @@ import { PieceEntityService } from './piece-entity.service'
 import { Media } from '../../../shared/services/media'
 import { Tv2OutputLayer } from '../../models/tv2-output-layer'
 import { PlayoutContentType } from '../../enums/playout-content-type'
+import { PieceLifespan } from '../../models/piece-lifespan'
 
 describe(RundownEntityService.name, () => {
   describe(RundownEntityService.prototype.activate.name, () => {
@@ -462,6 +463,7 @@ describe(RundownEntityService.name, () => {
               outputLayer: Tv2OutputLayer.AUXILIARY,
               sourceName: media.sourceName,
             },
+            lifespan: PieceLifespan.STICKY_UNTIL_RUNDOWN_CHANGE,
           })
           const activeSegmentId: string = 'active-segment-id'
           const activePart: Part = TestEntityFactory.createPart({
@@ -513,6 +515,7 @@ describe(RundownEntityService.name, () => {
             outputLayer: Tv2OutputLayer.PROGRAM,
             sourceName: mediaA.sourceName,
           },
+          lifespan: PieceLifespan.STICKY_UNTIL_RUNDOWN_CHANGE,
         })
         const videoClipAuxiliaryPiece: Piece = TestEntityFactory.createPiece({
           partId: activePartId,
