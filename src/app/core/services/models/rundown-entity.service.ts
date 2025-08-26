@@ -7,6 +7,8 @@ import { Piece } from '../../models/piece'
 import { Part } from '../../models/part'
 import { BasicRundown } from '../../models/basic-rundown'
 import { RundownMode } from '../../enums/rundown-mode'
+import { Tv2OutputLayer } from '../../models/tv2-output-layer'
+import { PlayoutContentType } from '../../enums/playout-content-type'
 
 @Injectable()
 export class RundownEntityService {
@@ -215,5 +217,33 @@ export class RundownEntityService {
 
   public unsyncPartInSegment(rundown: Rundown, unsyncedPart: Part, originalPartId: string): Rundown {
     return this.insertPartInSegment(this.removePartFromSegment(rundown, unsyncedPart.segmentId, originalPartId), unsyncedPart)
+  }
+
+  public getActiveVideoClipPiece(rundown: Rundown): Piece | undefined {
+    const onAirSegment: Segment | undefined = rundown.segments.find(segment => segment.isOnAir)
+    if (!onAirSegment) {
+      return
+    }
+
+    const onAirPart: Part | undefined = onAirSegment.parts.find(part => part.isOnAir)
+    if (!onAirPart) {
+      return
+    }
+
+    const onAirVideoClipPiece: Piece | undefined = this.findVideoClipPieceOnOutputLayer(onAirPart.pieces, Tv2OutputLayer.PROGRAM)
+    if (onAirVideoClipPiece) {
+      return onAirVideoClipPiece
+    }
+
+    const auxiliaryVideoClipPiece: Piece | undefined = this.findVideoClipPieceOnOutputLayer(rundown.infinitePieces, Tv2OutputLayer.AUXILIARY)
+    if (auxiliaryVideoClipPiece) {
+      return auxiliaryVideoClipPiece
+    }
+
+    return
+  }
+
+  private findVideoClipPieceOnOutputLayer(pieces: Piece[], outputLayer: Tv2OutputLayer): Piece | undefined {
+    return pieces.find(piece => piece.metadata?.outputLayer === outputLayer && piece.metadata.playoutContent.type === PlayoutContentType.VIDEO_CLIP)
   }
 }

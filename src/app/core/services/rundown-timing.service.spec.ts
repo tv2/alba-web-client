@@ -6,13 +6,9 @@ import { Segment } from '../models/segment'
 import { RundownTimingType } from '../enums/rundown-timing-type'
 import { Part } from '../models/part'
 import { PartEntityService } from './models/part-entity.service'
-import { anyNumber, anything, instance, mock, verify, when } from '@typestrong/ts-mockito'
+import { anyNumber, anything, instance, mock, when } from '@typestrong/ts-mockito'
 import { RundownMode } from '../enums/rundown-mode'
-import { PlayoutContentType } from '../enums/playout-content-type'
-import { Tv2OutputLayer } from '../models/tv2-output-layer'
-import { Piece } from '../models/piece'
 import { Media } from '../../shared/services/media'
-import { MediaStateService } from '../../shared/services/media-state.service'
 
 describe(RundownTimingService.name, () => {
   beforeEach(() => {
@@ -808,242 +804,68 @@ describe(RundownTimingService.name, () => {
     })
   })
 
-  describe(RundownTimingService.prototype.getRemainingDurationOfActiveMedia.name, () => {
-    describe('the Rundown has an Active Part', () => {
-      let mockMediaStateService: MediaStateService
-      let mediaStateService: MediaStateService
-
-      let media: Media
-      const fiveSecondsCutOff: number = 5 * 1000
-
-      beforeEach(() => {
-        media = TestEntityFactory.createMedia({
-          sourceName: 'someMediaName' + Math.random(), // This ensures we can't simply hardcode a value in the production code
-          duration: 5 * 60 * 1000,
-        })
-
-        mockMediaStateService = mock<MediaStateService>()
-        when(mockMediaStateService.getMedia(media.sourceName)).thenReturn(media)
-        mediaStateService = instance(mockMediaStateService)
+  describe(RundownTimingService.prototype.getRemainingDurationInMsForMedia.name, () => {
+    describe('cut-off duration is 5 seconds', () => {
+      const cutOffDurationInMs: number = 5000
+      const media: Media = TestEntityFactory.createMedia({
+        duration: 60_000,
       })
 
-      describe('the Active Part has a VideoClip on the PROGRAM OutputLayer', () => {
-        let videoClipPiece: Piece
-        let rundown: Rundown
+      describe('when media has not been played', () => {
+        it('returns the media duration minus the cut-off', () => {
+          const now: number = 20_000
+          const testee: RundownTimingService = createTestee()
 
-        beforeEach(() => {
-          videoClipPiece = TestEntityFactory.createPiece({
-            executedAt: 10 * 1000,
-            metadata: {
-              playoutContent: {
-                type: PlayoutContentType.VIDEO_CLIP,
-              },
-              outputLayer: Tv2OutputLayer.PROGRAM,
-              sourceName: media.sourceName,
-            },
+          const result: number = testee.getRemainingDurationInMsForMedia(media, {
+            startEpochTimestamp: 0,
+            currentEpochTime: now,
+            cutOffDurationInMs,
           })
 
-          const nonVideoClipPieceOne: Piece = TestEntityFactory.createPiece({ executedAt: 5 * 1000 })
-          const nonVideoClipPieceTwo: Piece = TestEntityFactory.createPiece({ executedAt: 15 * 1000 })
-
-          const activePart: Part = TestEntityFactory.createPart({
-            isOnAir: true,
-            pieces: [nonVideoClipPieceOne, videoClipPiece, nonVideoClipPieceTwo],
-          })
-          const activeSegment: Segment = TestEntityFactory.createSegment({
-            isOnAir: true,
-            parts: [activePart],
-          })
-
-          rundown = TestEntityFactory.createRundown({
-            segments: [activeSegment],
-          })
-        })
-
-        it('returns the remaining duration of the associated Media, minus the five seconds "cut-off", after it has played for 0 seconds', () => {
-          const currentEpochTime: number = videoClipPiece.executedAt
-
-          const testee: RundownTimingService = createTestee({ mediaStateService })
-          const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-          const expectedResult: number = media.duration - (currentEpochTime - videoClipPiece.executedAt) - fiveSecondsCutOff
-
-          expect(result).toBe(expectedResult)
-        })
-
-        it('returns the remaining duration of the associated Media, minus the five seconds "cut-off", after it has played for 5 seconds', () => {
-          const fiveSeconds: number = 5 * 1000
-          const currentEpochTime: number = videoClipPiece.executedAt + fiveSeconds
-
-          const testee: RundownTimingService = createTestee({ mediaStateService })
-          const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-          const expectedResult: number = media.duration - (currentEpochTime - videoClipPiece.executedAt) - fiveSecondsCutOff
-
-          expect(result).toBe(expectedResult)
-        })
-
-        it('returns the remaining duration of the associated Media, minus the five seconds "cut-off", after it has played for 10 seconds', () => {
-          const tenSeconds: number = 10 * 1000
-          const currentEpochTime: number = videoClipPiece.executedAt + tenSeconds
-
-          const testee: RundownTimingService = createTestee({ mediaStateService })
-          const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-          const expectedResult: number = media.duration - (currentEpochTime - videoClipPiece.executedAt) - fiveSecondsCutOff
-
-          expect(result).toBe(expectedResult)
-        })
-
-        describe('more time has passed than the duration of the Media', () => {
-          it('returns zero', () => {
-            const tenSeconds: number = 10 * 1000
-            const currentEpochTime: number = videoClipPiece.executedAt + media.duration + tenSeconds
-
-            const testee: RundownTimingService = createTestee({ mediaStateService })
-            const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-            expect(result).toBe(-1 * tenSeconds - fiveSecondsCutOff)
-          })
-        })
-
-        describe('the Rundown also have an Auxiliary VideoClip Piece', () => {
-          it('uses the Media of the VideoClip Piece from the OnAir Part', () => {
-            const auxiliaryVideoClipPiece: Piece = TestEntityFactory.createPiece({
-              metadata: {
-                playoutContent: {
-                  type: PlayoutContentType.VIDEO_CLIP,
-                },
-                outputLayer: Tv2OutputLayer.AUXILIARY,
-                sourceName: 'auxiliaryMedia',
-              },
-            })
-            rundown.infinitePieces.push(auxiliaryVideoClipPiece)
-
-            const testee: RundownTimingService = createTestee({ mediaStateService })
-            testee.getRemainingDurationOfActiveMedia(rundown, 0) // We don't care about the returned result in this test.
-
-            verify(mockMediaStateService.getMedia(videoClipPiece.metadata?.sourceName + '')).once()
-            verify(mockMediaStateService.getMedia(auxiliaryVideoClipPiece.metadata?.sourceName + '')).never()
-          })
+          expect(result).toBe(media.duration - cutOffDurationInMs)
         })
       })
 
-      describe('the Active Part does not have a Piece that is a VideoClip on the PROGRAM OutputLayer', () => {
-        let rundown: Rundown
+      describe('when media is started', () => {
+        const startEpochTimestamp: number = 5000
 
-        beforeEach(() => {
-          const activePart: Part = TestEntityFactory.createPart({
-            isOnAir: true,
-          })
-          const activeSegment: Segment = TestEntityFactory.createSegment({
-            isOnAir: true,
-            parts: [activePart],
-          })
-
-          rundown = TestEntityFactory.createRundown({
-            segments: [activeSegment],
-          })
-        })
-
-        describe('the Rundown does not have any Auxiliary VideoClip Pieces', () => {
-          it('returns undefined', () => {
-            const currentEpochTime: number = 10
-
+        describe('when media has played less time than its duration', () => {
+          it('returns the media duration minus the cut-off duration', () => {
+            const now: number = startEpochTimestamp + media.duration / 2
+            const playedDurationInMs: number = now - startEpochTimestamp
             const testee: RundownTimingService = createTestee()
-            const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
 
-            expect(result).toBe(undefined)
+            const result: number = testee.getRemainingDurationInMsForMedia(media, {
+              startEpochTimestamp,
+              currentEpochTime: now,
+              cutOffDurationInMs,
+            })
+
+            expect(result).toBe(playedDurationInMs - cutOffDurationInMs)
           })
         })
 
-        describe('the Rundown has an Auxiliary VideoClip Piece', () => {
-          let auxiliaryVideoClipPiece: Piece
+        describe('when media has played longer than its duration', () => {
+          it('returns the overtime spent after the cut-off time', () => {
+            const tenSeconds: number = 10_000
+            const now: number = startEpochTimestamp + media.duration + tenSeconds
+            const testee: RundownTimingService = createTestee()
 
-          beforeEach(() => {
-            auxiliaryVideoClipPiece = TestEntityFactory.createPiece({
-              executedAt: 10 * 1000,
-              metadata: {
-                playoutContent: {
-                  type: PlayoutContentType.VIDEO_CLIP,
-                },
-                outputLayer: Tv2OutputLayer.AUXILIARY,
-                sourceName: media.sourceName,
-              },
+            const result: number = testee.getRemainingDurationInMsForMedia(media, {
+              startEpochTimestamp,
+              currentEpochTime: now,
+              cutOffDurationInMs,
             })
 
-            const nonVideoClipPieceOne: Piece = TestEntityFactory.createPiece({ executedAt: 5 * 1000 })
-            const nonVideoClipPieceTwo: Piece = TestEntityFactory.createPiece({ executedAt: 15 * 1000 })
-
-            rundown.infinitePieces.push(nonVideoClipPieceOne, auxiliaryVideoClipPiece, nonVideoClipPieceTwo)
-          })
-
-          it('returns the remaining duration of the associated Media, minus the five seconds "cut-off", after it has played for 0 seconds', () => {
-            const currentEpochTime: number = auxiliaryVideoClipPiece.executedAt
-
-            const testee: RundownTimingService = createTestee({ mediaStateService })
-            const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-            const expectedResult: number = media.duration - (currentEpochTime - auxiliaryVideoClipPiece.executedAt) - fiveSecondsCutOff
-
-            expect(result).toBe(expectedResult)
-          })
-
-          it('returns the remaining duration of the associated Media, minus the five seconds "cut-off", after it has played for 5 seconds', () => {
-            const fiveSeconds: number = 5 * 1000
-            const currentEpochTime: number = auxiliaryVideoClipPiece.executedAt + fiveSeconds
-
-            const testee: RundownTimingService = createTestee({ mediaStateService })
-            const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-            const expectedResult: number = media.duration - (currentEpochTime - auxiliaryVideoClipPiece.executedAt) - fiveSecondsCutOff
-
-            expect(result).toBe(expectedResult)
-          })
-
-          it('returns the remaining duration of the associated Media, minus the five seconds "cut-off", after it has played for 10 seconds', () => {
-            const tenSeconds: number = 10 * 1000
-            const currentEpochTime: number = auxiliaryVideoClipPiece.executedAt + tenSeconds
-
-            const testee: RundownTimingService = createTestee({ mediaStateService })
-            const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-            const expectedResult: number = media.duration - (currentEpochTime - auxiliaryVideoClipPiece.executedAt) - fiveSecondsCutOff
-
-            expect(result).toBe(expectedResult)
-          })
-
-          describe('more time has passed than the duration of the Media', () => {
-            it('returns how much time has passed after the end of the media', () => {
-              const tenSeconds: number = 10 * 1000
-              const currentEpochTime: number = auxiliaryVideoClipPiece.executedAt + media.duration + tenSeconds
-
-              const testee: RundownTimingService = createTestee({ mediaStateService })
-              const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-              expect(result).toBe(-1 * tenSeconds - fiveSecondsCutOff)
-            })
+            expect(result).toBe(-1 * tenSeconds - cutOffDurationInMs)
           })
         })
-      })
-    })
-
-    describe('it does not have an Active Part', () => {
-      it('returns undefined', () => {
-        const rundown: Rundown = TestEntityFactory.createRundown({ segments: [] })
-        const currentEpochTime: number = 10
-
-        const testee: RundownTimingService = createTestee()
-        const result: number | undefined = testee.getRemainingDurationOfActiveMedia(rundown, currentEpochTime)
-
-        expect(result).toBe(undefined)
       })
     })
   })
 })
 
-function createTestee(params: { partEntityService?: PartEntityService; mediaStateService?: MediaStateService } = {}): RundownTimingService {
+function createTestee(params: { partEntityService?: PartEntityService } = {}): RundownTimingService {
   const partEntityService: PartEntityService = params.partEntityService ?? instance(mock<PartEntityService>())
-  const mediaStateService: MediaStateService = params.mediaStateService ?? instance(mock<MediaStateService>())
-  return new RundownTimingService(partEntityService, mediaStateService)
+  return new RundownTimingService(partEntityService)
 }
