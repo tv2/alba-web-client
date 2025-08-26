@@ -14,7 +14,7 @@
 
   </div>
 
-  <div class="stack ">
+  <div class="stack">
 
     <div class="box filled large bordered" [class.filled-overtime]="remainingDurationInMsForRundown > 0">
       <div class="label">Total diff</div>
@@ -26,15 +26,21 @@
       <div class="value">{{ onAirSegmentName }}</div>
     </div>
 
-    <div class="box filled large bordered">
-      <div class="label">Segment count down</div>
-      <div class="value" [class.overtime]="remainingDurationInMsForOnAirSegment > 0">{{ remainingDurationInMsForOnAirSegment | timer: '#+HH?:mm:ss' }}</div>
+    <div class="row">
+      <div class="box filled large bordered">
+        <div class="label">Segment count down</div>
+        <div class="value" [class.overtime]="remainingDurationInMsForOnAirSegment > 0">{{ remainingDurationInMsForOnAirSegment | timer: '#+HH?:mm:ss' }}</div>
+      </div>
+
+      <div class="box filled large bordered">
+        <div class="label">Media count down</div>
+        <div class="value" *ngIf="remainingMediaDurationInMs !== undefined" [class.overtime]="remainingMediaDurationInMs > 0">{{ remainingMediaDurationInMs | timer: '#+HH?:mm:ss' }}</div>
+      </div>
     </div>
 
   </div>
 
   <div class="row">
-
     <div class="box filled" [class]="onAirPartPlayoutContentType | playoutContentColorClass" [class.voice-over]="isOnAirPartVoiceOver">
       <div class="label">Current part</div>
       <div class="value">{{ onAirPartName }}</div>
