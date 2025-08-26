@@ -262,7 +262,7 @@
         return
       }
       const reversedLastChangeOfActiveRundownIndex = [...this.queue].reverse().findIndex(event => event.type === 'ACTIVATED' || event.type === 'DEACTIVATED')
-      const lastChangeOfActiveRundownEventIndex = reversedLastChangeOfActiveRundownIndex >= 0 ? this.queue.lengt - lastChangeOfActiveRundownEventIndex - 1 : -1
+      const lastChangeOfActiveRundownEventIndex = reversedLastChangeOfActiveRundownIndex >= 0 ? this.queue.length - reversedLastChangeOfActiveRundownIndex - 1 : -1
       const typedEvent = lastChangeOfActiveRundownEventIndex >= 0 ? this.queue[lastChangeOfActiveRundownEventIndex] : this.queue.pop()
       if (lastChangeOfActiveRundownEventIndex >= 0) {
         this.queue.splice(lastChangeOfActiveRundownEventIndex, 1)
