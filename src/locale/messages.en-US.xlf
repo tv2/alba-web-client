@@ -1136,23 +1136,67 @@
       </trans-unit>
       <trans-unit id="5310850867976668728" datatype="html">
         <source>on-air-details-panel.media-countdown.label</source>
-        <target state="new">Media Countdown</target>
+        <target>Media Countdown</target>
       </trans-unit>
       <trans-unit id="6793027476465173538" datatype="html">
         <source>on-air-details-panel.part-countdown.label</source>
-        <target state="new">Part Countdown</target>
+        <target>Part Countdown</target>
       </trans-unit>
       <trans-unit id="3390743384968311491" datatype="html">
         <source>on-air-details-panel.segment-countdown.label</source>
-        <target state="new">Segment Countdown</target>
+        <target>Segment Countdown</target>
       </trans-unit>
       <trans-unit id="5825386907582555118" datatype="html">
         <source>on-air-details-panel.segment-timer.label</source>
-        <target state="new">Segment Timer</target>
+        <target>Segment Timer</target>
       </trans-unit>
       <trans-unit id="976573974588573020" datatype="html">
         <source>on-air-details-panel.end-words.label</source>
-        <target state="new">End Words</target>
+        <target>End Words</target>
+      </trans-unit>
+      <trans-unit id="2203264700956146496" datatype="html">
+        <source>rundown-clock.rundown.label</source>
+        <target>Rundown</target>
+      </trans-unit>
+      <trans-unit id="6405319418865367053" datatype="html">
+        <source>rundown-clock.gallery.label</source>
+        <target>Gallery</target>
+      </trans-unit>
+      <trans-unit id="7314052335181698024" datatype="html">
+        <source>rundown-clock.on-schedule-difference.label</source>
+        <target>Total diff</target>
+      </trans-unit>
+      <trans-unit id="1713814278887673950" datatype="html">
+        <source>rundown-clock.active-segment.label</source>
+        <target>Current segment</target>
+      </trans-unit>
+      <trans-unit id="7007034535614934049" datatype="html">
+        <source>rundown-clock.segment-count-down.label</source>
+        <target>Segment count down</target>
+      </trans-unit>
+      <trans-unit id="8413201732422184131" datatype="html">
+        <source>rundown-clock.media-count-down.label</source>
+        <target>Media count down</target>
+      </trans-unit>
+      <trans-unit id="967106458120733048" datatype="html">
+        <source>rundown-clock.active-part.label</source>
+        <target>Current part</target>
+      </trans-unit>
+      <trans-unit id="5523151000451262615" datatype="html">
+        <source>rundown-clock.active-part-count-down.label</source>
+        <target>Part count down</target>
+      </trans-unit>
+      <trans-unit id="7509996367415910047" datatype="html">
+        <source>rundown-clock.next-part.label</source>
+        <target>Next part</target>
+      </trans-unit>
+      <trans-unit id="1927612802870796962" datatype="html">
+        <source>rundown-clock.local-time.label</source>
+        <target>Local time</target>
+      </trans-unit>
+      <trans-unit id="2201704513026058076" datatype="html">
+        <source>rundown-clock.expected-end.label</source>
+        <target>Expected end</target>
       </trans-unit>
     </body>
   </file>
