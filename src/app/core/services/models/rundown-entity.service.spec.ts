@@ -406,6 +406,59 @@ describe(RundownEntityService.name, () => {
 
         expect(result).toBeUndefined()
       })
+
+      describe('when an infinite auxiliary video clip piece from another part is active', () => {
+        const media: Media = TestEntityFactory.createMedia({
+          id: 'media-id',
+          sourceName: 'media',
+          duration: 40_000,
+        })
+
+        it('returns the infinite auxiliary video clip piece', () => {
+          const activePartId: string = 'active-part-id'
+          const nonVideoClipPiece: Piece = TestEntityFactory.createPiece({ partId: activePartId })
+          const activeSegmentId: string = 'active-segment-id'
+          const activePart: Part = TestEntityFactory.createPart({
+            id: activePartId,
+            segmentId: activeSegmentId,
+            isOnAir: true,
+            pieces: [nonVideoClipPiece],
+          })
+          const previousPartId: string = 'previous-part-id'
+          const videoClipPiece: Piece = TestEntityFactory.createPiece({
+            partId: previousPartId,
+            metadata: {
+              playoutContent: {
+                type: PlayoutContentType.VIDEO_CLIP,
+              },
+              outputLayer: Tv2OutputLayer.PROGRAM,
+              sourceName: media.sourceName,
+            },
+            lifespan: PieceLifespan.STICKY_UNTIL_RUNDOWN_CHANGE,
+          })
+          const previousPart: Part = TestEntityFactory.createPart({
+            id: previousPartId,
+            segmentId: activeSegmentId,
+            pieces: [videoClipPiece],
+            executedAt: 1000,
+          })
+          const activeSegment: Segment = TestEntityFactory.createSegment({
+            id: activeSegmentId,
+            isOnAir: true,
+            parts: [previousPart, activePart],
+          })
+          const rundown: Rundown = TestEntityFactory.createRundown({
+            segments: [activeSegment],
+            infinitePieces: [videoClipPiece],
+          })
+
+          const testee: RundownEntityService = createTestee()
+
+          const result: Piece | undefined = testee.getActiveVideoClipPiece(rundown)
+
+          expect(result).toBeUndefined()
+        })
+      })
     })
 
     describe('when the active part has one video clip piece', () => {
@@ -515,7 +568,6 @@ describe(RundownEntityService.name, () => {
             outputLayer: Tv2OutputLayer.PROGRAM,
             sourceName: mediaA.sourceName,
           },
-          lifespan: PieceLifespan.STICKY_UNTIL_RUNDOWN_CHANGE,
         })
         const videoClipAuxiliaryPiece: Piece = TestEntityFactory.createPiece({
           partId: activePartId,
@@ -527,6 +579,7 @@ describe(RundownEntityService.name, () => {
             sourceName: mediaB.sourceName,
           },
           duration: 0,
+          lifespan: PieceLifespan.STICKY_UNTIL_RUNDOWN_CHANGE,
         })
         const activeSegmentId: string = 'active-segment-id'
         const activePart: Part = TestEntityFactory.createPart({
