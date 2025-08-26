@@ -1,5 +1,5 @@
 export interface Media {
-  id: string
-  sourceName: string
-  duration: number
+  readonly id: string
+  readonly sourceName: string
+  readonly duration: number
 }
