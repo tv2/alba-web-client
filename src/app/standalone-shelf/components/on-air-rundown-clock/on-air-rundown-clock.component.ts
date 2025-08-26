@@ -69,7 +69,6 @@ export class OnAirRundownClockComponent implements OnInit {
     this.remainingDurationInMsForRundown = rundownTimingContext.currentEpochTime + rundownTimingContext.remainingDurationInMsForRundown - rundownTimingContext.expectedEndEpochTimeForRundown
     this.localEpochTime = rundownTimingContext.currentEpochTime
     this.expectedEndEpochTime = rundownTimingContext.expectedEndEpochTimeForRundown
-    this.negatedRemainingDurationInMsForActiveMedia = rundownTimingContext.remainingDurationInMsForActiveMedia
 
     this.updateNegatedRemainingDurationForActiveMediaInMs(rundownTimingContext)
     this.updateOnAirSegmentAndPartInformation(rundownTimingContext)
