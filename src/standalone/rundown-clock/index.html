@@ -698,11 +698,12 @@
     }
 
     findVideoClipPieceOnOutputLayer(pieces, outputLayer) {
-      return pieces.find(piece => piece.metadata?.outputLayer === outputLayer && piece.metadata.playoutContent.type === PlayoutContentType.VIDEO_CLIP)
+      return pieces.find(piece => piece.metadata && piece.metadata.outputLayer === outputLayer && piece.metadata.playoutContent.type === PlayoutContentType.VIDEO_CLIP)
     }
 
     getRemainingDurationOfMediaFromPiece(piece, currentEpochTime) {
-      const media = this.mediaStateService.getMedia(piece?.metadata?.sourceName + '')
+      const sourceName = piece.metadata ? piece.metadata.sourceName + '' : ''
+      const media = this.mediaStateService.getMedia(sourceName)
       const pieceExecutedAt = piece.executedAt ? piece.executedAt : 0
       const timeElapsedSinceExecutionOfPiece = currentEpochTime - pieceExecutedAt
       const mediaDurationInMs = media ? media.duration : 0
