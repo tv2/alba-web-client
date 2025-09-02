@@ -8,7 +8,7 @@ import { EventSubscription } from '../../../event-system/abstractions/event-obse
 import { Logger } from '../../../core/abstractions/logger.service'
 
 @Component({
-  selector: 'sofie-standalone-action-shelf',
+  selector: 'alba-standalone-action-shelf',
   templateUrl: './standalone-action-shelf.component.html',
   styleUrls: ['./standalone-action-shelf.component.scss'],
 })

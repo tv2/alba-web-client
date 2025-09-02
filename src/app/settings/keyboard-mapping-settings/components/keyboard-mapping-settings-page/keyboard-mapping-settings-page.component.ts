@@ -5,7 +5,7 @@ import { TriggerStateService } from 'src/app/core/services/trigger-state.service
 import { Subject, takeUntil } from 'rxjs'
 import { Tv2PartAction } from 'src/app/shared/models/tv2-action'
 import { ActionStateService } from 'src/app/shared/services/action-state.service'
-import { SofieTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { TriggerService } from '../../../../shared/abstractions/trigger.service'
@@ -21,9 +21,10 @@ import { KeyboardMapping, KeyboardMappingType } from '../../model/keyboard-mappi
 import { Macro } from '../../../../shared/models/macro'
 import { MacroStateService } from '../../../../core/services/macro-state.service'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
+import { KeyboardKeyComparer } from '../../../../shared/services/keyboard-key-comparer.service'
 
 @Component({
-  selector: 'sofie-keyboard-mapping-settings-page',
+  selector: 'alba-keyboard-mapping-settings-page',
   templateUrl: './keyboard-mapping-settings-page.component.html',
 })
 export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
@@ -36,7 +37,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
 
   public selectedKeyboardMappings: Set<KeyboardMapping> = new Set()
 
-  public readonly headers: SofieTableHeader<KeyboardMapping>[] = [
+  public readonly headers: AlbaTableHeader<KeyboardMapping>[] = [
     {
       name: 'Label',
       sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.trigger.data.label.localeCompare(b.trigger.data.label),
@@ -44,7 +45,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     },
     {
       name: 'Shortcut',
-      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => a.trigger.data.mappedToKeys?.toString().localeCompare(b.trigger.data.mappedToKeys?.toString() ?? '') ?? 0,
+      sortCallback: (a: KeyboardMapping, b: KeyboardMapping): number => this.keyboardKeyComparer.compareKeys(a.trigger.data.keys, b.trigger.data.keys),
     },
     {
       name: 'Action/Macro',
@@ -68,6 +69,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
     private readonly dialogService: DialogService,
     private readonly notificationService: NotificationService,
     private readonly formatKeysPipe: FormatKeyboardKeysPipe,
+    private readonly keyboardKeyComparer: KeyboardKeyComparer,
     private readonly logger: Logger
   ) {}
 
@@ -299,9 +301,7 @@ export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   }
 
   public getShortcutName(keyboardMapping: KeyboardMapping): string {
-    return this.formatKeysPipe.transform(
-      keyboardMapping.trigger.data.mappedToKeys && keyboardMapping.trigger.data.mappedToKeys.length > 0 ? keyboardMapping.trigger.data.mappedToKeys : keyboardMapping.trigger.data.keys
-    )
+    return this.formatKeysPipe.transform(keyboardMapping.trigger.data.keys)
   }
 
   public ngOnDestroy(): void {

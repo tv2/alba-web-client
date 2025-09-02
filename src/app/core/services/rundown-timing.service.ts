@@ -4,6 +4,7 @@ import { Segment } from '../models/segment'
 import { PartEntityService } from './models/part-entity.service'
 import { Part } from '../models/part'
 import { Injectable } from '@angular/core'
+import { Media } from '../../shared/services/media'
 
 @Injectable()
 export class RundownTimingService {
@@ -36,15 +37,14 @@ export class RundownTimingService {
     }
   }
 
-  public getExpectedEndEpochTimeForRundown(rundown: Rundown, expectedDurationInMs: number, currentEpochTime: number): number {
+  public getExpectedEndEpochTimeForRundown(rundown: Rundown, expectedDurationInMsForRundown: number, remainingDurationInMsForRundown: number, currentEpochTime: number): number {
     switch (rundown.timing.type) {
       case RundownTimingType.BACKWARD:
         return rundown.timing.expectedEndEpochTime
       case RundownTimingType.FORWARD:
-        return rundown.timing.expectedEndEpochTime ?? rundown.timing.expectedStartEpochTime + expectedDurationInMs
+        return rundown.timing.expectedEndEpochTime ?? rundown.timing.expectedStartEpochTime + expectedDurationInMsForRundown
       default:
-        // TODO: We should set on the rundown when it is activated, in order to show correct start time for unscheduled rundowns.
-        return currentEpochTime + expectedDurationInMs
+        return currentEpochTime + remainingDurationInMsForRundown
     }
   }
 
@@ -122,5 +122,13 @@ export class RundownTimingService {
       accumulatedStartOffsetInMs += expectedDurationsInMsForSegments[segment.id] ?? 0
     })
     return startOffsetsInMsForFutureSegments
+  }
+
+  public getRemainingDurationInMsForMedia(media: Media, timings: { startEpochTimestamp: number; currentEpochTime: number; cutOffDurationInMs: number }): number {
+    if (timings.startEpochTimestamp <= 0) {
+      return media.duration - timings.cutOffDurationInMs
+    }
+    const playedDurationInMs: number = Math.max(0, timings.currentEpochTime - timings.startEpochTimestamp)
+    return media?.duration - playedDurationInMs - timings.cutOffDurationInMs
   }
 }

@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core'
 import { PanelInputConfiguration } from '../../../models/panel-input-configuration'
 
 @Component({
-  selector: 'sofie-panel-led-display',
+  selector: 'alba-panel-led-display',
   templateUrl: './panel-led-display.component.html',
   styleUrls: ['./panel-led-display.component.scss'],
 })

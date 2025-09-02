@@ -6,11 +6,11 @@
     [width]="getThumbnailWidth()"
     [height]="getThumbnailHeight()"
     [alt]="action.name"
-    sofieTooltip
-    [sofieTooltipTemplate]="videoClipTooltip"
+    albaTooltip
+    [albaTooltipTemplate]="videoClipTooltip"
     (tooltipMetadataChange)="updatePositionInVideo($event)"
 >
 
 <ng-template #videoClipTooltip>
-    <sofie-video-hover-scrub *ngIf="isDesktop()" [filename]="getVideoClipFilename()" [positionInVideoInMs]="positionInVideoInMs" />
+    <alba-video-hover-scrub *ngIf="isDesktop()" [filename]="getVideoClipFilename()" [positionInVideoInMs]="positionInVideoInMs" />
 </ng-template>

@@ -4,7 +4,7 @@ import { Icon, IconSize } from '../../enums/icon'
 import { IconService } from 'src/app/core/abstractions/icon.service'
 
 @Component({
-  selector: 'sofie-icon-button',
+  selector: 'alba-icon-button',
   templateUrl: './icon-button.component.html',
   styleUrls: ['./icon-button.component.scss'],
 })

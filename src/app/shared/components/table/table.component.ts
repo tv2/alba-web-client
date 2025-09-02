@@ -6,7 +6,7 @@ export enum SortDirection {
   ASC = 'ASC',
 }
 
-export interface SofieTableHeader<T> {
+export interface AlbaTableHeader<T> {
   name: string
   sortCallback: (a: T, b: T) => number
   sortDirection?: SortDirection
@@ -16,7 +16,7 @@ const UPWARD_TRIANGLE_ICON_TOP_POSITION_PX: number = 3
 const DOWNWARD_TRIANGLE_ICON_TOP_POSITION_PX: number = -2
 
 @Component({
-  selector: 'sofie-table',
+  selector: 'alba-table',
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.scss'],
   encapsulation: ViewEncapsulation.None,
@@ -24,7 +24,7 @@ const DOWNWARD_TRIANGLE_ICON_TOP_POSITION_PX: number = -2
 export class TableComponent<T> implements OnChanges {
   protected readonly IconSize = IconSize
 
-  @Input() public headers: SofieTableHeader<T>[] = []
+  @Input() public headers: AlbaTableHeader<T>[] = []
 
   @Input() public entities: T[] = []
   @Input() public rowTemplate: TemplateRef<{ tableRowData: T }>
@@ -41,7 +41,7 @@ export class TableComponent<T> implements OnChanges {
   }
 
   private sortEntities(): void {
-    const header: SofieTableHeader<T> | undefined = this.headers.find(header => header.sortDirection)
+    const header: AlbaTableHeader<T> | undefined = this.headers.find(header => header.sortDirection)
     if (!header) {
       return
     }
@@ -51,13 +51,14 @@ export class TableComponent<T> implements OnChanges {
     }
   }
 
-  public getRowTemplateContext(entity: T): { tableRowData: T } {
+  public getRowTemplateContext(entity: T, index: number): { tableRowData: T; index: number } {
     return {
       tableRowData: entity,
+      index,
     }
   }
 
-  public toggleTableHeaderForSorting(header: SofieTableHeader<T>): void {
+  public toggleTableHeaderForSorting(header: AlbaTableHeader<T>): void {
     header.sortDirection = header.sortDirection === SortDirection.DESC ? SortDirection.ASC : SortDirection.DESC
 
     this.headers.forEach(h => {
@@ -70,11 +71,11 @@ export class TableComponent<T> implements OnChanges {
     this.sortEntities()
   }
 
-  public getSortIcon(header: SofieTableHeader<T>): Icon {
+  public getSortIcon(header: AlbaTableHeader<T>): Icon {
     return header.sortDirection === SortDirection.ASC ? Icon.UPWARD_TRIANGLE : Icon.DOWNWARD_TRIANGLE
   }
 
-  public getSortIconTopPostion(header: SofieTableHeader<T>): number {
+  public getSortIconTopPostion(header: AlbaTableHeader<T>): number {
     return header.sortDirection === SortDirection.ASC ? UPWARD_TRIANGLE_ICON_TOP_POSITION_PX : DOWNWARD_TRIANGLE_ICON_TOP_POSITION_PX
   }
 

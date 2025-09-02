@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular
 import { Icon, IconSize } from '../../../shared/enums/icon'
 
 @Component({
-  selector: 'sofie-attention-banner',
+  selector: 'alba-attention-banner',
   templateUrl: './attention-banner.component.html',
   styleUrls: ['./attention-banner.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

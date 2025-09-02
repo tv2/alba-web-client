@@ -9,7 +9,7 @@ RUN yarn build
 FROM nginx:1.27-alpine-slim
 WORKDIR /usr/share/nginx/html
 
-COPY --from=BUILD_PHASE /opt/alba-web-client/dist/ng-sofie .
+COPY --from=BUILD_PHASE /opt/alba-web-client/dist/ng-alba .
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80

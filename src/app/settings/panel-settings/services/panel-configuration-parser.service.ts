@@ -5,8 +5,6 @@ import { PanelConfiguration } from '../models/panel-configuration'
 
 @Injectable()
 export class PanelConfigurationParser {
-  constructor() {}
-
   private readonly panelConfigurationParser = zod.object({
     id: zod.string().min(1),
     type: zod.nativeEnum(PanelType),

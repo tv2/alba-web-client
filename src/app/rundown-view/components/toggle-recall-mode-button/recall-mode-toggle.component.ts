@@ -5,7 +5,7 @@ import { Rundown } from '../../../core/models/rundown'
 import { RundownService } from '../../../core/abstractions/rundown.service'
 
 @Component({
-  selector: 'sofie-recall-mode-toggle',
+  selector: 'alba-recall-mode-toggle',
   templateUrl: './recall-mode-toggle.component.html',
 })
 export class RecallModeToggleComponent {

@@ -15,7 +15,7 @@ const DESIGN_TEMPLATE_IDENTIFIER: string = 'DESIGN_'
 const SCHEMA_TEMPLATE_IDENTIFIER: string = 'SKEMA_'
 
 @Component({
-  selector: 'sofie-rundown-header',
+  selector: 'alba-rundown-header',
   templateUrl: './rundown-header.component.html',
   styleUrls: ['./rundown-header.component.scss'],
 })

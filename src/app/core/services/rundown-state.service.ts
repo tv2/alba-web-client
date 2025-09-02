@@ -281,10 +281,13 @@ export class RundownStateService implements OnDestroy {
   }
 
   private getOnAirPartSubject(rundownId: string): BehaviorSubject<Part | undefined> {
-    if (!this.onAirPartSubjects.has(rundownId)) {
-      this.onAirPartSubjects.set(rundownId, new BehaviorSubject<Part | undefined>(this.getOnAirPart(rundownId)))
+    const onAirPartSubject: BehaviorSubject<Part | undefined> | undefined = this.onAirPartSubjects.get(rundownId)
+    if (onAirPartSubject) {
+      return onAirPartSubject
     }
-    return this.onAirPartSubjects.get(rundownId)!
+    const newOnAirPartSubject: BehaviorSubject<Part | undefined> = new BehaviorSubject<Part | undefined>(this.getOnAirPart(rundownId))
+    this.onAirPartSubjects.set(rundownId, newOnAirPartSubject)
+    return newOnAirPartSubject
   }
 
   private getOnAirPart(rundownId: string): Part | undefined {
@@ -312,10 +315,13 @@ export class RundownStateService implements OnDestroy {
   }
 
   private getNextPartSubject(rundownId: string): BehaviorSubject<Part | undefined> {
-    if (!this.nextPartsSubjects.has(rundownId)) {
-      this.nextPartsSubjects.set(rundownId, new BehaviorSubject<Part | undefined>(this.getNextPart(rundownId)))
+    const nextPartSubject: BehaviorSubject<Part | undefined> | undefined = this.nextPartsSubjects.get(rundownId)
+    if (nextPartSubject) {
+      return nextPartSubject
     }
-    return this.nextPartsSubjects.get(rundownId)!
+    const newNextPartSubject: BehaviorSubject<Part | undefined> = new BehaviorSubject<Part | undefined>(this.getNextPart(rundownId))
+    this.nextPartsSubjects.set(rundownId, newNextPartSubject)
+    return newNextPartSubject
   }
 
   private getNextPart(rundownId: string): Part | undefined {

@@ -1,7 +1,6 @@
 import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Rundown } from '../../../core/models/rundown'
-import { Piece } from '../../../core/models/piece'
-import { Tv2PieceMetadata } from '../../../core/models/tv2-piece'
+import { Piece, PieceMetadata } from '../../../core/models/piece'
 import { Part } from '../../../core/models/part'
 import { Segment } from '../../../core/models/segment'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
@@ -14,7 +13,7 @@ import { Icon, IconSize } from '../../../shared/enums/icon'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 
 @Component({
-  selector: 'sofie-on-air-details-panel',
+  selector: 'alba-on-air-details-panel',
   templateUrl: './on-air-details-panel.component.html',
   styleUrls: ['./on-air-details-panel.component.scss'],
 })
@@ -28,6 +27,7 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   public remainingDurationInMsForOnAirPart?: number
   public remainingDurationInMsForOnAirSegment?: number
   public durationInMsSpentInOnAirSegment?: number
+  public negatedRemainingDurationInMsForActiveMedia?: number
   private rundownTimingContextSubscription?: Subscription
   private readonly logger: Logger
 
@@ -58,6 +58,7 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   private onRundownTimingContextChanged(rundownTimingContext: RundownTimingContext): void {
     this.updateOnAirPartTiming(rundownTimingContext)
     this.updateOnAirSegmentTiming(rundownTimingContext)
+    this.updateRemainingMediaDuration(rundownTimingContext)
   }
 
   private updateOnAirPartTiming(rundownTimingContext: RundownTimingContext): void {
@@ -71,7 +72,7 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   private doesPartContainVideoClipOrVoiceOver(part: Part): boolean {
     const supportedPlayoutContentTypes: PlayoutContentType[] = [PlayoutContentType.VIDEO_CLIP, PlayoutContentType.VOICE_OVER]
     return part.pieces.some(piece => {
-      const tv2PieceMetadata: Tv2PieceMetadata | undefined = piece.metadata as Tv2PieceMetadata | undefined
+      const tv2PieceMetadata: PieceMetadata | undefined = piece.metadata as PieceMetadata | undefined
       const playoutContentType: PlayoutContentType | undefined = tv2PieceMetadata?.playoutContent.type
       return playoutContentType !== undefined && supportedPlayoutContentTypes.includes(playoutContentType)
     })
@@ -86,6 +87,11 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
       return
     }
     this.remainingDurationInMsForOnAirSegment = undefined
+  }
+
+  private updateRemainingMediaDuration(rundownTimingContext: RundownTimingContext): void {
+    const remainingDurationInMsForActiveMedia: number | undefined = rundownTimingContext.remainingDurationInMsForActiveMedia
+    this.negatedRemainingDurationInMsForActiveMedia = remainingDurationInMsForActiveMedia !== undefined ? -1 * remainingDurationInMsForActiveMedia : undefined
   }
 
   public ngOnDestroy(): void {
@@ -116,12 +122,12 @@ export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy 
   }
 
   private isVideoClipPiece(piece: Piece): boolean {
-    const pieceMetadata: Tv2PieceMetadata | undefined = piece.metadata as Tv2PieceMetadata | undefined
+    const pieceMetadata: PieceMetadata | undefined = piece.metadata as PieceMetadata | undefined
     return pieceMetadata?.playoutContent.type === PlayoutContentType.VIDEO_CLIP
   }
 
   private isManusPiece(piece: Piece): boolean {
-    const pieceMetadata: Tv2PieceMetadata | undefined = piece.metadata as Tv2PieceMetadata | undefined
+    const pieceMetadata: PieceMetadata | undefined = piece.metadata as PieceMetadata | undefined
     return pieceMetadata?.playoutContent.type === PlayoutContentType.MANUS
   }
 }

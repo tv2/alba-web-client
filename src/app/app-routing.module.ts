@@ -7,7 +7,7 @@ export enum Paths {
   RUNDOWNS = 'rundowns',
   STATUS = 'status',
   SETTINGS = 'settings',
-  STANDALONE_SHELF = 'standalone-shelf',
+  STANDALONE = 'standalone',
 }
 
 const routes: Routes = [
@@ -37,8 +37,8 @@ const routes: Routes = [
     loadChildren: () => import('./status-overview/status-overview.module').then(module => module.StatusOverviewModule),
   },
   {
-    path: `${Paths.STANDALONE_SHELF}`,
-    loadChildren: () => import('./standalone-shelf/standalone-shelf.module').then(module => module.StandaloneShelfModule),
+    path: `${Paths.STANDALONE}`,
+    loadChildren: () => import('./standalone-shelf/standalone.module').then(module => module.StandaloneModule),
   },
 ]
 

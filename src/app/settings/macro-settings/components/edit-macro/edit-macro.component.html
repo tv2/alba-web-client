@@ -1,32 +1,32 @@
 <form [formGroup]="form">
-  <sofie-text-input [formControlName]="'name'" i18n-label label="edit-macro.operation.name.label" i18n-placeholder placeholder="edit-macro.operation.name.placeholder" [isRequired]="true" />
+  <alba-text-input [formControlName]="'name'" i18n-label label="edit-macro.operation.name.label" i18n-placeholder placeholder="edit-macro.operation.name.placeholder" [isRequired]="true" />
   <hr>
   <ng-container *ngFor="let operationForm of operationForms" [ngTemplateOutlet]="actionOperationForm" [ngTemplateOutletContext]="{ formGroup: operationForm }" />
 </form>
 <div class="text-right">
-  <sofie-icon-button (click)="addOperation()" [icon]="Icon.PLUS" [iconSize]="IconSize.XL" i18n-tooltip tooltip="edit-macro.operation.add-operation.tooltip" />
+  <alba-icon-button (click)="addOperation()" [icon]="Icon.PLUS" [iconSize]="IconSize.XL" i18n-tooltip tooltip="edit-macro.operation.add-operation.tooltip" />
 </div>
 
-<sofie-button-group>
-  <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
-  <sofie-spacer />
-  <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</sofie-button>
-</sofie-button-group>
+<alba-button-group>
+  <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
+  <alba-spacer />
+  <alba-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</alba-button>
+</alba-button-group>
 
 <ng-template #actionOperationForm let-formGroup="formGroup">
   <form [formGroup]="formGroup">
-    <sofie-action-picker
+    <alba-action-picker
         i18n-label label="edit-macro.select-operation-action.label"
         i18n-placeholder placeholder="edit-macro.select-operation-action.placeholder"
         [actionIdFormControl]="getActionIdFormControl(formGroup)"
         [actionArgumentsFormControl]="getActionArgumentsFormControl(formGroup)"
         [isRequired]="true"
     />
-    <sofie-number-input i18n-label label="edit-macro.operation.delay-next-operation.label" [formControlName]="'delayNextOperationMs'" />
+    <alba-number-input i18n-label label="edit-macro.operation.delay-next-operation.label" [formControlName]="'delayNextOperationMs'" />
     <div class="text-right">
-      <sofie-icon-button (click)="moveOperationUp(formGroup)" [icon]="Icon.ARROW_UP" [iconSize]="IconSize.M" i18n-tooltip tooltip="edit-macro.operation.move-up.tooltip" />
-      <sofie-icon-button (click)="moveOperationDown(formGroup)" [icon]="Icon.ARROW_DOWN" [iconSize]="IconSize.M" i18n-tooltip tooltip="edit-macro.operation.move-down.tooltip" class="ms-1 me-1" />
-      <sofie-icon-button (click)="deleteOperation(formGroup)" [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" i18n-tooltip tooltip="edit-macro.operation.delete.tooltip" />
+      <alba-icon-button (click)="moveOperationUp(formGroup)" [icon]="Icon.ARROW_UP" [iconSize]="IconSize.M" i18n-tooltip tooltip="edit-macro.operation.move-up.tooltip" />
+      <alba-icon-button (click)="moveOperationDown(formGroup)" [icon]="Icon.ARROW_DOWN" [iconSize]="IconSize.M" i18n-tooltip tooltip="edit-macro.operation.move-down.tooltip" class="ms-1 me-1" />
+      <alba-icon-button (click)="deleteOperation(formGroup)" [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" i18n-tooltip tooltip="edit-macro.operation.delete.tooltip" />
     </div>
   </form>
   <hr>

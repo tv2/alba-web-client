@@ -10,7 +10,7 @@ import { PanelTypeAndModelValidatorService } from '../../services/panel-type-and
 const PANEL_GROUP_ID: string = 'DEFAULT_PANEL_GROUP_ID'
 
 @Component({
-  selector: 'sofie-edit-panel-configuration',
+  selector: 'alba-edit-panel-configuration',
   templateUrl: './edit-panel-configuration.component.html',
 })
 export class EditPanelConfigurationComponent implements OnInit {

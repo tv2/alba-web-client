@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  --sofie-header-height: 70px;
+  --alba-header-height: 70px;
   --settings-page-header-height: 160px;
 
   .header {
@@ -33,7 +33,7 @@
     width: 100%;
     border: none;
     border-left: 4px solid var(--light-gray-color);
-    height: calc(100% - (var(--settings-page-header-height) - var(--sofie-header-height)));
-    margin-top: calc(var(--settings-page-header-height) - var(--sofie-header-height));
+    height: calc(100% - (var(--settings-page-header-height) - var(--alba-header-height)));
+    margin-top: calc(var(--settings-page-header-height) - var(--alba-header-height));
   }
 }

@@ -3,14 +3,14 @@
   [style.width.px]="widthInPixels"
   [ngClass]="pieceTypeModifierClass"
   [class.media-unavailable]="isMediaUnavailable()"
-  sofieTooltip
-  [sofieTooltipTemplate]="pieceTooltip"
+  albaTooltip
+  [albaTooltipTemplate]="pieceTooltip"
   (tooltipMetadataChange)="updatePositionInVideo($event)">
   <div class="label" [style.margin-left.px]="labelOffsetInPixels">
-    <span *ngIf="!piece.isSpanningSegment" #labelTextElement>{{ piece.name }}</span>
+    <span *ngIf="!piece.isSpanningSegment || isParentPartOnAir" #labelTextElement>{{ piece.name }}</span>
   </div>
 </div>
 
 <ng-template #pieceTooltip>
-  <sofie-piece-tooltip [piece]="piece" [durationInMs]="piece.duration ?? (partDuration - piece.start)" [media]="media" [positionInVideoInMs]="positionInVideoInMs" />
+  <alba-piece-tooltip [piece]="piece" [durationInMs]="piece.duration ?? (partDuration - piece.start)" [media]="media" [positionInVideoInMs]="positionInVideoInMs" />
 </ng-template>

@@ -1,56 +1,56 @@
 <div class="skaarhoj-panel">
-    <sofie-column class="flex-1 space-evenly">
-        <sofie-row *ngFor="let row of skaarhojMkt1a.left" class="mt-1 mb-1 center">
-            <sofie-panel-input
+    <alba-column class="flex-1 space-evenly">
+        <alba-row *ngFor="let row of skaarhojMkt1a.left" class="mt-1 mb-1 center">
+            <alba-panel-input
                     *ngFor="let input of row"
                     [panelInputConfiguration]="input"
                     (inputClicked)="markInputConfigurationAsSelected($event)"
                     [isSelected]="isPanelInputConfigurationSelected(input)"
             />
-        </sofie-row>
-    </sofie-column>
-    <sofie-column class="flex-2 space-evenly m-3">
-        <sofie-row *ngFor="let displayRow of skaarhojMkt1a.topDisplaySection" class="display-section">
-            <sofie-panel-input
+        </alba-row>
+    </alba-column>
+    <alba-column class="flex-2 space-evenly m-3">
+        <alba-row *ngFor="let displayRow of skaarhojMkt1a.topDisplaySection" class="display-section">
+            <alba-panel-input
                     *ngFor="let display of displayRow"
                     [panelInputConfiguration]="display"
                     (inputClicked)="markInputConfigurationAsSelected($event)"
                     [isSelected]="isPanelInputConfigurationSelected(display)"
             />
-        </sofie-row>
-        <sofie-row *ngFor="let row of skaarhojMkt1a.betweenDisplays" class="mt-1 mb-1 center">
-            <sofie-panel-input
+        </alba-row>
+        <alba-row *ngFor="let row of skaarhojMkt1a.betweenDisplays" class="mt-1 mb-1 center">
+            <alba-panel-input
                     *ngFor="let input of row"
                     [panelInputConfiguration]="input"
                     (inputClicked)="markInputConfigurationAsSelected($event)"
                     [isSelected]="isPanelInputConfigurationSelected(input)"
             />
-        </sofie-row>
-        <sofie-row *ngFor="let displayRow of skaarhojMkt1a.bottomDisplaySection" class="display-section">
-            <sofie-panel-input
+        </alba-row>
+        <alba-row *ngFor="let displayRow of skaarhojMkt1a.bottomDisplaySection" class="display-section">
+            <alba-panel-input
                     *ngFor="let display of displayRow"
                     [panelInputConfiguration]="display"
                     (inputClicked)="markInputConfigurationAsSelected($event)"
                     [isSelected]="isPanelInputConfigurationSelected(display)"
             />
-        </sofie-row>
-        <sofie-row *ngFor="let row of skaarhojMkt1a.belowBottomDisplay" class="mt-1 mb-1 center">
-            <sofie-panel-input
+        </alba-row>
+        <alba-row *ngFor="let row of skaarhojMkt1a.belowBottomDisplay" class="mt-1 mb-1 center">
+            <alba-panel-input
                     *ngFor="let input of row"
                     [panelInputConfiguration]="input"
                     (inputClicked)="markInputConfigurationAsSelected($event)"
                     [isSelected]="isPanelInputConfigurationSelected(input)"
             />
-        </sofie-row>
-    </sofie-column>
-    <sofie-column class="flex-2 space-evenly">
-        <sofie-row *ngFor="let row of skaarhojMkt1a.right" class="mt-1 mb-1 center">
-            <sofie-panel-input
+        </alba-row>
+    </alba-column>
+    <alba-column class="flex-2 space-evenly">
+        <alba-row *ngFor="let row of skaarhojMkt1a.right" class="mt-1 mb-1 center">
+            <alba-panel-input
                     *ngFor="let input of row"
                     [panelInputConfiguration]="input"
                     (inputClicked)="markInputConfigurationAsSelected($event)"
                     [isSelected]="isPanelInputConfigurationSelected(input)"
             />
-        </sofie-row>
-    </sofie-column>
+        </alba-row>
+    </alba-column>
 </div>

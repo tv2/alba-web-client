@@ -11,6 +11,7 @@ export class PieceEntityService {
     return {
       ...piece,
       executedAt: 0,
+      takenOffAirTimestamp: 0,
     }
   }
 
@@ -18,8 +19,15 @@ export class PieceEntityService {
     if (!piece.executedAt) {
       return false
     }
-    const pieceDuration: number = piece.duration ? piece.duration : Infinity
+    const pieceDuration: number = this.getDuration(piece) || Infinity
     const pieceEndEpochTimestamp: number = piece.executedAt + pieceDuration
     return piece.executedAt <= timestamp && pieceEndEpochTimestamp >= timestamp
+  }
+
+  public getDuration(piece: Piece): number {
+    if (piece.executedAt > 0 && piece.takenOffAirTimestamp > 0) {
+      return piece.takenOffAirTimestamp - piece.executedAt
+    }
+    return piece.duration ?? 0
   }
 }

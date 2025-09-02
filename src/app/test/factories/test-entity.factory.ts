@@ -60,6 +60,7 @@ export class TestEntityFactory {
     return {
       id: 'part-id',
       segmentId: 'segment-id',
+      name: 'part',
       rank: 0,
       isNext: false,
       isOnAir: false,
@@ -83,6 +84,7 @@ export class TestEntityFactory {
       layer: 'layer-id',
       start: 0,
       executedAt: 0,
+      takenOffAirTimestamp: 0,
       isPlanned: true,
       lifespan: PieceLifespan.WITHIN_PART,
       ...piece,

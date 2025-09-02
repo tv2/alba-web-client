@@ -2,29 +2,29 @@
     <div class="loading-rundown">
         <span class="mb-4">Loading the rundown...</span>
         <a href="/">
-            <sofie-button>Go back to rundown overview</sofie-button>
+            <alba-button>Go back to rundown overview</alba-button>
         </a>
     </div>
 </ng-container>
 
 <ng-template #rundownLoaded>
     <ng-container *ngIf="rundown; else rundownRemoved">
-        <sofie-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
-        <sofie-rundown-header [rundown]="rundown" />
-        <sofie-on-air-details-panel [rundown]="rundown" />
-        <sofie-take-mode-status-bar [rundown]="rundown" />
+        <alba-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
+        <alba-rundown-header [rundown]="rundown" />
+        <alba-on-air-details-panel [rundown]="rundown" />
+        <alba-take-mode-status-bar [rundown]="rundown" />
         <div class="rundown-viewport">
-           <sofie-notification-popup-container *ngIf="shouldShowPopupNotifications" />
-           <sofie-rundown [rundown]="rundown" />
-           <sofie-notification-panel />
+           <alba-notification-popup-container *ngIf="shouldShowPopupNotifications" />
+           <alba-rundown [rundown]="rundown" />
+           <alba-notification-panel />
         </div>
-        <sofie-draggable-shelf *ngIf="shelfConfiguration?.shouldShowShelf" localStorageKey="producer-shelf">
-            <sofie-producer-shelf
+        <alba-draggable-shelf *ngIf="shelfConfiguration?.shouldShowShelf" localStorageKey="producer-shelf">
+            <alba-producer-shelf
                     [keyBindings]="keyBindings"
                     [keystrokes]="keystrokes"
                     [rundown]="rundown"
             />
-        </sofie-draggable-shelf>
+        </alba-draggable-shelf>
     </ng-container>
 </ng-template>
 
@@ -32,7 +32,7 @@
     <div class="loading-rundown" *ngIf="rundownWasRemoved; else rundownDoesNotExist">
         <span class="mb-4">Rundown was removed.</span>
         <a href="/">
-            <sofie-button>Go to rundowns</sofie-button>
+            <alba-button>Go to rundowns</alba-button>
         </a>
     </div>
 </ng-template>
@@ -41,7 +41,7 @@
     <div class="loading-rundown">
         <span class="mb-4">Rundown does not exist.</span>
         <a href="/">
-            <sofie-button>Go to rundowns</sofie-button>
+            <alba-button>Go to rundowns</alba-button>
         </a>
     </div>
 </ng-template>

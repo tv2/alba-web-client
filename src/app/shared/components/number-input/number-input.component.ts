@@ -3,7 +3,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { Icon, IconSize } from '../../enums/icon'
 
 @Component({
-  selector: 'sofie-number-input',
+  selector: 'alba-number-input',
   templateUrl: './number-input.component.html',
   styleUrls: ['number-input.component.scss'],
   providers: [

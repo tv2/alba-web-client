@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core'
 import { PanelLayoutConfiguration } from '../../models/panel-layout-configuration'
 import { PanelLayoutConfigurationStateService } from '../../services/panel-layout-configuration-state.service'
-import { SofieTableHeader } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader } from '../../../../shared/components/table/table.component'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { CreatePanelLayoutConfigurationDialogComponent } from '../create-panel-layout-configuration-dialog/create-panel-layout-configuration-dialog.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -10,7 +10,7 @@ import { EditPanelLayoutConfigurationDialogComponent } from '../edit-panel-layou
 import { PanelLayoutConfigurationParser } from '../../services/panel-layout-configuration-parser.service'
 
 @Component({
-  selector: 'sofie-panel-layout-configurations',
+  selector: 'alba-panel-layout-configurations',
   templateUrl: './panel-layout-configurations.component.html',
   styleUrls: ['./panel-layout-configurations.component.scss'],
 })
@@ -27,7 +27,7 @@ export class PanelLayoutConfigurationsComponent implements OnInit {
   public panelLayoutConfigurations: PanelLayoutConfiguration[] = []
   private nonDeletablePanelLayoutConfigurations: PanelLayoutConfiguration[] = []
 
-  public readonly headers: SofieTableHeader<PanelLayoutConfiguration>[] = [
+  public readonly headers: AlbaTableHeader<PanelLayoutConfiguration>[] = [
     {
       name: $localize`panel-layout-configuration.column-title.type-model`,
       sortCallback: (a: PanelLayoutConfiguration, b: PanelLayoutConfiguration): number => `${a.type}-${a.model}`.localeCompare(`${b.type}-${b.model}`),

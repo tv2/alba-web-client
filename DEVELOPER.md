@@ -80,8 +80,8 @@ An example could be a Segment component, which can be in either off-air or on-ai
 The default would be off-air and when changing to on-air the class `on-air` would be appended to the class list of the host element.
 ````html
 <!-- Off-air segment> -->
-<sofie-segment>...</sofie-segment>
+<alba-segment>...</alba-segment>
 
 <!-- On-air segment> -->
-<sofie-segment class="on-air">...</sofie-segment>
+<alba-segment class="on-air">...</alba-segment>
 ````

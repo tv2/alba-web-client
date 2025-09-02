@@ -195,8 +195,12 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private updateTriggerKeybindings(): void {
-    const actionTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithAction, ([trigger, action]) => this.createActionTriggerKeyBinding(action, trigger, this.rundown!.id))
-    const macroTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithMacro, ([trigger, macro]) => this.createMacroTriggerKeyBinding(macro, trigger, this.rundown!.id))
+    const rundownId: string | undefined = this.rundown?.id
+    if (!rundownId) {
+      return
+    }
+    const actionTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithAction, ([trigger, action]) => this.createActionTriggerKeyBinding(action, trigger, rundownId))
+    const macroTriggerKeybindings: KeyBinding[] = Array.from(this.triggersWithMacro, ([trigger, macro]) => this.createMacroTriggerKeyBinding(macro, trigger, rundownId))
     this.triggerKeyBindings = [...actionTriggerKeybindings, ...macroTriggerKeybindings]
   }
 
@@ -238,14 +242,15 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private getKeyBindingBackgroundColour(trigger: Trigger, action: Tv2Action): string {
-    if (action.metadata.playoutContent.type === PlayoutContentType.SPLIT_SCREEN) {
+    const playoutContentType: PlayoutContentType = action.metadata.playoutContent.type
+    if ([PlayoutContentType.SPLIT_SCREEN, PlayoutContentType.SPLIT_SCREEN_INPUT].includes(playoutContentType)) {
       return this.getBackgroundColorForSplitScreen(trigger, action)
     }
 
     if (trigger.data.overrideColor) {
       return trigger.data.overrideColor
     }
-    return this.getActionContentTypeBackgroundColor(action.metadata.playoutContent.type)
+    return this.getActionContentTypeBackgroundColor(playoutContentType)
   }
 
   private getActionContentTypeBackgroundColor(contentType: PlayoutContentType): string {
@@ -291,7 +296,7 @@ export class TriggerProducerKeyBindingService implements KeyBindingService {
   }
 
   private isInsertIntoSplitScreenAction(action: Tv2Action): action is Tv2InsertIntoSplitScreenAction {
-    return action.metadata.playoutContent.type === PlayoutContentType.SPLIT_SCREEN && 'insertedContentType' in action.metadata
+    return action.metadata.playoutContent.type === PlayoutContentType.SPLIT_SCREEN_INPUT && 'insertedContentType' in action.metadata
   }
 
   private onActionsChanged(): void {

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, HostListener, Input } from '@angular/core'
 
 @Component({
-  selector: 'sofie-countdown-label',
+  selector: 'alba-countdown-label',
   templateUrl: './countdown-label.component.html',
   styleUrls: ['./countdown-label.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

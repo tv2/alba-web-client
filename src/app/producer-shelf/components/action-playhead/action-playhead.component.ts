@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 
 @Component({
-  selector: 'sofie-action-playhead',
+  selector: 'alba-action-playhead',
   templateUrl: './action-playhead.component.html',
   styleUrls: ['./action-playhead.component.scss'],
 })

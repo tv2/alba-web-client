@@ -4,6 +4,7 @@ import { Invalidity } from './invalidity'
 
 export interface Part {
   readonly id: string
+  readonly name: string
   readonly rank: number
   readonly segmentId: string
   readonly isOnAir: boolean

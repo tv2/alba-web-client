@@ -1,14 +1,14 @@
 :host {
   display: inline-block;
   cursor: pointer;
-  color: var(--dark-gray-color);
+  color: var(--icon-button-color, var(--dark-gray-color));
   &:hover {
-    color: var(--black-color);
+    color: var(--icon-button-hover-color, var(--icon-button-color, var(--black-color)));
   }
 
   .disabled {
     cursor: default;
-    color: var(--gray-color);
+    color: var(--icon-button-disabled-color, var(icon-button-color, var(--gray-color)));
   }
 
   &:has(.disabled) {

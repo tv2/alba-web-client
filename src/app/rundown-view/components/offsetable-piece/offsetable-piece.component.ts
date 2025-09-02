@@ -1,11 +1,11 @@
 import { Component, ElementRef, HostBinding, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
 import { Subscription } from 'rxjs'
 import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
-import { Piece } from '../../../core/models/piece'
-import { Tv2Piece } from '../../../core/models/tv2-piece'
+import { Piece, PieceMetadata } from '../../../core/models/piece'
 import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
+import { PieceEntityService } from '../../../core/services/models/piece-entity.service'
 
 const LABEL_TEXT_INSET_IN_PIXELS: number = 14
 type AugmentedPiece = Piece & {
@@ -13,7 +13,7 @@ type AugmentedPiece = Piece & {
 }
 
 @Component({
-  selector: 'sofie-offsetable-piece',
+  selector: 'alba-offsetable-piece',
   templateUrl: './offsetable-piece.component.html',
   styleUrls: ['./offsetable-piece.component.scss'],
 })
@@ -36,6 +36,9 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   @Input()
   public postPlayheadDurationInMs: number
 
+  @Input()
+  public isParentPartOnAir: boolean = false
+
   @ViewChild('labelTextElement')
   public labelTextElement: ElementRef<HTMLSpanElement>
 
@@ -45,7 +48,10 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
   private mediaSubscription?: Subscription
 
-  constructor(private readonly mediaStateService: MediaStateService) {}
+  constructor(
+    private readonly pieceEntityService: PieceEntityService,
+    private readonly mediaStateService: MediaStateService
+  ) {}
 
   public ngOnChanges(changes: SimpleChanges): void {
     const pieceChange: SimpleChange | undefined = changes['piece']
@@ -81,8 +87,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   private doesPieceContainMedia(): boolean {
-    const piece: Tv2Piece = this.piece as Tv2Piece
-    return !!piece.metadata.sourceName
+    return !!(this.piece.metadata as PieceMetadata).sourceName
   }
 
   @HostBinding('style.left.px')
@@ -98,7 +103,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   private getDisplayDurationInMs(): number {
-    const durationInMs: number = this.piece.duration || this.getDurationForPieceWithNoEnding()
+    const durationInMs: number = this.pieceEntityService.getDuration(this.piece) || this.getDurationForPieceWithNoEnding()
     const playedDurationForPieceInMs: number = Math.max(0, this.playedDurationForPartInMs - this.piece.start - this.prePlayheadDurationInMs)
     return Math.max(0, durationInMs - playedDurationForPieceInMs)
   }
@@ -117,7 +122,8 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   public getDurationInMsSpendAfterLabelTextEnds(): number {
-    if (!this.piece.duration) {
+    const pieceDuration: number = this.pieceEntityService.getDuration(this.piece)
+    if (!pieceDuration) {
       return 0
     }
 
@@ -128,15 +134,15 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
     const labelTextDurationInMs: number = ((labelTextWidthInPixels + LABEL_TEXT_INSET_IN_PIXELS) * 1000) / this.pixelsPerSecond
     const playedDurationForPieceInMs: number = Math.max(0, this.playedDurationForPartInMs - this.piece.start)
-    if (labelTextDurationInMs > this.piece.duration) {
-      return -Math.min(0, this.piece.duration - playedDurationForPieceInMs)
+    if (labelTextDurationInMs > pieceDuration) {
+      return -Math.min(0, pieceDuration - playedDurationForPieceInMs)
     }
-    return Math.max(0, playedDurationForPieceInMs + labelTextDurationInMs - this.piece.duration)
+    return Math.max(0, playedDurationForPieceInMs + labelTextDurationInMs - pieceDuration)
   }
 
   public get pieceTypeModifierClass(): string {
-    const piece: Tv2Piece = this.piece as Tv2Piece
-    return [piece.metadata.playoutContent.type.toLowerCase().replace(/_/g, '-'), (piece.metadata.audioMode ?? Tv2AudioMode.FULL).toLowerCase().replace('_', '-')].join(' ')
+    const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
+    return [pieceMetadata.playoutContent.type.toLowerCase().replace(/_/g, '-'), (pieceMetadata.audioMode ?? Tv2AudioMode.FULL).toLowerCase().replace('_', '-')].join(' ')
   }
 
   public isMediaUnavailable(): boolean {
@@ -144,13 +150,12 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   public getPieceMediaSourceName(piece: Piece): string {
-    const tv2Piece: Tv2Piece = piece as Tv2Piece
-    return tv2Piece.metadata.sourceName ?? ''
+    return (piece.metadata as PieceMetadata).sourceName ?? ''
   }
 
   private updateMediaAvailabilityStatus(media: Media | undefined): void {
-    const piece: Tv2Piece = this.piece as Tv2Piece
-    if (!piece.metadata.sourceName) {
+    const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
+    if (!pieceMetadata.sourceName) {
       return
     }
     this.media = media

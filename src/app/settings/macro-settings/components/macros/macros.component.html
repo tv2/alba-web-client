@@ -1,28 +1,28 @@
-<sofie-card>
+<alba-card>
   <ng-container cardHeader>
     <span i18n>macro.card-header</span>
-    <sofie-spacer />
-    <sofie-button-group>
-      <sofie-button (click)="openCreateMacro()" i18n>global.create.label</sofie-button>
-      <sofie-json-export-button [data]="macros" [fileName]="macroFileName" />
-      <sofie-json-import-button (onUpload)="saveImportedMacros($event)" [validator]="validateMacros.bind(this)" />
-    </sofie-button-group>
+    <alba-spacer />
+    <alba-button-group>
+      <alba-button (click)="openCreateMacro()" i18n>global.create.label</alba-button>
+      <alba-json-export-button [data]="macros" [fileName]="macroFileName" />
+      <alba-json-import-button (onUpload)="saveImportedMacros($event)" [validator]="validateMacros.bind(this)" />
+    </alba-button-group>
   </ng-container>
 
-  <sofie-table [headers]="headers" [entities]="macros" [rowTemplate]="tableRowTemplate">
+  <alba-table [headers]="headers" [entities]="macros" [rowTemplate]="tableRowTemplate">
     <ng-template #tableRowTemplate let-macro="tableRowData">
       <td class="td-width">{{macro.name}}</td>
         <td class="text-right">
-            <sofie-button-group>
-                <sofie-icon-button (click)="openEditMacro(macro)" [icon]="Icon.PEN" [iconSize]="IconSize.M" />
-                <sofie-icon-button
+            <alba-button-group>
+                <alba-icon-button (click)="openEditMacro(macro)" [icon]="Icon.PEN" [iconSize]="IconSize.M" />
+                <alba-icon-button
                         [icon]="Icon.TRASH_CAN"
                         [iconSize]="IconSize.M"
                         i18n-tooltip tooltip="macros-page.delete-macro"
                         (click)="deleteMacro(macro)"
                 />
-            </sofie-button-group>
+            </alba-button-group>
         </td>
     </ng-template>
-  </sofie-table>
-</sofie-card>
+  </alba-table>
+</alba-card>

@@ -82,7 +82,9 @@ function createMockOfActionStateService(): ActionStateService {
 
 function createMockedEventSubscription(): EventSubscription {
   const mockedEventSubscription: EventSubscription = mock<EventSubscription>()
-  when(mockedEventSubscription.unsubscribe()).thenCall(() => {})
+  when(mockedEventSubscription.unsubscribe()).thenCall(() => {
+    return
+  })
 
   return instance(mockedEventSubscription)
 }
