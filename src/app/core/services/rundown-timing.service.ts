@@ -4,6 +4,7 @@ import { Segment } from '../models/segment'
 import { PartEntityService } from './models/part-entity.service'
 import { Part } from '../models/part'
 import { Injectable } from '@angular/core'
+import { Media } from '../../shared/services/media'
 
 @Injectable()
 export class RundownTimingService {
@@ -121,5 +122,13 @@ export class RundownTimingService {
       accumulatedStartOffsetInMs += expectedDurationsInMsForSegments[segment.id] ?? 0
     })
     return startOffsetsInMsForFutureSegments
+  }
+
+  public getRemainingDurationInMsForMedia(media: Media, timings: { startEpochTimestamp: number; currentEpochTime: number; cutOffDurationInMs: number }): number {
+    if (timings.startEpochTimestamp <= 0) {
+      return media.duration - timings.cutOffDurationInMs
+    }
+    const playedDurationInMs: number = Math.max(0, timings.currentEpochTime - timings.startEpochTimestamp)
+    return media?.duration - playedDurationInMs - timings.cutOffDurationInMs
   }
 }

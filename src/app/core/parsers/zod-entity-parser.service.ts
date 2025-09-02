@@ -52,11 +52,12 @@ export class ZodEntityParser implements EntityParser {
     id: zod.string().min(1),
     partId: zod.string().min(1),
     rundownId: zod.string().min(1),
-    name: zod.string().min(0),
+    name: zod.string(),
     layer: zod.string().min(1),
     start: zod.number(),
     duration: zod.number().optional(),
     executedAt: zod.number(),
+    takenOffAirTimestamp: zod.number(),
     isPlanned: zod.boolean(),
     createdFromActionId: zod.string().optional(),
     lifespan: zod.nativeEnum(PieceLifespan),
@@ -76,7 +77,7 @@ export class ZodEntityParser implements EntityParser {
 
   private readonly partParser = zod.object({
     id: zod.string().min(1),
-    name: zod.string().min(1),
+    name: zod.string(),
     rank: zod.number(),
     segmentId: zod.string().min(1),
     isOnAir: zod.boolean(),

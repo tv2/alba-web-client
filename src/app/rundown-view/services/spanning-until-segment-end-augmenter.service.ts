@@ -19,7 +19,7 @@ export class SpanningUntilSegmentEndAugmenter {
       if (!previousPart) {
         return augmentedParts.concat(part)
       }
-      const spanningPiecesFromPreviousPart: Piece[] = previousPart.pieces.filter(piece => piece.lifespan === PieceLifespan.SPANNING_UNTIL_SEGMENT_END)
+      const spanningPiecesFromPreviousPart: Piece[] = previousPart.pieces.filter(piece => piece.lifespan === PieceLifespan.SPANNING_UNTIL_SEGMENT_END && piece.takenOffAirTimestamp === 0)
       const spanningPieceFromPreviousPartByLayer: Record<string, Piece> = spanningPiecesFromPreviousPart.reduce((piecesByLayer: Record<string, Piece>, piece) => {
         const oldPiece: Piece | undefined = piecesByLayer[piece.layer]
         if (oldPiece && oldPiece.start > piece.start) {

@@ -851,6 +851,54 @@
       <trans-unit id="2323675912019058081" datatype="html">
         <source>inews-ingest-configuration.ingest-health-card-title</source>
       </trans-unit>
+      <trans-unit id="3390743384968311491" datatype="html">
+        <source>on-air-details-panel.segment-countdown.label</source>
+      </trans-unit>
+      <trans-unit id="5310850867976668728" datatype="html">
+        <source>on-air-details-panel.media-countdown.label</source>
+      </trans-unit>
+      <trans-unit id="5825386907582555118" datatype="html">
+        <source>on-air-details-panel.segment-timer.label</source>
+      </trans-unit>
+      <trans-unit id="6793027476465173538" datatype="html">
+        <source>on-air-details-panel.part-countdown.label</source>
+      </trans-unit>
+      <trans-unit id="976573974588573020" datatype="html">
+        <source>on-air-details-panel.end-words.label</source>
+      </trans-unit>
+      <trans-unit id="1713814278887673950" datatype="html">
+        <source>rundown-clock.active-segment.label</source>
+      </trans-unit>
+      <trans-unit id="1927612802870796962" datatype="html">
+        <source>rundown-clock.local-time.label</source>
+      </trans-unit>
+      <trans-unit id="2201704513026058076" datatype="html">
+        <source>rundown-clock.expected-end.label</source>
+      </trans-unit>
+      <trans-unit id="2203264700956146496" datatype="html">
+        <source>rundown-clock.rundown.label</source>
+      </trans-unit>
+      <trans-unit id="7509996367415910047" datatype="html">
+        <source>rundown-clock.next-part.label</source>
+      </trans-unit>
+      <trans-unit id="5523151000451262615" datatype="html">
+        <source>rundown-clock.active-part-count-down.label</source>
+      </trans-unit>
+      <trans-unit id="6405319418865367053" datatype="html">
+        <source>rundown-clock.gallery.label</source>
+      </trans-unit>
+      <trans-unit id="7007034535614934049" datatype="html">
+        <source>rundown-clock.segment-count-down.label</source>
+      </trans-unit>
+      <trans-unit id="7314052335181698024" datatype="html">
+        <source>rundown-clock.on-schedule-difference.label</source>
+      </trans-unit>
+      <trans-unit id="8413201732422184131" datatype="html">
+        <source>rundown-clock.media-count-down.label</source>
+      </trans-unit>
+      <trans-unit id="967106458120733048" datatype="html">
+        <source>rundown-clock.active-part.label</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

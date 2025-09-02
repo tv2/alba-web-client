@@ -84,6 +84,7 @@ export class TestEntityFactory {
       layer: 'layer-id',
       start: 0,
       executedAt: 0,
+      takenOffAirTimestamp: 0,
       isPlanned: true,
       lifespan: PieceLifespan.WITHIN_PART,
       ...piece,

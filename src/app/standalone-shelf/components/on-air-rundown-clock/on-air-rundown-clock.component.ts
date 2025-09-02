@@ -11,6 +11,8 @@ import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { Segment } from '../../../core/models/segment'
 
+const NON_BREAKING_SPACE: string = '\u00a0'
+
 // TODO: See if we can reduce duplication here and for on-air-details-panel.component.ts
 @Component({
   selector: 'alba-on-air-rundown-clock',
@@ -28,6 +30,7 @@ export class OnAirRundownClockComponent implements OnInit {
   protected remainingDurationInMsForRundown: number = 0
   protected remainingDurationInMsForOnAirSegment: number = 0
   protected remainingDurationInMsForOnAirPart: number = 0
+  protected negatedRemainingDurationInMsForActiveMedia: number | undefined = undefined
 
   protected onAirPartName: string = ''
   protected onAirPartPlayoutContentType: PlayoutContentType = PlayoutContentType.UNKNOWN
@@ -37,7 +40,7 @@ export class OnAirRundownClockComponent implements OnInit {
   protected nextPartPlayoutContentType: PlayoutContentType = PlayoutContentType.UNKNOWN
   protected isNextPartVoiceOver: boolean = false
 
-  protected onAirSegmentName: string = '&nbsp;'
+  protected onAirSegmentName: string = NON_BREAKING_SPACE
 
   private readonly logger: Logger
 
@@ -69,6 +72,7 @@ export class OnAirRundownClockComponent implements OnInit {
     this.localEpochTime = rundownTimingContext.currentEpochTime
     this.expectedEndEpochTime = rundownTimingContext.expectedEndEpochTimeForRundown
 
+    this.updateNegatedRemainingDurationForActiveMediaInMs(rundownTimingContext)
     this.updateOnAirSegmentAndPartInformation(rundownTimingContext)
     this.updateNextPartInformation()
   }
@@ -77,7 +81,7 @@ export class OnAirRundownClockComponent implements OnInit {
     const onAirSegment: Segment | undefined = this.onAirRundown.segments.find(segment => segment.id === rundownTimingContext.onAirSegmentId)
     const onAirPart: Part | undefined = onAirSegment?.parts.find(part => part.isOnAir)
 
-    this.onAirSegmentName = onAirSegment?.name ?? '&nbsp;'
+    this.onAirSegmentName = onAirSegment?.name ?? NON_BREAKING_SPACE
 
     if (!onAirPart) {
       this.onAirPartName = ''
@@ -111,6 +115,11 @@ export class OnAirRundownClockComponent implements OnInit {
     this.nextPartName = nextPart.name
     this.nextPartPlayoutContentType = this.getPlayoutContentTypeForPart(nextPart)
     this.isNextPartVoiceOver = this.hasPartVoiceOverAudio(nextPart)
+  }
+
+  private updateNegatedRemainingDurationForActiveMediaInMs(rundownTimingContext: RundownTimingContext): void {
+    const remainingDurationInMsForActiveMedia: number | undefined = rundownTimingContext.remainingDurationInMsForActiveMedia
+    this.negatedRemainingDurationInMsForActiveMedia = remainingDurationInMsForActiveMedia !== undefined ? -remainingDurationInMsForActiveMedia : undefined
   }
 
   private getPlayoutContentTypeForPart(part: Part): PlayoutContentType {

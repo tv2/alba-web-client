@@ -5,6 +5,7 @@ import { Piece, PieceMetadata } from '../../../core/models/piece'
 import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
+import { PieceEntityService } from '../../../core/services/models/piece-entity.service'
 
 const LABEL_TEXT_INSET_IN_PIXELS: number = 14
 type AugmentedPiece = Piece & {
@@ -47,7 +48,10 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
   private mediaSubscription?: Subscription
 
-  constructor(private readonly mediaStateService: MediaStateService) {}
+  constructor(
+    private readonly pieceEntityService: PieceEntityService,
+    private readonly mediaStateService: MediaStateService
+  ) {}
 
   public ngOnChanges(changes: SimpleChanges): void {
     const pieceChange: SimpleChange | undefined = changes['piece']
@@ -99,7 +103,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   private getDisplayDurationInMs(): number {
-    const durationInMs: number = this.piece.duration || this.getDurationForPieceWithNoEnding()
+    const durationInMs: number = this.pieceEntityService.getDuration(this.piece) || this.getDurationForPieceWithNoEnding()
     const playedDurationForPieceInMs: number = Math.max(0, this.playedDurationForPartInMs - this.piece.start - this.prePlayheadDurationInMs)
     return Math.max(0, durationInMs - playedDurationForPieceInMs)
   }
@@ -118,7 +122,8 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   }
 
   public getDurationInMsSpendAfterLabelTextEnds(): number {
-    if (!this.piece.duration) {
+    const pieceDuration: number = this.pieceEntityService.getDuration(this.piece)
+    if (!pieceDuration) {
       return 0
     }
 
@@ -129,10 +134,10 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
     const labelTextDurationInMs: number = ((labelTextWidthInPixels + LABEL_TEXT_INSET_IN_PIXELS) * 1000) / this.pixelsPerSecond
     const playedDurationForPieceInMs: number = Math.max(0, this.playedDurationForPartInMs - this.piece.start)
-    if (labelTextDurationInMs > this.piece.duration) {
-      return -Math.min(0, this.piece.duration - playedDurationForPieceInMs)
+    if (labelTextDurationInMs > pieceDuration) {
+      return -Math.min(0, pieceDuration - playedDurationForPieceInMs)
     }
-    return Math.max(0, playedDurationForPieceInMs + labelTextDurationInMs - this.piece.duration)
+    return Math.max(0, playedDurationForPieceInMs + labelTextDurationInMs - pieceDuration)
   }
 
   public get pieceTypeModifierClass(): string {
@@ -150,7 +155,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
   private updateMediaAvailabilityStatus(media: Media | undefined): void {
     const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
-    if (pieceMetadata.sourceName) {
+    if (!pieceMetadata.sourceName) {
       return
     }
     this.media = media

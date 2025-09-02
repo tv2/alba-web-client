@@ -47,18 +47,18 @@
       }
 
       .box.filled {
-          padding: 3vmin 1vmin;
+          padding: 2vmin 1vmin;
           background-color: rgba(0,0,0,0.8);
       }
 
       .box .label {
           opacity: 0.8;
           text-transform: uppercase;
-          font-size: 2.5vmin;
+          font-size: 2.8vmin;
       }
 
       .box .value {
-          font-size: 3.3vmin;
+          font-size: 4vmin;
           color: white;
           white-space: nowrap;
           overflow: hidden;
@@ -152,7 +152,7 @@
 <body>
 <div id="root" class="root"></div>
 
-<script language="javascript" type="text/javascript">
+<script type="text/javascript">
   window['update'] = () => {}
   window['play'] = () => {}
   window['next'] = () => {}
@@ -160,6 +160,17 @@
   window['remove'] = () => {}
 
   const host = window.location.host
+  const apiBaseUrl = host + '/api'
+  const websocketBaseUrl = host + '/events'
+
+  // For local development:
+  // const host = window.location.hostname
+  // const apiBaseUrl = host + ':3005/api'
+  // const websocketBaseUrl = host + ':3006'
+
+
+  let root
+  let timeService
 
   window.addEventListener('DOMContentLoaded', () => {
     root = document.getElementById('root')
@@ -175,7 +186,9 @@
       this.isUpdating = false
       this.queue = []
       this.timeFormatter = new TimerPipe()
-      this.rundownTimingService = new RundownTimingService()
+      this.eventObserver = new EventObserver()
+      this.mediaStateService = new MediaStateService(new HttpMediaService(), new MediaEventObserver(this.eventObserver))
+      this.rundownTimingService = new RundownTimingService(this.mediaStateService)
     }
 
     async initialize() {
@@ -183,14 +196,13 @@
         this.webSocket.close()
         this.webSocket = undefined
       }
-      this.webSocket = this.createWebSocket(`ws://${host}/events`)
+      this.webSocket = this.createWebSocket(`ws://${websocketBaseUrl}`)
 
       timeService.setEmitNtpEventCallback(timestamp => this.webSocket.send(JSON.stringify({ type: 'NTP', timestamp })))
 
       const activeRundownId = await this.getActiveRundownId()
       if (activeRundownId) {
         this.activeRundown = await this.fetchRundown(activeRundownId)
-        window.rundown = this.activeRundown
       }
 
       this.systemName = await this.getSystemName()
@@ -198,7 +210,7 @@
       setInterval(() => {
         this.computeTimings()
         this.render()
-      }, 400)
+      }, 200)
     }
 
     createWebSocket(url) {
@@ -220,7 +232,7 @@
     }
 
     async getActiveRundownId() {
-      const basicRundownsResult = await (await fetch(`http://${host}/api/rundowns/basic`)).json()
+      const basicRundownsResult = await (await fetch(`http://${apiBaseUrl}/rundowns/basic`)).json()
       const activeBasicRundown = basicRundownsResult.data.find(rundown => rundown.mode !== 'INACTIVE')
       if (!activeBasicRundown) {
         return
@@ -229,13 +241,13 @@
     }
 
     async fetchRundown(rundownId) {
-      const response = await fetch(`http://${host}/api/rundowns/${rundownId}`)
+      const response = await fetch(`http://${apiBaseUrl}/rundowns/${rundownId}`)
       const jsonResponse = await response.json()
       return jsonResponse.data
     }
 
     async getSystemName() {
-      const response = await fetch(`http://${host}/api/systemInformation`)
+      const response = await fetch(`http://${apiBaseUrl}/systemInformation`)
       const jsonResponse = await response.json()
       return jsonResponse.data.name
     }
@@ -249,12 +261,15 @@
       if (this.isUpdating || this.queue.length === 0) {
         return
       }
-      const lastChangeOfActiveRundownEventIndex = [...this.queue].reverse().findIndex(event => event.type === 'ACTIVATED' || event.type === 'DEACTIVATED')
+      const reversedLastChangeOfActiveRundownIndex = [...this.queue].reverse().findIndex(event => event.type === 'ACTIVATED' || event.type === 'DEACTIVATED')
+      const lastChangeOfActiveRundownEventIndex = reversedLastChangeOfActiveRundownIndex >= 0 ? this.queue.length - reversedLastChangeOfActiveRundownIndex - 1 : -1
       const typedEvent = lastChangeOfActiveRundownEventIndex >= 0 ? this.queue[lastChangeOfActiveRundownEventIndex] : this.queue.pop()
-      if (lastChangeOfActiveRundownEventIndex) {
+      if (lastChangeOfActiveRundownEventIndex >= 0) {
         this.queue.splice(lastChangeOfActiveRundownEventIndex, 1)
       }
-      this.queue = this.queue.filter(event => event.type !== 'NTP')
+      const mediaUpdates = this.queue.filter(event => this.isMediaEvent(event))
+      mediaUpdates.forEach((mediaEvent) => this.eventObserver.emitEvent(mediaEvent))
+      this.queue = this.queue.filter(event => event.type !== 'NTP' && !this.isMediaEvent(event))
       this.isUpdating = true
       try {
         if (typedEvent.type === 'ACTIVATED') {
@@ -273,8 +288,12 @@
         this.render()
       } finally {
         this.isUpdating = false
-        this.executeTypedEventQueue()
+        setTimeout(() => this.executeTypedEventQueue(), 0)
       }
+    }
+
+    isMediaEvent(event) {
+      return new Array(Object.values(MediaEventType)).some(type => type === event.type)
     }
 
     computeTimings() {
@@ -297,6 +316,7 @@
         remainingDurationInMsForRundown,
         currentEpochTime
       )
+      const remainingDurationInMsForActiveMedia = this.rundownTimingService.getRemainingDurationOfActiveMedia(this.activeRundown, currentEpochTime)
 
       const onAirSegment = this.activeRundown.segments.find(segment => segment.isOnAir)
       const onAirPart = onAirSegment ? onAirSegment.parts.find(part => part.isOnAir) : undefined
@@ -305,6 +325,7 @@
       this.remainingDurationInMsForOnAirPart = onAirPart ? this.rundownTimingService.getRemainingDurationInMsForOnAirPart(this.activeRundown, onAirPart, currentEpochTime) : 0
       this.currentEpochTime = currentEpochTime
       this.expectedEndEpochTimeForRundown = expectedEndEpochTimeForRundown
+      this.negatedRemainingDurationInMsForActiveMedia = remainingDurationInMsForActiveMedia ? -1 * remainingDurationInMsForActiveMedia : undefined
       this.totalDiff = currentEpochTime + remainingDurationInMsForRundown - expectedEndEpochTimeForRundown
     }
 
@@ -349,7 +370,7 @@
 
   </div>
 
-  <div class="stack ">
+  <div class="stack">
 
     ${ this.activeRundown ? `<div class="box filled large bordered${this.totalDiff > 0 ? ' filled-overtime' : ''}">
       <div class="label">Total diff</div>
@@ -361,9 +382,16 @@
       <div class="value">${ onAirSegment ? onAirSegment.name : '&nbsp;' }</div>
     </div>
 
-    <div class="box filled large bordered">
-      <div class="label">Segment count down</div>
-      <div class="value${this.remainingDurationInMsForOnAirSegment > 0 ? ' overtime' : ''}" >${ this.timeFormatter.transform(this.remainingDurationInMsForOnAirSegment, '#+HH?:mm:ss') }</div>
+    <div class="row">
+      <div class="box filled large bordered">
+        <div class="label">Segment count down</div>
+        <div class="value${this.remainingDurationInMsForOnAirSegment > 0 ? ' overtime' : ''}" >${ this.timeFormatter.transform(this.remainingDurationInMsForOnAirSegment, '#+HH?:mm:ss') }</div>
+      </div>
+
+      <div class="box filled large bordered">
+        <div class="label">Media count down</div>
+        ${this.negatedRemainingDurationInMsForActiveMedia !== undefined ? `<div class="value${this.negatedRemainingDurationInMsForActiveMedia > 0 ? ' overtime' : ''}" >${ this.timeFormatter.transform(this.negatedRemainingDurationInMsForActiveMedia, '#+HH?:mm:ss') }</div>` : ''}
+      </div>
     </div>
 
   </div>
@@ -482,7 +510,6 @@
     updateTimeOffsetsAndTimeDrift(newTimeOffsetInMs) {
       this.timeOffsetsInMs = this.timeOffsetsInMs.concat(newTimeOffsetInMs).slice(-MAX_NTP_TIME_OFFSET_SAMPLE_SIZE)
       this.timeDriftInMs = this.timeOffsetsInMs.reduce((timeDriftSumInMs, timeOffsetInMs) => timeDriftSumInMs + timeOffsetInMs, 0) / Math.max(this.timeOffsetsInMs.length, 1)
-      console.log(this.timeDriftInMs)
     }
 
     requestNtpSamples(sampleSize) {
@@ -494,9 +521,43 @@
     }
   }
 
+
+   const Tv2OutputLayer = {
+      PROGRAM: 'PROGRAM',
+      SECONDARY: 'SECONDARY',
+      JINGLE: 'JINGLE',
+      OVERLAY: 'OVERLAY',
+      AUXILIARY: 'AUXILIARY',
+      MANUS: 'MANUS',
+      AUDIO: 'AUDIO',
+  }
+  const PlayoutContentType = {
+    CAMERA: 'CAMERA',
+    REMOTE: 'REMOTE',
+    REPLAY: 'REPLAY',
+    SPLIT_SCREEN: 'SPLIT_SCREEN',
+    SPLIT_SCREEN_INPUT: 'SPLIT_SCREEN_INPUT',
+    GRAPHICS: 'GRAPHICS',
+    OVERLAY_GRAPHICS: 'OVERLAY_GRAPHICS',
+    VIDEO_CLIP: 'VIDEO_CLIP',
+    VOICE_OVER: 'VOICE_OVER',
+    JINGLE: 'JINGLE',
+    AUDIO: 'AUDIO',
+    MANUS: 'MANUS',
+    TRANSITION: 'TRANSITION',
+    COMMAND: 'COMMAND',
+    ROBOT: 'ROBOT',
+    PLACEHOLDER: 'PLACEHOLDER',
+    RECALLED: 'RECALLED',
+    DOWNSTREAM_KEYER: 'DOWNSTREAM_KEYER',
+    UNKNOWN: 'UNKNOWN',
+  }
+  const VIDEO_CLIP_DURATION_CUT_OFF_IN_MS = 5000 // This is a hardcoded value decided by TV2 to subtract from the remaining duration of video clips.
+
   class RundownTimingService {
-    constructor() {
+    constructor(mediaStateService) {
       this.partEntityService = new PartEntityService
+      this.mediaStateService = mediaStateService
     }
 
     getExpectedDurationInMsForSegments(rundown) {
@@ -612,6 +673,41 @@
     getRemainingDurationInMsForOnAirPart(rundown, onAirPart, currentEpochTime) {
       const playedDurationInMsForOnAirPart = this.getPlayedDurationInMsForOnAirPart(rundown, currentEpochTime)
       return playedDurationInMsForOnAirPart - this.partEntityService.getExpectedDuration(onAirPart)
+    }
+
+    getRemainingDurationOfActiveMedia(rundown, currentEpochTime) {
+      const onAirSegment = rundown.segments.find(segment => segment.isOnAir)
+      if (!onAirSegment) {
+        return
+      }
+
+      const onAirPart = onAirSegment.parts.find(part => part.isOnAir)
+      if (!onAirPart) {
+        return
+      }
+
+      const onAirVideoClipPiece = this.findVideoClipPieceOnOutputLayer(onAirPart.pieces, Tv2OutputLayer.PROGRAM)
+      if (onAirVideoClipPiece) {
+        return this.getRemainingDurationOfMediaFromPiece(onAirVideoClipPiece, currentEpochTime)
+      }
+
+      const auxiliaryVideoClipPiece = this.findVideoClipPieceOnOutputLayer(rundown.infinitePieces, Tv2OutputLayer.AUXILIARY)
+      if (auxiliaryVideoClipPiece) {
+        return this.getRemainingDurationOfMediaFromPiece(auxiliaryVideoClipPiece, currentEpochTime)
+      }
+    }
+
+    findVideoClipPieceOnOutputLayer(pieces, outputLayer) {
+      return pieces.find(piece => piece.metadata && piece.metadata.outputLayer === outputLayer && piece.metadata.playoutContent.type === PlayoutContentType.VIDEO_CLIP)
+    }
+
+    getRemainingDurationOfMediaFromPiece(piece, currentEpochTime) {
+      const sourceName = piece.metadata ? piece.metadata.sourceName + '' : ''
+      const media = this.mediaStateService.getMedia(sourceName)
+      const pieceExecutedAt = piece.executedAt ? piece.executedAt : 0
+      const timeElapsedSinceExecutionOfPiece = currentEpochTime - pieceExecutedAt
+      const mediaDurationInMs = media ? media.duration : 0
+      return mediaDurationInMs - timeElapsedSinceExecutionOfPiece - VIDEO_CLIP_DURATION_CUT_OFF_IN_MS
     }
   }
 
@@ -807,6 +903,98 @@
       default: {
         return ''
       }
+    }
+  }
+
+  class MediaStateService {
+    constructor(
+      mediaService,
+      mediaEventObserver,
+    ) {
+      this.mediaService = mediaService
+      this.mediaEventObserver = mediaEventObserver
+
+      this.cachedMedia = new Map()
+      this.subscriptions = []
+
+      this.mediaService.getAllMedia()
+        .then(mediaAssets => mediaAssets.forEach(media => this.updateMedia(media)))
+        .catch(error => console.warn(`Failed while fetching all media from server`, error))
+      this.subscribeToEvents()
+    }
+
+    updateMedia(media) {
+      this.cachedMedia.set(this.getMediaIdentifier(media.sourceName), media)
+    }
+
+    getMediaIdentifier(sourceName) {
+      return sourceName.toUpperCase()
+    }
+
+    subscribeToEvents() {
+      this.subscriptions.push(this.mediaEventObserver.subscribeToMediaCreated(event => this.updateMedia(event.media)))
+      this.subscriptions.push(this.mediaEventObserver.subscribeToMediaUpdated(event => this.updateMedia(event.media)))
+      this.subscriptions.push(this.mediaEventObserver.subscribeToMediaDeleted(event => this.deleteMedia(event.mediaId)))
+    }
+
+    deleteMedia(mediaId) {
+      this.mediaService.deleteMedia(mediaId)
+    }
+
+    getMedia(sourceName) {
+      return this.cachedMedia.get(this.getMediaIdentifier(sourceName))
+    }
+
+    getAllMedia() {
+      return new Array(this.cachedMedia.values())
+    }
+  }
+
+  const MediaEventType = {
+    MEDIA_CREATED: 'MEDIA_CREATED',
+    MEDIA_UPDATED: 'MEDIA_UPDATED',
+    MEDIA_DELETED: 'MEDIA_DELETED',
+  }
+  class HttpMediaService {
+    getAllMedia() {
+      return fetch(`http://${apiBaseUrl}/media`)
+        .then(response => response.json())
+        .then(response => response.data)
+    }
+  }
+
+  class MediaEventObserver {
+    constructor(eventObserver) {
+      this.eventObserver = eventObserver
+    }
+
+    subscribeToMediaCreated(onCreated) {
+      return this.eventObserver.subscribe(MediaEventType.MEDIA_CREATED, onCreated)
+    }
+
+    subscribeToMediaUpdated(onUpdated) {
+      return this.eventObserver.subscribe(MediaEventType.MEDIA_UPDATED, onUpdated)
+    }
+
+    subscribeToMediaDeleted(onDeleted) {
+      return this.eventObserver.subscribe(MediaEventType.MEDIA_DELETED, onDeleted)
+    }
+  }
+
+  class EventObserver {
+    constructor() {
+      this.listeners = {}
+    }
+
+    subscribe(topic, listener) {
+      if (!this.listeners[topic]) {
+        this.listeners[topic] = []
+      }
+      this.listeners[topic].push(listener)
+    }
+
+    emitEvent(event) {
+      this.listeners[event.type].forEach((listener) => listener(event))
     }
   }
 </script>

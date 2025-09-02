@@ -12,6 +12,7 @@ export interface Piece {
   readonly start: number
   readonly duration?: number
   readonly executedAt: number
+  readonly takenOffAirTimestamp: number
   readonly isPlanned: boolean
   readonly createdFromActionId?: string
   readonly lifespan: PieceLifespan

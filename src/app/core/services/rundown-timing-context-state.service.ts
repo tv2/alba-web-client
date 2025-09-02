@@ -7,9 +7,14 @@ import { Injectable } from '@angular/core'
 import { Segment } from '../models/segment'
 import { RundownMode } from '../enums/rundown-mode'
 import { TimeService } from '../abstractions/time-service'
+import { RundownEntityService } from './models/rundown-entity.service'
+import { Piece } from '../models/piece'
+import { Media } from '../../shared/services/media'
+import { MediaStateService } from '../../shared/services/media-state.service'
 
 const HIGH_RESOLUTION_INTERVAL_DURATION_IN_MS: number = Math.floor(1000 / 30)
 const LOW_RESOLUTION_INTERVAL_DURATION_IN_MS: number = Math.floor(1000 / 4)
+const VIDEO_CLIP_DURATION_CUT_OFF_IN_MS: number = 5000 // This is a hardcoded value decided by TV2 to subtract from the remaining duration of video clips.
 
 @Injectable()
 export class RundownTimingContextStateService {
@@ -19,9 +24,11 @@ export class RundownTimingContextStateService {
   private readonly rundownTimingContextSubjects: Map<string, BehaviorSubject<RundownTimingContext>> = new Map()
 
   constructor(
+    private readonly rundownEntityService: RundownEntityService,
     private readonly rundownStateService: RundownStateService,
     private readonly rundownTimingService: RundownTimingService,
-    private readonly timeService: TimeService
+    private readonly timeService: TimeService,
+    private readonly mediaStateService: MediaStateService
   ) {
     this.onTimeTick()
   }
@@ -57,6 +64,7 @@ export class RundownTimingContextStateService {
       remainingDurationInMsForRundown,
       currentEpochTime
     )
+    const remainingDurationInMsForActiveMedia: number | undefined = this.getRemainingDurationOfActiveVideoClipInMs(rundown, currentEpochTime)
     const rundownTimingContext: RundownTimingContext = {
       ...previousRundownTimingContext,
       currentEpochTime,
@@ -66,6 +74,7 @@ export class RundownTimingContextStateService {
       playedDurationInMsForOnAirSegment,
       durationInMsSpentInOnAirSegment,
       remainingDurationInMsForRundown,
+      remainingDurationInMsForActiveMedia,
     }
     rundownTimingContextSubject.next(rundownTimingContext)
   }
@@ -170,6 +179,7 @@ export class RundownTimingContextStateService {
       currentEpochTime
     )
     const startOffsetsInMsFromNextCursorForSegments: Record<string, number> = this.rundownTimingService.getStartOffsetsInMsFromNextCursorForSegments(rundown, expectedDurationsInMsForSegments)
+    const remainingDurationInMsForActiveMedia: number | undefined = this.getRemainingDurationOfActiveVideoClipInMs(rundown, currentEpochTime)
     const rundownTimingContext: RundownTimingContext = {
       onAirSegmentId: onAirSegment?.id,
       currentEpochTime,
@@ -182,8 +192,26 @@ export class RundownTimingContextStateService {
       playedDurationInMsForOnAirPart,
       expectedDurationsInMsForSegments,
       startOffsetsInMsFromNextCursorForSegments,
+      remainingDurationInMsForActiveMedia,
     }
     rundownTimingContextSubject.next(rundownTimingContext)
     this.rundowns.set(rundown.id, rundown)
+  }
+
+  private getRemainingDurationOfActiveVideoClipInMs(rundown: Rundown, currentEpochTime: number): number | undefined {
+    const activeVideoClipPiece: Piece | undefined = this.rundownEntityService.getActiveVideoClipPiece(rundown)
+    if (!activeVideoClipPiece) {
+      return
+    }
+
+    const videoClipMedia: Media | undefined = this.mediaStateService.getMedia(activeVideoClipPiece.metadata?.sourceName ?? '')
+    if (!videoClipMedia) {
+      return
+    }
+    return this.rundownTimingService.getRemainingDurationInMsForMedia(videoClipMedia, {
+      startEpochTimestamp: activeVideoClipPiece.executedAt,
+      currentEpochTime,
+      cutOffDurationInMs: VIDEO_CLIP_DURATION_CUT_OFF_IN_MS,
+    })
   }
 }
