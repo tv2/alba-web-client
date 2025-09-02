@@ -14,7 +14,7 @@ const SHORTCUT_KEYS_MAPPINGS: Record<string, string> = {
 }
 
 @Component({
-  selector: 'sofie-keyboard-input',
+  selector: 'alba-keyboard-input',
   templateUrl: './keyboard-input.component.html',
   styleUrls: ['./keyboard-input.component.scss'],
   providers: [
@@ -55,7 +55,7 @@ export class KeyboardInputComponent implements ControlValueAccessor {
       return
     }
 
-    this.value = this.isFirstKeyAfterFocus ? [keyCode] : [...this.value!, keyCode]
+    this.value = this.isFirstKeyAfterFocus ? [keyCode] : [...(this.value ?? []), keyCode]
     this.isFirstKeyAfterFocus = false
 
     this.onChangeCallback?.(this.value)

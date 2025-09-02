@@ -8,5 +8,5 @@ export const environment: Environment = {
   apiBaseUrl: `${window.location.origin}/tv2-server/api`,
   logLevel: LogLevel.INFO,
   eventStreamUrl: `ws://${window.location.hostname}/tv2-server/ws`,
-  sofieBaseUrl: `http://${SOFIE_CORE_SUBDOMAIN}.${window.location.hostname}`,
+  sofieCoreBaseUrl: `http://${SOFIE_CORE_SUBDOMAIN}.${window.location.hostname}`,
 }

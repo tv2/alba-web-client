@@ -1,12 +1,12 @@
-<sofie-row class="mb-3">
+<alba-row class="mb-3">
   <form [formGroup]="triggerForm" class="left-container">
     <div [formGroupName]="'data'">
       <div class="relative">
-        <sofie-text-input
+        <alba-text-input
           i18n-label
           label="global.label"
           [formControlName]="'label'" />
-        <sofie-icon-button
+        <alba-icon-button
         [icon]="Icon.KEYBOARD"
         [iconSize]="IconSize.L"
         (click)="toggleKeyboardVisibility()"
@@ -14,7 +14,7 @@
         class="keyboard-icon"
         />
         <div class="triangle" *ngIf="isKeyboardVisible"></div>
-        <sofie-keyboard-input
+        <alba-keyboard-input
           [isRequired]="true"
           i18n-label
           label="triggers.shortcut.label"
@@ -23,20 +23,20 @@
           errorMessage="triggers.shortcut.error"
         />
       </div>
-      <sofie-spacer />
+      <alba-spacer />
       <div *ngIf="isKeyboardVisible" #floatingKeyboard class="floating-keyboard">
-        <sofie-virtual-keyboard class="sofie-virtual-keyboard"
+        <alba-virtual-keyboard class="alba-virtual-keyboard"
           (keyPressed)="updateKeys($event)"
           [keyBindings]="keyBindings"
           [keystrokes]="keystrokes" />
       </div>
-      <sofie-keyboard-input
+      <alba-keyboard-input
         i18n-label
         label="triggers.physical-mapping.label"
         [formControlName]="'mappedToKeys'"
         i18n-helpText
         helpText="triggers.physical-mapping-help.tooltip" />
-      <sofie-color-picker
+      <alba-color-picker
         i18n-label
         label="triggers.override-color.label"
         i18n-placeholder
@@ -44,7 +44,7 @@
         i18n-helpText
         helpText="triggers.override-color.help-text"
         [formControlName]="'overrideColor'" />
-      <sofie-select
+      <alba-select
         i18n-label
         label="triggers.trigger-on.label"
         [formControlName]="'triggerOn'"
@@ -53,13 +53,13 @@
         i18n-errorMessage
         errorMessage="triggers.trigger-on.error" />
 
-      <sofie-button-group class="action-macro-selector-button-group">
-        <sofie-button (click)="switchToSelectAction()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.ACTION ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-action.selector-button</sofie-button>
-        <sofie-button (click)="switchToSelectMacro()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.MACRO ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-macro.selector-button</sofie-button>
-      </sofie-button-group>
+      <alba-button-group class="action-macro-selector-button-group">
+        <alba-button (click)="switchToSelectAction()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.ACTION ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-action.selector-button</alba-button>
+        <alba-button (click)="switchToSelectMacro()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.MACRO ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-macro.selector-button</alba-button>
+      </alba-button-group>
 
       <ng-container [ngSwitch]="keyboardMappingTypeBeingSelected">
-        <sofie-action-picker
+        <alba-action-picker
             *ngSwitchCase="KeyboardMappingType.ACTION"
             i18n-label label="edit-trigger.select-action.label"
             i18n-placeholder placeholder="edit-trigger.select-action.placeholder"
@@ -67,7 +67,7 @@
             [actionArgumentsFormControl]="getActionArgumentsFormControl()"
             [isRequired]="true"
         />
-        <sofie-macro-picker
+        <alba-macro-picker
             *ngSwitchCase="KeyboardMappingType.MACRO"
             i18n-label label="edit-trigger.select-macro.label"
             i18n-placeholder placeholder="edit-trigger.select-macro.placeholder"
@@ -77,13 +77,13 @@
       </ng-container>
     </div>
   </form>
-</sofie-row>
-<sofie-button-group>
-  <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
-  <sofie-spacer />
+</alba-row>
+<alba-button-group>
+  <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
+  <alba-spacer />
 
-  <sofie-button *ngIf="!keyboardMapping" (click)="saveAndRemainOpen()" type="STANDARD" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n
-    >common.save-and-create-new</sofie-button
+  <alba-button *ngIf="!keyboardMapping" (click)="saveAndRemainOpen()" type="STANDARD" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n
+    >common.save-and-create-new</alba-button
   >
-  <sofie-button (click)="saveAndClose()" [type]="'PRIMARY'" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</sofie-button>
-</sofie-button-group>
+  <alba-button (click)="saveAndClose()" [type]="'PRIMARY'" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</alba-button>
+</alba-button-group>

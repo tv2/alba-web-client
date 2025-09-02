@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 
 @Component({
-  selector: 'sofie-empty-table',
+  selector: 'alba-empty-table',
   templateUrl: './empty-table.component.html',
   styleUrls: ['./empty-table.component.scss'],
 })

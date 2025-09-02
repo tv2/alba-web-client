@@ -1,28 +1,28 @@
 <form class="edit-panel-layout-configuration-container" [formGroup]="form">
   <div class="panel-section p-3 pt-1">
-    <sofie-row class="center">
+    <alba-row class="center">
       <span>
         {{panelLayoutConfiguration.type}} - {{panelLayoutConfiguration.model}}
       </span>
       <span class="ps-3 pe-1" i18n>edit-panel-layout-configuration.name.label</span>
-      <sofie-text-input [formControlName]="'name'" [placeholder]="'Name'" [isRequired]="true"/>
-      <sofie-spacer />
+      <alba-text-input [formControlName]="'name'" [placeholder]="'Name'" [isRequired]="true"/>
+      <alba-spacer />
       <span class="ps-3 pe-1" i18n>edit-panel-layout-configuration.modifier-select.label</span>
-      <sofie-multi-select
+      <alba-multi-select
           i18n-placeholder placeholder="edit-panel-layout-configuration.modifier-select.placeholder"
           [options]="modifierOptions"
           (onChange)="updateSelectedModifierIds($event)"
       />
-    </sofie-row>
+    </alba-row>
     <ng-container [ngSwitch]="panelLayoutConfiguration.type">
       <ng-container *ngSwitchCase="PanelType.SKAARHOJ" [ngSwitch]="panelLayoutConfiguration.model">
-        <sofie-skaarhoj-mk48-panel
+        <alba-skaarhoj-mk48-panel
             *ngSwitchCase="SkaarhojModel.MK48"
             [panelInputConfigurations]="getPanelInputConfigurations()"
             [activeModifierIds]="selectedModifierIds"
             (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
         />
-        <sofie-skaarhoj-mkt1a-panel
+        <alba-skaarhoj-mkt1a-panel
             *ngSwitchCase="SkaarhojModel.MKT1A"
             [panelInputConfigurations]="getPanelInputConfigurations()"
             [activeModifierIds]="selectedModifierIds"
@@ -30,11 +30,11 @@
         />
       </ng-container>
     </ng-container>
-    <sofie-button-group class="mt-3">
-      <sofie-button (click)="cancel()" i18n>global.close.button</sofie-button>
-      <sofie-spacer />
-      <sofie-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</sofie-button>
-    </sofie-button-group>
+    <alba-button-group class="mt-3">
+      <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
+      <alba-spacer />
+      <alba-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</alba-button>
+    </alba-button-group>
   </div>
-  <sofie-panel-input-configuration-section [panelInputConfigurationForm]="selectedPanelInputFormGroup" [parentForm]="form" />
+  <alba-panel-input-configuration-section [panelInputConfigurationForm]="selectedPanelInputFormGroup" [parentForm]="form" />
 </form>

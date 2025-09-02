@@ -4,8 +4,8 @@
   background-color: var(--attention-color);
   color: var(--black-color);
 
-  sofie-icon-button {
-    color: var(--black-color);
+  alba-icon-button {
+    --icon-button-color: var(--black-color);
   }
 
   .label {

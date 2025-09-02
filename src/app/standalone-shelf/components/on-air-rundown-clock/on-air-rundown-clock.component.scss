@@ -1,0 +1,78 @@
+:host {
+  --text-color: var(--white-color);
+  display: flex;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1vmin 4vmin;
+  background-color: var(--dark-color);
+  color: var(--text-color);
+
+  .box {
+    display: block;
+    margin: 0.8vmin;
+    text-align: center;
+    border-radius: 1.5vmin;
+    overflow-x: hidden;
+    transition: background-color .2s;
+
+    &.filled {
+      padding: 2vmin 1vmin;
+      background-color: var(--black-color-with-alpha);
+    }
+
+    .label {
+      opacity: 0.8;
+      text-transform: uppercase;
+      font-size: 2.8vmin;
+    }
+
+    .value {
+      font-size: 4vmin;
+      color: var(--white-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color .2s;
+    }
+
+    &.bordered {
+      border: 0.6vmin solid var(--dark-gray-color);
+    }
+
+    &.large {
+      .label {
+        font-size: 3.5vmin;
+      }
+
+      .value {
+        font-size: 6vmin;
+      }
+    }
+  }
+
+  .stack {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    margin: 2vmin 0;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: row;
+
+    & > * {
+      flex: 1;
+    }
+  }
+
+  .overtime {
+    color: var(--danger-color) !important;
+    font-weight: bold;
+  }
+
+  .filled-overtime {
+    background-color: var(--danger-color) !important;
+  }
+}

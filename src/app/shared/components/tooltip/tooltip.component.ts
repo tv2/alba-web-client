@@ -1,7 +1,7 @@
 import { Component, ElementRef, HostBinding, TemplateRef } from '@angular/core'
 
 @Component({
-  selector: 'sofie-tooltip',
+  selector: 'alba-tooltip',
   templateUrl: './tooltip.component.html',
   styleUrls: ['./tooltip.component.scss'],
 })

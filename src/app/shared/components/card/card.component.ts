@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 
 @Component({
-  selector: 'sofie-card',
+  selector: 'alba-card',
   templateUrl: './card.component.html',
   styleUrls: ['./card.component.scss'],
 })

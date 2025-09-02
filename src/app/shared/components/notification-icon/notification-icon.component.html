@@ -1,10 +1,10 @@
 <div
-  sofieTooltip
-  [sofieTooltipTemplate]="tooltip"
+  albaTooltip
+  [albaTooltipTemplate]="tooltip"
   [class]="highestStatusCode.toLowerCase()"
   (click)="toggleNotificationPanel()"
 >
-  <sofie-icon-button
+  <alba-icon-button
     [icon]="Icon.CIRCLE_EXCLAMATION"
     [iconSize]="IconSize.XL"
   />
@@ -12,5 +12,5 @@
 </div>
 
 <ng-template #tooltip>
-    <sofie-text-tooltip i18n-text text="notification-icon.toggle-panel.tooltip" />
+    <alba-text-tooltip i18n-text text="notification-icon.toggle-panel.tooltip" />
 </ng-template>

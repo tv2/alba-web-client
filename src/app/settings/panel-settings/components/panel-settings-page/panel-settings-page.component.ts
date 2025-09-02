@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 
 @Component({
-  selector: 'sofie-panel-settings-page',
+  selector: 'alba-panel-settings-page',
   templateUrl: './panel-settings-page.component.html',
   styleUrls: ['./panel-settings-page.component.scss'],
 })

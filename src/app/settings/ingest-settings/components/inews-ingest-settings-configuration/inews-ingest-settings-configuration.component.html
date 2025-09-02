@@ -1,0 +1,44 @@
+<ng-container>
+  <alba-card class="mt-5 mb-5">
+    <ng-container cardHeader>
+      <span i18n>inews-ingest-configuration.ingest-health-card-title</span>
+      <alba-spacer/>
+      <alba-pill class="me-3" [text]="ingestGatewayStatusText" [tooltip]="ingestGatewayStatusTooltip" [color]="ingestGatewayStatusColor" />
+    </ng-container>
+  </alba-card>
+
+  <alba-card>
+    <ng-container cardHeader>
+      <span i18n>inews-ingest-configuration.card-title</span>
+      <alba-spacer />
+      <alba-button-group>
+        <alba-button (click)="openCreateInewsIngestQueueSubscription()" i18n>inews-ingest-configuration.create-button.text</alba-button>
+      </alba-button-group>
+    </ng-container>
+
+    <alba-table [headers]="headers" [entities]="inewsIngestQueueSubscriptions" [rowTemplate]="tableRowTemplate">
+      <ng-template #tableRowTemplate let-inewsConfigurationQueueSubscription="tableRowData" let-index="index">
+        <td class="td-width">
+          {{inewsConfigurationQueueSubscription.queueId}}
+          <label class="disabled-label" *ngIf="inewsConfigurationQueueSubscription.isDisabled">(Disabled)</label>
+        </td>
+        <td class="text-right td-width">
+          <alba-button-group>
+            <alba-icon-button
+                (click)="openEditInewsIngestQueueSubscription(inewsConfigurationQueueSubscription, index)"
+                [icon]="Icon.PEN"
+                [iconSize]="IconSize.M"
+                i18n-tooltip tooltip="inews-ingest-configuration.edit-icon.tooltip"
+            />
+            <alba-icon-button
+                (click)="deleteInewsIngestQueueSubscription(index)"
+                [icon]="Icon.TRASH_CAN"
+                [iconSize]="IconSize.M"
+                i18n-tooltip tooltip="inews-ingest-configuration.delete-icon.tooltip"
+            />
+          </alba-button-group>
+        </td>
+      </ng-template>
+    </alba-table>
+  </alba-card>
+</ng-container>

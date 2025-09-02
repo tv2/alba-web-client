@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges, SimpleChange, SimpleChanges } from '@angular/core'
-import { Piece } from 'src/app/core/models/piece'
-import { Tv2Piece } from 'src/app/core/models/tv2-piece'
+import { Piece, PieceMetadata } from 'src/app/core/models/piece'
 import { TooltipContentField } from '../../../../shared/abstractions/tooltip-content-field'
 import { Tv2PieceTooltipContentFieldService } from '../../../services/tv2-piece-tooltip-content-field.service'
 import { Media } from '../../../../shared/services/media'
@@ -8,7 +7,7 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 
 @Component({
-  selector: 'sofie-piece-tooltip',
+  selector: 'alba-piece-tooltip',
   templateUrl: './piece-tooltip.component.html',
   styleUrls: ['./piece-tooltip.component.scss'],
 })
@@ -40,17 +39,17 @@ export class PieceTooltipComponent implements OnChanges {
   }
 
   public updateShouldShowHoverScrub(): void {
-    const tv2Piece: Tv2Piece = this.piece as Tv2Piece
-    this.shouldShowHoverScrub = this.hasPieceMedia() && [PlayoutContentType.VIDEO_CLIP, PlayoutContentType.JINGLE].includes(tv2Piece.metadata.playoutContent.type)
+    const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
+    this.shouldShowHoverScrub = this.hasPieceMedia() && [PlayoutContentType.VIDEO_CLIP, PlayoutContentType.JINGLE].includes(pieceMetadata.playoutContent.type)
   }
 
   public hasPieceMedia(): boolean {
-    const tv2Piece: Tv2Piece = this.piece as Tv2Piece
-    return tv2Piece.metadata.sourceName !== undefined
+    const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
+    return pieceMetadata.sourceName !== undefined
   }
 
   public getPieceColorClass(): string {
-    const tv2Piece: Tv2Piece = this.piece as Tv2Piece
-    return tv2Piece.metadata.playoutContent.type.toLocaleLowerCase().replace('_', '-') + '-color'
+    const pieceMetadata: PieceMetadata = this.piece.metadata as PieceMetadata
+    return pieceMetadata.playoutContent.type.toLocaleLowerCase().replace('_', '-') + '-color'
   }
 }

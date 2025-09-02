@@ -4,7 +4,7 @@ import { SkaarhojMk48, SkaarhojPanelService } from '../../../services/skaarhoj-p
 import { PanelInputConfigurationService } from '../../../services/panel-input-configuration.service'
 
 @Component({
-  selector: 'sofie-skaarhoj-mk48-panel',
+  selector: 'alba-skaarhoj-mk48-panel',
   templateUrl: './skaarhoj-mk48-panel.component.html',
   styleUrls: ['./skaarhoj-mk48-panel.component.scss'],
 })

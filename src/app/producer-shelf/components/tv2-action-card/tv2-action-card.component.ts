@@ -16,7 +16,7 @@ const ASPECT_RATIO: number = 16 / 9
 const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
 
 @Component({
-  selector: 'sofie-tv2-action-card',
+  selector: 'alba-tv2-action-card',
   templateUrl: './tv2-action-card.component.html',
   styleUrls: ['./tv2-action-card.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -162,7 +162,7 @@ export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   }
 
   public existsInStandaloneShelf(): boolean {
-    return this.currentRoute === `/${Paths.STANDALONE_SHELF}`
+    return this.currentRoute === `/${Paths.STANDALONE}`
   }
 
   public ngOnDestroy(): void {

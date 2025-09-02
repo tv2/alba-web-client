@@ -8,6 +8,7 @@ import { Part } from '../models/part'
 import { PartEntityService } from './models/part-entity.service'
 import { anyNumber, anything, instance, mock, when } from '@typestrong/ts-mockito'
 import { RundownMode } from '../enums/rundown-mode'
+import { Media } from '../../shared/services/media'
 
 describe(RundownTimingService.name, () => {
   beforeEach(() => {
@@ -451,6 +452,7 @@ describe(RundownTimingService.name, () => {
   describe(RundownTimingService.prototype.getExpectedEndEpochTimeForRundown.name, () => {
     const currentEpochTime: number = Date.now()
     const expectedDurationInMsForRundown: number = 4000
+    const remainingDurationInMsForRundown: number = 42_527
 
     describe('when rundown has backward timing', () => {
       it('returns the expected end epoch time', () => {
@@ -462,7 +464,7 @@ describe(RundownTimingService.name, () => {
         const rundown: Rundown = TestEntityFactory.createRundown({ timing })
         const testee: RundownTimingService = createTestee()
 
-        const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
+        const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, remainingDurationInMsForRundown, currentEpochTime)
 
         expect(result).toBe(expectedEndEpochTime)
       })
@@ -481,7 +483,7 @@ describe(RundownTimingService.name, () => {
           const rundown: Rundown = TestEntityFactory.createRundown({ timing })
           const testee: RundownTimingService = createTestee()
 
-          const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
+          const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, remainingDurationInMsForRundown, currentEpochTime)
 
           expect(result).toBe(expectedEndEpochTime)
         })
@@ -496,7 +498,7 @@ describe(RundownTimingService.name, () => {
           const rundown: Rundown = TestEntityFactory.createRundown({ timing })
           const testee: RundownTimingService = createTestee()
 
-          const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
+          const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, remainingDurationInMsForRundown, currentEpochTime)
 
           expect(result).toBe(expectedStartEpochTime + expectedDurationInMsForRundown)
         })
@@ -504,16 +506,16 @@ describe(RundownTimingService.name, () => {
     })
 
     describe('when rundown has unscheduled timing', () => {
-      it('returns the sum of the current epoch time and the expected duration', () => {
+      it('returns the sum of the current epoch time and the remaining duration', () => {
         const timing: UnscheduledRundownTiming = {
           type: RundownTimingType.UNSCHEDULED,
         }
         const rundown: Rundown = TestEntityFactory.createRundown({ timing })
         const testee: RundownTimingService = createTestee()
 
-        const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, currentEpochTime)
+        const result: number = testee.getExpectedEndEpochTimeForRundown(rundown, expectedDurationInMsForRundown, remainingDurationInMsForRundown, currentEpochTime)
 
-        expect(result).toBe(currentEpochTime + expectedDurationInMsForRundown)
+        expect(result).toBe(currentEpochTime + remainingDurationInMsForRundown)
       })
     })
   })
@@ -796,6 +798,66 @@ describe(RundownTimingService.name, () => {
             segmentA: 0,
             segmentC: 1000,
             segmentD: 4000,
+          })
+        })
+      })
+    })
+  })
+
+  describe(RundownTimingService.prototype.getRemainingDurationInMsForMedia.name, () => {
+    describe('cut-off duration is 5 seconds', () => {
+      const cutOffDurationInMs: number = 5000
+      const media: Media = TestEntityFactory.createMedia({
+        duration: 60_000,
+      })
+
+      describe('when media has not been played', () => {
+        it('returns the media duration minus the cut-off', () => {
+          const now: number = 20_000
+          const testee: RundownTimingService = createTestee()
+
+          const result: number = testee.getRemainingDurationInMsForMedia(media, {
+            startEpochTimestamp: 0,
+            currentEpochTime: now,
+            cutOffDurationInMs,
+          })
+
+          expect(result).toBe(media.duration - cutOffDurationInMs)
+        })
+      })
+
+      describe('when media is started', () => {
+        const startEpochTimestamp: number = 5000
+
+        describe('when media has played less time than its duration', () => {
+          it('returns the media duration minus the cut-off duration', () => {
+            const now: number = startEpochTimestamp + media.duration / 2
+            const playedDurationInMs: number = now - startEpochTimestamp
+            const testee: RundownTimingService = createTestee()
+
+            const result: number = testee.getRemainingDurationInMsForMedia(media, {
+              startEpochTimestamp,
+              currentEpochTime: now,
+              cutOffDurationInMs,
+            })
+
+            expect(result).toBe(playedDurationInMs - cutOffDurationInMs)
+          })
+        })
+
+        describe('when media has played longer than its duration', () => {
+          it('returns the overtime spent after the cut-off time', () => {
+            const tenSeconds: number = 10_000
+            const now: number = startEpochTimestamp + media.duration + tenSeconds
+            const testee: RundownTimingService = createTestee()
+
+            const result: number = testee.getRemainingDurationInMsForMedia(media, {
+              startEpochTimestamp,
+              currentEpochTime: now,
+              cutOffDurationInMs,
+            })
+
+            expect(result).toBe(-1 * tenSeconds - cutOffDurationInMs)
           })
         })
       })

@@ -6,7 +6,7 @@ import { Notification } from '../../models/notification'
 import { StatusCode } from '../../enums/status-code'
 
 @Component({
-  selector: 'sofie-notification-icon',
+  selector: 'alba-notification-icon',
   templateUrl: './notification-icon.component.html',
   styleUrls: ['./notification-icon.component.scss'],
 })

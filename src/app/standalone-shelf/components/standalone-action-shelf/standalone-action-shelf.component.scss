@@ -1,8 +1,8 @@
 :host {
   --text-color: var(--gray-color);
-  background-color: var(--dark-color);
   display: flex;
   height: 100%;
+  background-color: var(--dark-color);
 
   .wrapper {
     display: inline-flex;

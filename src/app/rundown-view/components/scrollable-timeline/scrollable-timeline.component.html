@@ -1,7 +1,7 @@
-<sofie-timeline-markers [time]="scrollOffsetInMs" [pixelsPerSecond]="pixelsPerSecond" />
+<alba-timeline-markers [time]="scrollOffsetInMs" [pixelsPerSecond]="pixelsPerSecond" />
 
 <div class="parts" [style.margin-left.px]="(-scrollOffsetInMs * pixelsPerSecond) / 1000">
-  <sofie-offsetable-part
+  <alba-offsetable-part
     *ngFor="let part of segment.parts; trackBy: trackPart"
     [part]="part"
     [outputLayers]="outputLayers"
@@ -10,7 +10,7 @@
     [rundownId]="segment.rundownId"
     [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
     [isAutoNextStarted]="isAutoNextStarted" />
-  <sofie-segment-end-indicator [lastPartInSegment]="segment.parts[segment.parts.length - 1]" />
+  <alba-segment-end-indicator [lastPartInSegment]="segment.parts[segment.parts.length - 1]" />
 </div>
 
-<sofie-editorial-line *ngIf="segment.expectedDurationInMs !== undefined" [expectedDurationInMs]="segment.expectedDurationInMs" [pixelsPerSecond]="pixelsPerSecond" [offsetInMs]="scrollOffsetInMs" />
+<alba-editorial-line *ngIf="segment.expectedDurationInMs !== undefined" [expectedDurationInMs]="segment.expectedDurationInMs" [pixelsPerSecond]="pixelsPerSecond" [offsetInMs]="scrollOffsetInMs" />

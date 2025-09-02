@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
+import { Component, ElementRef, Input, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
 import { Tv2Action } from '../../models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
@@ -6,7 +6,7 @@ import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@ang
 import { ActionArgumentSchemaType } from '../../models/action'
 
 @Component({
-  selector: 'sofie-action-picker',
+  selector: 'alba-action-picker',
   templateUrl: './action-picker.component.html',
   styleUrls: ['./action-picker.component.scss'],
 })
@@ -21,6 +21,9 @@ export class ActionPickerComponent implements OnInit, OnChanges {
 
   @Input() public errorMessage?: string
   @Input() public isRequired?: boolean
+
+  @ViewChild('searchActionInput')
+  private readonly searchActionInput: ElementRef<HTMLInputElement>
 
   public isShowingActionPicker: boolean
 
@@ -126,7 +129,14 @@ export class ActionPickerComponent implements OnInit, OnChanges {
         },
         { once: true }
       )
+      this.focusSearchField()
     })
+  }
+
+  private focusSearchField(): void {
+    if (this.searchActionInput && this.searchActionInput.nativeElement) {
+      this.searchActionInput.nativeElement.focus()
+    }
   }
 
   private resetSearchFilter(): void {

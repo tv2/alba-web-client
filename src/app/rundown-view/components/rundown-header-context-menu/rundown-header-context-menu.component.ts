@@ -8,7 +8,7 @@ import { RundownMode } from '../../../core/enums/rundown-mode'
 import { DialogConfirmationService } from '../../../shared/services/dialog-confirmation.service'
 
 @Component({
-  selector: 'sofie-rundown-header-context-menu',
+  selector: 'alba-rundown-header-context-menu',
   templateUrl: './rundown-header-context-menu.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

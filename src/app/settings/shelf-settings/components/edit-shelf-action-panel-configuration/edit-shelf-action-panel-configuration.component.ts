@@ -10,7 +10,7 @@ const PANEL_ACTION_FILTER_CONTROL_ID: string = 'actionFilter'
 const PANEL_RANK_CONTROL_ID: string = 'rank'
 
 @Component({
-  selector: 'sofie-edit-shelf-action-panel-configuration',
+  selector: 'alba-edit-shelf-action-panel-configuration',
   templateUrl: './edit-shelf-action-panel-configuration.component.html',
 })
 export class EditShelfActionPanelConfigurationComponent implements OnInit {

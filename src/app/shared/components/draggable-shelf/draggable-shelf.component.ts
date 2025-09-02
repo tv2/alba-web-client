@@ -6,7 +6,7 @@ interface PositionData {
   isCollapsed: boolean
 }
 @Component({
-  selector: 'sofie-draggable-shelf',
+  selector: 'alba-draggable-shelf',
   templateUrl: './draggable-shelf.component.html',
   styleUrls: ['./draggable-shelf.component.scss'],
 })

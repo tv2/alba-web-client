@@ -6,6 +6,7 @@ import { RundownService } from '../../../core/abstractions/rundown.service'
 import { instance, mock } from '@typestrong/ts-mockito'
 import { SharedModule } from '../../../shared/shared.module'
 import { TimeService } from '../../../core/abstractions/time-service'
+import { SpanningUntilSegmentEndAugmenter } from '../../services/spanning-until-segment-end-augmenter.service'
 
 describe(FollowPlayheadTimelineComponent.name, () => {
   let component: FollowPlayheadTimelineComponent
@@ -19,6 +20,7 @@ describe(FollowPlayheadTimelineComponent.name, () => {
         { provide: PartEntityService, useValue: instance(mock()) },
         { provide: RundownService, useValue: instance(mock()) },
         { provide: TimeService, useValue: instance(mock()) },
+        { provide: SpanningUntilSegmentEndAugmenter, useValue: instance(mock()) },
       ],
     }).compileComponents()
 

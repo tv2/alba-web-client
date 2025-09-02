@@ -9,7 +9,7 @@ const NOTIFICATION_DURATION_MS: number = 7000
 const NOTIFICATION_STARTUP_REGISTRATION_DURATION_IN_MS: number = 200
 
 @Component({
-  selector: 'sofie-notification-popup-container',
+  selector: 'alba-notification-popup-container',
   templateUrl: './notification-popup-container.component.html',
   styleUrls: ['./notification-popup-container.component.scss'],
   animations: [
