@@ -80,7 +80,7 @@ export class Tv2KeyBindingEventService implements KeyBindingEventService {
   }
 
   private getKeyBindingWithMappedKeysIfPresent(keyBinding: KeyBinding): KeyBinding {
-    if (!keyBinding.mappedKeys) {
+    if (!keyBinding.mappedKeys || keyBinding.mappedKeys.length === 0) {
       return keyBinding
     }
     return {
