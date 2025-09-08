@@ -64,9 +64,9 @@ export class PanelFormService {
   }
 
   private buildInputConfigurationFormGroup(id: string, inputConfiguration: Omit<PanelInputConfiguration, 'id'>): FormGroup {
-    const firstCharIsDigitRegex: RegExp = /^\d+/
+    const firstCharIsNotTheModifierDelimiter: RegExp = new RegExp(`^[^${MODIFIER_ID_DELIMITER}]`)
     const formGroup: FormGroup = this.formBuilder.group({
-      id: this.formBuilder.control(id, [Validators.required, Validators.pattern(firstCharIsDigitRegex)]),
+      id: this.formBuilder.control(id, [Validators.required, Validators.pattern(firstCharIsNotTheModifierDelimiter)]),
       type: this.formBuilder.control(inputConfiguration.type, Validators.required),
     })
 
