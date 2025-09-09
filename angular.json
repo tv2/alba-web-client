@@ -92,10 +92,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "ng-alba:build:production,en-US"
+              "buildTarget": "ng-alba:build:production,en-US"
             },
             "development": {
-              "browserTarget": "ng-alba:build:development,en-US"
+              "buildTarget": "ng-alba:build:development,en-US"
             }
           },
           "defaultConfiguration": "development"
