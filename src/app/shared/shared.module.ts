@@ -27,7 +27,7 @@ import { TriggerService } from './abstractions/trigger.service'
 import { HttpTriggerService } from './services/http/http-trigger.service'
 import { TriggerParser } from './abstractions/trigger-parser.service'
 import { ZodTriggerParser } from './services/zod-trigger-parser.service'
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { HttpErrorService } from './services/http/http-error.service'
 import { Logger } from '../core/abstractions/logger.service'
 import { Tv2LoggerService } from '../core/services/tv2-logger.service'
@@ -156,7 +156,6 @@ import { RequestCoalescingConfigurationService } from './services/request-coales
     PillComponent,
     UnderDevelopmentBannerComponent,
   ],
-  imports: [CommonModule, HttpClientModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   exports: [
     CommonModule,
     HeaderComponent,
@@ -212,6 +211,7 @@ import { RequestCoalescingConfigurationService } from './services/request-coales
     PillComponent,
     UnderDevelopmentBannerComponent,
   ],
+  imports: [CommonModule, MatDialogModule, FontAwesomeModule, CdkMenuModule, ReactiveFormsModule, FormsModule, RouterModule, NgxColorsModule, MatSlideToggleModule],
   providers: [
     { provide: Logger, useClass: Tv2LoggerService },
     { provide: ActionService, useClass: HttpActionService },
@@ -227,7 +227,6 @@ import { RequestCoalescingConfigurationService } from './services/request-coales
     { provide: FileDownloadService, useClass: DomFileDownloadService },
     { provide: KeyboardKeyService, useClass: ApiKeyboardKeyService },
     HttpErrorService,
-    HttpClientModule,
     DialogService,
     DialogConfirmationService,
     ConnectionErrorService,
@@ -243,6 +242,7 @@ import { RequestCoalescingConfigurationService } from './services/request-coales
     ActionRankService,
     KeyboardKeyComparer,
     HttpConfigurationService,
+    provideHttpClient(withInterceptorsFromDi()),
   ],
 })
 export class SharedModule {}
