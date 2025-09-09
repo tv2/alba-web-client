@@ -9,15 +9,37 @@ import { Icon, IconSize } from '../../../shared/enums/icon'
 import { TimeService } from '../../../core/abstractions/time-service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { Piece, PieceMetadata } from '../../../core/models/piece'
+import { CdkContextMenuTrigger } from '@angular/cdk/menu';
+import { NgIf, NgFor } from '@angular/common';
+import { CountdownLabelComponent } from '../countdown-label/countdown-label.component';
+import { AttentionBannerComponent } from '../attention-banner/attention-banner.component';
+import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component';
+import { ScrollableTimelineComponent } from '../scrollable-timeline/scrollable-timeline.component';
+import { FollowPlayheadTimelineComponent } from '../follow-playhead-timeline/follow-playhead-timeline.component';
+import { SegmentContextMenuComponent } from '../segment-context-menu/segment-context-menu.component';
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
 
 const MINIMUM_PIXELS_PER_SECOND: number = 20
 const PIXELS_PER_SECOND_STEP_FACTOR: number = 1.5
 const INITIAL_PIXELS_PER_SECOND: number = MINIMUM_PIXELS_PER_SECOND * Math.pow(PIXELS_PER_SECOND_STEP_FACTOR, 3)
 
 @Component({
-  selector: 'alba-segment',
-  templateUrl: './segment.component.html',
-  styleUrls: ['./segment.component.scss'],
+    selector: 'alba-segment',
+    templateUrl: './segment.component.html',
+    styleUrls: ['./segment.component.scss'],
+    standalone: true,
+    imports: [
+        CdkContextMenuTrigger,
+        NgIf,
+        CountdownLabelComponent,
+        AttentionBannerComponent,
+        IconButtonComponent,
+        NgFor,
+        ScrollableTimelineComponent,
+        FollowPlayheadTimelineComponent,
+        SegmentContextMenuComponent,
+        TimerPipe,
+    ],
 })
 export class SegmentComponent implements OnChanges, OnDestroy {
   protected readonly Icon = Icon

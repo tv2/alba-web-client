@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Host
 import { Tv2Action, Tv2GraphicsAction, Tv2VideoClipAction } from '../../../shared/models/tv2-action'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 import { StudioConfiguration } from '../../../shared/models/studio-configuration'
-import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
+import { TooltipMetadata, TooltipDirective } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { Subject, takeUntil } from 'rxjs'
@@ -11,15 +11,24 @@ import { DeviceDetectorService } from '../../../shared/services/device-detector.
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { Router } from '@angular/router'
 import { Paths } from '../../../app-routing.module'
+import { NgIf, NgOptimizedImage } from '@angular/common';
+import { VideoHoverScrubComponent } from '../../../shared/components/video-hover-scrub/video-hover-scrub.component';
 
 const ASPECT_RATIO: number = 16 / 9
 const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
 
 @Component({
-  selector: 'alba-tv2-action-card',
-  templateUrl: './tv2-action-card.component.html',
-  styleUrls: ['./tv2-action-card.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'alba-tv2-action-card',
+    templateUrl: './tv2-action-card.component.html',
+    styleUrls: ['./tv2-action-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        NgIf,
+        NgOptimizedImage,
+        TooltipDirective,
+        VideoHoverScrubComponent,
+    ],
 })
 export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   @Input()

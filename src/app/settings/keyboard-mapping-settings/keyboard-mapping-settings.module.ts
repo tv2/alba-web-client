@@ -10,9 +10,8 @@ import { EditKeyboardMappingComponent } from './components/edit-keyboard-mapping
 const routes: Routes = [{ path: '', component: KeyboardMappingSettingsPageComponent }]
 
 @NgModule({
-  declarations: [KeyboardMappingSettingsPageComponent, EditKeyboardMappingDialogComponent, EditKeyboardMappingComponent],
-  imports: [SharedModule, KeyboardModule, RouterModule.forChild(routes), ProducerShelfModule],
-  providers: [],
-  exports: [],
+    imports: [SharedModule, KeyboardModule, RouterModule.forChild(routes), ProducerShelfModule, KeyboardMappingSettingsPageComponent, EditKeyboardMappingDialogComponent, EditKeyboardMappingComponent],
+    providers: [],
+    exports: [],
 })
 export class KeyboardMappingSettingsModule {}

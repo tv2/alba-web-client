@@ -2,13 +2,16 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { ConnectionErrorService } from './shared/services/connection-error.service'
 import { SystemInformationService } from './shared/services/system-information.service'
 import { TitleService } from './core/services/title-service'
+import { RouterOutlet } from '@angular/router';
 
 export const PRODUCT_NAME: string = 'Alba'
 
 @Component({
-  selector: 'alba-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['app.component.scss'],
+    selector: 'alba-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['app.component.scss'],
+    standalone: true,
+    imports: [RouterOutlet],
 })
 export class AppComponent implements OnInit, OnDestroy {
   constructor(

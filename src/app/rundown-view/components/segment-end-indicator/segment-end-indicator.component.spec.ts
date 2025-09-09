@@ -8,8 +8,8 @@ describe('SegmentEndIndicatorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [SegmentEndIndicatorComponent],
-    }).compileComponents()
+    imports: [SegmentEndIndicatorComponent],
+}).compileComponents()
 
     fixture = TestBed.createComponent(SegmentEndIndicatorComponent)
     component = fixture.componentInstance

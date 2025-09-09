@@ -1,10 +1,22 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { PanelInputModifier } from '../../models/panel-input-modifier'
-import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component';
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
 
 @Component({
-  selector: 'alba-edit-panel-input-modifier',
-  templateUrl: './edit-panel-input-modifier.component.html',
+    selector: 'alba-edit-panel-input-modifier',
+    templateUrl: './edit-panel-input-modifier.component.html',
+    standalone: true,
+    imports: [
+        ReactiveFormsModule,
+        TextInputComponent,
+        ButtonGroupComponent,
+        ButtonComponent,
+        SpacerComponent,
+    ],
 })
 export class EditPanelInputModifierComponent implements OnInit {
   @Input()

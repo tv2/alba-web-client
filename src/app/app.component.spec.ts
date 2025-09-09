@@ -9,10 +9,9 @@ import { TitleService } from './core/services/title-service'
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterTestingModule],
-      declarations: [AppComponent],
-      providers: [SystemInformationService],
-    }).compileComponents()
+    imports: [RouterTestingModule, AppComponent],
+    providers: [SystemInformationService],
+}).compileComponents()
   })
 
   it('should create the app', async () => {
@@ -27,11 +26,10 @@ async function configureTestBed(): Promise<void> {
   const mockedConnectionErrorService: ConnectionErrorService = mock<ConnectionErrorService>()
   const mockedTitleService: TitleService = mock<TitleService>()
   await TestBed.configureTestingModule({
-    imports: [RouterTestingModule],
-    declarations: [AppComponent],
+    imports: [RouterTestingModule, AppComponent],
     providers: [
-      { provide: ConnectionErrorService, useValue: instance(mockedConnectionErrorService) },
-      { provide: TitleService, useValue: instance(mockedTitleService) },
+        { provide: ConnectionErrorService, useValue: instance(mockedConnectionErrorService) },
+        { provide: TitleService, useValue: instance(mockedTitleService) },
     ],
-  }).compileComponents()
+}).compileComponents()
 }

@@ -3,6 +3,12 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { Keys } from '../../../keyboard/value-objects/key-binding'
 import { KeyAlias } from '../../../keyboard/value-objects/key-alias'
 import { Icon, IconSize } from '../../enums/icon'
+import { RowComponent } from '../row/row.component';
+import { NgIf } from '@angular/common';
+import { RequiredMarkComponent } from '../required-mark/required-mark.component';
+import { IconButtonComponent } from '../icon-button/icon-button.component';
+import { ErrorMessageComponent } from '../error-message/error-message.component';
+import { FormatKeyboardKeysPipe } from '../../pipes/format-keyboard-keys.pipe';
 
 const SHORTCUT_KEYS_MAPPINGS: Record<string, string> = {
   Enter: KeyAlias.ANY_ENTER,
@@ -14,16 +20,25 @@ const SHORTCUT_KEYS_MAPPINGS: Record<string, string> = {
 }
 
 @Component({
-  selector: 'alba-keyboard-input',
-  templateUrl: './keyboard-input.component.html',
-  styleUrls: ['./keyboard-input.component.scss'],
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      multi: true,
-      useExisting: KeyboardInputComponent,
-    },
-  ],
+    selector: 'alba-keyboard-input',
+    templateUrl: './keyboard-input.component.html',
+    styleUrls: ['./keyboard-input.component.scss'],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            multi: true,
+            useExisting: KeyboardInputComponent,
+        },
+    ],
+    standalone: true,
+    imports: [
+        RowComponent,
+        NgIf,
+        RequiredMarkComponent,
+        IconButtonComponent,
+        ErrorMessageComponent,
+        FormatKeyboardKeysPipe,
+    ],
 })
 export class KeyboardInputComponent implements ControlValueAccessor {
   protected readonly Icon = Icon

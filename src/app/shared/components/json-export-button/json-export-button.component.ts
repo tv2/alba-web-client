@@ -1,10 +1,13 @@
 import { Component, Input } from '@angular/core'
 import { FileDownloadService } from '../../abstractions/file-download.service'
 import { NotificationService } from '../../services/notification.service'
+import { ButtonComponent } from '../button/button.component';
 
 @Component({
-  selector: 'alba-json-export-button',
-  templateUrl: './json-export-button.component.html',
+    selector: 'alba-json-export-button',
+    templateUrl: './json-export-button.component.html',
+    standalone: true,
+    imports: [ButtonComponent],
 })
 export class JsonExportButtonComponent {
   @Input() public data: unknown

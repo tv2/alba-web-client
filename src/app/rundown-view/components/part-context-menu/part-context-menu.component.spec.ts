@@ -10,9 +10,9 @@ describe('PartContextMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PartContextMenuComponent],
-      providers: [{ provide: RundownService, useValue: instance(mock<RundownService>()) }],
-    }).compileComponents()
+    imports: [PartContextMenuComponent],
+    providers: [{ provide: RundownService, useValue: instance(mock<RundownService>()) }],
+}).compileComponents()
 
     fixture = TestBed.createComponent(PartContextMenuComponent)
     component = fixture.componentInstance

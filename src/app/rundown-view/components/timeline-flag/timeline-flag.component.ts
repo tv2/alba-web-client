@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core'
 
 @Component({
-  selector: 'alba-timeline-flag',
-  templateUrl: './timeline-flag.component.html',
-  styleUrls: ['./timeline-flag.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'alba-timeline-flag',
+    templateUrl: './timeline-flag.component.html',
+    styleUrls: ['./timeline-flag.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
 })
 export class TimelineFlagComponent {
   @Input()

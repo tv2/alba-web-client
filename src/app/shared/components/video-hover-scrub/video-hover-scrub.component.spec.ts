@@ -13,9 +13,9 @@ describe('VideoHoverScrubComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [VideoHoverScrubComponent, TimerPipe],
-      providers: [{ provide: ConfigurationService, useValue: mockedConfigurationService }],
-    }).compileComponents()
+    imports: [VideoHoverScrubComponent, TimerPipe],
+    providers: [{ provide: ConfigurationService, useValue: mockedConfigurationService }],
+}).compileComponents()
 
     fixture = TestBed.createComponent(VideoHoverScrubComponent)
     component = fixture.componentInstance

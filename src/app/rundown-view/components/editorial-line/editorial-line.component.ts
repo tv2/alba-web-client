@@ -1,9 +1,10 @@
 import { Component, HostBinding, Input } from '@angular/core'
 
 @Component({
-  selector: 'alba-editorial-line',
-  template: '',
-  styleUrls: ['./editorial-line.component.scss'],
+    selector: 'alba-editorial-line',
+    template: '',
+    styleUrls: ['./editorial-line.component.scss'],
+    standalone: true,
 })
 export class EditorialLineComponent {
   @Input()

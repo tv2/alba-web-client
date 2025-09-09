@@ -8,8 +8,8 @@ describe('ColorPickerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ColorPickerComponent],
-    }).compileComponents()
+    imports: [ColorPickerComponent],
+}).compileComponents()
 
     fixture = TestBed.createComponent(ColorPickerComponent)
     component = fixture.componentInstance

@@ -9,7 +9,6 @@ import { OffAirRundownClockComponent } from './components/off-air-rundown-clock/
 import { SharedModule } from '../shared/shared.module'
 
 @NgModule({
-  declarations: [StandaloneActionShelfComponent, RundownClockComponent, OnAirRundownClockComponent, OffAirRundownClockComponent],
-  imports: [CommonModule, StandaloneRoutingModule, ProducerShelfModule, SharedModule],
+    imports: [CommonModule, StandaloneRoutingModule, ProducerShelfModule, SharedModule, StandaloneActionShelfComponent, RundownClockComponent, OnAirRundownClockComponent, OffAirRundownClockComponent],
 })
 export class StandaloneModule {}

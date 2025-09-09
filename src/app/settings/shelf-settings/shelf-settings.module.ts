@@ -13,16 +13,13 @@ import { ShelfActionPanelsConfigurationComponent } from './components/shelf-acti
 const routes: Routes = [{ path: '', component: ShelfSettingsPageComponent }]
 
 @NgModule({
-  declarations: [
-    ShelfSettingsPageComponent,
-    EditShelfActionPanelConfigurationDialogComponent,
-    EditShelfActionPanelConfigurationComponent,
-    StaticButtonsConfigurationCardComponent,
-    EditStaticButtonsDialogComponent,
-    EditStaticButtonsComponent,
-    ShelfActionPanelsConfigurationComponent,
-  ],
-  imports: [SharedModule, ProducerShelfModule, RouterModule.forChild(routes)],
-  providers: [],
+    imports: [SharedModule, ProducerShelfModule, RouterModule.forChild(routes), ShelfSettingsPageComponent,
+        EditShelfActionPanelConfigurationDialogComponent,
+        EditShelfActionPanelConfigurationComponent,
+        StaticButtonsConfigurationCardComponent,
+        EditStaticButtonsDialogComponent,
+        EditStaticButtonsComponent,
+        ShelfActionPanelsConfigurationComponent],
+    providers: [],
 })
 export class ShelfSettingsModule {}

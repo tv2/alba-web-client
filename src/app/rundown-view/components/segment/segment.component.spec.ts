@@ -37,18 +37,17 @@ function getMockedSegment(): Segment {
 
 async function configureTestBed(): Promise<void> {
   await TestBed.configureTestingModule({
-    declarations: [SegmentComponent],
     providers: [
-      { provide: Tv2OutputLayerService, useValue: instance(mock()) },
-      { provide: SegmentEntityService, useValue: instance(mock()) },
-      { provide: PartEntityService, useValue: instance(mock()) },
-      { provide: RundownService, useValue: instance(mock()) },
-      { provide: IconService, useValue: instance(mock()) },
-      { provide: TimeService, useValue: instance(mock()) },
-      { provide: Logger, useValue: createLogger() },
+        { provide: Tv2OutputLayerService, useValue: instance(mock()) },
+        { provide: SegmentEntityService, useValue: instance(mock()) },
+        { provide: PartEntityService, useValue: instance(mock()) },
+        { provide: RundownService, useValue: instance(mock()) },
+        { provide: IconService, useValue: instance(mock()) },
+        { provide: TimeService, useValue: instance(mock()) },
+        { provide: Logger, useValue: createLogger() },
     ],
-    imports: [SharedModule],
-  }).compileComponents()
+    imports: [SharedModule, SegmentComponent],
+}).compileComponents()
 }
 
 function createLogger(): Logger {

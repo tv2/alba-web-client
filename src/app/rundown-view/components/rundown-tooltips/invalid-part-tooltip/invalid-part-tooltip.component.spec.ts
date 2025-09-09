@@ -12,12 +12,12 @@ describe('InvalidPartTooltipComponent', () => {
     const mockChangeDetectorRef: ChangeDetectorRef = mock<ChangeDetectorRef>()
     const mockPieceTooltipContentFieldService: Tv2PieceTooltipContentFieldService = mock<Tv2PieceTooltipContentFieldService>()
     await TestBed.configureTestingModule({
-      declarations: [InvalidPartTooltipComponent],
-      providers: [
+    imports: [InvalidPartTooltipComponent],
+    providers: [
         { provide: ChangeDetectorRef, useValue: instance(mockChangeDetectorRef) },
         { provide: Tv2PieceTooltipContentFieldService, useValue: instance(mockPieceTooltipContentFieldService) },
-      ],
-    }).compileComponents()
+    ],
+}).compileComponents()
 
     fixture = TestBed.createComponent(InvalidPartTooltipComponent)
     component = fixture.componentInstance

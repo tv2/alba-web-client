@@ -1,14 +1,17 @@
 import { Component, ElementRef, HostBinding, HostListener, Input, OnInit, ViewChild } from '@angular/core'
 import { Icon, IconSize } from '../../enums/icon'
+import { IconButtonComponent } from '../icon-button/icon-button.component';
 
 interface PositionData {
   heightInPixels: number
   isCollapsed: boolean
 }
 @Component({
-  selector: 'alba-draggable-shelf',
-  templateUrl: './draggable-shelf.component.html',
-  styleUrls: ['./draggable-shelf.component.scss'],
+    selector: 'alba-draggable-shelf',
+    templateUrl: './draggable-shelf.component.html',
+    styleUrls: ['./draggable-shelf.component.scss'],
+    standalone: true,
+    imports: [IconButtonComponent],
 })
 export class DraggableShelfComponent implements OnInit {
   @Input()

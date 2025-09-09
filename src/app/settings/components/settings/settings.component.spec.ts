@@ -10,9 +10,9 @@ describe('SettingsComponent', () => {
 
 async function configureTestBed(): Promise<SettingsComponent> {
   await TestBed.configureTestingModule({
+    imports: [SettingsComponent],
     providers: [],
-    declarations: [SettingsComponent],
-  }).compileComponents()
+}).compileComponents()
 
   const fixture: ComponentFixture<SettingsComponent> = TestBed.createComponent(SettingsComponent)
   return fixture.componentInstance

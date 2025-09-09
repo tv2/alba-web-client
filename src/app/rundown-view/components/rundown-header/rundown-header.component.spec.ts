@@ -26,15 +26,14 @@ describe('RundownHeaderComponent', () => {
 async function configureTestBed(params: { mockedShowStyleVariantStateService?: ShowStyleVariantStateService } = {}): Promise<RundownHeaderComponent> {
   const mockedShowStyleVariantStateService = params.mockedShowStyleVariantStateService ?? createMockOfShowStyleVariantStateService()
   await TestBed.configureTestingModule({
-    imports: [RouterModule.forRoot([])],
+    imports: [RouterModule.forRoot([]), RundownHeaderComponent, TimerPipe],
     providers: [
-      { provide: ShowStyleVariantStateService, useValue: instance(mockedShowStyleVariantStateService) },
-      { provide: RundownTimingService, useValue: instance(mock<RundownTimingService>()) },
-      { provide: RundownTimingContextStateService, useValue: instance(createMockOfRundownTimingContextStateService()) },
-      { provide: Logger, useValue: createLogger() },
+        { provide: ShowStyleVariantStateService, useValue: instance(mockedShowStyleVariantStateService) },
+        { provide: RundownTimingService, useValue: instance(mock<RundownTimingService>()) },
+        { provide: RundownTimingContextStateService, useValue: instance(createMockOfRundownTimingContextStateService()) },
+        { provide: Logger, useValue: createLogger() },
     ],
-    declarations: [RundownHeaderComponent, TimerPipe],
-  }).compileComponents()
+}).compileComponents()
   const fixture: ComponentFixture<RundownHeaderComponent> = TestBed.createComponent(RundownHeaderComponent)
   return fixture.componentInstance
 }

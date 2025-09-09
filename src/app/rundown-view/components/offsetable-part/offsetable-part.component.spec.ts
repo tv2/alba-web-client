@@ -33,13 +33,12 @@ function getMockedPart(): Part {
 
 async function configureTestBed(): Promise<void> {
   await TestBed.configureTestingModule({
-    declarations: [OffsetablePartComponent],
-    imports: [BrowserAnimationsModule],
+    imports: [BrowserAnimationsModule, OffsetablePartComponent],
     providers: [
-      { provide: RundownService, useValue: instance(mock()) },
-      { provide: PartEntityService, useValue: instance(mock()) },
-      { provide: Tv2PieceGroupService, useValue: instance(mock()) },
-      { provide: TimeService, useValue: instance(mock()) },
+        { provide: RundownService, useValue: instance(mock()) },
+        { provide: PartEntityService, useValue: instance(mock()) },
+        { provide: Tv2PieceGroupService, useValue: instance(mock()) },
+        { provide: TimeService, useValue: instance(mock()) },
     ],
-  }).compileComponents()
+}).compileComponents()
 }

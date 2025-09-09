@@ -15,8 +15,7 @@ describe('SegmentComponent', () => {
 
 async function configureTestBed(): Promise<void> {
   await TestBed.configureTestingModule({
-    declarations: [StickySegmentComponent],
     providers: [],
-    imports: [SharedModule],
-  }).compileComponents()
+    imports: [SharedModule, StickySegmentComponent],
+}).compileComponents()
 }

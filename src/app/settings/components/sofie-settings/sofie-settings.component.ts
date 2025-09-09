@@ -5,10 +5,13 @@ import { ConfigurationService } from '../../../shared/services/configuration.ser
 import { DialogService } from '../../../shared/services/dialog.service'
 import { NotificationService } from '../../../shared/services/notification.service'
 import { DialogColorScheme, DialogSeverity } from '../../../shared/components/confirmation-dialog/confirmation-dialog.component'
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 @Component({
-  templateUrl: './sofie-settings.component.html',
-  styleUrls: ['./sofie-settings.component.scss'],
+    templateUrl: './sofie-settings.component.html',
+    styleUrls: ['./sofie-settings.component.scss'],
+    standalone: true,
+    imports: [ButtonComponent],
 })
 export class SofieSettingsComponent {
   public readonly sofieCoreSettingsUrl: SafeResourceUrl

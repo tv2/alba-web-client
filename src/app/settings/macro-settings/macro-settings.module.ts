@@ -9,7 +9,6 @@ import { MacrosComponent } from './components/macros/macros.component'
 const routes: Routes = [{ path: '', component: MacroSettingsPageComponent }]
 
 @NgModule({
-  declarations: [MacroSettingsPageComponent, MacrosComponent, EditMacroDialogComponent, EditMacroComponent],
-  imports: [SharedModule, RouterModule.forChild(routes)],
+    imports: [SharedModule, RouterModule.forChild(routes), MacroSettingsPageComponent, MacrosComponent, EditMacroDialogComponent, EditMacroComponent],
 })
 export class MacroSettingsModule {}

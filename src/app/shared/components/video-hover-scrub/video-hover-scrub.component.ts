@@ -3,11 +3,15 @@ import { Subject, takeUntil } from 'rxjs'
 import { ConfigurationService } from 'src/app/shared/services/configuration.service'
 import { StudioConfiguration } from 'src/app/shared/models/studio-configuration'
 import { Icon, IconSize } from 'src/app/shared/enums/icon'
+import { NgIf } from '@angular/common';
+import { TimerPipe } from '../../pipes/timer/timer.pipe';
 
 @Component({
-  selector: 'alba-video-hover-scrub',
-  templateUrl: './video-hover-scrub.component.html',
-  styleUrls: ['./video-hover-scrub.component.scss'],
+    selector: 'alba-video-hover-scrub',
+    templateUrl: './video-hover-scrub.component.html',
+    styleUrls: ['./video-hover-scrub.component.scss'],
+    standalone: true,
+    imports: [NgIf, TimerPipe],
 })
 export class VideoHoverScrubComponent implements OnInit, OnDestroy, OnChanges {
   @Input() public filename: string = ''

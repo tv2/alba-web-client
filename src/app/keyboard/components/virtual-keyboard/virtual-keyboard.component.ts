@@ -7,11 +7,15 @@ import { KeyboardLayout, KeyboardLayoutKey } from '../../value-objects/keyboard-
 import { PhysicalKeyboardLayoutService } from '../../abstractions/physical-keyboard-layout.service'
 import { KeyboardKeyLabelService } from '../../abstractions/keyboard-key-label.service'
 import { KeyBinding } from '../../value-objects/key-binding'
+import { NgFor } from '@angular/common';
+import { VirtualKeyboardKeyComponent } from '../virtual-keyboard-key/virtual-keyboard-key.component';
 
 @Component({
-  selector: 'alba-virtual-keyboard',
-  templateUrl: './virtual-keyboard.component.html',
-  styleUrls: ['./virtual-keyboard.component.scss'],
+    selector: 'alba-virtual-keyboard',
+    templateUrl: './virtual-keyboard.component.html',
+    styleUrls: ['./virtual-keyboard.component.scss'],
+    standalone: true,
+    imports: [NgFor, VirtualKeyboardKeyComponent],
 })
 export class VirtualKeyboardComponent implements OnChanges {
   @Input()

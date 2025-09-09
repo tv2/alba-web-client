@@ -8,8 +8,8 @@ describe('StatusOverviewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [StatusOverviewComponent],
-    }).compileComponents()
+    imports: [StatusOverviewComponent],
+}).compileComponents()
 
     fixture = TestBed.createComponent(StatusOverviewComponent)
     component = fixture.componentInstance

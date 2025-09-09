@@ -16,7 +16,7 @@ describe('TimelineComponent', () => {
 async function configureTestBed(): Promise<void> {
   const mockedTimerPipe: TimerPipe = mock<TimerPipe>()
   await TestBed.configureTestingModule({
-    declarations: [TimelineMarkersComponent],
+    imports: [TimelineMarkersComponent],
     providers: [{ provide: TimerPipe, useValue: instance(mockedTimerPipe) }],
-  }).compileComponents()
+}).compileComponents()
 }

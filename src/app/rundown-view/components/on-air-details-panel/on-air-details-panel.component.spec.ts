@@ -17,13 +17,13 @@ describe(OnAirDetailsPanelComponent.name, () => {
 
 async function configureTestBed(): Promise<OnAirDetailsPanelComponent> {
   await TestBed.configureTestingModule({
+    imports: [OnAirDetailsPanelComponent, TimerPipe],
     providers: [
-      { provide: PartEntityService, useValue: instance(mock<PartEntityService>()) },
-      { provide: RundownTimingContextStateService, useValue: instance(mock<RundownTimingContextStateService>()) },
-      { provide: Logger, useValue: instance(mock<Logger>()) },
+        { provide: PartEntityService, useValue: instance(mock<PartEntityService>()) },
+        { provide: RundownTimingContextStateService, useValue: instance(mock<RundownTimingContextStateService>()) },
+        { provide: Logger, useValue: instance(mock<Logger>()) },
     ],
-    declarations: [OnAirDetailsPanelComponent, TimerPipe],
-  }).compileComponents()
+}).compileComponents()
   const fixture: ComponentFixture<OnAirDetailsPanelComponent> = TestBed.createComponent(OnAirDetailsPanelComponent)
   return fixture.componentInstance
 }

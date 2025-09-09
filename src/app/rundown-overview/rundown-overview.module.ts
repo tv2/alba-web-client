@@ -5,7 +5,6 @@ import { RundownOverviewRoutingModule } from './rundown-overview-routing.module'
 import { PulsatingDotComponent } from './components/pulsating-dot/pulsating-dot.component'
 
 @NgModule({
-  declarations: [RundownOverviewComponent, PulsatingDotComponent],
-  imports: [RundownOverviewRoutingModule, SharedModule],
+    imports: [RundownOverviewRoutingModule, SharedModule, RundownOverviewComponent, PulsatingDotComponent],
 })
 export class RundownOverviewModule {}

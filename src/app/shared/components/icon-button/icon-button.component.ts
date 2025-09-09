@@ -2,11 +2,22 @@ import { Component, HostBinding, Input, OnChanges, OnInit, SimpleChanges } from 
 import { IconProp, SizeProp } from '@fortawesome/fontawesome-svg-core'
 import { Icon, IconSize } from '../../enums/icon'
 import { IconService } from 'src/app/core/abstractions/icon.service'
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { TooltipDirective } from '../../directives/tooltip.directive';
+import { NgClass } from '@angular/common';
+import { TextTooltipComponent } from '../text-tooltip/text-tooltip.component';
 
 @Component({
-  selector: 'alba-icon-button',
-  templateUrl: './icon-button.component.html',
-  styleUrls: ['./icon-button.component.scss'],
+    selector: 'alba-icon-button',
+    templateUrl: './icon-button.component.html',
+    styleUrls: ['./icon-button.component.scss'],
+    standalone: true,
+    imports: [
+        FontAwesomeModule,
+        TooltipDirective,
+        NgClass,
+        TextTooltipComponent,
+    ],
 })
 export class IconButtonComponent implements OnInit, OnChanges {
   @Input()

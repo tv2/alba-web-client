@@ -1,17 +1,33 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { ShelfActionPanelConfiguration } from '../../../../shared/models/shelf-configuration'
-import { FormBuilder, FormGroup, Validators } from '@angular/forms'
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms'
 import { TranslatePlayoutContentTypePipe } from '../../../../shared/pipes/translate-action-type.pipe'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component';
+import { MultiSelectComponent } from '../../../../shared/components/multi-select/multi-select.component';
+import { NumberInputComponent } from '../../../../shared/components/number-input/number-input.component';
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
 
 const PANEL_NAME_CONTROL_ID: string = 'name'
 const PANEL_ACTION_FILTER_CONTROL_ID: string = 'actionFilter'
 const PANEL_RANK_CONTROL_ID: string = 'rank'
 
 @Component({
-  selector: 'alba-edit-shelf-action-panel-configuration',
-  templateUrl: './edit-shelf-action-panel-configuration.component.html',
+    selector: 'alba-edit-shelf-action-panel-configuration',
+    templateUrl: './edit-shelf-action-panel-configuration.component.html',
+    standalone: true,
+    imports: [
+        ReactiveFormsModule,
+        TextInputComponent,
+        MultiSelectComponent,
+        NumberInputComponent,
+        ButtonGroupComponent,
+        ButtonComponent,
+        SpacerComponent,
+    ],
 })
 export class EditShelfActionPanelConfigurationComponent implements OnInit {
   @Input() public actionPanel?: ShelfActionPanelConfiguration

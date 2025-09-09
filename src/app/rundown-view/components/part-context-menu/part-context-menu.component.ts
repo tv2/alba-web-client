@@ -2,10 +2,13 @@ import { Component, Input } from '@angular/core'
 import { Part } from '../../../core/models/part'
 import { ContextMenuOption } from '../../../shared/models/context-menu-option'
 import { RundownService } from '../../../core/abstractions/rundown.service'
+import { ContextMenuComponent } from '../../../shared/components/context-menu/context-menu.component';
 
 @Component({
-  selector: 'alba-part-context-menu',
-  templateUrl: './part-context-menu.component.html',
+    selector: 'alba-part-context-menu',
+    templateUrl: './part-context-menu.component.html',
+    standalone: true,
+    imports: [ContextMenuComponent],
 })
 export class PartContextMenuComponent {
   @Input()

@@ -10,9 +10,9 @@ describe('ActionPanelComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [Tv2ActionPanelComponent],
-      providers: [{ provide: ActionRankService, useValue: instance(mock<ActionRankService>()) }],
-    }).compileComponents()
+    imports: [Tv2ActionPanelComponent],
+    providers: [{ provide: ActionRankService, useValue: instance(mock<ActionRankService>()) }],
+}).compileComponents()
 
     fixture = TestBed.createComponent(Tv2ActionPanelComponent)
     component = fixture.componentInstance

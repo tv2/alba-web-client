@@ -14,15 +14,14 @@ describe(ScrollableTimelineComponent.name, () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ScrollableTimelineComponent],
-      imports: [SharedModule],
-      providers: [
+    imports: [SharedModule, ScrollableTimelineComponent],
+    providers: [
         { provide: PartEntityService, useValue: instance(mock()) },
         { provide: RundownService, useValue: instance(mock()) },
         { provide: TimeService, useValue: instance(mock()) },
         { provide: SpanningUntilSegmentEndAugmenter, useValue: instance(mock()) },
-      ],
-    }).compileComponents()
+    ],
+}).compileComponents()
 
     fixture = TestBed.createComponent(ScrollableTimelineComponent)
     component = fixture.componentInstance

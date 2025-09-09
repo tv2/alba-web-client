@@ -8,8 +8,8 @@ describe('AttentionBannerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AttentionBannerComponent],
-    }).compileComponents()
+    imports: [AttentionBannerComponent],
+}).compileComponents()
 
     fixture = TestBed.createComponent(AttentionBannerComponent)
     component = fixture.componentInstance

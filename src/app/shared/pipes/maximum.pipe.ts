@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core'
 
 @Pipe({
-  name: 'maximum',
+    name: 'maximum',
+    standalone: true,
 })
 export class MaximumPipe implements PipeTransform {
   public transform(value: number, ...values: number[]): number {

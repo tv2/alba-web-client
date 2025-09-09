@@ -10,8 +10,7 @@ import { ActionPanelsComponent } from './components/action-panels/action-panels.
 import { StaticActionsComponent } from './components/static-buttons/static-actions.component'
 
 @NgModule({
-  declarations: [ProducerShelfComponent, Tv2ActionPanelComponent, Tv2ActionCardComponent, ActionPlayheadComponent, ActionPanelsComponent, StaticActionsComponent],
-  imports: [CommonModule, SharedModule, KeyboardModule, NgOptimizedImage],
-  exports: [ProducerShelfComponent, Tv2ActionCardComponent, Tv2ActionPanelComponent, ActionPanelsComponent, StaticActionsComponent],
+    imports: [CommonModule, SharedModule, KeyboardModule, NgOptimizedImage, ProducerShelfComponent, Tv2ActionPanelComponent, Tv2ActionCardComponent, ActionPlayheadComponent, ActionPanelsComponent, StaticActionsComponent],
+    exports: [ProducerShelfComponent, Tv2ActionCardComponent, Tv2ActionPanelComponent, ActionPanelsComponent, StaticActionsComponent],
 })
 export class ProducerShelfModule {}

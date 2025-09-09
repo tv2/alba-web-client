@@ -6,7 +6,6 @@ import { SettingsMenuComponent } from './components/settings-menu/settings-menu.
 import { SofieSettingsComponent } from './components/sofie-settings/sofie-settings.component'
 
 @NgModule({
-  declarations: [SettingsComponent, SettingsMenuComponent, SofieSettingsComponent],
-  imports: [SettingsRoutingModule, SharedModule],
+    imports: [SettingsRoutingModule, SharedModule, SettingsComponent, SettingsMenuComponent, SofieSettingsComponent],
 })
 export class SettingsModule {}

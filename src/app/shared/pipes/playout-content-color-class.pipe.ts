@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core'
 import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 @Pipe({
-  name: 'playoutContentColorClass',
+    name: 'playoutContentColorClass',
+    standalone: true,
 })
 export class PlayoutContentColorClassPipe implements PipeTransform {
   public transform(value: PlayoutContentType): string {

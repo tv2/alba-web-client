@@ -7,15 +7,35 @@ import { PartEntityService } from '../../../core/services/models/part-entity.ser
 import { TimeService } from '../../../core/abstractions/time-service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { SpanningUntilSegmentEndAugmenter } from '../../services/spanning-until-segment-end-augmenter.service'
+import { TimelineMarkersComponent } from '../timeline-markers/timeline-markers.component';
+import { NgFor, NgIf } from '@angular/common';
+import { OffsetablePartComponent } from '../offsetable-part/offsetable-part.component';
+import { SegmentEndIndicatorComponent } from '../segment-end-indicator/segment-end-indicator.component';
+import { TimelinePlayheadComponent } from '../timeline-playhead/timeline-playhead.component';
+import { EditorialLineComponent } from '../editorial-line/editorial-line.component';
+import { MinimumPipe } from '../../../shared/pipes/minimum.pipe';
+import { MaximumPipe } from '../../../shared/pipes/maximum.pipe';
 
 const PRE_PLAYHEAD_INSET_IN_PIXELS: number = 40
 const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
 
 @Component({
-  selector: 'alba-follow-playhead-timeline',
-  templateUrl: './follow-playhead-timeline.component.html',
-  styleUrls: ['./follow-playhead-timeline.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'alba-follow-playhead-timeline',
+    templateUrl: './follow-playhead-timeline.component.html',
+    styleUrls: ['./follow-playhead-timeline.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        TimelineMarkersComponent,
+        NgFor,
+        OffsetablePartComponent,
+        NgIf,
+        SegmentEndIndicatorComponent,
+        TimelinePlayheadComponent,
+        EditorialLineComponent,
+        MinimumPipe,
+        MaximumPipe,
+    ],
 })
 export class FollowPlayheadTimelineComponent implements OnChanges {
   public get segment(): Segment {

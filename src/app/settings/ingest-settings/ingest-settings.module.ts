@@ -13,8 +13,7 @@ import { IngestEventParser } from './services/ingest-event-parser.service'
 const routes: Routes = [{ path: '', component: IngestSettingsPageComponent }]
 
 @NgModule({
-  declarations: [IngestSettingsPageComponent, InewsIngestSettingsConfigurationComponent, EditInewsIngestQueueSubscriptionComponent, EditInewsIngestQueueSubscriptionDialogComponent],
-  imports: [SharedModule, RouterModule.forChild(routes)],
-  providers: [IngestHttpService, IngestParser, IngestEventObserver, IngestEventParser],
+    imports: [SharedModule, RouterModule.forChild(routes), IngestSettingsPageComponent, InewsIngestSettingsConfigurationComponent, EditInewsIngestQueueSubscriptionComponent, EditInewsIngestQueueSubscriptionDialogComponent],
+    providers: [IngestHttpService, IngestParser, IngestEventObserver, IngestEventParser],
 })
 export class IngestSettingsModule {}

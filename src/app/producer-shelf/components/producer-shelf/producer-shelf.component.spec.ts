@@ -49,8 +49,8 @@ describe(ProducerShelfComponent.name, () => {
     when(mockedRundownEventObserver.subscribeToRundownReset(anything())).thenCall(createEventSubscription)
 
     await TestBed.configureTestingModule({
-      declarations: [ProducerShelfComponent],
-      providers: [
+    imports: [ProducerShelfComponent],
+    providers: [
         { provide: ActionStateService, useValue: instance(mockedActionStateService) },
         { provide: Tv2ActionParser, useValue: instance(mock()) },
         { provide: ActionService, useValue: instance(mock()) },
@@ -62,8 +62,8 @@ describe(ProducerShelfComponent.name, () => {
         { provide: ActionRankService, useValue: instance(mock()) },
         { provide: RundownEventObserver, useValue: instance(mockedRundownEventObserver) },
         { provide: Logger, useValue: createLogger() },
-      ],
-    }).compileComponents()
+    ],
+}).compileComponents()
 
     fixture = TestBed.createComponent(ProducerShelfComponent)
     component = fixture.componentInstance

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
-import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { FormControl, FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
 import { KeyEventType } from '../../../../keyboard/value-objects/key-event-type'
 import { Tv2PartAction } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
@@ -8,6 +8,19 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
 import { ActionKeyboardMapping, KeyboardMapping, KeyboardMappingType, MacroKeyboardMapping } from '../../model/keyboard-mapping'
 import { Macro } from '../../../../shared/models/macro'
+import { RowComponent } from '../../../../shared/components/row/row.component';
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component';
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component';
+import { NgIf, NgSwitch, NgSwitchCase } from '@angular/common';
+import { KeyboardInputComponent } from '../../../../shared/components/keyboard-input/keyboard-input.component';
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
+import { VirtualKeyboardComponent } from '../../../../keyboard/components/virtual-keyboard/virtual-keyboard.component';
+import { ColorPickerComponent } from '../../../../shared/components/color-picker/color-picker.component';
+import { SelectComponent } from '../../../../shared/components/select/select.component';
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { ActionPickerComponent } from '../../../../shared/components/action-picker/action-picker.component';
+import { MacroPickerComponent } from '../../../../shared/components/macro-picker/macro-picker.component';
 
 const KEYBOARD_ACTION_CONTROL_ID: string = 'actionId'
 const KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID: string = 'actionArguments'
@@ -23,9 +36,28 @@ export interface EditKeyboardMappingResponse {
 }
 
 @Component({
-  selector: 'alba-edit-keyboard-mapping',
-  templateUrl: './edit-keyboard-mapping.component.html',
-  styleUrls: ['./edit-keyboard-mapping.component.scss'],
+    selector: 'alba-edit-keyboard-mapping',
+    templateUrl: './edit-keyboard-mapping.component.html',
+    styleUrls: ['./edit-keyboard-mapping.component.scss'],
+    standalone: true,
+    imports: [
+        RowComponent,
+        ReactiveFormsModule,
+        TextInputComponent,
+        IconButtonComponent,
+        NgIf,
+        KeyboardInputComponent,
+        SpacerComponent,
+        VirtualKeyboardComponent,
+        ColorPickerComponent,
+        SelectComponent,
+        ButtonGroupComponent,
+        ButtonComponent,
+        NgSwitch,
+        NgSwitchCase,
+        ActionPickerComponent,
+        MacroPickerComponent,
+    ],
 })
 export class EditKeyboardMappingComponent implements OnInit {
   @Input() public keyboardMapping?: KeyboardMapping

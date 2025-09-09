@@ -23,15 +23,15 @@ async function configureTestBed(
   const mockedBasicRundownStateService = params.mockedBasicRundownStateService ?? mock<BasicRundownStateService>()
   const mockedDialogService = params.mockedDialogService ?? mock<DialogService>()
   await TestBed.configureTestingModule({
+    imports: [RundownOverviewComponent],
     providers: [
-      { provide: BasicRundownStateService, useValue: instance(mockedBasicRundownStateService) },
-      { provide: RundownService, useValue: instance(mockedRundownService) },
-      { provide: DialogService, useValue: instance(mockedDialogService) },
-      { provide: RundownTimingService, useValue: instance(mock<RundownTimingService>()) },
-      { provide: Logger, useValue: createLogger() },
+        { provide: BasicRundownStateService, useValue: instance(mockedBasicRundownStateService) },
+        { provide: RundownService, useValue: instance(mockedRundownService) },
+        { provide: DialogService, useValue: instance(mockedDialogService) },
+        { provide: RundownTimingService, useValue: instance(mock<RundownTimingService>()) },
+        { provide: Logger, useValue: createLogger() },
     ],
-    declarations: [RundownOverviewComponent],
-  }).compileComponents()
+}).compileComponents()
 
   const fixture: ComponentFixture<RundownOverviewComponent> = TestBed.createComponent(RundownOverviewComponent)
   return fixture.componentInstance

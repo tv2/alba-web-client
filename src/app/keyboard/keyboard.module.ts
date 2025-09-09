@@ -14,15 +14,14 @@ import { KeyboardKeyLabelService } from './abstractions/keyboard-key-label.servi
 import { Tv2KeyboardKeyLabelService } from './services/tv2-keyboard-key-label.service'
 
 @NgModule({
-  declarations: [VirtualKeyboardComponent, VirtualKeyboardKeyComponent],
-  providers: [
-    { provide: KeyBindingEventService, useClass: Tv2KeyBindingEventService },
-    { provide: KeyBindingMatcher, useClass: Tv2KeyBindingMatcher },
-    { provide: KeyAliasService, useClass: Tv2KeyAliasService },
-    { provide: PhysicalKeyboardLayoutService, useClass: Iso102PhysicalKeyboardLayoutService },
-    { provide: KeyboardKeyLabelService, useClass: Tv2KeyboardKeyLabelService },
-  ],
-  imports: [CommonModule],
-  exports: [VirtualKeyboardComponent],
+    providers: [
+        { provide: KeyBindingEventService, useClass: Tv2KeyBindingEventService },
+        { provide: KeyBindingMatcher, useClass: Tv2KeyBindingMatcher },
+        { provide: KeyAliasService, useClass: Tv2KeyAliasService },
+        { provide: PhysicalKeyboardLayoutService, useClass: Iso102PhysicalKeyboardLayoutService },
+        { provide: KeyboardKeyLabelService, useClass: Tv2KeyboardKeyLabelService },
+    ],
+    imports: [CommonModule, VirtualKeyboardComponent, VirtualKeyboardKeyComponent],
+    exports: [VirtualKeyboardComponent],
 })
 export class KeyboardModule {}

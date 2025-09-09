@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core'
 import { KeyboardKeyService } from '../services/keyboard-key.service'
 
 @Pipe({
-  name: 'formatKeyboardKeys',
+    name: 'formatKeyboardKeys',
+    standalone: true,
 })
 export class FormatKeyboardKeysPipe implements PipeTransform {
   constructor(private readonly keyboardKeyService: KeyboardKeyService) {}

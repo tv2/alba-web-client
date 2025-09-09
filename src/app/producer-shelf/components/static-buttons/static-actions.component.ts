@@ -12,11 +12,14 @@ import { ShelfConfigurationUpdatedEvent } from '../../../core/models/configurati
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { SubscriptionLike } from 'rxjs'
+import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.component';
 
 @Component({
-  selector: 'alba-static-actions',
-  templateUrl: './static-actions.component.html',
-  styleUrls: ['./static-actions.component.scss'],
+    selector: 'alba-static-actions',
+    templateUrl: './static-actions.component.html',
+    styleUrls: ['./static-actions.component.scss'],
+    standalone: true,
+    imports: [Tv2ActionPanelComponent],
 })
 export class StaticActionsComponent implements OnInit, OnDestroy {
   @Input()

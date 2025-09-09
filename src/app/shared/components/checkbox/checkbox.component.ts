@@ -1,18 +1,21 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { Icon, IconSize } from '../../enums/icon'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
+import { IconButtonComponent } from '../icon-button/icon-button.component';
 
 @Component({
-  selector: 'alba-checkbox',
-  templateUrl: './checkbox.component.html',
-  styleUrls: ['./checkbox.component.scss'],
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      multi: true,
-      useExisting: CheckboxComponent,
-    },
-  ],
+    selector: 'alba-checkbox',
+    templateUrl: './checkbox.component.html',
+    styleUrls: ['./checkbox.component.scss'],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            multi: true,
+            useExisting: CheckboxComponent,
+        },
+    ],
+    standalone: true,
+    imports: [IconButtonComponent],
 })
 export class CheckboxComponent implements ControlValueAccessor {
   protected readonly IconSize = IconSize

@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { ShelfActionPanelConfiguration, ShelfConfiguration } from '../../../../shared/models/shelf-configuration'
-import { AlbaTableHeader, SortDirection } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader, SortDirection, TableComponent } from '../../../../shared/components/table/table.component'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { ConfigurationService } from '../../../../shared/services/configuration.service'
 import { ConfigurationParser } from '../../../../shared/abstractions/configuration-parser.service'
@@ -11,11 +11,41 @@ import { NotificationService } from '../../../../shared/services/notification.se
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { EditShelfActionPanelConfigurationDialogComponent } from '../edit-shelf-action-panel-confinguration-dialog/edit-shelf-action-panel-configuration-dialog.component'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
+import { CardComponent } from '../../../../shared/components/card/card.component';
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component';
+import { MultiSelectComponent } from '../../../../shared/components/multi-select/multi-select.component';
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { JsonExportButtonComponent } from '../../../../shared/components/json-export-button/json-export-button.component';
+import { JsonImportButtonComponent } from '../../../../shared/components/json-import-button/json-import-button.component';
+import { NgIf, NgFor } from '@angular/common';
+import { RoundedBoxComponent } from '../../../../shared/components/rounded-box/rounded-box.component';
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component';
+import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-content-color-class.pipe';
 
 @Component({
-  selector: 'alba-shelf-action-panels-configuration',
-  templateUrl: './shelf-action-panels-configuration.component.html',
-  styleUrls: ['./shelf-action-panels-configuration.component.scss'],
+    selector: 'alba-shelf-action-panels-configuration',
+    templateUrl: './shelf-action-panels-configuration.component.html',
+    styleUrls: ['./shelf-action-panels-configuration.component.scss'],
+    standalone: true,
+    imports: [
+        CardComponent,
+        TextInputComponent,
+        MultiSelectComponent,
+        SpacerComponent,
+        ButtonGroupComponent,
+        ButtonComponent,
+        JsonExportButtonComponent,
+        JsonImportButtonComponent,
+        NgIf,
+        TableComponent,
+        NgFor,
+        RoundedBoxComponent,
+        IconButtonComponent,
+        TranslatePlayoutContentTypePipe,
+        PlayoutContentColorClassPipe,
+    ],
 })
 export class ShelfActionPanelsConfigurationComponent implements OnInit {
   @Input()

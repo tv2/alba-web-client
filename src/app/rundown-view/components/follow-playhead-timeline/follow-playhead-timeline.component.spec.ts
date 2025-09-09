@@ -14,15 +14,14 @@ describe(FollowPlayheadTimelineComponent.name, () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [FollowPlayheadTimelineComponent],
-      imports: [SharedModule],
-      providers: [
+    imports: [SharedModule, FollowPlayheadTimelineComponent],
+    providers: [
         { provide: PartEntityService, useValue: instance(mock()) },
         { provide: RundownService, useValue: instance(mock()) },
         { provide: TimeService, useValue: instance(mock()) },
         { provide: SpanningUntilSegmentEndAugmenter, useValue: instance(mock()) },
-      ],
-    }).compileComponents()
+    ],
+}).compileComponents()
 
     fixture = TestBed.createComponent(FollowPlayheadTimelineComponent)
     component = fixture.componentInstance

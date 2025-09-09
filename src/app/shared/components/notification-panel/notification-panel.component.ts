@@ -6,33 +6,31 @@ import { Notification } from '../../models/notification'
 import { animate, state, style, transition, trigger } from '@angular/animations'
 import { ConnectionStatusObserver } from '../../../core/services/connection-status-observer.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
+import { NgFor } from '@angular/common';
+import { NotificationCardComponent } from '../notification-card/notification-card.component';
 
 @Component({
-  selector: 'alba-notification-panel',
-  templateUrl: './notification-panel.component.html',
-  styleUrls: ['./notification-panel.component.scss'],
-  animations: [
-    trigger('showPanel', [
-      state(
-        'true',
-        style({
-          width: '420px',
-        })
-      ),
-      state(
-        'false',
-        style({
-          width: '0',
-        })
-      ),
-      transition('true <=> false', animate('200ms ease-in-out')),
-    ]),
-    trigger('notification', [
-      state('in', style({ transform: 'translateX(0)' })),
-      transition(':enter', [style({ transform: 'translateX(100%)', height: '0', paddingTop: '0', paddingBottom: '0' }), animate('200ms ease-in-out')]),
-      transition(':leave', [style({ opacity: 0 }), animate('200ms ease-in-out', style({ height: '0', paddingTop: '0', paddingBottom: '0' }))]),
-    ]),
-  ],
+    selector: 'alba-notification-panel',
+    templateUrl: './notification-panel.component.html',
+    styleUrls: ['./notification-panel.component.scss'],
+    animations: [
+        trigger('showPanel', [
+            state('true', style({
+                width: '420px',
+            })),
+            state('false', style({
+                width: '0',
+            })),
+            transition('true <=> false', animate('200ms ease-in-out')),
+        ]),
+        trigger('notification', [
+            state('in', style({ transform: 'translateX(0)' })),
+            transition(':enter', [style({ transform: 'translateX(100%)', height: '0', paddingTop: '0', paddingBottom: '0' }), animate('200ms ease-in-out')]),
+            transition(':leave', [style({ opacity: 0 }), animate('200ms ease-in-out', style({ height: '0', paddingTop: '0', paddingBottom: '0' }))]),
+        ]),
+    ],
+    standalone: true,
+    imports: [NgFor, NotificationCardComponent],
 })
 export class NotificationPanelComponent implements OnInit, OnDestroy {
   @HostBinding('@showPanel')

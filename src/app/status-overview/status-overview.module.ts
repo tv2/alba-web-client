@@ -5,7 +5,6 @@ import { StatusOverviewRoutesModule } from './status-overview-routes.module'
 import { SharedModule } from '../shared/shared.module'
 
 @NgModule({
-  declarations: [StatusOverviewComponent],
-  imports: [CommonModule, StatusOverviewRoutesModule, SharedModule],
+    imports: [CommonModule, StatusOverviewRoutesModule, SharedModule, StatusOverviewComponent],
 })
 export class StatusOverviewModule {}

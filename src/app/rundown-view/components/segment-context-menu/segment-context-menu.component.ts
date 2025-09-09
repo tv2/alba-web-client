@@ -3,10 +3,13 @@ import { ContextMenuOption } from '../../../shared/models/context-menu-option'
 import { Part } from '../../../core/models/part'
 import { RundownService } from '../../../core/abstractions/rundown.service'
 import { Segment } from '../../../core/models/segment'
+import { ContextMenuComponent } from '../../../shared/components/context-menu/context-menu.component';
 
 @Component({
-  selector: 'alba-segment-context-menu',
-  templateUrl: './segment-context-menu.component.html',
+    selector: 'alba-segment-context-menu',
+    templateUrl: './segment-context-menu.component.html',
+    standalone: true,
+    imports: [ContextMenuComponent],
 })
 export class SegmentContextMenuComponent {
   @Input()

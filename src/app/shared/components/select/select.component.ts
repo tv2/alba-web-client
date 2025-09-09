@@ -1,18 +1,28 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { SelectOption } from '../../models/select-option'
+import { NgIf, NgFor } from '@angular/common';
+import { RequiredMarkComponent } from '../required-mark/required-mark.component';
+import { ErrorMessageComponent } from '../error-message/error-message.component';
 
 @Component({
-  selector: 'alba-select',
-  templateUrl: './select.component.html',
-  styleUrls: ['./select.component.scss'],
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      multi: true,
-      useExisting: SelectComponent,
-    },
-  ],
+    selector: 'alba-select',
+    templateUrl: './select.component.html',
+    styleUrls: ['./select.component.scss'],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            multi: true,
+            useExisting: SelectComponent,
+        },
+    ],
+    standalone: true,
+    imports: [
+        NgIf,
+        RequiredMarkComponent,
+        NgFor,
+        ErrorMessageComponent,
+    ],
 })
 export class SelectComponent<T> implements ControlValueAccessor {
   @Input() public options: SelectOption<T>[] = []

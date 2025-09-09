@@ -15,9 +15,9 @@ describe(OffsetablePieceComponent.name, () => {
     const mockMediaStateService: MediaStateService = mock<MediaStateService>()
     const mockChangeDetectorRef: ChangeDetectorRef = mock<ChangeDetectorRef>()
     await TestBed.configureTestingModule({
-      declarations: [OffsetablePieceComponent],
-      providers: [{ provide: MediaStateService, useValue: instance(mockMediaStateService) }, PieceEntityService, { provide: ChangeDetectorRef, useValue: instance(mockChangeDetectorRef) }],
-    }).compileComponents()
+    imports: [OffsetablePieceComponent],
+    providers: [{ provide: MediaStateService, useValue: instance(mockMediaStateService) }, PieceEntityService, { provide: ChangeDetectorRef, useValue: instance(mockChangeDetectorRef) }],
+}).compileComponents()
 
     fixture = TestBed.createComponent(OffsetablePieceComponent)
     component = fixture.componentInstance

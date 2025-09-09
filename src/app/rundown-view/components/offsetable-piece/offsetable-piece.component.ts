@@ -2,10 +2,12 @@ import { Component, ElementRef, HostBinding, Input, OnChanges, OnDestroy, Simple
 import { Subscription } from 'rxjs'
 import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
 import { Piece, PieceMetadata } from '../../../core/models/piece'
-import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
+import { TooltipMetadata, TooltipDirective } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { PieceEntityService } from '../../../core/services/models/piece-entity.service'
+import { NgClass, NgIf } from '@angular/common';
+import { PieceTooltipComponent } from '../rundown-tooltips/piece-tooltip/piece-tooltip.component';
 
 const LABEL_TEXT_INSET_IN_PIXELS: number = 14
 type AugmentedPiece = Piece & {
@@ -13,9 +15,16 @@ type AugmentedPiece = Piece & {
 }
 
 @Component({
-  selector: 'alba-offsetable-piece',
-  templateUrl: './offsetable-piece.component.html',
-  styleUrls: ['./offsetable-piece.component.scss'],
+    selector: 'alba-offsetable-piece',
+    templateUrl: './offsetable-piece.component.html',
+    styleUrls: ['./offsetable-piece.component.scss'],
+    standalone: true,
+    imports: [
+        TooltipDirective,
+        NgClass,
+        NgIf,
+        PieceTooltipComponent,
+    ],
 })
 export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   @Input()
