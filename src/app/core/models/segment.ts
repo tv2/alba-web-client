@@ -10,7 +10,7 @@ export interface Segment {
   readonly isNext: boolean
   readonly isUntimed: boolean
   readonly isUnsynced: boolean
-  readonly parts: Readonly<Part[]>
+  readonly parts: readonly Part[]
   readonly rank: number
   readonly isHidden: boolean
   readonly referenceTag?: string

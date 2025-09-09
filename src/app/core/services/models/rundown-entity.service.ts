@@ -59,7 +59,7 @@ export class RundownEntityService {
     }
   }
 
-  private takeOnAirSegmentsOffAirIfNotNext(segments: Readonly<Segment[]>, takenOffAirAt: number, nextCursor: RundownCursor): Segment[] {
+  private takeOnAirSegmentsOffAirIfNotNext(segments: readonly Segment[], takenOffAirAt: number, nextCursor: RundownCursor): Segment[] {
     return segments.map(segment => (segment.isOnAir && segment.id !== nextCursor.segmentId ? this.segmentEntityService.takeOffAir(segment, takenOffAirAt) : segment))
   }
 
@@ -87,7 +87,7 @@ export class RundownEntityService {
     }
   }
 
-  private resetSegmentIfOffAir(segments: Readonly<Segment[]>, segmentId: string): Segment[] {
+  private resetSegmentIfOffAir(segments: readonly Segment[], segmentId: string): Segment[] {
     return segments.map(segment => (segment.id === segmentId && !segment.isOnAir ? this.segmentEntityService.reset(segment) : segment))
   }
 
