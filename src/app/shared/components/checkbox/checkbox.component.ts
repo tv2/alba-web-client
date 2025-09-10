@@ -14,8 +14,7 @@ import { IconButtonComponent } from '../icon-button/icon-button.component';
             useExisting: CheckboxComponent,
         },
     ],
-    standalone: true,
-    imports: [IconButtonComponent],
+    imports: [IconButtonComponent]
 })
 export class CheckboxComponent implements ControlValueAccessor {
   protected readonly IconSize = IconSize

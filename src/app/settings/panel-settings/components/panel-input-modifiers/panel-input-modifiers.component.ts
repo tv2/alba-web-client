@@ -19,7 +19,6 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
     selector: 'alba-panel-input-modifiers',
     templateUrl: './panel-input-modifiers.component.html',
     styleUrls: ['./panel-input-modifiers.component.scss'],
-    standalone: true,
     imports: [
         CardComponent,
         SpacerComponent,
@@ -29,7 +28,7 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
         JsonImportButtonComponent,
         TableComponent,
         IconButtonComponent,
-    ],
+    ]
 })
 export class PanelInputModifiersComponent implements OnInit {
   protected readonly Icon = Icon

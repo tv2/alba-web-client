@@ -11,14 +11,13 @@ import { ErrorMessageComponent } from '../error-message/error-message.component'
     selector: 'alba-macro-picker',
     templateUrl: './macro-picker.component.html',
     styleUrls: ['./macro-picker.component.scss'],
-    standalone: true,
     imports: [
         NgIf,
         RequiredMarkComponent,
         ReactiveFormsModule,
         NgFor,
         ErrorMessageComponent,
-    ],
+    ]
 })
 export class MacroPickerComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public label: string

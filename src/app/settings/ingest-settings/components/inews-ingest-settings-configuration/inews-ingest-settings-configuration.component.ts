@@ -24,7 +24,6 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
     selector: 'alba-inews-ingest-settings-configuration',
     templateUrl: './inews-ingest-settings-configuration.component.html',
     styleUrls: ['./inews-ingest-settings-configuration.component.scss'],
-    standalone: true,
     imports: [
         CardComponent,
         SpacerComponent,
@@ -34,7 +33,7 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
         TableComponent,
         NgIf,
         IconButtonComponent,
-    ],
+    ]
 })
 export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon

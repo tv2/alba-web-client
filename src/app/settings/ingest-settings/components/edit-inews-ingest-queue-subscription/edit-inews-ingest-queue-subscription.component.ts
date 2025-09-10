@@ -14,7 +14,6 @@ const IS_DISABLED_CONTROL_NAME: string = 'isDisabled'
     selector: 'alba-edit-inews-ingest-queue-subscription',
     templateUrl: './edit-inews-ingest-queue-subscription.component.html',
     styleUrls: ['./edit-inews-ingest-queue-subscription.component.scss'],
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         TextInputComponent,
@@ -22,7 +21,7 @@ const IS_DISABLED_CONTROL_NAME: string = 'isDisabled'
         ButtonGroupComponent,
         ButtonComponent,
         SpacerComponent,
-    ],
+    ]
 })
 export class EditInewsIngestQueueSubscriptionComponent implements OnInit {
   @Input()

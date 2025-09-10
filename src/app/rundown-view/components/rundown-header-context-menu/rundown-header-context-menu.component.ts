@@ -12,8 +12,7 @@ import { ContextMenuComponent } from '../../../shared/components/context-menu/co
     selector: 'alba-rundown-header-context-menu',
     templateUrl: './rundown-header-context-menu.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [ContextMenuComponent],
+    imports: [ContextMenuComponent]
 })
 export class RundownHeaderContextMenuComponent {
   @Input()

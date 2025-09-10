@@ -10,8 +10,7 @@ interface PositionData {
     selector: 'alba-draggable-shelf',
     templateUrl: './draggable-shelf.component.html',
     styleUrls: ['./draggable-shelf.component.scss'],
-    standalone: true,
-    imports: [IconButtonComponent],
+    imports: [IconButtonComponent]
 })
 export class DraggableShelfComponent implements OnInit {
   @Input()

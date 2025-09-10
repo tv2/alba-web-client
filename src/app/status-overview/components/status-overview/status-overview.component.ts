@@ -7,8 +7,7 @@ import { HeaderComponent } from '../../../shared/components/header/header.compon
     selector: 'alba-status-overview-overview',
     templateUrl: './status-overview.component.html',
     styleUrls: ['./status-overview.component.scss'],
-    standalone: true,
-    imports: [HeaderComponent],
+    imports: [HeaderComponent]
 })
 export class StatusOverviewComponent {
   public readonly sofieCoreStatusOverviewUrl: SafeResourceUrl

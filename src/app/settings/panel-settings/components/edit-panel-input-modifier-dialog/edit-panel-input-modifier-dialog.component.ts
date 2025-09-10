@@ -7,8 +7,7 @@ import { EditPanelInputModifierComponent } from '../edit-panel-input-modifier/ed
 @Component({
     // There is no selector because this component is only allowed to be called through the DialogService.
     templateUrl: './edit-panel-input-modifier-dialog.component.html',
-    standalone: true,
-    imports: [SidebarContainerComponent, EditPanelInputModifierComponent],
+    imports: [SidebarContainerComponent, EditPanelInputModifierComponent]
 })
 export class EditPanelInputModifierDialogComponent {
   public panelInputModifier?: PanelInputModifier

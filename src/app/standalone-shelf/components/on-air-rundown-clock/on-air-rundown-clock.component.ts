@@ -22,14 +22,13 @@ const NON_BREAKING_SPACE: string = '\u00a0'
     selector: 'alba-on-air-rundown-clock',
     templateUrl: './on-air-rundown-clock.component.html',
     styleUrls: ['./on-air-rundown-clock.component.scss'],
-    standalone: true,
     imports: [
         NgIf,
         SpacerComponent,
         DatePipe,
         TimerPipe,
         PlayoutContentColorClassPipe,
-    ],
+    ]
 })
 export class OnAirRundownClockComponent implements OnInit {
   @Input()

@@ -9,14 +9,13 @@ import { SpacerComponent } from '../../../../shared/components/spacer/spacer.com
 @Component({
     selector: 'alba-edit-panel-input-modifier',
     templateUrl: './edit-panel-input-modifier.component.html',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         TextInputComponent,
         ButtonGroupComponent,
         ButtonComponent,
         SpacerComponent,
-    ],
+    ]
 })
 export class EditPanelInputModifierComponent implements OnInit {
   @Input()

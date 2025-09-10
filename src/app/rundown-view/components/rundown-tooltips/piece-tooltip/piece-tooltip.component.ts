@@ -13,13 +13,12 @@ import { AttentionBannerComponent } from '../../attention-banner/attention-banne
     selector: 'alba-piece-tooltip',
     templateUrl: './piece-tooltip.component.html',
     styleUrls: ['./piece-tooltip.component.scss'],
-    standalone: true,
     imports: [
         NgIf,
         VideoHoverScrubComponent,
         AttentionBannerComponent,
         NgFor,
-    ],
+    ]
 })
 export class PieceTooltipComponent implements OnChanges {
   protected readonly Icon = Icon

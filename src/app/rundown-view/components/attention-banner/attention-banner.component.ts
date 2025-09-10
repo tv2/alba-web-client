@@ -8,8 +8,7 @@ import { NgIf } from '@angular/common';
     templateUrl: './attention-banner.component.html',
     styleUrls: ['./attention-banner.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [IconButtonComponent, NgIf],
+    imports: [IconButtonComponent, NgIf]
 })
 export class AttentionBannerComponent {
   protected readonly Icon = Icon

@@ -30,7 +30,6 @@ const SHORTCUT_KEYS_MAPPINGS: Record<string, string> = {
             useExisting: KeyboardInputComponent,
         },
     ],
-    standalone: true,
     imports: [
         RowComponent,
         NgIf,
@@ -38,7 +37,7 @@ const SHORTCUT_KEYS_MAPPINGS: Record<string, string> = {
         IconButtonComponent,
         ErrorMessageComponent,
         FormatKeyboardKeysPipe,
-    ],
+    ]
 })
 export class KeyboardInputComponent implements ControlValueAccessor {
   protected readonly Icon = Icon

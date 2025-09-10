@@ -28,7 +28,6 @@ const ACTIVATION_INDICATOR_COLUMN_NAME: string = ''
     selector: 'alba-rundown-overview',
     templateUrl: './rundown-overview.component.html',
     styleUrls: ['rundown-overview.component.scss'],
-    standalone: true,
     imports: [
         HeaderComponent,
         PageComponent,
@@ -41,7 +40,7 @@ const ACTIVATION_INDICATOR_COLUMN_NAME: string = ''
         IconButtonComponent,
         DatePipe,
         TimerPipe,
-    ],
+    ]
 })
 export class RundownOverviewComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon

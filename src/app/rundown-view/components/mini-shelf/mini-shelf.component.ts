@@ -18,14 +18,13 @@ import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
     selector: 'alba-mini-shelf',
     styleUrls: ['./mini-shelf.component.scss'],
     templateUrl: './mini-shelf.component.html',
-    standalone: true,
     imports: [
         TooltipDirective,
         NgClass,
         VideoHoverScrubComponent,
         UpperCasePipe,
         TimerPipe,
-    ],
+    ]
 })
 export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
   @Input() public segment: Segment

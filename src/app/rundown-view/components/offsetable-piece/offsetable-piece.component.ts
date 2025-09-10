@@ -18,13 +18,12 @@ type AugmentedPiece = Piece & {
     selector: 'alba-offsetable-piece',
     templateUrl: './offsetable-piece.component.html',
     styleUrls: ['./offsetable-piece.component.scss'],
-    standalone: true,
     imports: [
         TooltipDirective,
         NgClass,
         NgIf,
         PieceTooltipComponent,
-    ],
+    ]
 })
 export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   @Input()

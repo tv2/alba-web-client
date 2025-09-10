@@ -16,13 +16,12 @@ import { ErrorMessageComponent } from '../error-message/error-message.component'
             useExisting: SelectComponent,
         },
     ],
-    standalone: true,
     imports: [
         NgIf,
         RequiredMarkComponent,
         NgFor,
         ErrorMessageComponent,
-    ],
+    ]
 })
 export class SelectComponent<T> implements ControlValueAccessor {
   @Input() public options: SelectOption<T>[] = []

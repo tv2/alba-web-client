@@ -6,8 +6,7 @@ import { NgClass, NgStyle } from '@angular/common';
     selector: 'alba-panel-t-bar-input',
     templateUrl: './panel-t-bar-input.component.html',
     styleUrls: ['./panel-t-bar-input.component.scss'],
-    standalone: true,
-    imports: [NgClass, NgStyle],
+    imports: [NgClass, NgStyle]
 })
 export class PanelTBarInputComponent {
   @Input()

@@ -29,7 +29,6 @@ import { ProducerShelfComponent } from '../../../producer-shelf/components/produ
     selector: 'alba-rundown-view',
     templateUrl: './rundown-view.component.html',
     styleUrls: ['./rundown-view.component.scss'],
-    standalone: true,
     imports: [
         NgIf,
         ButtonComponent,
@@ -42,7 +41,7 @@ import { ProducerShelfComponent } from '../../../producer-shelf/components/produ
         NotificationPanelComponent,
         DraggableShelfComponent,
         ProducerShelfComponent,
-    ],
+    ]
 })
 export class RundownViewComponent implements OnInit, OnDestroy {
   public rundown?: Rundown

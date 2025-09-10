@@ -10,12 +10,11 @@ import { TextTooltipComponent } from '../../../shared/components/text-tooltip/te
 @Component({
     selector: 'alba-recall-mode-toggle',
     templateUrl: './recall-mode-toggle.component.html',
-    standalone: true,
     imports: [
         TooltipDirective,
         SlideToggleComponent,
         TextTooltipComponent,
-    ],
+    ]
 })
 export class RecallModeToggleComponent {
   protected readonly RundownTakeMode = TakeMode

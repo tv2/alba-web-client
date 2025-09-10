@@ -14,12 +14,11 @@ import { StaticActionsComponent } from '../../../producer-shelf/components/stati
     selector: 'alba-standalone-action-shelf',
     templateUrl: './standalone-action-shelf.component.html',
     styleUrls: ['./standalone-action-shelf.component.scss'],
-    standalone: true,
     imports: [
         NgIf,
         ActionPanelsComponent,
         StaticActionsComponent,
-    ],
+    ]
 })
 export class StandaloneActionShelfComponent implements OnInit, OnDestroy {
   public rundown?: Rundown

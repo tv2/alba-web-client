@@ -7,8 +7,7 @@ import { PlayoutContentColorClassPipe } from '../../pipes/playout-content-color-
     selector: 'alba-action-box',
     templateUrl: './action-box.component.html',
     styleUrls: ['./action-box.component.scss'],
-    standalone: true,
-    imports: [NgClass, PlayoutContentColorClassPipe],
+    imports: [NgClass, PlayoutContentColorClassPipe]
 })
 export class ActionBoxComponent {
   @Input() public action: Tv2Action

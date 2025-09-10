@@ -8,12 +8,11 @@ import { PanelInputModifiersComponent } from '../panel-input-modifiers/panel-inp
     selector: 'alba-panel-settings-page',
     templateUrl: './panel-settings-page.component.html',
     styleUrls: ['./panel-settings-page.component.scss'],
-    standalone: true,
     imports: [
         PageComponent,
         PanelConfigurationsComponent,
         PanelLayoutConfigurationsComponent,
         PanelInputModifiersComponent,
-    ],
+    ]
 })
 export class PanelSettingsPageComponent {}

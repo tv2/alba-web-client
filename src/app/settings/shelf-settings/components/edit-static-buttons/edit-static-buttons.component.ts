@@ -13,7 +13,6 @@ import { TextTooltipComponent } from '../../../../shared/components/text-tooltip
     selector: 'alba-edit-static-buttons',
     templateUrl: './edit-static-buttons.component.html',
     styleUrls: ['./edit-static-buttons.component.scss'],
-    standalone: true,
     imports: [
         NgFor,
         ActionBoxComponent,
@@ -23,7 +22,7 @@ import { TextTooltipComponent } from '../../../../shared/components/text-tooltip
         SpacerComponent,
         ActionSelectorComponent,
         TextTooltipComponent,
-    ],
+    ]
 })
 export class EditStaticButtonsComponent implements OnInit {
   @Input()

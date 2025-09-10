@@ -8,12 +8,11 @@ import { TextTooltipComponent } from '../text-tooltip/text-tooltip.component';
     templateUrl: './button.component.html',
     styleUrls: ['./button.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
     imports: [
         TooltipDirective,
         NgClass,
         TextTooltipComponent,
-    ],
+    ]
 })
 export class ButtonComponent {
   @Input() public isDisabled: boolean = false

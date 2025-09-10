@@ -7,8 +7,7 @@ import { EditMacroComponent } from '../edit-macro/edit-macro.component';
 @Component({
     selector: 'alba-edit-macro-dialog',
     templateUrl: './edit-macro-dialog.component.html',
-    standalone: true,
-    imports: [SidebarContainerComponent, EditMacroComponent],
+    imports: [SidebarContainerComponent, EditMacroComponent]
 })
 export class EditMacroDialogComponent {
   public macro?: Macro

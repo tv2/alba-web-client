@@ -9,8 +9,7 @@ const EMPTY_KEY_CLASS: string = 'none'
     templateUrl: './virtual-keyboard-key.component.html',
     styleUrls: ['./virtual-keyboard-key.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [NgIf],
+    imports: [NgIf]
 })
 export class VirtualKeyboardKeyComponent {
   @Input()

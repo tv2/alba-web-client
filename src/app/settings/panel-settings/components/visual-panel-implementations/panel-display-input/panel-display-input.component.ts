@@ -6,8 +6,7 @@ import { NgClass } from '@angular/common';
     selector: 'alba-panel-display-input',
     templateUrl: './panel-display-input.component.html',
     styleUrls: ['./panel-display-input.component.scss'],
-    standalone: true,
-    imports: [NgClass],
+    imports: [NgClass]
 })
 export class PanelDisplayInputComponent {
   @Input()

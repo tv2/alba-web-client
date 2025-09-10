@@ -24,7 +24,6 @@ const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
     templateUrl: './follow-playhead-timeline.component.html',
     styleUrls: ['./follow-playhead-timeline.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
     imports: [
         TimelineMarkersComponent,
         NgFor,
@@ -35,7 +34,7 @@ const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
         EditorialLineComponent,
         MinimumPipe,
         MaximumPipe,
-    ],
+    ]
 })
 export class FollowPlayheadTimelineComponent implements OnChanges {
   public get segment(): Segment {

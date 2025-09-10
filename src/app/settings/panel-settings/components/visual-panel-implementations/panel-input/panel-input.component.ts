@@ -11,7 +11,6 @@ import { PanelTBarInputComponent } from '../panel-t-bar-input/panel-t-bar-input.
     selector: 'alba-panel-input',
     templateUrl: './panel-input.component.html',
     styleUrls: ['./panel-input.component.scss'],
-    standalone: true,
     imports: [
         NgSwitch,
         NgSwitchCase,
@@ -20,7 +19,7 @@ import { PanelTBarInputComponent } from '../panel-t-bar-input/panel-t-bar-input.
         PanelLedDisplayComponent,
         PanelButtonWithDisplayComponent,
         PanelTBarInputComponent,
-    ],
+    ]
 })
 export class PanelInputComponent {
   protected readonly PanelInputType = PanelInputType

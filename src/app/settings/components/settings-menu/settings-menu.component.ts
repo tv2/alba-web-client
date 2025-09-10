@@ -14,13 +14,12 @@ interface MenuItem {
     selector: 'alba-settings-menu',
     templateUrl: './settings-menu.component.html',
     styleUrls: ['./settings-menu.component.scss'],
-    standalone: true,
     imports: [
         NgFor,
         RouterLinkActive,
         RouterLink,
         NgIf,
-    ],
+    ]
 })
 export class SettingsMenuComponent {
   public menuItems: MenuItem[] = [

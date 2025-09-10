@@ -6,7 +6,6 @@ import { MacrosComponent } from '../macros/macros.component';
     selector: 'alba-macro-settings-page',
     templateUrl: './macro-settings-page.component.html',
     styleUrls: ['./macro-settings-page.component.scss'],
-    standalone: true,
-    imports: [PageComponent, MacrosComponent],
+    imports: [PageComponent, MacrosComponent]
 })
 export class MacroSettingsPageComponent {}

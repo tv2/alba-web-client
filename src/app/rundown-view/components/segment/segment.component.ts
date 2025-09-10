@@ -27,7 +27,6 @@ const INITIAL_PIXELS_PER_SECOND: number = MINIMUM_PIXELS_PER_SECOND * Math.pow(P
     selector: 'alba-segment',
     templateUrl: './segment.component.html',
     styleUrls: ['./segment.component.scss'],
-    standalone: true,
     imports: [
         CdkContextMenuTrigger,
         NgIf,
@@ -39,7 +38,7 @@ const INITIAL_PIXELS_PER_SECOND: number = MINIMUM_PIXELS_PER_SECOND * Math.pow(P
         FollowPlayheadTimelineComponent,
         SegmentContextMenuComponent,
         TimerPipe,
-    ],
+    ]
 })
 export class SegmentComponent implements OnChanges, OnDestroy {
   protected readonly Icon = Icon

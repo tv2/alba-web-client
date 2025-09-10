@@ -20,7 +20,6 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
     selector: 'alba-panel-layout-configurations',
     templateUrl: './panel-layout-configurations.component.html',
     styleUrls: ['./panel-layout-configurations.component.scss'],
-    standalone: true,
     imports: [
         CardComponent,
         SpacerComponent,
@@ -30,7 +29,7 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
         JsonImportButtonComponent,
         TableComponent,
         IconButtonComponent,
-    ],
+    ]
 })
 export class PanelLayoutConfigurationsComponent implements OnInit {
   protected readonly Icon = Icon

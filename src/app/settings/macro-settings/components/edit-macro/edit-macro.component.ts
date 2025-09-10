@@ -25,7 +25,6 @@ const ACTION_ARGUMENTS_FORM_CONTROL: string = 'actionArguments'
     selector: 'alba-edit-macro',
     templateUrl: './edit-macro.component.html',
     styleUrls: ['./edit-macro.component.scss'],
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         TextInputComponent,
@@ -37,7 +36,7 @@ const ACTION_ARGUMENTS_FORM_CONTROL: string = 'actionArguments'
         SpacerComponent,
         ActionPickerComponent,
         NumberInputComponent,
-    ],
+    ]
 })
 export class EditMacroComponent implements OnInit {
   @Input() public macro?: Macro

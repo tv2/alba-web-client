@@ -14,7 +14,6 @@ import { NumberInputComponent } from '../number-input/number-input.component';
     selector: 'alba-action-picker',
     templateUrl: './action-picker.component.html',
     styleUrls: ['./action-picker.component.scss'],
-    standalone: true,
     imports: [
         NgIf,
         RequiredMarkComponent,
@@ -26,7 +25,7 @@ import { NumberInputComponent } from '../number-input/number-input.component';
         NgSwitchCase,
         TextInputComponent,
         NumberInputComponent,
-    ],
+    ]
 })
 export class ActionPickerComponent implements OnInit, OnChanges {
   protected readonly ActionArgumentSchemaType = ActionArgumentSchemaType

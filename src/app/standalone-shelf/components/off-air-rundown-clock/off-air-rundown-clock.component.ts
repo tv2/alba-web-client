@@ -12,8 +12,7 @@ interface Vector {
     selector: 'alba-off-air-rundown-clock',
     templateUrl: './off-air-rundown-clock.component.html',
     styleUrls: ['./off-air-rundown-clock.component.scss'],
-    standalone: true,
-    imports: [DatePipe],
+    imports: [DatePipe]
 })
 export class OffAirRundownClockComponent implements OnInit, OnDestroy {
   protected systemName: string = ''

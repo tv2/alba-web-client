@@ -7,12 +7,11 @@ import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
     templateUrl: './countdown-label.component.html',
     styleUrls: ['./countdown-label.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
     imports: [
         NgIf,
         DatePipe,
         TimerPipe,
-    ],
+    ]
 })
 export class CountdownLabelComponent {
   @Input()

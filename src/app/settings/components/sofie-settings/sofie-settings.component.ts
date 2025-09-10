@@ -10,8 +10,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 @Component({
     templateUrl: './sofie-settings.component.html',
     styleUrls: ['./sofie-settings.component.scss'],
-    standalone: true,
-    imports: [ButtonComponent],
+    imports: [ButtonComponent]
 })
 export class SofieSettingsComponent {
   public readonly sofieCoreSettingsUrl: SafeResourceUrl

@@ -8,8 +8,7 @@ import { ContextMenuComponent } from '../../../shared/components/context-menu/co
 @Component({
     selector: 'alba-segment-context-menu',
     templateUrl: './segment-context-menu.component.html',
-    standalone: true,
-    imports: [ContextMenuComponent],
+    imports: [ContextMenuComponent]
 })
 export class SegmentContextMenuComponent {
   @Input()

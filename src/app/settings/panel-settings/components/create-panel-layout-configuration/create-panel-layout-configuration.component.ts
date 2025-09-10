@@ -12,7 +12,6 @@ import { SpacerComponent } from '../../../../shared/components/spacer/spacer.com
 @Component({
     selector: 'alba-create-panel-layout-configuration',
     templateUrl: './create-panel-layout-configuration.component.html',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         SelectComponent,
@@ -20,7 +19,7 @@ import { SpacerComponent } from '../../../../shared/components/spacer/spacer.com
         ButtonGroupComponent,
         ButtonComponent,
         SpacerComponent,
-    ],
+    ]
 })
 export class CreatePanelLayoutConfigurationComponent implements OnInit {
   @Output()

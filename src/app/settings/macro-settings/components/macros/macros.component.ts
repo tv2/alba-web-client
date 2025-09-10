@@ -19,7 +19,6 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
 @Component({
     selector: 'alba-macros',
     templateUrl: './macros.component.html',
-    standalone: true,
     imports: [
         CardComponent,
         SpacerComponent,
@@ -29,7 +28,7 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
         JsonImportButtonComponent,
         TableComponent,
         IconButtonComponent,
-    ],
+    ]
 })
 export class MacrosComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon

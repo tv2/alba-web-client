@@ -8,8 +8,7 @@ import { IconButtonComponent } from '../icon-button/icon-button.component';
     selector: 'alba-notification-card',
     templateUrl: './notification-card.component.html',
     styleUrls: ['./notification-card.component.scss'],
-    standalone: true,
-    imports: [NgIf, IconButtonComponent],
+    imports: [NgIf, IconButtonComponent]
 })
 export class NotificationCardComponent {
   @Input()

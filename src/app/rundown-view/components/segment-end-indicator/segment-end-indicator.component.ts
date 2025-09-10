@@ -6,8 +6,7 @@ import { TimelineFlagComponent } from '../timeline-flag/timeline-flag.component'
     selector: 'alba-segment-end-indicator',
     templateUrl: './segment-end-indicator.component.html',
     styleUrls: ['./segment-end-indicator.component.scss'],
-    standalone: true,
-    imports: [TimelineFlagComponent],
+    imports: [TimelineFlagComponent]
 })
 export class SegmentEndIndicatorComponent {
   @Input()

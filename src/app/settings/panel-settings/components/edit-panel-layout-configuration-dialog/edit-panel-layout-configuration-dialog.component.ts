@@ -6,8 +6,7 @@ import { EditPanelLayoutConfigurationComponent } from '../edit-panel-layout-conf
 @Component({
     // There is no selector because this component is only allowed to be called through the DialogService.
     templateUrl: './edit-panel-layout-configuration-dialog.component.html',
-    standalone: true,
-    imports: [EditPanelLayoutConfigurationComponent],
+    imports: [EditPanelLayoutConfigurationComponent]
 })
 export class EditPanelLayoutConfigurationDialogComponent {
   public panelLayoutConfiguration: PanelLayoutConfiguration

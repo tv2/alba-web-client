@@ -9,12 +9,11 @@ import { StaticActionsComponent } from '../static-buttons/static-actions.compone
     selector: 'alba-producer-shelf',
     templateUrl: './producer-shelf.component.html',
     styleUrls: ['./producer-shelf.component.scss'],
-    standalone: true,
     imports: [
         ActionPanelsComponent,
         VirtualKeyboardComponent,
         StaticActionsComponent,
-    ],
+    ]
 })
 export class ProducerShelfComponent {
   @Input()

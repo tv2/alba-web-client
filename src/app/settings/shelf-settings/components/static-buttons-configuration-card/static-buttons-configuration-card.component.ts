@@ -22,7 +22,6 @@ import { EmptyTableComponent } from '../../../../shared/components/empty-table/e
     selector: 'alba-static-buttons-configuration-card',
     templateUrl: './static-buttons-configuration-card.component.html',
     styleUrls: ['./static-buttons-configuration-card.component.scss'],
-    standalone: true,
     imports: [
         CardComponent,
         IconButtonComponent,
@@ -30,7 +29,7 @@ import { EmptyTableComponent } from '../../../../shared/components/empty-table/e
         NgFor,
         ActionBoxComponent,
         EmptyTableComponent,
-    ],
+    ]
 })
 export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestroy {
   public shelfConfiguration: ShelfConfiguration

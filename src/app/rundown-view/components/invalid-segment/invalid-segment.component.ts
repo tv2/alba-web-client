@@ -7,8 +7,7 @@ import { AttentionBannerComponent } from '../attention-banner/attention-banner.c
     selector: 'alba-invalid-segment',
     templateUrl: './invalid-segment.component.html',
     styleUrls: ['invalid-segment.component.scss'],
-    standalone: true,
-    imports: [AttentionBannerComponent],
+    imports: [AttentionBannerComponent]
 })
 export class InvalidSegmentComponent {
   protected readonly Icon = Icon

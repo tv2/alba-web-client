@@ -18,7 +18,6 @@ const PANEL_RANK_CONTROL_ID: string = 'rank'
 @Component({
     selector: 'alba-edit-shelf-action-panel-configuration',
     templateUrl: './edit-shelf-action-panel-configuration.component.html',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         TextInputComponent,
@@ -27,7 +26,7 @@ const PANEL_RANK_CONTROL_ID: string = 'rank'
         ButtonGroupComponent,
         ButtonComponent,
         SpacerComponent,
-    ],
+    ]
 })
 export class EditShelfActionPanelConfigurationComponent implements OnInit {
   @Input() public actionPanel?: ShelfActionPanelConfiguration

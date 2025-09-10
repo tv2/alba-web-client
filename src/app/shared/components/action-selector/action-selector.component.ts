@@ -10,13 +10,12 @@ import { ActionBoxComponent } from '../action-box/action-box.component';
     selector: 'alba-action-selector',
     templateUrl: './action-selector.component.html',
     styleUrls: ['./action-selector.component.scss'],
-    standalone: true,
     imports: [
         TextInputComponent,
         NgFor,
         NgIf,
         ActionBoxComponent,
-    ],
+    ]
 })
 export class ActionSelectorComponent implements OnInit {
   @Input() public selectedAction?: Tv2Action

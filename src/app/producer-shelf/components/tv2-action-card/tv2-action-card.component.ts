@@ -22,13 +22,12 @@ const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
     templateUrl: './tv2-action-card.component.html',
     styleUrls: ['./tv2-action-card.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
     imports: [
         NgIf,
         NgOptimizedImage,
         TooltipDirective,
         VideoHoverScrubComponent,
-    ],
+    ]
 })
 export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   @Input()

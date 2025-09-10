@@ -30,7 +30,6 @@ const SCROLL_MARGIN_IN_PX: number = 140
     selector: 'alba-rundown',
     templateUrl: './rundown.component.html',
     styleUrls: ['./rundown.component.scss'],
-    standalone: true,
     imports: [
         NgFor,
         NgIf,
@@ -38,7 +37,7 @@ const SCROLL_MARGIN_IN_PX: number = 140
         MiniShelfComponent,
         StickySegmentComponent,
         SegmentComponent,
-    ],
+    ]
 })
 export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   @Input()

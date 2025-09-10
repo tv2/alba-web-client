@@ -39,7 +39,6 @@ export interface EditKeyboardMappingResponse {
     selector: 'alba-edit-keyboard-mapping',
     templateUrl: './edit-keyboard-mapping.component.html',
     styleUrls: ['./edit-keyboard-mapping.component.scss'],
-    standalone: true,
     imports: [
         RowComponent,
         ReactiveFormsModule,
@@ -57,7 +56,7 @@ export interface EditKeyboardMappingResponse {
         NgSwitchCase,
         ActionPickerComponent,
         MacroPickerComponent,
-    ],
+    ]
 })
 export class EditKeyboardMappingComponent implements OnInit {
   @Input() public keyboardMapping?: KeyboardMapping

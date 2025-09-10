@@ -11,13 +11,12 @@ import { TextTooltipComponent } from '../text-tooltip/text-tooltip.component';
     selector: 'alba-icon-button',
     templateUrl: './icon-button.component.html',
     styleUrls: ['./icon-button.component.scss'],
-    standalone: true,
     imports: [
         FontAwesomeModule,
         TooltipDirective,
         NgClass,
         TextTooltipComponent,
-    ],
+    ]
 })
 export class IconButtonComponent implements OnInit, OnChanges {
   @Input()

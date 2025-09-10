@@ -6,8 +6,7 @@ import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
     selector: 'alba-timeline-playhead',
     templateUrl: './timeline-playhead.component.html',
     styleUrls: ['./timeline-playhead.component.scss'],
-    standalone: true,
-    imports: [NgIf, TimerPipe],
+    imports: [NgIf, TimerPipe]
 })
 export class TimelinePlayheadComponent {
   @Input()

@@ -39,7 +39,6 @@ import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-c
 @Component({
     selector: 'alba-keyboard-mapping-settings-page',
     templateUrl: './keyboard-mapping-settings-page.component.html',
-    standalone: true,
     imports: [
         PageComponent,
         NgIf,
@@ -55,7 +54,7 @@ import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-c
         IconButtonComponent,
         LoadingComponent,
         PlayoutContentColorClassPipe,
-    ],
+    ]
 })
 export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   protected readonly KeyboardMappingType = KeyboardMappingType

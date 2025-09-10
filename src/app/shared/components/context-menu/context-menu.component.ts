@@ -7,14 +7,13 @@ import { NgIf, NgFor } from '@angular/common';
     selector: 'alba-context-menu',
     templateUrl: './context-menu.component.html',
     styleUrls: ['./context-menu.component.scss'],
-    standalone: true,
     imports: [
         CdkMenu,
         NgIf,
         CdkMenuGroup,
         NgFor,
         CdkMenuItem,
-    ],
+    ]
 })
 export class ContextMenuComponent {
   @Input()

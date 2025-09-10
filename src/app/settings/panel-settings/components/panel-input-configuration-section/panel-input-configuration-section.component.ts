@@ -31,7 +31,6 @@ const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Ma
     selector: 'alba-panel-input-configuration-section',
     templateUrl: './panel-input-configuration-section.component.html',
     styleUrls: ['./panel-input-configuration-section.component.scss'],
-    standalone: true,
     imports: [
         NgIf,
         RowComponent,
@@ -51,7 +50,7 @@ const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Ma
         ColorPickerComponent,
         TextInputComponent,
         MultiSelectComponent,
-    ],
+    ]
 })
 export class PanelInputConfigurationSectionComponent implements OnInit, OnChanges {
   @Input()

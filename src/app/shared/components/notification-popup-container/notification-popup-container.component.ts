@@ -21,8 +21,7 @@ const NOTIFICATION_STARTUP_REGISTRATION_DURATION_IN_MS: number = 200
             transition(':leave', [style({ opacity: 0 }), animate('200ms ease-in-out', style({ height: '0', paddingTop: '0', paddingBottom: '0' }))]),
         ]),
     ],
-    standalone: true,
-    imports: [NgFor, NotificationCardComponent],
+    imports: [NgFor, NotificationCardComponent]
 })
 export class NotificationPopupContainerComponent implements OnInit, OnDestroy {
   protected notificationContexts: { notification: Notification; expirationEpochTime: number }[] = []

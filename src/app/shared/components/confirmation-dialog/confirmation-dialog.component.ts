@@ -34,7 +34,6 @@ export interface ConfirmationDialogData {
     selector: 'alba-confirmation-dialog',
     templateUrl: './confirmation-dialog.component.html',
     styleUrls: ['./confirmation-dialog.component.scss'],
-    standalone: true,
     imports: [
         RowComponent,
         SpacerComponent,
@@ -44,7 +43,7 @@ export interface ConfirmationDialogData {
         MatDialogContent,
         MatDialogActions,
         ButtonComponent,
-    ],
+    ]
 })
 export class ConfirmationDialogComponent extends StronglyTypedDialog<ConfirmationDialogData, boolean> {
   public title: string = $localize`confirmation-dialog.are-you-sure.title`

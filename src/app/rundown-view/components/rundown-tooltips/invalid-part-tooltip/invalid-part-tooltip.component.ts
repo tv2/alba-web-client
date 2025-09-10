@@ -7,8 +7,7 @@ import { AttentionBannerComponent } from '../../attention-banner/attention-banne
     selector: 'alba-invalid-part-tooltip',
     templateUrl: './invalid-part-tooltip.component.html',
     styleUrls: ['./invalid-part-tooltip.component.scss'],
-    standalone: true,
-    imports: [AttentionBannerComponent],
+    imports: [AttentionBannerComponent]
 })
 export class InvalidPartTooltipComponent {
   protected readonly Icon = Icon

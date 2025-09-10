@@ -6,8 +6,7 @@ import { EditStaticButtonsComponent } from '../edit-static-buttons/edit-static-b
 
 @Component({
     templateUrl: './edit-static-buttons-dialog.component.html',
-    standalone: true,
-    imports: [SidebarContainerComponent, EditStaticButtonsComponent],
+    imports: [SidebarContainerComponent, EditStaticButtonsComponent]
 })
 export class EditStaticButtonsDialogComponent {
   public readonly selectedStaticActions?: Tv2Action[]

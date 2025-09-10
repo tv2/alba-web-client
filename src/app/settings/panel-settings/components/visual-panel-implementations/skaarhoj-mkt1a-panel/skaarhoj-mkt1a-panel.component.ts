@@ -11,13 +11,12 @@ import { PanelInputComponent } from '../panel-input/panel-input.component';
     selector: 'alba-skaarhoj-mkt1a-panel',
     templateUrl: './skaarhoj-mkt1a-panel.component.html',
     styleUrls: ['./skaarhoj-mkt1a-panel.component.scss'],
-    standalone: true,
     imports: [
         ColumnComponent,
         NgFor,
         RowComponent,
         PanelInputComponent,
-    ],
+    ]
 })
 export class SkaarhojMkt1aPanelComponent implements OnInit, OnChanges {
   @Input()

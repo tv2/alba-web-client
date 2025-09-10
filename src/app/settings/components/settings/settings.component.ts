@@ -8,12 +8,11 @@ import { RouterOutlet } from '@angular/router';
     selector: 'alba-settings',
     templateUrl: './settings.component.html',
     styleUrls: ['./settings.component.scss'],
-    standalone: true,
     imports: [
         HeaderComponent,
         NotificationPopupContainerComponent,
         SettingsMenuComponent,
         RouterOutlet,
-    ],
+    ]
 })
 export class SettingsComponent {}

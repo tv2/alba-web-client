@@ -18,7 +18,6 @@ const PANEL_GROUP_ID: string = 'DEFAULT_PANEL_GROUP_ID'
 @Component({
     selector: 'alba-edit-panel-configuration',
     templateUrl: './edit-panel-configuration.component.html',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         SelectComponent,
@@ -27,7 +26,7 @@ const PANEL_GROUP_ID: string = 'DEFAULT_PANEL_GROUP_ID'
         ButtonGroupComponent,
         ButtonComponent,
         SpacerComponent,
-    ],
+    ]
 })
 export class EditPanelConfigurationComponent implements OnInit {
   @Input() public panelConfiguration?: PanelConfiguration

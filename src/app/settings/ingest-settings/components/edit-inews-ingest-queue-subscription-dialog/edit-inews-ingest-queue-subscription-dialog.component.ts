@@ -9,8 +9,7 @@ import { EditInewsIngestQueueSubscriptionComponent } from '../edit-inews-ingest-
     selector: 'alba-edit-inews-ingest-queue-subscription-dialog',
     templateUrl: './edit-inews-ingest-queue-subscription-dialog.component.html',
     styleUrls: ['./edit-inews-ingest-queue-subscription-dialog.component.scss'],
-    standalone: true,
-    imports: [SidebarContainerComponent, EditInewsIngestQueueSubscriptionComponent],
+    imports: [SidebarContainerComponent, EditInewsIngestQueueSubscriptionComponent]
 })
 export class EditInewsIngestQueueSubscriptionDialogComponent {
   public inewsIngestQueueSubscription?: InewsIngestQueueSubscription

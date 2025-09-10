@@ -7,8 +7,7 @@ import { SidebarContainerComponent } from '../../../../shared/components/sidebar
 @Component({
     // There is no selector because this component is only allowed to be called through the DialogService.
     templateUrl: './edit-keyboard-mapping-dialog.component.html',
-    standalone: true,
-    imports: [SidebarContainerComponent, EditKeyboardMappingComponent],
+    imports: [SidebarContainerComponent, EditKeyboardMappingComponent]
 })
 export class EditKeyboardMappingDialogComponent {
   public readonly keyboardMapping?: KeyboardMapping

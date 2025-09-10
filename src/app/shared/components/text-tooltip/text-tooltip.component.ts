@@ -5,8 +5,7 @@ import { NgIf } from '@angular/common';
     selector: 'alba-text-tooltip',
     templateUrl: './text-tooltip.component.html',
     styleUrls: ['./text-tooltip.component.scss'],
-    standalone: true,
-    imports: [NgIf],
+    imports: [NgIf]
 })
 export class TextTooltipComponent {
   @Input() public text?: string

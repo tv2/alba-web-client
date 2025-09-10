@@ -21,7 +21,6 @@ const NO_COLOR: string = ''
             useExisting: ColorPickerComponent,
         },
     ],
-    standalone: true,
     imports: [
         NgIf,
         RequiredMarkComponent,
@@ -30,7 +29,7 @@ const NO_COLOR: string = ''
         ReactiveFormsModule,
         FormsModule,
         ErrorMessageComponent,
-    ],
+    ]
 })
 export class ColorPickerComponent implements ControlValueAccessor {
   protected readonly Icon = Icon

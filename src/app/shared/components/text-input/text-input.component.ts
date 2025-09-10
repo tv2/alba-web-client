@@ -17,7 +17,6 @@ import { ErrorMessageComponent } from '../error-message/error-message.component'
             useExisting: TextInputComponent,
         },
     ],
-    standalone: true,
     imports: [
         NgIf,
         RequiredMarkComponent,
@@ -25,7 +24,7 @@ import { ErrorMessageComponent } from '../error-message/error-message.component'
         ReactiveFormsModule,
         FormsModule,
         ErrorMessageComponent,
-    ],
+    ]
 })
 export class TextInputComponent implements ControlValueAccessor {
   protected readonly Icon = Icon

@@ -21,7 +21,6 @@ import { PanelInputConfigurationSectionComponent } from '../panel-input-configur
     selector: 'alba-edit-panel-layout-configuration',
     templateUrl: './edit-panel-layout-configuration.component.html',
     styleUrls: ['./edit-panel-layout-configuration.component.scss'],
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         RowComponent,
@@ -35,7 +34,7 @@ import { PanelInputConfigurationSectionComponent } from '../panel-input-configur
         ButtonGroupComponent,
         ButtonComponent,
         PanelInputConfigurationSectionComponent,
-    ],
+    ]
 })
 export class EditPanelLayoutConfigurationComponent implements OnInit {
   protected readonly PanelType = PanelType

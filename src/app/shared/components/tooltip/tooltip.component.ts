@@ -5,8 +5,7 @@ import { NgTemplateOutlet } from '@angular/common';
     selector: 'alba-tooltip',
     templateUrl: './tooltip.component.html',
     styleUrls: ['./tooltip.component.scss'],
-    standalone: true,
-    imports: [NgTemplateOutlet],
+    imports: [NgTemplateOutlet]
 })
 export class TooltipComponent {
   @HostBinding('style.top.px')

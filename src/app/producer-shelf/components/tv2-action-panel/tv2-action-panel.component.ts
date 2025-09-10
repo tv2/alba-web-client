@@ -12,13 +12,12 @@ const SCROLL_MARGIN_IN_PX: number = 60
     selector: 'alba-tv2-action-panel',
     templateUrl: './tv2-action-panel.component.html',
     styleUrls: ['./tv2-action-panel.component.scss'],
-    standalone: true,
     imports: [
         NgFor,
         NgIf,
         ActionPlayheadComponent,
         Tv2ActionCardComponent,
-    ],
+    ]
 })
 export class Tv2ActionPanelComponent implements OnInit, OnChanges {
   @Input()

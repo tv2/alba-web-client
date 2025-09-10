@@ -6,8 +6,7 @@ import { NgIf } from '@angular/common';
     templateUrl: './alba-logo.component.html',
     styleUrls: ['./alba-logo.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [NgIf],
+    imports: [NgIf]
 })
 export class AlbaLogoComponent {
   @Input()

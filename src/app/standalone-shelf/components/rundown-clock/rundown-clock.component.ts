@@ -13,12 +13,11 @@ import { OffAirRundownClockComponent } from '../off-air-rundown-clock/off-air-ru
 @Component({
     templateUrl: './rundown-clock.component.html',
     styleUrls: ['./rundown-clock.component.scss'],
-    standalone: true,
     imports: [
         NgIf,
         OnAirRundownClockComponent,
         OffAirRundownClockComponent,
-    ],
+    ]
 })
 export class RundownClockComponent implements OnInit, OnDestroy {
   protected onAirRundown?: Rundown

@@ -7,8 +7,7 @@ import { ContextMenuComponent } from '../../../shared/components/context-menu/co
 @Component({
     selector: 'alba-part-context-menu',
     templateUrl: './part-context-menu.component.html',
-    standalone: true,
-    imports: [ContextMenuComponent],
+    imports: [ContextMenuComponent]
 })
 export class PartContextMenuComponent {
   @Input()

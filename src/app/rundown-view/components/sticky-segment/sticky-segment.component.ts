@@ -6,8 +6,7 @@ import { SegmentComponent } from '../segment/segment.component';
     selector: 'alba-sticky-segment',
     templateUrl: './sticky-segment.component.html',
     styleUrls: ['./sticky-segment.component.scss'],
-    standalone: true,
-    imports: [SegmentComponent],
+    imports: [SegmentComponent]
 })
 export class StickySegmentComponent implements AfterViewInit, OnDestroy {
   @Input()

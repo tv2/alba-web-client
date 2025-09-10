@@ -28,7 +28,6 @@ import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-c
     selector: 'alba-shelf-action-panels-configuration',
     templateUrl: './shelf-action-panels-configuration.component.html',
     styleUrls: ['./shelf-action-panels-configuration.component.scss'],
-    standalone: true,
     imports: [
         CardComponent,
         TextInputComponent,
@@ -45,7 +44,7 @@ import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-c
         IconButtonComponent,
         TranslatePlayoutContentTypePipe,
         PlayoutContentColorClassPipe,
-    ],
+    ]
 })
 export class ShelfActionPanelsConfigurationComponent implements OnInit {
   @Input()

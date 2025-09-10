@@ -21,7 +21,6 @@ import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
     selector: 'alba-on-air-details-panel',
     templateUrl: './on-air-details-panel.component.html',
     styleUrls: ['./on-air-details-panel.component.scss'],
-    standalone: true,
     imports: [
         NgClass,
         RecallModeToggleComponent,
@@ -29,7 +28,7 @@ import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
         NgIf,
         NotificationIconComponent,
         TimerPipe,
-    ],
+    ]
 })
 export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy {
   @Input()

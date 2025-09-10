@@ -10,8 +10,7 @@ import { TimerPipe } from '../../pipes/timer/timer.pipe';
     selector: 'alba-video-hover-scrub',
     templateUrl: './video-hover-scrub.component.html',
     styleUrls: ['./video-hover-scrub.component.scss'],
-    standalone: true,
-    imports: [NgIf, TimerPipe],
+    imports: [NgIf, TimerPipe]
 })
 export class VideoHoverScrubComponent implements OnInit, OnDestroy, OnChanges {
   @Input() public filename: string = ''

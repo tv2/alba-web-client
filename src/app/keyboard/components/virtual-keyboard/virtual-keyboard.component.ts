@@ -14,8 +14,7 @@ import { VirtualKeyboardKeyComponent } from '../virtual-keyboard-key/virtual-key
     selector: 'alba-virtual-keyboard',
     templateUrl: './virtual-keyboard.component.html',
     styleUrls: ['./virtual-keyboard.component.scss'],
-    standalone: true,
-    imports: [NgFor, VirtualKeyboardKeyComponent],
+    imports: [NgFor, VirtualKeyboardKeyComponent]
 })
 export class VirtualKeyboardComponent implements OnChanges {
   @Input()

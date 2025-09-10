@@ -7,11 +7,10 @@ import { InewsIngestSettingsConfigurationComponent } from '../inews-ingest-setti
     selector: 'alba-ingest-settings-page',
     templateUrl: './ingest-settings-page.component.html',
     styleUrls: ['./ingest-settings-page.component.scss'],
-    standalone: true,
     imports: [
         PageComponent,
         UnderDevelopmentBannerComponent,
         InewsIngestSettingsConfigurationComponent,
-    ],
+    ]
 })
 export class IngestSettingsPageComponent {}

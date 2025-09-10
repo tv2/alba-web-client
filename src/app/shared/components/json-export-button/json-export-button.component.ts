@@ -6,8 +6,7 @@ import { ButtonComponent } from '../button/button.component';
 @Component({
     selector: 'alba-json-export-button',
     templateUrl: './json-export-button.component.html',
-    standalone: true,
-    imports: [ButtonComponent],
+    imports: [ButtonComponent]
 })
 export class JsonExportButtonComponent {
   @Input() public data: unknown

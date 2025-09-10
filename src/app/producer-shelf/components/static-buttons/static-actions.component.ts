@@ -18,8 +18,7 @@ import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.co
     selector: 'alba-static-actions',
     templateUrl: './static-actions.component.html',
     styleUrls: ['./static-actions.component.scss'],
-    standalone: true,
-    imports: [Tv2ActionPanelComponent],
+    imports: [Tv2ActionPanelComponent]
 })
 export class StaticActionsComponent implements OnInit, OnDestroy {
   @Input()

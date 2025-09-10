@@ -29,8 +29,7 @@ import { NotificationCardComponent } from '../notification-card/notification-car
             transition(':leave', [style({ opacity: 0 }), animate('200ms ease-in-out', style({ height: '0', paddingTop: '0', paddingBottom: '0' }))]),
         ]),
     ],
-    standalone: true,
-    imports: [NgFor, NotificationCardComponent],
+    imports: [NgFor, NotificationCardComponent]
 })
 export class NotificationPanelComponent implements OnInit, OnDestroy {
   @HostBinding('@showPanel')

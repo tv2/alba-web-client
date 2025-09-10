@@ -12,13 +12,12 @@ import { TextTooltipComponent } from '../text-tooltip/text-tooltip.component';
     selector: 'alba-pill',
     templateUrl: './pill.component.html',
     styleUrls: ['./pill.component.scss'],
-    standalone: true,
     imports: [
         TooltipDirective,
         NgIf,
         FontAwesomeModule,
         TextTooltipComponent,
-    ],
+    ]
 })
 export class PillComponent implements OnChanges {
   @Input() @HostBinding('style.color') public textColor: Color = Color.WHITE

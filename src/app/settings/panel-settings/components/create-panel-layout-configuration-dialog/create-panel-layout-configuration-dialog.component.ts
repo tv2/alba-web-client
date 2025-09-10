@@ -7,8 +7,7 @@ import { CreatePanelLayoutConfigurationComponent } from '../create-panel-layout-
 @Component({
     // There is no selector because this component is only allowed to be called through the DialogService.
     templateUrl: './create-panel-layout-configuration-dialog.component.html',
-    standalone: true,
-    imports: [SidebarContainerComponent, CreatePanelLayoutConfigurationComponent],
+    imports: [SidebarContainerComponent, CreatePanelLayoutConfigurationComponent]
 })
 export class CreatePanelLayoutConfigurationDialogComponent {
   constructor(

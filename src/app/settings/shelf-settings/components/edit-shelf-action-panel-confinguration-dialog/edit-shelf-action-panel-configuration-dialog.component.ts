@@ -7,8 +7,7 @@ import { EditShelfActionPanelConfigurationComponent } from '../edit-shelf-action
 @Component({
     // There is no selector because this component is only allowed to be called through the DialogService.
     templateUrl: './edit-shelf-action-panel-configuration-dialog.component.html',
-    standalone: true,
-    imports: [SidebarContainerComponent, EditShelfActionPanelConfigurationComponent],
+    imports: [SidebarContainerComponent, EditShelfActionPanelConfigurationComponent]
 })
 export class EditShelfActionPanelConfigurationDialogComponent {
   public actionPanel?: ShelfActionPanelConfiguration

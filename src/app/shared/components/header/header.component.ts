@@ -10,12 +10,11 @@ import { SpacerComponent } from '../spacer/spacer.component';
     selector: 'alba-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
-    standalone: true,
     imports: [
         RouterLink,
         AlbaLogoComponent,
         SpacerComponent,
-    ],
+    ]
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   protected title: string

@@ -22,14 +22,13 @@ interface SelectableOption<T> extends SelectOption<T> {
             useExisting: MultiSelectComponent,
         },
     ],
-    standalone: true,
     imports: [
         NgIf,
         RequiredMarkComponent,
         IconButtonComponent,
         NgFor,
         ErrorMessageComponent,
-    ],
+    ]
 })
 export class MultiSelectComponent<T> implements OnInit, ControlValueAccessor {
   protected Icon = Icon

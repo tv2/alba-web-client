@@ -10,8 +10,7 @@ export const PRODUCT_NAME: string = 'Alba'
     selector: 'alba-root',
     templateUrl: './app.component.html',
     styleUrls: ['app.component.scss'],
-    standalone: true,
-    imports: [RouterOutlet],
+    imports: [RouterOutlet]
 })
 export class AppComponent implements OnInit, OnDestroy {
   constructor(

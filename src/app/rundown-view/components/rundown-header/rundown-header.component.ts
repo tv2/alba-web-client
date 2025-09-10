@@ -26,7 +26,6 @@ const SCHEMA_TEMPLATE_IDENTIFIER: string = 'SKEMA_'
     selector: 'alba-rundown-header',
     templateUrl: './rundown-header.component.html',
     styleUrls: ['./rundown-header.component.scss'],
-    standalone: true,
     imports: [
         CdkContextMenuTrigger,
         RundownHeaderContextMenuComponent,
@@ -37,7 +36,7 @@ const SCHEMA_TEMPLATE_IDENTIFIER: string = 'SKEMA_'
         IconButtonComponent,
         DatePipe,
         TimerPipe,
-    ],
+    ]
 })
 export class RundownHeaderComponent implements OnInit, OnDestroy, OnChanges {
   protected readonly Icon = Icon

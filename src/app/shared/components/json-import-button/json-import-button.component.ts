@@ -8,8 +8,7 @@ import { ButtonComponent } from '../button/button.component';
     selector: 'alba-json-import-button',
     templateUrl: './json-import-button.component.html',
     styleUrls: ['./json-import-button.component.scss'],
-    standalone: true,
-    imports: [ButtonComponent],
+    imports: [ButtonComponent]
 })
 export class JsonImportButtonComponent<T> {
   @Input() public validator: (data: T) => boolean

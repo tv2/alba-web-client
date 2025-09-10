@@ -15,7 +15,6 @@ import { LoadingComponent } from '../../../../shared/components/loading/loading.
 @Component({
     selector: 'alba-settings-page',
     templateUrl: './shelf-settings-page.component.html',
-    standalone: true,
     imports: [
         PageComponent,
         NgIf,
@@ -24,7 +23,7 @@ import { LoadingComponent } from '../../../../shared/components/loading/loading.
         CardComponent,
         SlideToggleComponent,
         LoadingComponent,
-    ],
+    ]
 })
 export class ShelfSettingsPageComponent implements OnInit, OnDestroy {
   public shelfConfiguration: ShelfConfiguration

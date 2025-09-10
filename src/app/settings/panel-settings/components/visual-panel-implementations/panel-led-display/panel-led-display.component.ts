@@ -6,8 +6,7 @@ import { NgStyle, NgClass } from '@angular/common';
     selector: 'alba-panel-led-display',
     templateUrl: './panel-led-display.component.html',
     styleUrls: ['./panel-led-display.component.scss'],
-    standalone: true,
-    imports: [NgStyle, NgClass],
+    imports: [NgStyle, NgClass]
 })
 export class PanelLedDisplayComponent {
   @Input()

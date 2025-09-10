@@ -18,7 +18,6 @@ import { InvalidPartTooltipComponent } from '../rundown-tooltips/invalid-part-to
     templateUrl: './offsetable-part.component.html',
     styleUrls: ['./offsetable-part.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
     imports: [
         TooltipDirective,
         CdkContextMenuTrigger,
@@ -28,7 +27,7 @@ import { InvalidPartTooltipComponent } from '../rundown-tooltips/invalid-part-to
         NgIf,
         PartContextMenuComponent,
         InvalidPartTooltipComponent,
-    ],
+    ]
 })
 export class OffsetablePartComponent implements OnChanges {
   @Input()

@@ -17,7 +17,6 @@ const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
     selector: 'alba-scrollable-timeline',
     templateUrl: './scrollable-timeline.component.html',
     styleUrls: ['./scrollable-timeline.component.scss'],
-    standalone: true,
     imports: [
         TimelineMarkersComponent,
         NgFor,
@@ -25,7 +24,7 @@ const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
         SegmentEndIndicatorComponent,
         NgIf,
         EditorialLineComponent,
-    ],
+    ]
 })
 export class ScrollableTimelineComponent {
   public get segment(): Segment {

@@ -24,7 +24,6 @@ const DOWNWARD_TRIANGLE_ICON_TOP_POSITION_PX: number = -2
     templateUrl: './table.component.html',
     styleUrls: ['./table.component.scss'],
     encapsulation: ViewEncapsulation.None,
-    standalone: true,
     imports: [
         NgIf,
         CheckboxComponent,
@@ -33,7 +32,7 @@ const DOWNWARD_TRIANGLE_ICON_TOP_POSITION_PX: number = -2
         NgClass,
         NgTemplateOutlet,
         EmptyTableComponent,
-    ],
+    ]
 })
 export class TableComponent<T> implements OnChanges {
   protected readonly IconSize = IconSize
