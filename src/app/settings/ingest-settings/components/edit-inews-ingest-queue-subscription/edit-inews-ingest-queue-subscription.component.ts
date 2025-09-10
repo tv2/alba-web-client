@@ -1,27 +1,20 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { InewsIngestQueueSubscription } from '../../models/inews-ingest-queue-subscription'
 import { FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
-import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component';
-import { CheckboxComponent } from '../../../../shared/components/checkbox/checkbox.component';
-import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
+import { CheckboxComponent } from '../../../../shared/components/checkbox/checkbox.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
 
 const QUEUE_ID_CONTROL_NAME: string = 'queueId'
 const IS_DISABLED_CONTROL_NAME: string = 'isDisabled'
 
 @Component({
-    selector: 'alba-edit-inews-ingest-queue-subscription',
-    templateUrl: './edit-inews-ingest-queue-subscription.component.html',
-    styleUrls: ['./edit-inews-ingest-queue-subscription.component.scss'],
-    imports: [
-        ReactiveFormsModule,
-        TextInputComponent,
-        CheckboxComponent,
-        ButtonGroupComponent,
-        ButtonComponent,
-        SpacerComponent,
-    ]
+  selector: 'alba-edit-inews-ingest-queue-subscription',
+  templateUrl: './edit-inews-ingest-queue-subscription.component.html',
+  styleUrls: ['./edit-inews-ingest-queue-subscription.component.scss'],
+  imports: [ReactiveFormsModule, TextInputComponent, CheckboxComponent, ButtonGroupComponent, ButtonComponent, SpacerComponent],
 })
 export class EditInewsIngestQueueSubscriptionComponent implements OnInit {
   @Input()

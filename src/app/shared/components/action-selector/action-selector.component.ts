@@ -2,20 +2,15 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { ActionStateService } from '../../services/action-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { Tv2Action } from '../../models/tv2-action'
-import { TextInputComponent } from '../text-input/text-input.component';
-import { NgFor, NgIf } from '@angular/common';
-import { ActionBoxComponent } from '../action-box/action-box.component';
+import { TextInputComponent } from '../text-input/text-input.component'
+import { NgFor, NgIf } from '@angular/common'
+import { ActionBoxComponent } from '../action-box/action-box.component'
 
 @Component({
-    selector: 'alba-action-selector',
-    templateUrl: './action-selector.component.html',
-    styleUrls: ['./action-selector.component.scss'],
-    imports: [
-        TextInputComponent,
-        NgFor,
-        NgIf,
-        ActionBoxComponent,
-    ]
+  selector: 'alba-action-selector',
+  templateUrl: './action-selector.component.html',
+  styleUrls: ['./action-selector.component.scss'],
+  imports: [TextInputComponent, NgFor, NgIf, ActionBoxComponent],
 })
 export class ActionSelectorComponent implements OnInit {
   @Input() public selectedAction?: Tv2Action

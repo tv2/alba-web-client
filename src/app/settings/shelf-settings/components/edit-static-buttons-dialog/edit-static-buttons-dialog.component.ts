@@ -1,12 +1,12 @@
 import { Component, Inject } from '@angular/core'
 import { Tv2Action } from '../../../../shared/models/tv2-action'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
-import { SidebarContainerComponent } from '../../../../shared/components/sidebar-container/sidebar-container.component';
-import { EditStaticButtonsComponent } from '../edit-static-buttons/edit-static-buttons.component';
+import { SidebarContainerComponent } from '../../../../shared/components/sidebar-container/sidebar-container.component'
+import { EditStaticButtonsComponent } from '../edit-static-buttons/edit-static-buttons.component'
 
 @Component({
-    templateUrl: './edit-static-buttons-dialog.component.html',
-    imports: [SidebarContainerComponent, EditStaticButtonsComponent]
+  templateUrl: './edit-static-buttons-dialog.component.html',
+  imports: [SidebarContainerComponent, EditStaticButtonsComponent],
 })
 export class EditStaticButtonsDialogComponent {
   public readonly selectedStaticActions?: Tv2Action[]

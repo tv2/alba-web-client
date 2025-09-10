@@ -1,28 +1,19 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { Tv2Action } from '../../../../shared/models/tv2-action'
-import { NgFor } from '@angular/common';
-import { ActionBoxComponent } from '../../../../shared/components/action-box/action-box.component';
-import { TooltipDirective } from '../../../../shared/directives/tooltip.directive';
-import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
-import { ActionSelectorComponent } from '../../../../shared/components/action-selector/action-selector.component';
-import { TextTooltipComponent } from '../../../../shared/components/text-tooltip/text-tooltip.component';
+import { NgFor } from '@angular/common'
+import { ActionBoxComponent } from '../../../../shared/components/action-box/action-box.component'
+import { TooltipDirective } from '../../../../shared/directives/tooltip.directive'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { ActionSelectorComponent } from '../../../../shared/components/action-selector/action-selector.component'
+import { TextTooltipComponent } from '../../../../shared/components/text-tooltip/text-tooltip.component'
 
 @Component({
-    selector: 'alba-edit-static-buttons',
-    templateUrl: './edit-static-buttons.component.html',
-    styleUrls: ['./edit-static-buttons.component.scss'],
-    imports: [
-        NgFor,
-        ActionBoxComponent,
-        TooltipDirective,
-        ButtonGroupComponent,
-        ButtonComponent,
-        SpacerComponent,
-        ActionSelectorComponent,
-        TextTooltipComponent,
-    ]
+  selector: 'alba-edit-static-buttons',
+  templateUrl: './edit-static-buttons.component.html',
+  styleUrls: ['./edit-static-buttons.component.scss'],
+  imports: [NgFor, ActionBoxComponent, TooltipDirective, ButtonGroupComponent, ButtonComponent, SpacerComponent, ActionSelectorComponent, TextTooltipComponent],
 })
 export class EditStaticButtonsComponent implements OnInit {
   @Input()

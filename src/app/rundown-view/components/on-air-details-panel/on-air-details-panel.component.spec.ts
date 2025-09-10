@@ -6,6 +6,9 @@ import { instance, mock } from '@typestrong/ts-mockito'
 import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 import { RundownTimingContextStateService } from '../../../core/services/rundown-timing-context-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
+import { RecallModeToggleComponent } from '../toggle-recall-mode-button/recall-mode-toggle.component'
+import { MockComponents } from 'ng-mocks'
+import { NotificationIconComponent } from '../../../shared/components/notification-icon/notification-icon.component'
 
 describe(OnAirDetailsPanelComponent.name, () => {
   it('should create', async () => {
@@ -17,13 +20,13 @@ describe(OnAirDetailsPanelComponent.name, () => {
 
 async function configureTestBed(): Promise<OnAirDetailsPanelComponent> {
   await TestBed.configureTestingModule({
-    imports: [OnAirDetailsPanelComponent, TimerPipe],
+    imports: [OnAirDetailsPanelComponent, TimerPipe, MockComponents(RecallModeToggleComponent, NotificationIconComponent)],
     providers: [
-        { provide: PartEntityService, useValue: instance(mock<PartEntityService>()) },
-        { provide: RundownTimingContextStateService, useValue: instance(mock<RundownTimingContextStateService>()) },
-        { provide: Logger, useValue: instance(mock<Logger>()) },
+      { provide: PartEntityService, useValue: instance(mock<PartEntityService>()) },
+      { provide: RundownTimingContextStateService, useValue: instance(mock<RundownTimingContextStateService>()) },
+      { provide: Logger, useValue: instance(mock<Logger>()) },
     ],
-}).compileComponents()
+  }).compileComponents()
   const fixture: ComponentFixture<OnAirDetailsPanelComponent> = TestBed.createComponent(OnAirDetailsPanelComponent)
   return fixture.componentInstance
 }

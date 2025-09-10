@@ -8,8 +8,8 @@ describe('UnfocusedComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [UnfocusedComponent],
-}).compileComponents()
+      imports: [UnfocusedComponent],
+    }).compileComponents()
 
     fixture = TestBed.createComponent(UnfocusedComponent)
     component = fixture.componentInstance

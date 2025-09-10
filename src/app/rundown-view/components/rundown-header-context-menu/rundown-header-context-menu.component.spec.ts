@@ -28,11 +28,11 @@ async function configureTestBed(
   await TestBed.configureTestingModule({
     imports: [RouterModule.forRoot([]), RundownHeaderContextMenuComponent],
     providers: [
-        { provide: RundownService, useValue: instance(mockedRundownService) },
-        { provide: DialogService, useValue: instance(mockedDialogService) },
-        { provide: DialogConfirmationService, useValue: instance(mock<DialogConfirmationService>()) },
+      { provide: RundownService, useValue: instance(mockedRundownService) },
+      { provide: DialogService, useValue: instance(mockedDialogService) },
+      { provide: DialogConfirmationService, useValue: instance(mock<DialogConfirmationService>()) },
     ],
-}).compileComponents()
+  }).compileComponents()
   const fixture: ComponentFixture<RundownHeaderContextMenuComponent> = TestBed.createComponent(RundownHeaderContextMenuComponent)
   return fixture.componentInstance
 }

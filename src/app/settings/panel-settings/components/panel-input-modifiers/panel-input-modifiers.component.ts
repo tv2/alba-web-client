@@ -7,28 +7,19 @@ import { EditPanelInputModifierDialogComponent } from '../edit-panel-input-modif
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { PanelInputModifierParser } from '../../services/panel-input-modifier-parser.service'
-import { CardComponent } from '../../../../shared/components/card/card.component';
-import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
-import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { JsonExportButtonComponent } from '../../../../shared/components/json-export-button/json-export-button.component';
-import { JsonImportButtonComponent } from '../../../../shared/components/json-import-button/json-import-button.component';
-import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component';
+import { CardComponent } from '../../../../shared/components/card/card.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { JsonExportButtonComponent } from '../../../../shared/components/json-export-button/json-export-button.component'
+import { JsonImportButtonComponent } from '../../../../shared/components/json-import-button/json-import-button.component'
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
 
 @Component({
-    selector: 'alba-panel-input-modifiers',
-    templateUrl: './panel-input-modifiers.component.html',
-    styleUrls: ['./panel-input-modifiers.component.scss'],
-    imports: [
-        CardComponent,
-        SpacerComponent,
-        ButtonGroupComponent,
-        ButtonComponent,
-        JsonExportButtonComponent,
-        JsonImportButtonComponent,
-        TableComponent,
-        IconButtonComponent,
-    ]
+  selector: 'alba-panel-input-modifiers',
+  templateUrl: './panel-input-modifiers.component.html',
+  styleUrls: ['./panel-input-modifiers.component.scss'],
+  imports: [CardComponent, SpacerComponent, ButtonGroupComponent, ButtonComponent, JsonExportButtonComponent, JsonImportButtonComponent, TableComponent, IconButtonComponent],
 })
 export class PanelInputModifiersComponent implements OnInit {
   protected readonly Icon = Icon

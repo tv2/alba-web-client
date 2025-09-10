@@ -1,12 +1,12 @@
 import { Component, HostBinding, Input } from '@angular/core'
-import { NgIf } from '@angular/common';
-import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
+import { NgIf } from '@angular/common'
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 
 @Component({
-    selector: 'alba-timeline-playhead',
-    templateUrl: './timeline-playhead.component.html',
-    styleUrls: ['./timeline-playhead.component.scss'],
-    imports: [NgIf, TimerPipe]
+  selector: 'alba-timeline-playhead',
+  templateUrl: './timeline-playhead.component.html',
+  styleUrls: ['./timeline-playhead.component.scss'],
+  imports: [NgIf, TimerPipe],
 })
 export class TimelinePlayheadComponent {
   @Input()

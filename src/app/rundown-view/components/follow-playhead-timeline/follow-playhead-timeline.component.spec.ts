@@ -4,9 +4,9 @@ import { FollowPlayheadTimelineComponent } from './follow-playhead-timeline.comp
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
 import { RundownService } from '../../../core/abstractions/rundown.service'
 import { instance, mock } from '@typestrong/ts-mockito'
-import { SharedModule } from '../../../shared/shared.module'
 import { TimeService } from '../../../core/abstractions/time-service'
 import { SpanningUntilSegmentEndAugmenter } from '../../services/spanning-until-segment-end-augmenter.service'
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 
 describe(FollowPlayheadTimelineComponent.name, () => {
   let component: FollowPlayheadTimelineComponent
@@ -14,14 +14,15 @@ describe(FollowPlayheadTimelineComponent.name, () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [SharedModule, FollowPlayheadTimelineComponent],
-    providers: [
+      imports: [FollowPlayheadTimelineComponent],
+      providers: [
         { provide: PartEntityService, useValue: instance(mock()) },
         { provide: RundownService, useValue: instance(mock()) },
         { provide: TimeService, useValue: instance(mock()) },
         { provide: SpanningUntilSegmentEndAugmenter, useValue: instance(mock()) },
-    ],
-}).compileComponents()
+        TimerPipe,
+      ],
+    }).compileComponents()
 
     fixture = TestBed.createComponent(FollowPlayheadTimelineComponent)
     component = fixture.componentInstance

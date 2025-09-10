@@ -8,8 +8,8 @@ describe('TimelinePlayheadComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [TimelinePlayheadComponent],
-}).compileComponents()
+      imports: [TimelinePlayheadComponent],
+    }).compileComponents()
 
     fixture = TestBed.createComponent(TimelinePlayheadComponent)
     component = fixture.componentInstance

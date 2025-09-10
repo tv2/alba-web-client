@@ -3,11 +3,11 @@ import { Rundown } from '../../../core/models/rundown'
 import { TakeMode } from '../../../core/enums/take-mode'
 
 @Component({
-    selector: 'alba-take-mode-status-bar',
-    templateUrl: 'take-mode-status-bar.component.html',
-    styleUrls: ['./take-mode-status-bar.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
+  selector: 'alba-take-mode-status-bar',
+  templateUrl: 'take-mode-status-bar.component.html',
+  styleUrls: ['./take-mode-status-bar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
 })
 export class TakeModeStatusBarComponent {
   @Input() public rundown: Rundown

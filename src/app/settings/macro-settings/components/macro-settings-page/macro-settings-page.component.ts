@@ -1,11 +1,11 @@
 import { Component } from '@angular/core'
-import { PageComponent } from '../../../../shared/components/page/page.component';
-import { MacrosComponent } from '../macros/macros.component';
+import { PageComponent } from '../../../../shared/components/page/page.component'
+import { MacrosComponent } from '../macros/macros.component'
 
 @Component({
-    selector: 'alba-macro-settings-page',
-    templateUrl: './macro-settings-page.component.html',
-    styleUrls: ['./macro-settings-page.component.scss'],
-    imports: [PageComponent, MacrosComponent]
+  selector: 'alba-macro-settings-page',
+  templateUrl: './macro-settings-page.component.html',
+  styleUrls: ['./macro-settings-page.component.scss'],
+  imports: [PageComponent, MacrosComponent],
 })
 export class MacroSettingsPageComponent {}

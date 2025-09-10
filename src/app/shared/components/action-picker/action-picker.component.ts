@@ -4,28 +4,17 @@ import { Tv2Action } from '../../models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { FormControl, FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
 import { ActionArgumentSchemaType } from '../../models/action'
-import { NgIf, NgFor, NgTemplateOutlet, NgSwitch, NgSwitchCase } from '@angular/common';
-import { RequiredMarkComponent } from '../required-mark/required-mark.component';
-import { ErrorMessageComponent } from '../error-message/error-message.component';
-import { TextInputComponent } from '../text-input/text-input.component';
-import { NumberInputComponent } from '../number-input/number-input.component';
+import { NgIf, NgFor, NgTemplateOutlet, NgSwitch, NgSwitchCase } from '@angular/common'
+import { RequiredMarkComponent } from '../required-mark/required-mark.component'
+import { ErrorMessageComponent } from '../error-message/error-message.component'
+import { TextInputComponent } from '../text-input/text-input.component'
+import { NumberInputComponent } from '../number-input/number-input.component'
 
 @Component({
-    selector: 'alba-action-picker',
-    templateUrl: './action-picker.component.html',
-    styleUrls: ['./action-picker.component.scss'],
-    imports: [
-        NgIf,
-        RequiredMarkComponent,
-        ReactiveFormsModule,
-        NgFor,
-        ErrorMessageComponent,
-        NgTemplateOutlet,
-        NgSwitch,
-        NgSwitchCase,
-        TextInputComponent,
-        NumberInputComponent,
-    ]
+  selector: 'alba-action-picker',
+  templateUrl: './action-picker.component.html',
+  styleUrls: ['./action-picker.component.scss'],
+  imports: [NgIf, RequiredMarkComponent, ReactiveFormsModule, NgFor, ErrorMessageComponent, NgTemplateOutlet, NgSwitch, NgSwitchCase, TextInputComponent, NumberInputComponent],
 })
 export class ActionPickerComponent implements OnInit, OnChanges {
   protected readonly ActionArgumentSchemaType = ActionArgumentSchemaType

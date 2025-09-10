@@ -8,8 +8,8 @@ describe('RundownHeaderPanelComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [RundownHeaderPanelComponent],
-}).compileComponents()
+      imports: [RundownHeaderPanelComponent],
+    }).compileComponents()
 
     fixture = TestBed.createComponent(RundownHeaderPanelComponent)
     component = fixture.componentInstance

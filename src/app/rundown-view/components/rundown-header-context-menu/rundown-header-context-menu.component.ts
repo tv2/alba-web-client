@@ -6,13 +6,13 @@ import { ContextMenuOption } from '../../../shared/models/context-menu-option'
 import { DialogColorScheme, DialogSeverity } from '../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { DialogConfirmationService } from '../../../shared/services/dialog-confirmation.service'
-import { ContextMenuComponent } from '../../../shared/components/context-menu/context-menu.component';
+import { ContextMenuComponent } from '../../../shared/components/context-menu/context-menu.component'
 
 @Component({
-    selector: 'alba-rundown-header-context-menu',
-    templateUrl: './rundown-header-context-menu.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [ContextMenuComponent]
+  selector: 'alba-rundown-header-context-menu',
+  templateUrl: './rundown-header-context-menu.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ContextMenuComponent],
 })
 export class RundownHeaderContextMenuComponent {
   @Input()

@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core'
 import { EMPTY_KEY } from '../../value-objects/keyboard-layout'
-import { NgIf } from '@angular/common';
+import { NgIf } from '@angular/common'
 
 const EMPTY_KEY_CLASS: string = 'none'
 
 @Component({
-    selector: 'alba-virtual-keyboard-key',
-    templateUrl: './virtual-keyboard-key.component.html',
-    styleUrls: ['./virtual-keyboard-key.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [NgIf]
+  selector: 'alba-virtual-keyboard-key',
+  templateUrl: './virtual-keyboard-key.component.html',
+  styleUrls: ['./virtual-keyboard-key.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgIf],
 })
 export class VirtualKeyboardKeyComponent {
   @Input()

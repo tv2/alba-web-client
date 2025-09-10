@@ -12,13 +12,13 @@ describe('SofieSettingsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [SofieSettingsComponent],
-    providers: [
+      imports: [SofieSettingsComponent],
+      providers: [
         { provide: ConfigurationService, useValue: instance(mock()) },
         { provide: DialogService, useValue: instance(mock()) },
         { provide: NotificationService, useValue: instance(mock()) },
-    ],
-}).compileComponents()
+      ],
+    }).compileComponents()
 
     fixture = TestBed.createComponent(SofieSettingsComponent)
     component = fixture.componentInstance

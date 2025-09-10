@@ -8,24 +8,17 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { EditPanelConfigurationDialogComponent } from '../edit-panel-configuration-dialog/edit-panel-configuration-dialog.component'
-import { CardComponent } from '../../../../shared/components/card/card.component';
-import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
-import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component';
+import { CardComponent } from '../../../../shared/components/card/card.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
 
 @Component({
-    selector: 'alba-panel-configurations',
-    templateUrl: './panel-configurations.component.html',
-    styleUrls: ['./panel-configurations.component.scss'],
-    imports: [
-        CardComponent,
-        SpacerComponent,
-        ButtonComponent,
-        TableComponent,
-        ButtonGroupComponent,
-        IconButtonComponent,
-    ]
+  selector: 'alba-panel-configurations',
+  templateUrl: './panel-configurations.component.html',
+  styleUrls: ['./panel-configurations.component.scss'],
+  imports: [CardComponent, SpacerComponent, ButtonComponent, TableComponent, ButtonGroupComponent, IconButtonComponent],
 })
 export class PanelConfigurationsComponent implements OnInit {
   protected readonly Icon = Icon

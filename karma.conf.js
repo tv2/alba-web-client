@@ -18,6 +18,8 @@ module.exports = function (config) {
         // the possible options are listed at https://jasmine.github.io/api/edge/Configuration.html
         // for example, you can disable the random execution with `random: false`
         // or set a specific seed with `seed: 4321`
+        seed: '1234567890', // TODO: Remove this again.
+        random: false, // TODO: Remove this again.
       },
       clearContext: false // leave Jasmine Spec Runner output visible in browser
     },

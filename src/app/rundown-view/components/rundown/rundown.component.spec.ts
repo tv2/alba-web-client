@@ -50,16 +50,16 @@ async function configureTestBed(
   await TestBed.configureTestingModule({
     imports: [RundownComponent],
     providers: [
-        { provide: RundownService, useValue: instance(mockedRundownService) },
-        { provide: DialogService, useValue: instance(mockedDialogService) },
-        { provide: RundownEventObserver, useValue: instance(mockedRundownEventObserver) },
-        { provide: PartEntityService, useValue: instance(mock<PartEntityService>()) },
-        { provide: RundownTimingContextStateService, useValue: instance(mockedRundownTimingContextStateService) },
-        { provide: Logger, useValue: new TestLoggerFactory().createLogger() },
-        { provide: ActionStateService, useValue: instance(mockedActionStateService) },
-        { provide: EntityParser, useValue: instance(mockedEntityParser) },
+      { provide: RundownService, useValue: instance(mockedRundownService) },
+      { provide: DialogService, useValue: instance(mockedDialogService) },
+      { provide: RundownEventObserver, useValue: instance(mockedRundownEventObserver) },
+      { provide: PartEntityService, useValue: instance(mock<PartEntityService>()) },
+      { provide: RundownTimingContextStateService, useValue: instance(mockedRundownTimingContextStateService) },
+      { provide: Logger, useValue: new TestLoggerFactory().createLogger() },
+      { provide: ActionStateService, useValue: instance(mockedActionStateService) },
+      { provide: EntityParser, useValue: instance(mockedEntityParser) },
     ],
-}).compileComponents()
+  }).compileComponents()
 
   const fixture: ComponentFixture<RundownComponent> = TestBed.createComponent(RundownComponent)
 

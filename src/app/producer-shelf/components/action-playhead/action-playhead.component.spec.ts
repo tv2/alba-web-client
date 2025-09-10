@@ -8,8 +8,8 @@ describe('ActionPlayheadComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [ActionPlayheadComponent],
-}).compileComponents()
+      imports: [ActionPlayheadComponent],
+    }).compileComponents()
 
     fixture = TestBed.createComponent(ActionPlayheadComponent)
     component = fixture.componentInstance

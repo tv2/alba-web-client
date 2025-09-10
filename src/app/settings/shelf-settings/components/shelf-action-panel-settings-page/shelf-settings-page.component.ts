@@ -4,26 +4,18 @@ import { ShelfConfiguration } from '../../../../shared/models/shelf-configuratio
 import { ConfigurationEventObserver } from '../../../../core/services/configuration-event-observer'
 import { ShelfConfigurationUpdatedEvent } from '../../../../core/models/configuration-event'
 import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
-import { PageComponent } from '../../../../shared/components/page/page.component';
-import { NgIf } from '@angular/common';
-import { ShelfActionPanelsConfigurationComponent } from '../shelf-action-panels-configuration/shelf-action-panels-configuration.component';
-import { StaticButtonsConfigurationCardComponent } from '../static-buttons-configuration-card/static-buttons-configuration-card.component';
-import { CardComponent } from '../../../../shared/components/card/card.component';
-import { SlideToggleComponent } from '../../../../shared/components/slide-toggle/slide-toggle.component';
-import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
+import { PageComponent } from '../../../../shared/components/page/page.component'
+import { NgIf } from '@angular/common'
+import { ShelfActionPanelsConfigurationComponent } from '../shelf-action-panels-configuration/shelf-action-panels-configuration.component'
+import { StaticButtonsConfigurationCardComponent } from '../static-buttons-configuration-card/static-buttons-configuration-card.component'
+import { CardComponent } from '../../../../shared/components/card/card.component'
+import { SlideToggleComponent } from '../../../../shared/components/slide-toggle/slide-toggle.component'
+import { LoadingComponent } from '../../../../shared/components/loading/loading.component'
 
 @Component({
-    selector: 'alba-settings-page',
-    templateUrl: './shelf-settings-page.component.html',
-    imports: [
-        PageComponent,
-        NgIf,
-        ShelfActionPanelsConfigurationComponent,
-        StaticButtonsConfigurationCardComponent,
-        CardComponent,
-        SlideToggleComponent,
-        LoadingComponent,
-    ]
+  selector: 'alba-settings-page',
+  templateUrl: './shelf-settings-page.component.html',
+  imports: [PageComponent, NgIf, ShelfActionPanelsConfigurationComponent, StaticButtonsConfigurationCardComponent, CardComponent, SlideToggleComponent, LoadingComponent],
 })
 export class ShelfSettingsPageComponent implements OnInit, OnDestroy {
   public shelfConfiguration: ShelfConfiguration

@@ -5,20 +5,15 @@ import { Tv2PieceTooltipContentFieldService } from '../../../services/tv2-piece-
 import { Media } from '../../../../shared/services/media'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
-import { NgIf, NgFor } from '@angular/common';
-import { VideoHoverScrubComponent } from '../../../../shared/components/video-hover-scrub/video-hover-scrub.component';
-import { AttentionBannerComponent } from '../../attention-banner/attention-banner.component';
+import { NgIf, NgFor } from '@angular/common'
+import { VideoHoverScrubComponent } from '../../../../shared/components/video-hover-scrub/video-hover-scrub.component'
+import { AttentionBannerComponent } from '../../attention-banner/attention-banner.component'
 
 @Component({
-    selector: 'alba-piece-tooltip',
-    templateUrl: './piece-tooltip.component.html',
-    styleUrls: ['./piece-tooltip.component.scss'],
-    imports: [
-        NgIf,
-        VideoHoverScrubComponent,
-        AttentionBannerComponent,
-        NgFor,
-    ]
+  selector: 'alba-piece-tooltip',
+  templateUrl: './piece-tooltip.component.html',
+  styleUrls: ['./piece-tooltip.component.scss'],
+  imports: [NgIf, VideoHoverScrubComponent, AttentionBannerComponent, NgFor],
 })
 export class PieceTooltipComponent implements OnChanges {
   protected readonly Icon = Icon

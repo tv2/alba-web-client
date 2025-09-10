@@ -20,8 +20,8 @@ import { Part } from '../../../core/models/part'
 import { Segment } from '../../../core/models/segment'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { Piece } from '../../../core/models/piece'
-import { NgFor, UpperCasePipe } from '@angular/common';
-import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.component';
+import { NgFor, UpperCasePipe } from '@angular/common'
+import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.component'
 
 interface ActionPanel {
   name: string
@@ -31,14 +31,10 @@ interface ActionPanel {
 const CHECK_ON_AIR_PIECES_INTERVAL_IN_MS: number = 200
 
 @Component({
-    selector: 'alba-action-panels',
-    templateUrl: './action-panels.component.html',
-    styleUrls: ['./action-panels.component.scss'],
-    imports: [
-        NgFor,
-        Tv2ActionPanelComponent,
-        UpperCasePipe,
-    ]
+  selector: 'alba-action-panels',
+  templateUrl: './action-panels.component.html',
+  styleUrls: ['./action-panels.component.scss'],
+  imports: [NgFor, Tv2ActionPanelComponent, UpperCasePipe],
 })
 export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public rundown: Rundown

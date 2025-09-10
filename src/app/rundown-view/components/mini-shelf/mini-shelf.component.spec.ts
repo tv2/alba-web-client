@@ -248,17 +248,17 @@ async function configureTestBed(
   const mockedRundownEventObserver: RundownEventObserver = params.mockedRundownEventObserver ?? mock<RundownEventObserver>()
 
   await TestBed.configureTestingModule({
-    imports: [MiniShelfComponent, TimerPipe, TooltipComponent, VideoHoverScrubComponent,],
+    imports: [MiniShelfComponent, TimerPipe, TooltipComponent, VideoHoverScrubComponent],
     providers: [
-        { provide: ConfigurationService, useValue: instance(mockedConfigurationService) },
-        { provide: ActionStateService, useValue: instance(mockedActionStateService) },
-        { provide: MediaStateService, useValue: instance(mockedMediaStateService) },
-        { provide: ActionService, useValue: instance(mockedActionService) },
-        { provide: RundownStateService, useValue: instance(mockedRundownStateService) },
-        { provide: Logger, useValue: instance(mockedLogger) },
-        { provide: RundownEventObserver, useValue: instance(mockedRundownEventObserver) },
-        { provide: TooltipComponent, useValue: mock<TooltipComponent>() },
-        { provide: VideoHoverScrubComponent, useValue: mock<VideoHoverScrubComponent>() },
+      { provide: ConfigurationService, useValue: instance(mockedConfigurationService) },
+      { provide: ActionStateService, useValue: instance(mockedActionStateService) },
+      { provide: MediaStateService, useValue: instance(mockedMediaStateService) },
+      { provide: ActionService, useValue: instance(mockedActionService) },
+      { provide: RundownStateService, useValue: instance(mockedRundownStateService) },
+      { provide: Logger, useValue: instance(mockedLogger) },
+      { provide: RundownEventObserver, useValue: instance(mockedRundownEventObserver) },
+      { provide: TooltipComponent, useValue: mock<TooltipComponent>() },
+      { provide: VideoHoverScrubComponent, useValue: mock<VideoHoverScrubComponent>() },
     ],
-}).compileComponents()
+  }).compileComponents()
 }

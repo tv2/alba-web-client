@@ -2,12 +2,12 @@ import { Component, Inject } from '@angular/core'
 import { EditKeyboardMappingResponse, EditKeyboardMappingComponent } from '../edit-keyboard-mapping/edit-keyboard-mapping.component'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 import { KeyboardMapping } from '../../model/keyboard-mapping'
-import { SidebarContainerComponent } from '../../../../shared/components/sidebar-container/sidebar-container.component';
+import { SidebarContainerComponent } from '../../../../shared/components/sidebar-container/sidebar-container.component'
 
 @Component({
-    // There is no selector because this component is only allowed to be called through the DialogService.
-    templateUrl: './edit-keyboard-mapping-dialog.component.html',
-    imports: [SidebarContainerComponent, EditKeyboardMappingComponent]
+  // There is no selector because this component is only allowed to be called through the DialogService.
+  templateUrl: './edit-keyboard-mapping-dialog.component.html',
+  imports: [SidebarContainerComponent, EditKeyboardMappingComponent],
 })
 export class EditKeyboardMappingDialogComponent {
   public readonly keyboardMapping?: KeyboardMapping

@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core'
 import { TimeService } from '../../../core/abstractions/time-service'
 import { SystemInformationService } from '../../../shared/services/system-information.service'
-import { DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common'
 
 interface Vector {
   readonly x: number
@@ -9,10 +9,10 @@ interface Vector {
 }
 
 @Component({
-    selector: 'alba-off-air-rundown-clock',
-    templateUrl: './off-air-rundown-clock.component.html',
-    styleUrls: ['./off-air-rundown-clock.component.scss'],
-    imports: [DatePipe]
+  selector: 'alba-off-air-rundown-clock',
+  templateUrl: './off-air-rundown-clock.component.html',
+  styleUrls: ['./off-air-rundown-clock.component.scss'],
+  imports: [DatePipe],
 })
 export class OffAirRundownClockComponent implements OnInit, OnDestroy {
   protected systemName: string = ''

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
-import { SettingsPath } from 'src/app/settings/settings-routing.module'
-import { NgFor, NgIf } from '@angular/common';
-import { RouterLinkActive, RouterLink } from '@angular/router';
+import { NgFor, NgIf } from '@angular/common'
+import { RouterLinkActive, RouterLink } from '@angular/router'
+import { SettingsPath } from '../../settings-path'
 
 interface MenuItem {
   name: string
@@ -11,15 +11,10 @@ interface MenuItem {
 }
 
 @Component({
-    selector: 'alba-settings-menu',
-    templateUrl: './settings-menu.component.html',
-    styleUrls: ['./settings-menu.component.scss'],
-    imports: [
-        NgFor,
-        RouterLinkActive,
-        RouterLink,
-        NgIf,
-    ]
+  selector: 'alba-settings-menu',
+  templateUrl: './settings-menu.component.html',
+  styleUrls: ['./settings-menu.component.scss'],
+  imports: [NgFor, RouterLinkActive, RouterLink, NgIf],
 })
 export class SettingsMenuComponent {
   public menuItems: MenuItem[] = [

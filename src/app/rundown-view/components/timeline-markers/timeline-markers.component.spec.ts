@@ -18,5 +18,5 @@ async function configureTestBed(): Promise<void> {
   await TestBed.configureTestingModule({
     imports: [TimelineMarkersComponent],
     providers: [{ provide: TimerPipe, useValue: instance(mockedTimerPipe) }],
-}).compileComponents()
+  }).compileComponents()
 }

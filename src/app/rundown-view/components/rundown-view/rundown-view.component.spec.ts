@@ -33,16 +33,16 @@ async function configureTestBed(
   await TestBed.configureTestingModule({
     imports: [RouterModule.forRoot([]), RundownViewComponent],
     providers: [
-        { provide: ActivatedRoute, useValue: instance(createMockOfActivatedRoute()) },
-        { provide: RundownStateService, useValue: mockedRundownStateService },
-        { provide: ConnectionStatusObserver, useValue: mockedConnectionStatusObserver },
-        { provide: KeyboardConfigurationService, useValue: mockedKeyboardConfigurationService },
-        { provide: NotificationService, useValue: instance(notificationService) },
-        { provide: ConfigurationService, useValue: instance(createMockOfConfigurationService()) },
-        { provide: ConfigurationEventObserver, useValue: instance(mock<ConfigurationEventObserver>()) },
-        { provide: Logger, useValue: createLogger() },
+      { provide: ActivatedRoute, useValue: instance(createMockOfActivatedRoute()) },
+      { provide: RundownStateService, useValue: mockedRundownStateService },
+      { provide: ConnectionStatusObserver, useValue: mockedConnectionStatusObserver },
+      { provide: KeyboardConfigurationService, useValue: mockedKeyboardConfigurationService },
+      { provide: NotificationService, useValue: instance(notificationService) },
+      { provide: ConfigurationService, useValue: instance(createMockOfConfigurationService()) },
+      { provide: ConfigurationEventObserver, useValue: instance(mock<ConfigurationEventObserver>()) },
+      { provide: Logger, useValue: createLogger() },
     ],
-}).compileComponents()
+  }).compileComponents()
 
   const fixture: ComponentFixture<RundownViewComponent> = TestBed.createComponent(RundownViewComponent)
   const component = fixture.componentInstance

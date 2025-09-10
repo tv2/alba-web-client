@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core'
 import { PanelInputConfiguration } from '../../../models/panel-input-configuration'
-import { NgStyle, NgClass } from '@angular/common';
+import { NgStyle, NgClass } from '@angular/common'
 
 @Component({
-    selector: 'alba-panel-led-display',
-    templateUrl: './panel-led-display.component.html',
-    styleUrls: ['./panel-led-display.component.scss'],
-    imports: [NgStyle, NgClass]
+  selector: 'alba-panel-led-display',
+  templateUrl: './panel-led-display.component.html',
+  styleUrls: ['./panel-led-display.component.scss'],
+  imports: [NgStyle, NgClass],
 })
 export class PanelLedDisplayComponent {
   @Input()

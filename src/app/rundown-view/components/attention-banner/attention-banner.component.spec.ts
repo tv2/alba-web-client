@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import { AttentionBannerComponent } from './attention-banner.component'
+import { NgIf } from '@angular/common'
+import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component'
+import { MockComponent } from 'ng-mocks'
 
 describe('AttentionBannerComponent', () => {
   let component: AttentionBannerComponent
@@ -8,8 +11,8 @@ describe('AttentionBannerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [AttentionBannerComponent],
-}).compileComponents()
+      imports: [AttentionBannerComponent, NgIf, MockComponent(IconButtonComponent)],
+    }).compileComponents()
 
     fixture = TestBed.createComponent(AttentionBannerComponent)
     component = fixture.componentInstance

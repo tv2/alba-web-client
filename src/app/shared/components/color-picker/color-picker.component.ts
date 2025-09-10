@@ -1,35 +1,27 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule, FormsModule } from '@angular/forms'
 import { Icon, IconSize } from '../../enums/icon'
-import { NgIf } from '@angular/common';
-import { RequiredMarkComponent } from '../required-mark/required-mark.component';
-import { IconButtonComponent } from '../icon-button/icon-button.component';
-import { NgxColorsModule } from 'ngx-colors';
-import { ErrorMessageComponent } from '../error-message/error-message.component';
+import { NgIf } from '@angular/common'
+import { RequiredMarkComponent } from '../required-mark/required-mark.component'
+import { IconButtonComponent } from '../icon-button/icon-button.component'
+import { NgxColorsModule } from 'ngx-colors'
+import { ErrorMessageComponent } from '../error-message/error-message.component'
 
 const DEFAULT_COLOR: string = '#FFFFFF00'
 const NO_COLOR: string = ''
 
 @Component({
-    selector: 'alba-color-picker',
-    templateUrl: './color-picker.component.html',
-    styleUrls: ['./color-picker.component.scss'],
-    providers: [
-        {
-            provide: NG_VALUE_ACCESSOR,
-            multi: true,
-            useExisting: ColorPickerComponent,
-        },
-    ],
-    imports: [
-        NgIf,
-        RequiredMarkComponent,
-        IconButtonComponent,
-        NgxColorsModule,
-        ReactiveFormsModule,
-        FormsModule,
-        ErrorMessageComponent,
-    ]
+  selector: 'alba-color-picker',
+  templateUrl: './color-picker.component.html',
+  styleUrls: ['./color-picker.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: ColorPickerComponent,
+    },
+  ],
+  imports: [NgIf, RequiredMarkComponent, IconButtonComponent, NgxColorsModule, ReactiveFormsModule, FormsModule, ErrorMessageComponent],
 })
 export class ColorPickerComponent implements ControlValueAccessor {
   protected readonly Icon = Icon

@@ -3,23 +3,16 @@ import { PanelLayoutConfiguration } from '../../models/panel-layout-configuratio
 import { FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
 import { PanelModel, PanelType, SkaarhojModel } from '../../models/panel-enums'
 import { SelectOption } from '../../../../shared/models/select-option'
-import { SelectComponent } from '../../../../shared/components/select/select.component';
-import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component';
-import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
+import { SelectComponent } from '../../../../shared/components/select/select.component'
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
 
 @Component({
-    selector: 'alba-create-panel-layout-configuration',
-    templateUrl: './create-panel-layout-configuration.component.html',
-    imports: [
-        ReactiveFormsModule,
-        SelectComponent,
-        TextInputComponent,
-        ButtonGroupComponent,
-        ButtonComponent,
-        SpacerComponent,
-    ]
+  selector: 'alba-create-panel-layout-configuration',
+  templateUrl: './create-panel-layout-configuration.component.html',
+  imports: [ReactiveFormsModule, SelectComponent, TextInputComponent, ButtonGroupComponent, ButtonComponent, SpacerComponent],
 })
 export class CreatePanelLayoutConfigurationComponent implements OnInit {
   @Output()

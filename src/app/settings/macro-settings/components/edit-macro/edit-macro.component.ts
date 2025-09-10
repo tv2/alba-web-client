@@ -2,14 +2,14 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { Macro, Operation, OperationType } from '../../../../shared/models/macro'
 import { AbstractControl, FormArray, FormControl, FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
-import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component';
-import { NgFor, NgTemplateOutlet } from '@angular/common';
-import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component';
-import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
-import { ActionPickerComponent } from '../../../../shared/components/action-picker/action-picker.component';
-import { NumberInputComponent } from '../../../../shared/components/number-input/number-input.component';
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
+import { NgFor, NgTemplateOutlet } from '@angular/common'
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { ActionPickerComponent } from '../../../../shared/components/action-picker/action-picker.component'
+import { NumberInputComponent } from '../../../../shared/components/number-input/number-input.component'
 
 interface AbstractControlWithId {
   id: string
@@ -22,21 +22,10 @@ const ACTION_ID_FORM_CONTROL: string = 'actionId'
 const ACTION_ARGUMENTS_FORM_CONTROL: string = 'actionArguments'
 
 @Component({
-    selector: 'alba-edit-macro',
-    templateUrl: './edit-macro.component.html',
-    styleUrls: ['./edit-macro.component.scss'],
-    imports: [
-        ReactiveFormsModule,
-        TextInputComponent,
-        NgFor,
-        NgTemplateOutlet,
-        IconButtonComponent,
-        ButtonGroupComponent,
-        ButtonComponent,
-        SpacerComponent,
-        ActionPickerComponent,
-        NumberInputComponent,
-    ]
+  selector: 'alba-edit-macro',
+  templateUrl: './edit-macro.component.html',
+  styleUrls: ['./edit-macro.component.scss'],
+  imports: [ReactiveFormsModule, TextInputComponent, NgFor, NgTemplateOutlet, IconButtonComponent, ButtonGroupComponent, ButtonComponent, SpacerComponent, ActionPickerComponent, NumberInputComponent],
 })
 export class EditMacroComponent implements OnInit {
   @Input() public macro?: Macro

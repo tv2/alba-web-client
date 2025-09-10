@@ -10,21 +10,15 @@ import { Media } from '../../../shared/services/media'
 import { RundownStateService } from '../../../core/services/rundown-state.service'
 import { Tv2Part } from '../../../core/models/tv2-part'
 import { TooltipMetadata, TooltipDirective } from '../../../shared/directives/tooltip.directive'
-import { NgClass, UpperCasePipe } from '@angular/common';
-import { VideoHoverScrubComponent } from '../../../shared/components/video-hover-scrub/video-hover-scrub.component';
-import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
+import { NgClass, UpperCasePipe } from '@angular/common'
+import { VideoHoverScrubComponent } from '../../../shared/components/video-hover-scrub/video-hover-scrub.component'
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 
 @Component({
-    selector: 'alba-mini-shelf',
-    styleUrls: ['./mini-shelf.component.scss'],
-    templateUrl: './mini-shelf.component.html',
-    imports: [
-        TooltipDirective,
-        NgClass,
-        VideoHoverScrubComponent,
-        UpperCasePipe,
-        TimerPipe,
-    ]
+  selector: 'alba-mini-shelf',
+  styleUrls: ['./mini-shelf.component.scss'],
+  templateUrl: './mini-shelf.component.html',
+  imports: [TooltipDirective, NgClass, VideoHoverScrubComponent, UpperCasePipe, TimerPipe],
 })
 export class MiniShelfComponent implements OnInit, OnDestroy, OnChanges {
   @Input() public segment: Segment

@@ -22,39 +22,39 @@ import { Macro } from '../../../../shared/models/macro'
 import { MacroStateService } from '../../../../core/services/macro-state.service'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 import { KeyboardKeyComparer } from '../../../../shared/services/keyboard-key-comparer.service'
-import { PageComponent } from '../../../../shared/components/page/page.component';
-import { NgIf } from '@angular/common';
-import { CardComponent } from '../../../../shared/components/card/card.component';
-import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component';
-import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
-import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { JsonExportButtonComponent } from '../../../../shared/components/json-export-button/json-export-button.component';
-import { JsonImportButtonComponent } from '../../../../shared/components/json-import-button/json-import-button.component';
-import { RoundedBoxComponent } from '../../../../shared/components/rounded-box/rounded-box.component';
-import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component';
-import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
-import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-content-color-class.pipe';
+import { PageComponent } from '../../../../shared/components/page/page.component'
+import { NgIf } from '@angular/common'
+import { CardComponent } from '../../../../shared/components/card/card.component'
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { JsonExportButtonComponent } from '../../../../shared/components/json-export-button/json-export-button.component'
+import { JsonImportButtonComponent } from '../../../../shared/components/json-import-button/json-import-button.component'
+import { RoundedBoxComponent } from '../../../../shared/components/rounded-box/rounded-box.component'
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
+import { LoadingComponent } from '../../../../shared/components/loading/loading.component'
+import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-content-color-class.pipe'
 
 @Component({
-    selector: 'alba-keyboard-mapping-settings-page',
-    templateUrl: './keyboard-mapping-settings-page.component.html',
-    imports: [
-        PageComponent,
-        NgIf,
-        CardComponent,
-        TextInputComponent,
-        SpacerComponent,
-        ButtonGroupComponent,
-        ButtonComponent,
-        JsonExportButtonComponent,
-        JsonImportButtonComponent,
-        TableComponent,
-        RoundedBoxComponent,
-        IconButtonComponent,
-        LoadingComponent,
-        PlayoutContentColorClassPipe,
-    ]
+  selector: 'alba-keyboard-mapping-settings-page',
+  templateUrl: './keyboard-mapping-settings-page.component.html',
+  imports: [
+    PageComponent,
+    NgIf,
+    CardComponent,
+    TextInputComponent,
+    SpacerComponent,
+    ButtonGroupComponent,
+    ButtonComponent,
+    JsonExportButtonComponent,
+    JsonImportButtonComponent,
+    TableComponent,
+    RoundedBoxComponent,
+    IconButtonComponent,
+    LoadingComponent,
+    PlayoutContentColorClassPipe,
+  ],
 })
 export class KeyboardMappingSettingsPageComponent implements OnInit, OnDestroy {
   protected readonly KeyboardMappingType = KeyboardMappingType

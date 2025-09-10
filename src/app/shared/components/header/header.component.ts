@@ -1,20 +1,16 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
-import { Paths } from '../../../app-routing.module'
 import { TitleService } from '../../../core/services/title-service'
 import { Subject, takeUntil } from 'rxjs'
-import { RouterLink } from '@angular/router';
-import { AlbaLogoComponent } from '../alba-logo/alba-logo.component';
-import { SpacerComponent } from '../spacer/spacer.component';
+import { RouterLink } from '@angular/router'
+import { AlbaLogoComponent } from '../alba-logo/alba-logo.component'
+import { SpacerComponent } from '../spacer/spacer.component'
+import { Paths } from '../../../paths'
 
 @Component({
-    selector: 'alba-header',
-    templateUrl: './header.component.html',
-    styleUrls: ['./header.component.scss'],
-    imports: [
-        RouterLink,
-        AlbaLogoComponent,
-        SpacerComponent,
-    ]
+  selector: 'alba-header',
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.scss'],
+  imports: [RouterLink, AlbaLogoComponent, SpacerComponent],
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   protected title: string

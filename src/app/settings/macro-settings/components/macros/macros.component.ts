@@ -8,27 +8,18 @@ import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditMacroDialogComponent } from '../edit-macro-dialog/edit-macro-dialog.component'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { MacroParser } from '../../../../shared/abstractions/macro-parser.service'
-import { CardComponent } from '../../../../shared/components/card/card.component';
-import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component';
-import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { JsonExportButtonComponent } from '../../../../shared/components/json-export-button/json-export-button.component';
-import { JsonImportButtonComponent } from '../../../../shared/components/json-import-button/json-import-button.component';
-import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component';
+import { CardComponent } from '../../../../shared/components/card/card.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { JsonExportButtonComponent } from '../../../../shared/components/json-export-button/json-export-button.component'
+import { JsonImportButtonComponent } from '../../../../shared/components/json-import-button/json-import-button.component'
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
 
 @Component({
-    selector: 'alba-macros',
-    templateUrl: './macros.component.html',
-    imports: [
-        CardComponent,
-        SpacerComponent,
-        ButtonGroupComponent,
-        ButtonComponent,
-        JsonExportButtonComponent,
-        JsonImportButtonComponent,
-        TableComponent,
-        IconButtonComponent,
-    ]
+  selector: 'alba-macros',
+  templateUrl: './macros.component.html',
+  imports: [CardComponent, SpacerComponent, ButtonGroupComponent, ButtonComponent, JsonExportButtonComponent, JsonImportButtonComponent, TableComponent, IconButtonComponent],
 })
 export class MacrosComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon

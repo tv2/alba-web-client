@@ -12,6 +12,7 @@ import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 import { ShowStyleVariant } from '../../../core/models/show-style-variant'
 import { RundownTimingContextStateService } from '../../../core/services/rundown-timing-context-state.service'
 import { RundownTimingContext } from '../../../core/models/rundown-timing-context'
+import { IconService } from '../../../core/abstractions/icon.service'
 
 describe('RundownHeaderComponent', () => {
   it('should create', async () => {
@@ -28,12 +29,13 @@ async function configureTestBed(params: { mockedShowStyleVariantStateService?: S
   await TestBed.configureTestingModule({
     imports: [RouterModule.forRoot([]), RundownHeaderComponent, TimerPipe],
     providers: [
-        { provide: ShowStyleVariantStateService, useValue: instance(mockedShowStyleVariantStateService) },
-        { provide: RundownTimingService, useValue: instance(mock<RundownTimingService>()) },
-        { provide: RundownTimingContextStateService, useValue: instance(createMockOfRundownTimingContextStateService()) },
-        { provide: Logger, useValue: createLogger() },
+      { provide: ShowStyleVariantStateService, useValue: instance(mockedShowStyleVariantStateService) },
+      { provide: RundownTimingService, useValue: instance(mock<RundownTimingService>()) },
+      { provide: RundownTimingContextStateService, useValue: instance(createMockOfRundownTimingContextStateService()) },
+      { provide: Logger, useValue: createLogger() },
+      { provide: IconService, useValue: instance(mock<IconService>()) },
     ],
-}).compileComponents()
+  }).compileComponents()
   const fixture: ComponentFixture<RundownHeaderComponent> = TestBed.createComponent(RundownHeaderComponent)
   return fixture.componentInstance
 }

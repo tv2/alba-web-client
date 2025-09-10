@@ -11,24 +11,17 @@ import { RundownTimingContext } from '../../../core/models/rundown-timing-contex
 import { TakeMode } from '../../../core/enums/take-mode'
 import { Icon, IconSize } from '../../../shared/enums/icon'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
-import { NgClass, NgIf } from '@angular/common';
-import { RecallModeToggleComponent } from '../toggle-recall-mode-button/recall-mode-toggle.component';
-import { SpacerComponent } from '../../../shared/components/spacer/spacer.component';
-import { NotificationIconComponent } from '../../../shared/components/notification-icon/notification-icon.component';
-import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe';
+import { NgClass, NgIf } from '@angular/common'
+import { RecallModeToggleComponent } from '../toggle-recall-mode-button/recall-mode-toggle.component'
+import { SpacerComponent } from '../../../shared/components/spacer/spacer.component'
+import { NotificationIconComponent } from '../../../shared/components/notification-icon/notification-icon.component'
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 
 @Component({
-    selector: 'alba-on-air-details-panel',
-    templateUrl: './on-air-details-panel.component.html',
-    styleUrls: ['./on-air-details-panel.component.scss'],
-    imports: [
-        NgClass,
-        RecallModeToggleComponent,
-        SpacerComponent,
-        NgIf,
-        NotificationIconComponent,
-        TimerPipe,
-    ]
+  selector: 'alba-on-air-details-panel',
+  templateUrl: './on-air-details-panel.component.html',
+  styleUrls: ['./on-air-details-panel.component.scss'],
+  imports: [NgClass, RecallModeToggleComponent, SpacerComponent, NgIf, NotificationIconComponent, TimerPipe],
 })
 export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy {
   @Input()

@@ -1,13 +1,13 @@
 import { Component, Input } from '@angular/core'
 import { Segment } from '../../../core/models/segment'
 import { Icon, IconSize } from '../../../shared/enums/icon'
-import { AttentionBannerComponent } from '../attention-banner/attention-banner.component';
+import { AttentionBannerComponent } from '../attention-banner/attention-banner.component'
 
 @Component({
-    selector: 'alba-invalid-segment',
-    templateUrl: './invalid-segment.component.html',
-    styleUrls: ['invalid-segment.component.scss'],
-    imports: [AttentionBannerComponent]
+  selector: 'alba-invalid-segment',
+  templateUrl: './invalid-segment.component.html',
+  styleUrls: ['invalid-segment.component.scss'],
+  imports: [AttentionBannerComponent],
 })
 export class InvalidSegmentComponent {
   protected readonly Icon = Icon

@@ -13,12 +13,12 @@ describe('PieceTooltipComponent', () => {
     const mockChangeDetectorRef: ChangeDetectorRef = mock<ChangeDetectorRef>()
     const mockPieceTooltipContentFieldService: Tv2PieceTooltipContentFieldService = mock<Tv2PieceTooltipContentFieldService>()
     await TestBed.configureTestingModule({
-    imports: [PieceTooltipComponent],
-    providers: [
+      imports: [PieceTooltipComponent],
+      providers: [
         { provide: ChangeDetectorRef, useValue: instance(mockChangeDetectorRef) },
         { provide: Tv2PieceTooltipContentFieldService, useValue: instance(mockPieceTooltipContentFieldService) },
-    ],
-}).compileComponents()
+      ],
+    }).compileComponents()
 
     fixture = TestBed.createComponent(PieceTooltipComponent)
     component = fixture.componentInstance
