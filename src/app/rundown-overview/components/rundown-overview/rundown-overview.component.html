@@ -1,38 +1,42 @@
 <alba-header />
 <alba-page i18n-pageTitle pageTitle="rundown-overview.rundown-overview.title">
-    <alba-notification-popup-container />
-    <alba-table [entities]="basicRundowns" [headers]="headers" [rowTemplate]="tableRowTemplate">
-        <ng-template #tableRowTemplate let-basicRundown="tableRowData">
-            <td class="pulsating-dot-column">
-                <alba-pulsating-dot *ngIf="basicRundown.mode === RundownMode.ACTIVE" [color]="'ON_AIR'" [animationDurationSeconds]="3" />
-                <alba-pulsating-dot *ngIf="basicRundown.mode === RundownMode.REHEARSAL" [color]="'REHEARSAL'" [animationDurationSeconds]="3" />
-            </td>
-            <td>
-                <a [routerLink]="['/', Paths.RUNDOWNS, basicRundown.id]">
-                    {{ basicRundown.name }}
-                </a>
-            </td>
-            <td>
-                {{ getPlannedStart(basicRundown) ? (getPlannedStart(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
-            </td>
-            <td>
-                {{ getDurationInMs(basicRundown) ? (getDurationInMs(basicRundown)! | timer: 'HH:mm:ss') : 'Not set' }}
-            </td>
-            <td>
-                {{ getPlannedEnd(basicRundown) ? (getPlannedEnd(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
-            </td>
-            <td>
-                {{ basicRundown.modifiedAt | date: 'HH:mm – d LLL YYYY' }}
-            </td>
-            <td class="text-right">
-              <alba-button-group class="ms-2 me-2">
-                <alba-icon-button
-                  [icon]="Icon.TRASH_CAN"
-                  [iconSize]="IconSize.M"
-                  (click)="openDeletionDialog(basicRundown)"
-                />
-              </alba-button-group>
-            </td>
-        </ng-template>
-    </alba-table>
+  <alba-notification-popup-container />
+  <alba-table [entities]="basicRundowns" [headers]="headers" [rowTemplate]="tableRowTemplate">
+    <ng-template #tableRowTemplate let-basicRundown="tableRowData">
+      <td class="pulsating-dot-column">
+        @if (basicRundown.mode === RundownMode.ACTIVE) {
+          <alba-pulsating-dot color="ON_AIR" [animationDurationSeconds]="3" />
+        }
+        @if (basicRundown.mode === RundownMode.REHEARSAL) {
+          <alba-pulsating-dot color="REHEARSAL" [animationDurationSeconds]="3" />
+        }
+      </td>
+      <td>
+        <a [routerLink]="['/', Paths.RUNDOWNS, basicRundown.id]">
+          {{ basicRundown.name }}
+        </a>
+      </td>
+      <td>
+        {{ getPlannedStart(basicRundown) ? (getPlannedStart(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
+      </td>
+      <td>
+        {{ getDurationInMs(basicRundown) ? (getDurationInMs(basicRundown)! | timer: 'HH:mm:ss') : 'Not set' }}
+      </td>
+      <td>
+        {{ getPlannedEnd(basicRundown) ? (getPlannedEnd(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
+      </td>
+      <td>
+        {{ basicRundown.modifiedAt | date: 'HH:mm – d LLL YYYY' }}
+      </td>
+      <td class="text-right">
+        <alba-button-group class="ms-2 me-2">
+          <alba-icon-button
+            [icon]="Icon.TRASH_CAN"
+            [iconSize]="IconSize.M"
+            (click)="openDeletionDialog(basicRundown)"
+            />
+        </alba-button-group>
+      </td>
+    </ng-template>
+  </alba-table>
 </alba-page>

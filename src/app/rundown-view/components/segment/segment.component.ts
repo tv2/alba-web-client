@@ -10,7 +10,7 @@ import { TimeService } from '../../../core/abstractions/time-service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { Piece, PieceMetadata } from '../../../core/models/piece'
 import { CdkContextMenuTrigger } from '@angular/cdk/menu'
-import { NgIf, NgFor } from '@angular/common'
+
 import { CountdownLabelComponent } from '../countdown-label/countdown-label.component'
 import { AttentionBannerComponent } from '../attention-banner/attention-banner.component'
 import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component'
@@ -29,11 +29,9 @@ const INITIAL_PIXELS_PER_SECOND: number = MINIMUM_PIXELS_PER_SECOND * Math.pow(P
   styleUrls: ['./segment.component.scss'],
   imports: [
     CdkContextMenuTrigger,
-    NgIf,
     CountdownLabelComponent,
     AttentionBannerComponent,
     IconButtonComponent,
-    NgFor,
     ScrollableTimelineComponent,
     FollowPlayheadTimelineComponent,
     SegmentContextMenuComponent,

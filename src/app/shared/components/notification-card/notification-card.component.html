@@ -1,7 +1,11 @@
 <div class="text">
   <span class="title">{{ notification.title }}</span>
-  <span *ngIf="notification.message">
-    {{ notification.message }}
-  </span>
+  @if (notification.message) {
+    <span>
+      {{ notification.message }}
+    </span>
+  }
 </div>
-<alba-icon-button *ngIf="isRemovable" (click)="remove()" [icon]="Icon.X_MARK" [iconSize]="IconSize.M" />
+@if (isRemovable) {
+  <alba-icon-button (click)="remove()" [icon]="Icon.X_MARK" [iconSize]="IconSize.M" />
+}

@@ -14,7 +14,7 @@ import { ConfigurationEventObserver } from '../../../../core/services/configurat
 import { Subject, takeUntil } from 'rxjs'
 import { CardComponent } from '../../../../shared/components/card/card.component'
 import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
-import { NgIf, NgFor } from '@angular/common'
+
 import { ActionBoxComponent } from '../../../../shared/components/action-box/action-box.component'
 import { EmptyTableComponent } from '../../../../shared/components/empty-table/empty-table.component'
 
@@ -22,7 +22,7 @@ import { EmptyTableComponent } from '../../../../shared/components/empty-table/e
   selector: 'alba-static-buttons-configuration-card',
   templateUrl: './static-buttons-configuration-card.component.html',
   styleUrls: ['./static-buttons-configuration-card.component.scss'],
-  imports: [CardComponent, IconButtonComponent, NgIf, NgFor, ActionBoxComponent, EmptyTableComponent],
+  imports: [CardComponent, IconButtonComponent, ActionBoxComponent, EmptyTableComponent],
 })
 export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestroy {
   public shelfConfiguration: ShelfConfiguration

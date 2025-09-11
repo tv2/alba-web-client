@@ -11,7 +11,7 @@ import { Macro } from '../../../../shared/models/macro'
 import { RowComponent } from '../../../../shared/components/row/row.component'
 import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
 import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
-import { NgIf, NgSwitch, NgSwitchCase } from '@angular/common'
+
 import { KeyboardInputComponent } from '../../../../shared/components/keyboard-input/keyboard-input.component'
 import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
 import { VirtualKeyboardComponent } from '../../../../keyboard/components/virtual-keyboard/virtual-keyboard.component'
@@ -44,7 +44,6 @@ export interface EditKeyboardMappingResponse {
     ReactiveFormsModule,
     TextInputComponent,
     IconButtonComponent,
-    NgIf,
     KeyboardInputComponent,
     SpacerComponent,
     VirtualKeyboardComponent,
@@ -52,8 +51,6 @@ export interface EditKeyboardMappingResponse {
     SelectComponent,
     ButtonGroupComponent,
     ButtonComponent,
-    NgSwitch,
-    NgSwitchCase,
     ActionPickerComponent,
     MacroPickerComponent,
   ],

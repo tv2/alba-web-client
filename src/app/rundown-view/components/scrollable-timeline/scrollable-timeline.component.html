@@ -1,16 +1,19 @@
 <alba-timeline-markers [time]="scrollOffsetInMs" [pixelsPerSecond]="pixelsPerSecond" />
 
 <div class="parts" [style.margin-left.px]="(-scrollOffsetInMs * pixelsPerSecond) / 1000">
-  <alba-offsetable-part
-    *ngFor="let part of segment.parts; trackBy: trackPart"
-    [part]="part"
-    [outputLayers]="outputLayers"
-    [pixelsPerSecond]="pixelsPerSecond"
-    [offsetDurationInMs]="0"
-    [rundownId]="segment.rundownId"
-    [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
-    [isAutoNextStarted]="isAutoNextStarted" />
+  @for (part of segment.parts; track trackPart($index, part)) {
+    <alba-offsetable-part
+      [part]="part"
+      [outputLayers]="outputLayers"
+      [pixelsPerSecond]="pixelsPerSecond"
+      [offsetDurationInMs]="0"
+      [rundownId]="segment.rundownId"
+      [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
+      [isAutoNextStarted]="isAutoNextStarted" />
+  }
   <alba-segment-end-indicator [lastPartInSegment]="segment.parts[segment.parts.length - 1]" />
 </div>
 
-<alba-editorial-line *ngIf="segment.expectedDurationInMs !== undefined" [expectedDurationInMs]="segment.expectedDurationInMs" [pixelsPerSecond]="pixelsPerSecond" [offsetInMs]="scrollOffsetInMs" />
+@if (segment.expectedDurationInMs !== undefined) {
+  <alba-editorial-line [expectedDurationInMs]="segment.expectedDurationInMs" [pixelsPerSecond]="pixelsPerSecond" [offsetInMs]="scrollOffsetInMs" />
+}

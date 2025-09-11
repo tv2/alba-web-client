@@ -1,5 +1,9 @@
 <div class="container pt-2">
-  <label *ngIf="label">{{ label }}<alba-required-mark *ngIf="isRequired" /></label>
+  @if (label) {
+    <label>{{ label }}@if (isRequired) {
+      <alba-required-mark />
+    }</label>
+  }
   <div class="action-picker">
     <div class="display-area pb-2" (click)="toggleActionPicker()">
       <div class="display-text">
@@ -7,36 +11,46 @@
       </div>
     </div>
 
-    <div class="action-picker-dropdown" *ngIf="isShowingActionPicker" [formGroup]="searchQueryForm">
-      <input #searchActionInput [id]="inputId"  type="text" class="search-input display-text" [placeholder]="'Search...'" [formControlName]="'searchQuery'">
-      <div class="actions-area">
-        <div *ngFor="let action of filteredActions" class="action-picker-dropdown-item p-3" (click)="selectAction(action)">
-          {{ action.name }}
+    @if (isShowingActionPicker) {
+      <div class="action-picker-dropdown" [formGroup]="searchQueryForm">
+        <input #searchActionInput [id]="inputId"  type="text" class="search-input display-text" placeholder="Search..." formControlName="searchQuery">
+        <div class="actions-area">
+          @for (action of filteredActions; track action) {
+            <div class="action-picker-dropdown-item p-3" (click)="selectAction(action)">
+              {{ action.name }}
+            </div>
+          }
         </div>
       </div>
-    </div>
+    }
   </div>
-  <alba-error-message *ngIf="errorMessage">{{ errorMessage }}</alba-error-message>
-  <ng-container *ngIf="doesSelectedActionHaveActionArguments()" [ngTemplateOutlet]="actionArgumentsTemplateRef" />
+  @if (errorMessage) {
+    <alba-error-message>{{ errorMessage }}</alba-error-message>
+  }
+  @if (doesSelectedActionHaveActionArguments()) {
+    <ng-container [ngTemplateOutlet]="actionArgumentsTemplateRef" />
+  }
 </div>
 
 <ng-template #actionArgumentsTemplateRef>
-  <ng-container [ngSwitch]="getSelectedActionArgumentType()">
-    <alba-text-input
-        *ngSwitchCase="ActionArgumentSchemaType.STRING"
+  @switch (getSelectedActionArgumentType()) {
+    @case (ActionArgumentSchemaType.STRING) {
+      <alba-text-input
         [label]="selectedAction?.argument?.name!"
         [value]="getActionArgumentsAsString()"
         (valueChange)="updateActionArguments($event)"
         [helpText]="selectedAction?.argument?.description!"
         [isRequired]="true"
         [errorMessage]="selectedActionErrorMessage" />
-    <alba-number-input
-        *ngSwitchCase="ActionArgumentSchemaType.NUMBER"
+    }
+    @case (ActionArgumentSchemaType.NUMBER) {
+      <alba-number-input
         [label]="selectedAction?.argument?.name!"
         [value]="getActionArgumentAsNumber()"
         (valueChange)="updateActionArguments($event)"
         [helpText]="selectedAction?.argument?.description!"
         [isRequired]="true"
         [errorMessage]="selectedActionErrorMessage" />
-  </ng-container>
+    }
+  }
 </ng-template>

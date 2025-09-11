@@ -23,7 +23,7 @@ import { MacroStateService } from '../../../../core/services/macro-state.service
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 import { KeyboardKeyComparer } from '../../../../shared/services/keyboard-key-comparer.service'
 import { PageComponent } from '../../../../shared/components/page/page.component'
-import { NgIf } from '@angular/common'
+
 import { CardComponent } from '../../../../shared/components/card/card.component'
 import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
 import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
@@ -41,7 +41,6 @@ import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-c
   templateUrl: './keyboard-mapping-settings-page.component.html',
   imports: [
     PageComponent,
-    NgIf,
     CardComponent,
     TextInputComponent,
     SpacerComponent,

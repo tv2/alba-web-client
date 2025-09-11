@@ -2,7 +2,7 @@
   [class.on-air]="segment.isOnAir"
   [class.is-next]="segment.isNext"
   [class.remote-piece]="hasRemotePiece"
->
+  >
   <div [cdkContextMenuTriggerFor]="contextMenu" class="header">
     <div class="header-toolbar">
       <span class="reference-tag">
@@ -10,15 +10,18 @@
       </span>
       <span class="expected-duration">{{(!segment.isUntimed ? expectedDurationInMs : 0) | timer: 'HH?:mm:ss' }}</span>
       <span class="countdown">
-        <alba-countdown-label
-          *ngIf="hasRemotePiece && roundedDurationInMsUntilSegmentIsPutOnAir !== undefined"
-          [durationInMs]="roundedDurationInMsUntilSegmentIsPutOnAir"
-          [currentEpochTime]="currentEpochTime"
-        />
+        @if (hasRemotePiece && roundedDurationInMsUntilSegmentIsPutOnAir !== undefined) {
+          <alba-countdown-label
+            [durationInMs]="roundedDurationInMsUntilSegmentIsPutOnAir"
+            [currentEpochTime]="currentEpochTime"
+            />
+        }
       </span>
     </div>
 
-    <alba-attention-banner *ngIf="segment.isUnsynced" i18n-label label="segment.unsynced.label" />
+    @if (segment.isUnsynced) {
+      <alba-attention-banner i18n-label label="segment.unsynced.label" />
+    }
 
     <div class="title">
       {{ segment.name }}
@@ -31,24 +34,25 @@
       <alba-icon-button [icon]="Icon.PLUS" [iconSize]="IconSize.S" (click)="zoomOut()" title="Zoom in" />
     </div>
     <div class="piece-layers">
-      <div *ngFor="let outputLayer of outputLayers" class="piece-layer">
-        {{ outputLayer }}
-      </div>
+      @for (outputLayer of outputLayers; track outputLayer) {
+        <div class="piece-layer">
+          {{ outputLayer }}
+        </div>
+      }
     </div>
   </div>
 
 
-  <alba-scrollable-timeline
-    *ngIf="!segment.isOnAir; else onAirTimeline"
-    class="timeline"
-    [segment]="segment"
-    [outputLayers]="outputLayers"
-    [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
-    [isAutoNextStarted]="isAutoNextStarted"
-    [pixelsPerSecond]="pixelsPerSecond"
-  />
-
-  <ng-template #onAirTimeline>
+  @if (!segment.isOnAir) {
+    <alba-scrollable-timeline
+      class="timeline"
+      [segment]="segment"
+      [outputLayers]="outputLayers"
+      [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
+      [isAutoNextStarted]="isAutoNextStarted"
+      [pixelsPerSecond]="pixelsPerSecond"
+      />
+  } @else {
     <alba-follow-playhead-timeline
       class="timeline"
       [time]="timeReference"
@@ -58,10 +62,13 @@
       [isAutoNextStarted]="isAutoNextStarted"
       [pixelsPerSecond]="pixelsPerSecond"
       [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
-    />
-  </ng-template>
+      />
+  }
+
 </div>
 
 <ng-template #contextMenu>
-  <alba-segment-context-menu *ngIf="isRundownActiveOrRehearsal" [segment]="this.segment" />
+  @if (isRundownActiveOrRehearsal) {
+    <alba-segment-context-menu [segment]="this.segment" />
+  }
 </ng-template>

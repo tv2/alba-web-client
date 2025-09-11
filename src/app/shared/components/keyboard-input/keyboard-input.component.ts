@@ -4,7 +4,7 @@ import { Keys } from '../../../keyboard/value-objects/key-binding'
 import { KeyAlias } from '../../../keyboard/value-objects/key-alias'
 import { Icon, IconSize } from '../../enums/icon'
 import { RowComponent } from '../row/row.component'
-import { NgIf } from '@angular/common'
+
 import { RequiredMarkComponent } from '../required-mark/required-mark.component'
 import { IconButtonComponent } from '../icon-button/icon-button.component'
 import { ErrorMessageComponent } from '../error-message/error-message.component'
@@ -30,7 +30,7 @@ const SHORTCUT_KEYS_MAPPINGS: Record<string, string> = {
       useExisting: KeyboardInputComponent,
     },
   ],
-  imports: [RowComponent, NgIf, RequiredMarkComponent, IconButtonComponent, ErrorMessageComponent, FormatKeyboardKeysPipe],
+  imports: [RowComponent, RequiredMarkComponent, IconButtonComponent, ErrorMessageComponent, FormatKeyboardKeysPipe],
 })
 export class KeyboardInputComponent implements ControlValueAccessor {
   protected readonly Icon = Icon

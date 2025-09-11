@@ -13,7 +13,7 @@ import { RundownMode } from '../../../core/enums/rundown-mode'
 import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
 import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
-import { NgIf } from '@angular/common'
+
 import { ButtonComponent } from '../../../shared/components/button/button.component'
 import { UnfocusedComponent } from '../unfocused/unfocused.component'
 import { RundownHeaderComponent } from '../rundown-header/rundown-header.component'
@@ -30,7 +30,6 @@ import { ProducerShelfComponent } from '../../../producer-shelf/components/produ
   templateUrl: './rundown-view.component.html',
   styleUrls: ['./rundown-view.component.scss'],
   imports: [
-    NgIf,
     ButtonComponent,
     UnfocusedComponent,
     RundownHeaderComponent,

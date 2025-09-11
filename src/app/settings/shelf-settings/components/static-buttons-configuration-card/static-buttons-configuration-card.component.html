@@ -1,15 +1,18 @@
 <alba-card class="pt-2 pl-0">
-    <ng-container cardHeader>
-        <span i18n>static-buttons-configuration.card-header</span>
-        <alba-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.S" [tooltip]="'Edit Static Buttons'" (click)="openEditStaticButtons()" />
-    </ng-container>
-        <div class="static-actions-display">
-            <div class="action-container" *ngIf="selectedStaticActions.length !== 0 else noStaticButtons">
-                <alba-action-box *ngFor="let action of selectedStaticActions" [action]="action" />
-            </div>
-        </div>
+  <ng-container cardHeader>
+    <span i18n>static-buttons-configuration.card-header</span>
+    <alba-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.S" tooltip="Edit Static Buttons" (click)="openEditStaticButtons()" />
+  </ng-container>
+  <div class="static-actions-display">
+    @if (selectedStaticActions.length !== 0) {
+      <div class="action-container">
+        @for (action of selectedStaticActions; track action) {
+          <alba-action-box [action]="action" />
+        }
+      </div>
+    } @else {
+      <alba-empty-table />
+    }
+  </div>
 </alba-card>
 
-<ng-template #noStaticButtons>
-        <alba-empty-table />
-</ng-template>

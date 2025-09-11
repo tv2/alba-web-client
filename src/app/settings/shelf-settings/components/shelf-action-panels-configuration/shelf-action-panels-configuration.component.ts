@@ -19,7 +19,7 @@ import { ButtonGroupComponent } from '../../../../shared/components/button-group
 import { ButtonComponent } from '../../../../shared/components/button/button.component'
 import { JsonExportButtonComponent } from '../../../../shared/components/json-export-button/json-export-button.component'
 import { JsonImportButtonComponent } from '../../../../shared/components/json-import-button/json-import-button.component'
-import { NgIf, NgFor } from '@angular/common'
+
 import { RoundedBoxComponent } from '../../../../shared/components/rounded-box/rounded-box.component'
 import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
 import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-content-color-class.pipe'
@@ -37,9 +37,7 @@ import { PlayoutContentColorClassPipe } from '../../../../shared/pipes/playout-c
     ButtonComponent,
     JsonExportButtonComponent,
     JsonImportButtonComponent,
-    NgIf,
     TableComponent,
-    NgFor,
     RoundedBoxComponent,
     IconButtonComponent,
     TranslatePlayoutContentTypePipe,

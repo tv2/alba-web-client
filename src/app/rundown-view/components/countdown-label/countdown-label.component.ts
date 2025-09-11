@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, HostListener, Input } from '@angular/core'
-import { NgIf, DatePipe } from '@angular/common'
+import { DatePipe } from '@angular/common'
 import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 
 @Component({
@@ -7,7 +7,7 @@ import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
   templateUrl: './countdown-label.component.html',
   styleUrls: ['./countdown-label.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, DatePipe, TimerPipe],
+  imports: [DatePipe, TimerPipe],
 })
 export class CountdownLabelComponent {
   @Input()

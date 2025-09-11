@@ -1,8 +1,9 @@
-<alba-tv2-action-panel
-    *ngFor="let actionPanel of resolvedActionPanels"
+@for (actionPanel of resolvedActionPanels; track actionPanel) {
+  <alba-tv2-action-panel
     [title]="actionPanel.name | uppercase"
     [actionRankForOnAirPart]="actionRankForOnAirPart"
     [actions]="actionPanel.actions"
     [actionIdsWithPiecesOnAir]="actionIdsWithPiecesOnAir"
     (executeAction)="executeOrStopActionBasedOnPiecesOnAir($event)"
-/>
+    />
+}

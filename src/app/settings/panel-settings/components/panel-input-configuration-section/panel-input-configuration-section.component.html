@@ -54,12 +54,12 @@
           {{ PanelCommandType.MODIFIER }}
         </div>
         <hr>
-        <ng-container [formGroupName]="'command'">
+        <ng-container formGroupName="command">
           <alba-select
               i18n-label label="panel-input-configuration-section.modifier.label"
               i18n-placeholder placeholder="panel-input-configuration-section.modifier.placeholder"
               [options]="modifierOptions"
-              [formControlName]="'modifier'"
+              formControlName="modifier"
               [isRequired]="true"
           />
         </ng-container>
@@ -131,7 +131,7 @@
         i18n-label label="panel-input-configuration-section.pick-color.label"
         i18n-placeholder placeholder="panel-input-configuration-section.pick-color.placeholder"
         i18n-helpText helpText="panel-input-configuration-section.pick-color.help-text"
-        [formControlName]="'color'"
+        formControlName="color"
     />
   </form>
 </ng-template>
@@ -141,7 +141,7 @@
     <alba-text-input
         i18n-label label="panel-input-configuration-section.display.label"
         i18n-placeholder placeholder="panel-input-configuration-section.display.placeholder"
-        [formControlName]="'text'"
+        formControlName="text"
     />
   </form>
 </ng-template>
@@ -170,7 +170,7 @@
     <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
     <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
     <div class="text-right">
-      <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" [tooltip]="'Remove modifier'" (click)="removeModifier(formGroup)"/>
+      <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" tooltip="Remove modifier" (click)="removeModifier(formGroup)"/>
     </div>
     <hr>
   </form>
@@ -188,7 +188,7 @@
     />
     <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup }" />
     <div class="text-right">
-      <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" [tooltip]="'Remove modifier'" (click)="removeModifier(formGroup)"/>
+      <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" tooltip="Remove modifier" (click)="removeModifier(formGroup)"/>
     </div>
     <hr>
   </form>

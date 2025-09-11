@@ -1,48 +1,53 @@
-<ng-container *ngIf="isLoadingRundown; else rundownLoaded">
-    <div class="loading-rundown">
-        <span class="mb-4">Loading the rundown...</span>
-        <a href="/">
-            <alba-button>Go back to rundown overview</alba-button>
-        </a>
+@if (isLoadingRundown) {
+  <div class="loading-rundown">
+    <span class="mb-4">Loading the rundown...</span>
+    <a href="/">
+      <alba-button>Go back to rundown overview</alba-button>
+    </a>
+  </div>
+} @else {
+  @if (rundown) {
+    @if (rundown.mode === RundownMode.ACTIVE) {
+      <alba-unfocused />
+    }
+    <alba-rundown-header [rundown]="rundown" />
+    <alba-on-air-details-panel [rundown]="rundown" />
+    <alba-take-mode-status-bar [rundown]="rundown" />
+    <div class="rundown-viewport">
+      @if (shouldShowPopupNotifications) {
+        <alba-notification-popup-container />
+      }
+      <alba-rundown [rundown]="rundown" />
+      <alba-notification-panel />
     </div>
-</ng-container>
-
-<ng-template #rundownLoaded>
-    <ng-container *ngIf="rundown; else rundownRemoved">
-        <alba-unfocused *ngIf="rundown.mode === RundownMode.ACTIVE" />
-        <alba-rundown-header [rundown]="rundown" />
-        <alba-on-air-details-panel [rundown]="rundown" />
-        <alba-take-mode-status-bar [rundown]="rundown" />
-        <div class="rundown-viewport">
-           <alba-notification-popup-container *ngIf="shouldShowPopupNotifications" />
-           <alba-rundown [rundown]="rundown" />
-           <alba-notification-panel />
-        </div>
-        <alba-draggable-shelf *ngIf="shelfConfiguration?.shouldShowShelf" localStorageKey="producer-shelf">
-            <alba-producer-shelf
-                    [keyBindings]="keyBindings"
-                    [keystrokes]="keystrokes"
-                    [rundown]="rundown"
-            />
-        </alba-draggable-shelf>
-    </ng-container>
-</ng-template>
-
-<ng-template #rundownRemoved>
-    <div class="loading-rundown" *ngIf="rundownWasRemoved; else rundownDoesNotExist">
+    @if (shelfConfiguration?.shouldShowShelf) {
+      <alba-draggable-shelf localStorageKey="producer-shelf">
+        <alba-producer-shelf
+          [keyBindings]="keyBindings"
+          [keystrokes]="keystrokes"
+          [rundown]="rundown"
+          />
+      </alba-draggable-shelf>
+    }
+  } @else {
+    @if (rundownWasRemoved) {
+      <div class="loading-rundown">
         <span class="mb-4">Rundown was removed.</span>
         <a href="/">
-            <alba-button>Go to rundowns</alba-button>
+          <alba-button>Go to rundowns</alba-button>
         </a>
-    </div>
-</ng-template>
-
-<ng-template #rundownDoesNotExist>
-    <div class="loading-rundown">
+      </div>
+    } @else {
+      <div class="loading-rundown">
         <span class="mb-4">Rundown does not exist.</span>
         <a href="/">
-            <alba-button>Go to rundowns</alba-button>
+          <alba-button>Go to rundowns</alba-button>
         </a>
-    </div>
-</ng-template>
+      </div>
+    }
+  }
+}
+
+
+
 

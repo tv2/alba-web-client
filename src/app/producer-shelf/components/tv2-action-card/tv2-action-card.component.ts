@@ -10,7 +10,7 @@ import { DeviceType } from '../../../shared/enums/device-type'
 import { DeviceDetectorService } from '../../../shared/services/device-detector.service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { Router } from '@angular/router'
-import { NgIf, NgOptimizedImage } from '@angular/common'
+import { NgOptimizedImage } from '@angular/common'
 import { VideoHoverScrubComponent } from '../../../shared/components/video-hover-scrub/video-hover-scrub.component'
 import { Paths } from '../../../paths'
 
@@ -22,7 +22,7 @@ const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
   templateUrl: './tv2-action-card.component.html',
   styleUrls: ['./tv2-action-card.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, NgOptimizedImage, TooltipDirective, VideoHoverScrubComponent],
+  imports: [NgOptimizedImage, TooltipDirective, VideoHoverScrubComponent],
 })
 export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   @Input()

@@ -2,4 +2,6 @@
   <alba-icon-button [icon]="Icon.TRIANGLE_EXCLAMATION" [iconSize]="IconSize.M" [disabled]="true" />
   <span class="ms-1">{{ label }}</span>
 </div>
-<div *ngIf="description" class="description">{{ description }}</div>
+@if (description) {
+  <div class="description">{{ description }}</div>
+}

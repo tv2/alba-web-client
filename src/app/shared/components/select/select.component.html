@@ -1,17 +1,27 @@
 <div class="container pb-2 pt-2">
-    <label *ngIf="label">{{ label }}<alba-required-mark *ngIf="isRequired" /></label>
-    <div class="select">
-        <div class="display-area" (click)="toggleIsShowingOptions()">
-            <div class="display-text">
-                {{ !!selectedOption ? selectedOption.name : (placeholder ?? label) }}
-            </div>
-        </div>
-
-        <div class="select-dropdown" *ngIf="isShowingOptions">
-            <div *ngFor="let option of options" class="select-dropdown-item p-3" (click)="selectOption(option)">
-                {{ option.name }}
-            </div>
-        </div>
+  @if (label) {
+    <label>{{ label }}@if (isRequired) {
+      <alba-required-mark />
+    }</label>
+  }
+  <div class="select">
+    <div class="display-area" (click)="toggleIsShowingOptions()">
+      <div class="display-text">
+        {{ !!selectedOption ? selectedOption.name : (placeholder ?? label) }}
+      </div>
     </div>
-    <alba-error-message *ngIf="errorMessage">{{ errorMessage }}</alba-error-message>
+
+    @if (isShowingOptions) {
+      <div class="select-dropdown">
+        @for (option of options; track option) {
+          <div class="select-dropdown-item p-3" (click)="selectOption(option)">
+            {{ option.name }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+  @if (errorMessage) {
+    <alba-error-message>{{ errorMessage }}</alba-error-message>
+  }
 </div>

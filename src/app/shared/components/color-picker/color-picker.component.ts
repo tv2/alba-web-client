@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule, FormsModule } from '@angular/forms'
 import { Icon, IconSize } from '../../enums/icon'
-import { NgIf } from '@angular/common'
+
 import { RequiredMarkComponent } from '../required-mark/required-mark.component'
 import { IconButtonComponent } from '../icon-button/icon-button.component'
 import { NgxColorsModule } from 'ngx-colors'
@@ -21,7 +21,7 @@ const NO_COLOR: string = ''
       useExisting: ColorPickerComponent,
     },
   ],
-  imports: [NgIf, RequiredMarkComponent, IconButtonComponent, NgxColorsModule, ReactiveFormsModule, FormsModule, ErrorMessageComponent],
+  imports: [RequiredMarkComponent, IconButtonComponent, NgxColorsModule, ReactiveFormsModule, FormsModule, ErrorMessageComponent],
 })
 export class ColorPickerComponent implements ControlValueAccessor {
   protected readonly Icon = Icon

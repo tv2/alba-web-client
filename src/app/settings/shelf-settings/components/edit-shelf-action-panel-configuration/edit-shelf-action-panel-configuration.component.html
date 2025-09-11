@@ -2,14 +2,14 @@
   <alba-text-input
     i18n-label
     label="action-panel.panel-name.label"
-    [formControlName]="'name'"
+    formControlName="name"
     [isRequired]="true"
     i18n-errorMessage
     errorMessage="action-panel.name.error" />
   <alba-multi-select
     i18n-label
     label="global.filters.label"
-    [formControlName]="'actionFilter'"
+    formControlName="actionFilter"
     [options]="actionContentOptions"
     [isRequired]="true"
     i18n-errorMessage
@@ -17,7 +17,7 @@
   <alba-number-input
     i18n-label
     label="action-panel.rank.label"
-    [formControlName]="'rank'"
+    formControlName="rank"
     [isRequired]="true"
     i18n-errorMessage
     errorMessage="action-panel.rank.error" />
@@ -26,5 +26,5 @@
 <alba-button-group>
   <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
   <alba-spacer />
-  <alba-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" i18n [tooltip]="invalidControlsErrorMessage">common.save</alba-button>
+  <alba-button (click)="save()" type="PRIMARY" [isDisabled]="!form.valid" i18n [tooltip]="invalidControlsErrorMessage">common.save</alba-button>
 </alba-button-group>

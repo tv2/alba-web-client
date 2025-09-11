@@ -1,30 +1,39 @@
-<table *ngIf="entities.length > 0; else emptyTable">
+@if (entities.length > 0) {
+  <table>
     <thead>
-        <th *ngIf="showCheckboxes" class="checkbox-column">
-            <alba-checkbox [isSelected]="selectedEntities.size > 0" [usePartialIcon]="!isAllEntitiesSelected()" (onToggle)="toggleAllEntities($event)" />
-        </th>
-        <th *ngFor="let header of headers" (click)="toggleTableHeaderForSorting(header)">
+      @if (showCheckboxes) {
+        <th class="checkbox-column">
+          <alba-checkbox [isSelected]="selectedEntities.size > 0" [usePartialIcon]="!isAllEntitiesSelected()" (onToggle)="toggleAllEntities($event)" />
+          </th>
+        }
+        @for (header of headers; track header) {
+          <th (click)="toggleTableHeaderForSorting(header)">
             {{ header.name }}
             <alba-icon-button
-                class="relative"
-                [style.top.px]="getSortIconTopPostion(header)"
-                [ngClass]="{ hidden: !header.sortDirection }"
-                [icon]="getSortIcon(header)"
-                [iconSize]="IconSize.XS" />
-        </th>
-    </thead>
-    <tbody>
-        <ng-container *ngFor="let entity of entities; let i = index">
-            <tr *ngIf="shouldShowRowCallback(entity)">
-                <td *ngIf="showCheckboxes" class="checkbox-column">
-                    <alba-checkbox [isSelected]="isEntitySelected(entity)" (onToggle)="toggleEntity($event, entity)" />
+              class="relative"
+              [style.top.px]="getSortIconTopPostion(header)"
+              [ngClass]="{ hidden: !header.sortDirection }"
+              [icon]="getSortIcon(header)"
+              [iconSize]="IconSize.XS" />
+          </th>
+        }
+      </thead>
+      <tbody>
+        @for (entity of entities; track entity; let i = $index) {
+          @if (shouldShowRowCallback(entity)) {
+            <tr>
+              @if (showCheckboxes) {
+                <td class="checkbox-column">
+                  <alba-checkbox [isSelected]="isEntitySelected(entity)" (onToggle)="toggleEntity($event, entity)" />
                 </td>
-                <ng-container [ngTemplateOutlet]="rowTemplate" [ngTemplateOutletContext]="getRowTemplateContext(entity, i)" />
+              }
+              <ng-container [ngTemplateOutlet]="rowTemplate" [ngTemplateOutletContext]="getRowTemplateContext(entity, i)" />
             </tr>
-        </ng-container>
-    </tbody>
-</table>
-
-<ng-template #emptyTable>
+          }
+        }
+      </tbody>
+    </table>
+  } @else {
     <alba-empty-table />
-</ng-template>
+  }
+

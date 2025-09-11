@@ -1,7 +1,8 @@
-<alba-notification-card
-  *ngFor="let notificationContext of notificationContexts"
-  @notification
-  [notification]="notificationContext.notification"
-  [isRemovable]="true"
-  [onRemoveCallback]="removeNotification"
-/>
+@for (notificationContext of notificationContexts; track notificationContext) {
+  <alba-notification-card
+    @notification
+    [notification]="notificationContext.notification"
+    [isRemovable]="true"
+    [onRemoveCallback]="removeNotification"
+    />
+}

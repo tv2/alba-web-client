@@ -6,14 +6,14 @@ import { Notification } from '../../models/notification'
 import { StatusCode } from '../../enums/status-code'
 import { TooltipDirective } from '../../directives/tooltip.directive'
 import { IconButtonComponent } from '../icon-button/icon-button.component'
-import { NgIf } from '@angular/common'
+
 import { TextTooltipComponent } from '../text-tooltip/text-tooltip.component'
 
 @Component({
   selector: 'alba-notification-icon',
   templateUrl: './notification-icon.component.html',
   styleUrls: ['./notification-icon.component.scss'],
-  imports: [TooltipDirective, IconButtonComponent, NgIf, TextTooltipComponent],
+  imports: [TooltipDirective, IconButtonComponent, TextTooltipComponent],
 })
 export class NotificationIconComponent implements OnInit, OnDestroy {
   public isNotificationPanelOpen: boolean

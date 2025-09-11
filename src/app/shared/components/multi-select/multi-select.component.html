@@ -1,19 +1,33 @@
 <div class="container pb-2 pt-2">
-    <label *ngIf="label" class="mb-1">{{ label }}<alba-required-mark *ngIf="isRequired" /></label>
-    <div class="multi-select">
-        <div class="display-area" (click)="toggleIsShowingOptions()">
-            <div class="display-text">
-                {{ selectedOptions.length > 0 ? getSelectedOptionsAsDisplay() : (placeholder ?? label) }}
-            </div>
-            <alba-icon-button *ngIf="selectedOptions.length > 0" [icon]="Icon.X_MARK" (click)="clearAllSelected(); $event.stopPropagation()" class="ms-1" />
-        </div>
-
-        <div *ngIf="isOpen" class="multi-select-dropdown" >
-            <div *ngFor="let option of selectableOptions" class="multi-select-dropdown-item p-3" (click)="toggleOption(option)">
-                {{ option.name }}
-                <alba-icon-button *ngIf="option.isSelected" [icon]="Icon.CHECK" [iconSize]="IconSize.M" />
-            </div>
-        </div>
+  @if (label) {
+    <label class="mb-1">{{ label }}@if (isRequired) {
+      <alba-required-mark />
+    }</label>
+  }
+  <div class="multi-select">
+    <div class="display-area" (click)="toggleIsShowingOptions()">
+      <div class="display-text">
+        {{ selectedOptions.length > 0 ? getSelectedOptionsAsDisplay() : (placeholder ?? label) }}
+      </div>
+      @if (selectedOptions.length > 0) {
+        <alba-icon-button [icon]="Icon.X_MARK" (click)="clearAllSelected(); $event.stopPropagation()" class="ms-1" />
+      }
     </div>
-    <alba-error-message *ngIf="errorMessage">{{ errorMessage }}</alba-error-message>
+
+    @if (isOpen) {
+      <div class="multi-select-dropdown" >
+        @for (option of selectableOptions; track option) {
+          <div class="multi-select-dropdown-item p-3" (click)="toggleOption(option)">
+            {{ option.name }}
+            @if (option.isSelected) {
+              <alba-icon-button [icon]="Icon.CHECK" [iconSize]="IconSize.M" />
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+  @if (errorMessage) {
+    <alba-error-message>{{ errorMessage }}</alba-error-message>
+  }
 </div>
