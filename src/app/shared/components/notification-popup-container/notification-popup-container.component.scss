@@ -11,3 +11,37 @@
 
   z-index: 801;
 }
+
+.slide-in-from-right {
+  animation: slide-in-from-right .2s ease-in-out;
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(100%);
+    height: 0;
+    padding-bottom: 0;
+    padding-top: 0;
+    overflow-y: hidden;
+  }
+
+  to {
+    transform: translateX(0);
+    height: auto;
+    overflow-y: hidden;
+  }
+}
+
+.collapse {
+  overflow-y: hidden;
+  animation: collapse .3s ease-in-out;
+}
+
+@keyframes collapse {
+  to {
+    opacity: 0;
+    height: 0;
+    padding-bottom: 0;
+    padding-top: 0;
+  }
+}
