@@ -14,21 +14,6 @@ import { NotificationCardComponent } from '../notification-card/notification-car
   templateUrl: './notification-panel.component.html',
   styleUrls: ['./notification-panel.component.scss'],
   animations: [
-    trigger('showPanel', [
-      state(
-        'true',
-        style({
-          width: '420px',
-        })
-      ),
-      state(
-        'false',
-        style({
-          width: '0',
-        })
-      ),
-      transition('true <=> false', animate('200ms ease-in-out')),
-    ]),
     trigger('notification', [
       state('in', style({ transform: 'translateX(0)' })),
       transition(':enter', [style({ transform: 'translateX(100%)', height: '0', paddingTop: '0', paddingBottom: '0' }), animate('200ms ease-in-out')]),
@@ -38,7 +23,7 @@ import { NotificationCardComponent } from '../notification-card/notification-car
   imports: [NotificationCardComponent],
 })
 export class NotificationPanelComponent implements OnInit, OnDestroy {
-  @HostBinding('@showPanel')
+  @HostBinding('class.is-open')
   public isPanelOpen: boolean = false
   public notifications: Notification[] = []
 

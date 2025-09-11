@@ -2,6 +2,12 @@
   --scrollbar-thumb-color: var(--rundown-header-scrollbar-thumb-color);
   background: var(--rundown-scrollbar-color);
   overflow: hidden;
+  width: 0;
+  transition: width 0.2s ease-in-out;
+
+  &.is-open {
+    width: 420px;
+  }
 
   div {
     display: flex;
