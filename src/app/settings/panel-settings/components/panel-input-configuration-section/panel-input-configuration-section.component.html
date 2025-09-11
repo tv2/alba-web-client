@@ -161,9 +161,9 @@
 
 <ng-template #commandOptions>
   @for (option of getCommandOptions(); track option) {
-  <div (click)="selectOption(option)">
-    {{option}}
-  </div>
+    <div class="clickable-command-option mt-2 center" (click)="selectOption(option)">
+      {{option}}
+    </div>
   }
 </ng-template>
 
