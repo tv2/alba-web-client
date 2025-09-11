@@ -144,9 +144,7 @@ import { provideRouter } from '@angular/router'
 import { PanelTypeAndModelValidatorService } from './app/settings/panel-settings/services/panel-type-and-model-validator.service'
 import { PanelFormService } from './app/settings/panel-settings/services/panel-form.service'
 import { SkaarhojPanelService } from './app/settings/panel-settings/services/skaarhoj-panel.service'
-import {
-  PanelInputConfigurationService
-} from './app/settings/panel-settings/services/panel-input-configuration.service'
+import { PanelInputConfigurationService } from './app/settings/panel-settings/services/panel-input-configuration.service'
 
 if (environment.production) {
   enableProdMode()

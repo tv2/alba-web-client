@@ -1,6 +1,5 @@
 @for (notificationContext of notificationContexts; track notificationContext.notification.id) {
   <alba-notification-card
-    @notification
     [notification]="notificationContext.notification"
     [isRemovable]="true"
     [onRemoveCallback]="removeNotification"
