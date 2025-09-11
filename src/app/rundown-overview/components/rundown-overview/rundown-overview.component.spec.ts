@@ -13,7 +13,7 @@ import { HeaderComponent } from '../../../shared/components/header/header.compon
 import { PageComponent } from '../../../shared/components/page/page.component'
 import { NotificationPopupContainerComponent } from '../../../shared/components/notification-popup-container/notification-popup-container.component'
 import { TableComponent } from '../../../shared/components/table/table.component'
-import { DatePipe, NgIf } from '@angular/common'
+import { DatePipe } from '@angular/common'
 import { PulsatingDotComponent } from '../pulsating-dot/pulsating-dot.component'
 import { RouterLink } from '@angular/router'
 import { ButtonGroupComponent } from '../../../shared/components/button-group/button-group.component'
@@ -37,7 +37,6 @@ async function configureTestBed(
   await TestBed.configureTestingModule({
     imports: [
       RundownOverviewComponent,
-      NgIf,
       RouterLink,
       MockComponents(HeaderComponent, PageComponent, NotificationPopupContainerComponent, TableComponent, PulsatingDotComponent, ButtonGroupComponent, IconButtonComponent),
       MockPipes(DatePipe, TimerPipe),

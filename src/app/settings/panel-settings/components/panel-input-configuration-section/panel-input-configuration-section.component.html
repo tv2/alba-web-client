@@ -1,24 +1,29 @@
 <div class="p-3 full-height-flex-column">
-  <ng-container *ngIf="panelInputConfigurationForm; else noInputSelected">
+  @if (!panelInputConfigurationForm) {
+    <div class="title" i18n>edit.selected.panel-input-configuration.title.no-input-selected</div>
+  } @else {
     <alba-row class="title">
       <span >{{getInputName()}}</span>
       <alba-spacer />
-      <alba-icon-button
-          *ngIf="getCommandType(panelInputConfigurationForm)"
-          class="me-3"
-          i18n-tooltip tooltip="panel-input-configuration-section.clear-input.tooltip"
-          [icon]="Icon.ARROW_LEFT"
-          [iconSize]="IconSize.M"
-          (click)="clearInputConfigurationControls()"
-      />
+      @if (getCommandType(panelInputConfigurationForm)) {
+        <alba-icon-button
+            class="me-3"
+            i18n-tooltip tooltip="panel-input-configuration-section.clear-input.tooltip"
+            [icon]="Icon.ARROW_LEFT"
+            [iconSize]="IconSize.M"
+            (click)="clearInputConfigurationControls()"
+        />
+      }
     </alba-row>
-    <form [formGroup]="panelInputConfigurationForm" [ngSwitch]="getCommandType(panelInputConfigurationForm)" class="full-height-flex-column">
-        <ng-container *ngSwitchCase="PanelCommandType.ACTION" [ngTemplateOutlet]="configureActionCommand" />
-        <ng-container *ngSwitchCase="PanelCommandType.MACRO" [ngTemplateOutlet]="configureActionCommand" />
-        <ng-container *ngSwitchCase="PanelCommandType.T_BAR" [ngTemplateOutlet]="configureTBarCommand" />
-        <ng-container *ngSwitchCase="PanelCommandType.MODIFIER" [ngTemplateOutlet]="configureModifierCommand" />
-        <ng-container *ngSwitchCase="PanelCommandType.DISPLAY" [ngTemplateOutlet]="configureDisplayCommand" />
-        <ng-container *ngSwitchDefault [ngTemplateOutlet]="commandOptions" />
+    <form [formGroup]="panelInputConfigurationForm" class="full-height-flex-column">
+      @switch (getCommandType(panelInputConfigurationForm)) {
+        @case (PanelCommandType.ACTION) { <ng-container [ngTemplateOutlet]="configureActionCommand" /> }
+        @case (PanelCommandType.MACRO) { <ng-container [ngTemplateOutlet]="configureActionCommand" /> }
+        @case (PanelCommandType.T_BAR) { <ng-container [ngTemplateOutlet]="configureTBarCommand" /> }
+        @case (PanelCommandType.MODIFIER) { <ng-container [ngTemplateOutlet]="configureModifierCommand" /> }
+        @case (PanelCommandType.DISPLAY) { <ng-container [ngTemplateOutlet]="configureDisplayCommand" /> }
+        @default { <ng-container [ngTemplateOutlet]="commandOptions" /> }
+      }
 
       <ng-template #configureActionCommand>
         <div class="command-option mt-2 center">
@@ -28,13 +33,16 @@
         <div class="scrollable-box">
           <ng-container [ngTemplateOutlet]="actionMacroPicker" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
-          <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+          @if (shouldShowTextField()) {
+          <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+          }
           <hr>
-          <ng-container
-              *ngFor="let modifiedFormGroup of modifiedPanelInputConfigurationForms"
-              [ngTemplateOutlet]="actionModifier"
-              [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"
-          />
+          @for (modifiedFormGroup of modifiedPanelInputConfigurationForms; track $index) {
+            <ng-container
+                [ngTemplateOutlet]="actionModifier"
+                [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"
+            />
+          }
           <alba-button (click)="addModifierForm(PanelCommandType.ACTION)" i18n>panel-input-configuration-section.add-modifier.button-text</alba-button>
         </div>
       </ng-template>
@@ -64,7 +72,9 @@
           />
         </ng-container>
         <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
-        <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+        @if (shouldShowTextField()) {
+          <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
+        }
       </ng-template>
 
       <ng-template #configureDisplayCommand>
@@ -75,16 +85,17 @@
         <div class="scrollable-box">
           <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: panelInputConfigurationForm }" />
           <hr>
-          <ng-container
-              *ngFor="let modifiedFormGroup of modifiedPanelInputConfigurationForms"
-              [ngTemplateOutlet]="displayModifier"
-              [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"
-          />
+          @for (modifiedFormGroup of modifiedPanelInputConfigurationForms; track $index) {
+            <ng-container
+                [ngTemplateOutlet]="displayModifier"
+                [ngTemplateOutletContext]="{ formGroup: modifiedFormGroup }"
+            />
+          }
           <alba-button (click)="addModifierForm(PanelCommandType.DISPLAY)" i18n>panel-input-configuration-section.add-modifier.button-text</alba-button>
         </div>
       </ng-template>
     </form>
-  </ng-container>
+  }
 </div>
 
 <ng-template #actionMacroPicker let-formGroup="formGroup">
@@ -106,23 +117,25 @@
       panel-input-configuration-section.select-type.macro
     </div>
   </div>
-  <ng-container [ngSwitch]="getCommandType(formGroup)">
-    <alba-action-picker
-        *ngSwitchCase="PanelCommandType.ACTION"
-        i18n-label label="panel-input-configuration-section.pick-action.label"
-        i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
-        [actionIdFormControl]="getActionIdFormControl(formGroup)"
-        [actionArgumentsFormControl]="getActionArgumentsFormControl(formGroup)"
-        [isRequired]="true"
-    />
-    <alba-macro-picker
-        *ngSwitchCase="PanelCommandType.MACRO"
-        i18n-label label="panel-input-configuration-section.pick-macro.label"
-        i18n-placeholder placeholder="panel-input-configuration-section.pick-macro.placeholder"
-        [macroIdFormControl]="getMacroIdFormControl(formGroup)"
-        [isRequired]="true"
-    />
-  </ng-container>
+  @switch (getCommandType(formGroup)) {
+    @case (PanelCommandType.ACTION) {
+      <alba-action-picker
+          i18n-label label="panel-input-configuration-section.pick-action.label"
+          i18n-placeholder placeholder="panel-input-configuration-section.pick-action.placeholder"
+          [actionIdFormControl]="getActionIdFormControl(formGroup)"
+          [actionArgumentsFormControl]="getActionArgumentsFormControl(formGroup)"
+          [isRequired]="true"
+      />
+    }
+    @case (PanelCommandType.MACRO) {
+      <alba-macro-picker
+          i18n-label label="panel-input-configuration-section.pick-macro.label"
+          i18n-placeholder placeholder="panel-input-configuration-section.pick-macro.placeholder"
+          [macroIdFormControl]="getMacroIdFormControl(formGroup)"
+          [isRequired]="true"
+      />
+    }
+  }
 </ng-template>
 
 <ng-template #colorInput let-formGroup="formGroup">
@@ -146,14 +159,12 @@
   </form>
 </ng-template>
 
-<ng-template #noInputSelected>
-  <div class="title" i18n>edit.selected.panel-input-configuration.title.no-input-selected</div>
-</ng-template>
-
 <ng-template #commandOptions>
-  <div *ngFor="let option of getCommandOptions()" class="clickable-command-option mt-2 center" (click)="selectOption(option)">
+  @for (option of getCommandOptions(); track option) {
+  <div (click)="selectOption(option)">
     {{option}}
   </div>
+  }
 </ng-template>
 
 <ng-template #actionModifier let-formGroup="formGroup">
@@ -168,7 +179,9 @@
     />
     <ng-container [ngTemplateOutlet]="actionMacroPicker" [ngTemplateOutletContext]="{ formGroup }" />
     <ng-container [ngTemplateOutlet]="colorInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
-    <ng-container *ngIf="shouldShowTextField()" [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
+    @if (shouldShowTextField()) {
+      <ng-container [ngTemplateOutlet]="displayTextInput" [ngTemplateOutletContext]="{ formGroup: formGroup }"/>
+    }
     <div class="text-right">
       <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" tooltip="Remove modifier" (click)="removeModifier(formGroup)"/>
     </div>
