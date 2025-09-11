@@ -1,7 +1,7 @@
 <div class="skaarhoj-panel">
-  @for (topRow of skaarhojMk48.top; track topRow) {
+  @for (topRow of skaarhojMk48.top; track $index) {
     <alba-row class="pt-1 pb-1 center">
-      @for (input of topRow; track input) {
+      @for (input of topRow; track input.id) {
         <alba-panel-input
           [panelInputConfiguration]="input"
           (inputClicked)="markInputConfigurationAsSelected($event)"
@@ -11,11 +11,11 @@
     </alba-row>
   }
   <alba-row class="pt-1 pb-1 center">
-    @for (displaySection of skaarhojMk48.displays; track displaySection) {
+    @for (displaySection of skaarhojMk48.displays; track $index) {
       <div class="skaarhoj-display-section ms-1 me-1">
-        @for (displayRow of displaySection; track displayRow) {
+        @for (displayRow of displaySection; track $index) {
           <alba-row class="center">
-            @for (display of displayRow; track display) {
+            @for (display of displayRow; track display.id) {
               <alba-panel-input
                 [panelInputConfiguration]="display"
                 (inputClicked)="markInputConfigurationAsSelected($event)"
@@ -27,9 +27,9 @@
       </div>
     }
   </alba-row>
-  @for (bottomRow of skaarhojMk48.bottom; track bottomRow) {
+  @for (bottomRow of skaarhojMk48.bottom; track $index) {
     <alba-row class="pt-1 pb-1 center">
-      @for (input of bottomRow; track input) {
+      @for (input of bottomRow; track input.id) {
         <alba-panel-input
           [panelInputConfiguration]="input"
           (inputClicked)="markInputConfigurationAsSelected($event)"

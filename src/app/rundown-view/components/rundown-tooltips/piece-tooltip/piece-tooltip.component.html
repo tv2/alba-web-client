@@ -14,7 +14,7 @@
         <alba-attention-banner i18n-label label="piece-tooltip.source-unavailable.label" size="small" />
       }
       <div class="content-fields">
-        @for (field of tooltipContentFields; track field) {
+        @for (field of tooltipContentFields; track field.label) {
           <div class="field">
             <span class="label">{{field.label}}:</span>
             <span class="value">{{field.value}}</span>

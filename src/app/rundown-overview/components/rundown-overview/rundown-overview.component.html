@@ -26,7 +26,7 @@
         {{ getPlannedEnd(basicRundown) ? (getPlannedEnd(basicRundown) | date: 'HH:mm:ss') : 'Not set' }}
       </td>
       <td>
-        {{ basicRundown.modifiedAt | date: 'HH:mm – d LLL YYYY' }}
+        {{ basicRundown.modifiedAt | date: 'HH:mm – d LLL yyyy' }}
       </td>
       <td class="text-right">
         <alba-button-group class="ms-2 me-2">

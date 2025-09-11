@@ -2,7 +2,7 @@
   @if (contextMenuHeader) {
     <span class="context-menu-header" cdkMenuGroup> {{contextMenuHeader}} </span>
   }
-  @for (option of contextMenuOptions; track option) {
+  @for (option of contextMenuOptions; track option.label) {
     <button
       class="context-menu-item"
       cdkMenuItem

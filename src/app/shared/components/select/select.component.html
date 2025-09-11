@@ -13,7 +13,7 @@
 
     @if (isShowingOptions) {
       <div class="select-dropdown">
-        @for (option of options; track option) {
+        @for (option of options; track option.value) {
           <div class="select-dropdown-item p-3" (click)="selectOption(option)">
             {{ option.name }}
           </div>

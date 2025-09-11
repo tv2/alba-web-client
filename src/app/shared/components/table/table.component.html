@@ -6,7 +6,7 @@
           <alba-checkbox [isSelected]="selectedEntities.size > 0" [usePartialIcon]="!isAllEntitiesSelected()" (onToggle)="toggleAllEntities($event)" />
           </th>
         }
-        @for (header of headers; track header) {
+        @for (header of headers; track $index) {
           <th (click)="toggleTableHeaderForSorting(header)">
             {{ header.name }}
             <alba-icon-button

@@ -16,7 +16,7 @@
 
     @if (isOpen) {
       <div class="multi-select-dropdown" >
-        @for (option of selectableOptions; track option) {
+        @for (option of selectableOptions; track option.value) {
           <div class="multi-select-dropdown-item p-3" (click)="toggleOption(option)">
             {{ option.name }}
             @if (option.isSelected) {

@@ -1,10 +1,10 @@
 <ul class="p-0">
-  @for (menuItem of menuItems; track menuItem) {
+  @for (menuItem of menuItems; track menuItem.name) {
     <li>
       <a class="p-3" routerLinkActive="active-tab" [routerLink]="menuItem.routerLink">{{menuItem.name}}</a>
       @if (menuItem.shouldShowSubItems && menuItem.shouldShowSubItems()) {
         <ul class="p-0">
-          @for (subMenuItem of menuItem.subItems; track subMenuItem) {
+          @for (subMenuItem of menuItem.subItems; track subMenuItem.name) {
             <li>
               <a class="p-3 ps-5" routerLinkActive="active-tab" [routerLink]="subMenuItem.routerLink">{{subMenuItem.name}}</a>
             </li>

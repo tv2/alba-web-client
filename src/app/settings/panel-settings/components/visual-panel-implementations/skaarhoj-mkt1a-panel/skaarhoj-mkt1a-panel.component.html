@@ -1,8 +1,8 @@
 <div class="skaarhoj-panel">
   <alba-column class="flex-1 space-evenly">
-    @for (row of skaarhojMkt1a.left; track row) {
+    @for (row of skaarhojMkt1a.left; track $index) {
       <alba-row class="mt-1 mb-1 center">
-        @for (input of row; track input) {
+        @for (input of row; track input.id) {
           <alba-panel-input
             [panelInputConfiguration]="input"
             (inputClicked)="markInputConfigurationAsSelected($event)"
@@ -13,9 +13,9 @@
     }
   </alba-column>
   <alba-column class="flex-2 space-evenly m-3">
-    @for (displayRow of skaarhojMkt1a.topDisplaySection; track displayRow) {
+    @for (displayRow of skaarhojMkt1a.topDisplaySection; track $index) {
       <alba-row class="display-section">
-        @for (display of displayRow; track display) {
+        @for (display of displayRow; track display.id) {
           <alba-panel-input
             [panelInputConfiguration]="display"
             (inputClicked)="markInputConfigurationAsSelected($event)"
@@ -24,9 +24,9 @@
         }
       </alba-row>
     }
-    @for (row of skaarhojMkt1a.betweenDisplays; track row) {
+    @for (row of skaarhojMkt1a.betweenDisplays; track $index) {
       <alba-row class="mt-1 mb-1 center">
-        @for (input of row; track input) {
+        @for (input of row; track input.id) {
           <alba-panel-input
             [panelInputConfiguration]="input"
             (inputClicked)="markInputConfigurationAsSelected($event)"
@@ -35,9 +35,9 @@
         }
       </alba-row>
     }
-    @for (displayRow of skaarhojMkt1a.bottomDisplaySection; track displayRow) {
+    @for (displayRow of skaarhojMkt1a.bottomDisplaySection; track $index) {
       <alba-row class="display-section">
-        @for (display of displayRow; track display) {
+        @for (display of displayRow; track display.id) {
           <alba-panel-input
             [panelInputConfiguration]="display"
             (inputClicked)="markInputConfigurationAsSelected($event)"
@@ -46,9 +46,9 @@
         }
       </alba-row>
     }
-    @for (row of skaarhojMkt1a.belowBottomDisplay; track row) {
+    @for (row of skaarhojMkt1a.belowBottomDisplay; track $index) {
       <alba-row class="mt-1 mb-1 center">
-        @for (input of row; track input) {
+        @for (input of row; track input.id) {
           <alba-panel-input
             [panelInputConfiguration]="input"
             (inputClicked)="markInputConfigurationAsSelected($event)"
@@ -59,9 +59,9 @@
     }
   </alba-column>
   <alba-column class="flex-2 space-evenly">
-    @for (row of skaarhojMkt1a.right; track row) {
+    @for (row of skaarhojMkt1a.right; track $index) {
       <alba-row class="mt-1 mb-1 center">
-        @for (input of row; track input) {
+        @for (input of row; track input.id) {
           <alba-panel-input
             [panelInputConfiguration]="input"
             (inputClicked)="markInputConfigurationAsSelected($event)"

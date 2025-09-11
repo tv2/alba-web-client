@@ -6,7 +6,7 @@
   <div class="static-actions-display">
     @if (selectedStaticActions.length !== 0) {
       <div class="action-container">
-        @for (action of selectedStaticActions; track action) {
+        @for (action of selectedStaticActions; track action.id) {
           <alba-action-box [action]="action" />
         }
       </div>

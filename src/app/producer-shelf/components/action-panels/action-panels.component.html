@@ -1,4 +1,4 @@
-@for (actionPanel of resolvedActionPanels; track actionPanel) {
+@for (actionPanel of resolvedActionPanels; track actionPanel.name) {
   <alba-tv2-action-panel
     [title]="actionPanel.name | uppercase"
     [actionRankForOnAirPart]="actionRankForOnAirPart"

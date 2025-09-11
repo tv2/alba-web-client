@@ -15,7 +15,7 @@
       <div class="macro-picker-dropdown" [formGroup]="searchQueryForm">
         <input #searchMacroInput [id]="inputId"  type="text" class="search-input display-text" placeholder="Search..." formControlName="searchQuery">
         <div class="macro-area">
-          @for (macro of filteredMacros; track macro) {
+          @for (macro of filteredMacros; track macro.id) {
             <div class="macro-picker-dropdown-item p-3" (click)="selectMacro(macro)">
               {{ macro.name }}
             </div>

@@ -3,7 +3,7 @@ import { KeyBindingMatcher } from '../../abstractions/key-binding-matcher.servic
 import { Logger } from '../../../core/abstractions/logger.service'
 import { StyledKeyBinding } from '../../value-objects/styled-key-binding'
 import { KeyAliasService } from '../../abstractions/key-alias-service'
-import { KeyboardLayout, KeyboardLayoutKey } from '../../value-objects/keyboard-layout'
+import { EMPTY_KEY, KeyboardLayout, KeyboardLayoutKey } from '../../value-objects/keyboard-layout'
 import { PhysicalKeyboardLayoutService } from '../../abstractions/physical-keyboard-layout.service'
 import { KeyboardKeyLabelService } from '../../abstractions/keyboard-key-label.service'
 import { KeyBinding } from '../../value-objects/key-binding'
@@ -119,7 +119,10 @@ export class VirtualKeyboardComponent implements OnChanges {
     this.keyPressed.emit(emulatedKeystrokes)
   }
 
-  public trackKeyboardLayoutKey(_index: number, keyboardLayoutKey: KeyboardLayoutKey): string {
+  public trackKeyboardLayoutKey(index: number, keyboardLayoutKey: KeyboardLayoutKey): string {
+    if (keyboardLayoutKey.key === EMPTY_KEY) {
+      return `${EMPTY_KEY}_${index}`
+    }
     return keyboardLayoutKey.key
   }
 }

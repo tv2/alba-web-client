@@ -1,6 +1,6 @@
 <div class="edit-static-buttons-menu">
   <div class="selected-actions">
-    @for (action of updatedSelectedStaticActions; track action) {
+    @for (action of updatedSelectedStaticActions; track action.id) {
       <alba-action-box [action]="action" class="p-1" (click)="removeAction(action)" albaTooltip [albaTooltipTemplate]="tooltipRef" />
     }
   </div>
