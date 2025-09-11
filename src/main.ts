@@ -142,6 +142,11 @@ import { IngestEventObserver } from './app/settings/ingest-settings/services/ing
 import { IngestEventParser } from './app/settings/ingest-settings/services/ingest-event-parser.service'
 import { provideRouter } from '@angular/router'
 import { PanelTypeAndModelValidatorService } from './app/settings/panel-settings/services/panel-type-and-model-validator.service'
+import { PanelFormService } from './app/settings/panel-settings/services/panel-form.service'
+import { SkaarhojPanelService } from './app/settings/panel-settings/services/skaarhoj-panel.service'
+import {
+  PanelInputConfigurationService
+} from './app/settings/panel-settings/services/panel-input-configuration.service'
 
 if (environment.production) {
   enableProdMode()
@@ -252,5 +257,8 @@ bootstrapApplication(AppComponent, {
     PanelLayoutConfigurationStateService,
     PanelInputModifierStateService,
     PanelTypeAndModelValidatorService,
+    PanelFormService,
+    SkaarhojPanelService,
+    PanelInputConfigurationService,
   ],
 }).catch(error => console.error(error)) // eslint-disable-line no-console -- console.error is used here since dependency injection is not set up at this point in time.
