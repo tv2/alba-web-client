@@ -1,4 +1,4 @@
-import { Component, HostListener, Input } from '@angular/core'
+import { ChangeDetectionStrategy, Component, HostListener, Input } from '@angular/core'
 import { Part } from '../../../core/models/part'
 import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
@@ -17,6 +17,7 @@ const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
   selector: 'alba-scrollable-timeline',
   templateUrl: './scrollable-timeline.component.html',
   styleUrls: ['./scrollable-timeline.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TimelineMarkersComponent, OffsetablePartComponent, SegmentEndIndicatorComponent, EditorialLineComponent],
 })
 export class ScrollableTimelineComponent {
