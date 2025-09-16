@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input, OnChanges, SimpleChange, SimpleChanges } from '@angular/core'
+import { ChangeDetectionStrategy, Component, HostBinding, Input, OnChanges, SimpleChange, SimpleChanges } from '@angular/core'
 import { Segment } from '../../../core/models/segment'
 import { Part } from '../../../core/models/part'
 import { Tv2OutputLayerService } from '../../../shared/services/tv2-output-layer.service'
@@ -24,6 +24,7 @@ const INITIAL_PIXELS_PER_SECOND: number = MINIMUM_PIXELS_PER_SECOND * Math.pow(P
   selector: 'alba-segment',
   templateUrl: './segment.component.html',
   styleUrls: ['./segment.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CdkContextMenuTrigger,
     CountdownLabelComponent,
