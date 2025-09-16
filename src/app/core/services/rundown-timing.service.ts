@@ -108,7 +108,7 @@ export class RundownTimingService {
     return rundown.segments
       .slice(nextSegmentIndex)
       .filter(segment => !segment.isOnAir)
-      .reduce((sumOfExpectedDurationsInMs, segment) => sumOfExpectedDurationsInMs + expectedDurationsInMsForSegments[segment.id] ?? 0, 0)
+      .reduce((sumOfExpectedDurationsInMs, segment) => sumOfExpectedDurationsInMs + (expectedDurationsInMsForSegments[segment.id] ?? 0), 0)
   }
 
   public getStartOffsetsInMsFromNextCursorForSegments(rundown: Rundown, expectedDurationsInMsForSegments: Record<string, number>): Record<string, number> {

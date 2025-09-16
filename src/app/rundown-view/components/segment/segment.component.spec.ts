@@ -7,7 +7,6 @@ import { Tv2OutputLayerService } from '../../../shared/services/tv2-output-layer
 import { SegmentEntityService } from '../../../core/services/models/segment-entity.service'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
 import { RundownService } from '../../../core/abstractions/rundown.service'
-import { SharedModule } from '../../../shared/shared.module'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { TestLoggerFactory } from '../../../test/factories/test-logger.factory'
 import { IconService } from 'src/app/core/abstractions/icon.service'
@@ -37,7 +36,6 @@ function getMockedSegment(): Segment {
 
 async function configureTestBed(): Promise<void> {
   await TestBed.configureTestingModule({
-    declarations: [SegmentComponent],
     providers: [
       { provide: Tv2OutputLayerService, useValue: instance(mock()) },
       { provide: SegmentEntityService, useValue: instance(mock()) },
@@ -47,7 +45,7 @@ async function configureTestBed(): Promise<void> {
       { provide: TimeService, useValue: instance(mock()) },
       { provide: Logger, useValue: createLogger() },
     ],
-    imports: [SharedModule],
+    imports: [SegmentComponent],
   }).compileComponents()
 }
 

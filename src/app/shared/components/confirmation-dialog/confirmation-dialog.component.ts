@@ -1,7 +1,13 @@
 import { Component, HostBinding, Inject } from '@angular/core'
 import { StronglyTypedDialog } from '../../directives/strongly-typed-dialog.directive'
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
+import { MAT_DIALOG_DATA, MatDialogRef, MatDialogContent, MatDialogActions } from '@angular/material/dialog'
 import { Icon, IconSize } from '../../enums/icon'
+import { RowComponent } from '../row/row.component'
+import { SpacerComponent } from '../spacer/spacer.component'
+import { IconButtonComponent } from '../icon-button/icon-button.component'
+import { NgClass } from '@angular/common'
+import { CdkScrollable } from '@angular/cdk/scrolling'
+import { ButtonComponent } from '../button/button.component'
 
 export enum DialogSeverity {
   INFO = 'INFO',
@@ -28,6 +34,7 @@ export interface ConfirmationDialogData {
   selector: 'alba-confirmation-dialog',
   templateUrl: './confirmation-dialog.component.html',
   styleUrls: ['./confirmation-dialog.component.scss'],
+  imports: [RowComponent, SpacerComponent, IconButtonComponent, NgClass, CdkScrollable, MatDialogContent, MatDialogActions, ButtonComponent],
 })
 export class ConfirmationDialogComponent extends StronglyTypedDialog<ConfirmationDialogData, boolean> {
   public title: string = $localize`confirmation-dialog.are-you-sure.title`

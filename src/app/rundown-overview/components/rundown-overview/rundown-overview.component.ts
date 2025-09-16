@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
-import { Paths } from '../../../app-routing.module'
 import { BasicRundown } from '../../../core/models/basic-rundown'
 import { DialogService } from '../../../shared/services/dialog.service'
 import { BasicRundownStateService } from '../../../core/services/basic-rundown-state.service'
@@ -10,8 +9,18 @@ import { Logger } from '../../../core/abstractions/logger.service'
 import { RundownTimingType } from '../../../core/enums/rundown-timing-type'
 import { BackwardRundownTiming } from '../../../core/models/rundown-timing'
 import { RundownMode } from '../../../core/enums/rundown-mode'
-import { AlbaTableHeader } from '../../../shared/components/table/table.component'
+import { AlbaTableHeader, TableComponent } from '../../../shared/components/table/table.component'
 import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/confirmation-dialog/confirmation-dialog.component'
+import { HeaderComponent } from '../../../shared/components/header/header.component'
+import { PageComponent } from '../../../shared/components/page/page.component'
+import { NotificationPopupContainerComponent } from '../../../shared/components/notification-popup-container/notification-popup-container.component'
+import { NgIf, DatePipe } from '@angular/common'
+import { PulsatingDotComponent } from '../pulsating-dot/pulsating-dot.component'
+import { RouterLink } from '@angular/router'
+import { ButtonGroupComponent } from '../../../shared/components/button-group/button-group.component'
+import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component'
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
+import { Paths } from '../../../paths'
 
 const ACTIVATION_INDICATOR_COLUMN_NAME: string = ''
 
@@ -19,6 +28,19 @@ const ACTIVATION_INDICATOR_COLUMN_NAME: string = ''
   selector: 'alba-rundown-overview',
   templateUrl: './rundown-overview.component.html',
   styleUrls: ['rundown-overview.component.scss'],
+  imports: [
+    HeaderComponent,
+    PageComponent,
+    NotificationPopupContainerComponent,
+    TableComponent,
+    NgIf,
+    PulsatingDotComponent,
+    RouterLink,
+    ButtonGroupComponent,
+    IconButtonComponent,
+    DatePipe,
+    TimerPipe,
+  ],
 })
 export class RundownOverviewComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon

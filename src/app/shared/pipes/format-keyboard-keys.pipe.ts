@@ -3,6 +3,7 @@ import { KeyboardKeyService } from '../services/keyboard-key.service'
 
 @Pipe({
   name: 'formatKeyboardKeys',
+  standalone: true,
 })
 export class FormatKeyboardKeysPipe implements PipeTransform {
   constructor(private readonly keyboardKeyService: KeyboardKeyService) {}

@@ -1,16 +1,40 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { PanelLayoutConfiguration } from '../../models/panel-layout-configuration'
-import { FormGroup } from '@angular/forms'
+import { FormGroup, ReactiveFormsModule } from '@angular/forms'
 import { PanelType, SkaarhojModel } from '../../models/panel-enums'
 import { PanelInputConfiguration } from '../../models/panel-input-configuration'
 import { PanelFormService } from '../../services/panel-form.service'
 import { PanelInputModifierStateService } from '../../services/panel-input-modifier-state.service'
 import { SelectOption } from '../../../../shared/models/select-option'
+import { RowComponent } from '../../../../shared/components/row/row.component'
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { MultiSelectComponent } from '../../../../shared/components/multi-select/multi-select.component'
+import { NgSwitch, NgSwitchCase } from '@angular/common'
+import { SkaarhojMk48PanelComponent } from '../visual-panel-implementations/skaarhoj-mk48-panel/skaarhoj-mk48-panel.component'
+import { SkaarhojMkt1aPanelComponent } from '../visual-panel-implementations/skaarhoj-mkt1a-panel/skaarhoj-mkt1a-panel.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { PanelInputConfigurationSectionComponent } from '../panel-input-configuration-section/panel-input-configuration-section.component'
 
 @Component({
   selector: 'alba-edit-panel-layout-configuration',
   templateUrl: './edit-panel-layout-configuration.component.html',
   styleUrls: ['./edit-panel-layout-configuration.component.scss'],
+  imports: [
+    ReactiveFormsModule,
+    RowComponent,
+    TextInputComponent,
+    SpacerComponent,
+    MultiSelectComponent,
+    NgSwitch,
+    NgSwitchCase,
+    SkaarhojMk48PanelComponent,
+    SkaarhojMkt1aPanelComponent,
+    ButtonGroupComponent,
+    ButtonComponent,
+    PanelInputConfigurationSectionComponent,
+  ],
 })
 export class EditPanelLayoutConfigurationComponent implements OnInit {
   protected readonly PanelType = PanelType

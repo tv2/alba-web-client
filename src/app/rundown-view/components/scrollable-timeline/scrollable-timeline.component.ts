@@ -5,6 +5,11 @@ import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
 import { TimeService } from '../../../core/abstractions/time-service'
 import { SpanningUntilSegmentEndAugmenter } from '../../services/spanning-until-segment-end-augmenter.service'
+import { TimelineMarkersComponent } from '../timeline-markers/timeline-markers.component'
+import { NgFor, NgIf } from '@angular/common'
+import { OffsetablePartComponent } from '../offsetable-part/offsetable-part.component'
+import { SegmentEndIndicatorComponent } from '../segment-end-indicator/segment-end-indicator.component'
+import { EditorialLineComponent } from '../editorial-line/editorial-line.component'
 
 const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
 
@@ -12,6 +17,7 @@ const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
   selector: 'alba-scrollable-timeline',
   templateUrl: './scrollable-timeline.component.html',
   styleUrls: ['./scrollable-timeline.component.scss'],
+  imports: [TimelineMarkersComponent, NgFor, OffsetablePartComponent, SegmentEndIndicatorComponent, NgIf, EditorialLineComponent],
 })
 export class ScrollableTimelineComponent {
   public get segment(): Segment {

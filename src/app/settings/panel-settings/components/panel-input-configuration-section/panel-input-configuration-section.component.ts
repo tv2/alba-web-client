@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
-import { FormControl, FormGroup } from '@angular/forms'
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms'
 import { PanelCommandType, PanelInputType } from '../../models/panel-input-configuration'
 import { PanelFormService } from '../../services/panel-form.service'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
@@ -7,6 +7,17 @@ import { DialogService } from '../../../../shared/services/dialog.service'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { PanelInputModifierStateService } from '../../services/panel-input-modifier-state.service'
 import { SelectOption } from '../../../../shared/models/select-option'
+import { NgIf, NgSwitch, NgSwitchCase, NgTemplateOutlet, NgSwitchDefault, NgFor, NgClass } from '@angular/common'
+import { RowComponent } from '../../../../shared/components/row/row.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { SelectComponent } from '../../../../shared/components/select/select.component'
+import { ActionPickerComponent } from '../../../../shared/components/action-picker/action-picker.component'
+import { MacroPickerComponent } from '../../../../shared/components/macro-picker/macro-picker.component'
+import { ColorPickerComponent } from '../../../../shared/components/color-picker/color-picker.component'
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
+import { MultiSelectComponent } from '../../../../shared/components/multi-select/multi-select.component'
 
 const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Map([
   [PanelInputType.BUTTON, [PanelCommandType.ACTION, PanelCommandType.MODIFIER]],
@@ -20,6 +31,26 @@ const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Ma
   selector: 'alba-panel-input-configuration-section',
   templateUrl: './panel-input-configuration-section.component.html',
   styleUrls: ['./panel-input-configuration-section.component.scss'],
+  imports: [
+    NgIf,
+    RowComponent,
+    SpacerComponent,
+    IconButtonComponent,
+    ReactiveFormsModule,
+    NgSwitch,
+    NgSwitchCase,
+    NgTemplateOutlet,
+    NgSwitchDefault,
+    NgFor,
+    ButtonComponent,
+    SelectComponent,
+    NgClass,
+    ActionPickerComponent,
+    MacroPickerComponent,
+    ColorPickerComponent,
+    TextInputComponent,
+    MultiSelectComponent,
+  ],
 })
 export class PanelInputConfigurationSectionComponent implements OnInit, OnChanges {
   @Input()

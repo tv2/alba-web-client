@@ -1,10 +1,12 @@
 import { AfterContentInit, Component, ContentChildren, QueryList } from '@angular/core'
 import { TabComponent } from '../tab/tab.component'
+import { NgFor, NgIf, NgTemplateOutlet } from '@angular/common'
 
 @Component({
   selector: 'alba-tabs',
   templateUrl: './tabs.component.html',
   styleUrls: ['./tabs.component.scss'],
+  imports: [NgFor, NgIf, NgTemplateOutlet],
 })
 export class TabsComponent implements AfterContentInit {
   @ContentChildren(TabComponent) protected tabs: QueryList<TabComponent>

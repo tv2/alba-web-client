@@ -48,6 +48,7 @@ async function configureTestBed(
   const mockedEntityParser: EntityParser = params.mockedEntityParser ?? mock<EntityParser>()
 
   await TestBed.configureTestingModule({
+    imports: [RundownComponent],
     providers: [
       { provide: RundownService, useValue: instance(mockedRundownService) },
       { provide: DialogService, useValue: instance(mockedDialogService) },
@@ -58,7 +59,6 @@ async function configureTestBed(
       { provide: ActionStateService, useValue: instance(mockedActionStateService) },
       { provide: EntityParser, useValue: instance(mockedEntityParser) },
     ],
-    declarations: [RundownComponent],
   }).compileComponents()
 
   const fixture: ComponentFixture<RundownComponent> = TestBed.createComponent(RundownComponent)

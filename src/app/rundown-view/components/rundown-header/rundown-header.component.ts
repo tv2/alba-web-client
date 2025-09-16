@@ -9,7 +9,15 @@ import { Logger } from '../../../core/abstractions/logger.service'
 import { RundownTimingContextStateService } from '../../../core/services/rundown-timing-context-state.service'
 import { RundownTimingContext } from '../../../core/models/rundown-timing-context'
 import { RundownMode } from '../../../core/enums/rundown-mode'
-import { Paths } from '../../../app-routing.module'
+import { CdkContextMenuTrigger } from '@angular/cdk/menu'
+import { RundownHeaderContextMenuComponent } from '../rundown-header-context-menu/rundown-header-context-menu.component'
+import { RundownHeaderPanelComponent } from '../rundown-header-panel/rundown-header-panel.component'
+import { SpacerComponent } from '../../../shared/components/spacer/spacer.component'
+import { NgIf, DatePipe } from '@angular/common'
+import { RouterLink } from '@angular/router'
+import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component'
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
+import { Paths } from '../../../paths'
 
 const DESIGN_TEMPLATE_IDENTIFIER: string = 'DESIGN_'
 const SCHEMA_TEMPLATE_IDENTIFIER: string = 'SKEMA_'
@@ -18,6 +26,7 @@ const SCHEMA_TEMPLATE_IDENTIFIER: string = 'SKEMA_'
   selector: 'alba-rundown-header',
   templateUrl: './rundown-header.component.html',
   styleUrls: ['./rundown-header.component.scss'],
+  imports: [CdkContextMenuTrigger, RundownHeaderContextMenuComponent, RundownHeaderPanelComponent, SpacerComponent, NgIf, RouterLink, IconButtonComponent, DatePipe, TimerPipe],
 })
 export class RundownHeaderComponent implements OnInit, OnDestroy, OnChanges {
   protected readonly Icon = Icon

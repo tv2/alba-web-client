@@ -10,6 +10,7 @@ export interface TooltipMetadata {
 
 @Directive({
   selector: '[albaTooltip]',
+  standalone: true,
 })
 export class TooltipDirective implements OnDestroy {
   @Input() public albaTooltipTemplate: TemplateRef<unknown>

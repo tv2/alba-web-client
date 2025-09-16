@@ -2,11 +2,16 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { PanelInputConfiguration } from '../../../models/panel-input-configuration'
 import { SkaarhojMkt1a, SkaarhojPanelService } from '../../../services/skaarhoj-panel.service'
 import { PanelInputConfigurationService } from '../../../services/panel-input-configuration.service'
+import { ColumnComponent } from '../../../../../shared/components/column/column.component'
+import { NgFor } from '@angular/common'
+import { RowComponent } from '../../../../../shared/components/row/row.component'
+import { PanelInputComponent } from '../panel-input/panel-input.component'
 
 @Component({
   selector: 'alba-skaarhoj-mkt1a-panel',
   templateUrl: './skaarhoj-mkt1a-panel.component.html',
   styleUrls: ['./skaarhoj-mkt1a-panel.component.scss'],
+  imports: [ColumnComponent, NgFor, RowComponent, PanelInputComponent],
 })
 export class SkaarhojMkt1aPanelComponent implements OnInit, OnChanges {
   @Input()

@@ -3,10 +3,14 @@ import { Icon, IconSize } from '../../../shared/enums/icon'
 import { TakeMode } from '../../../core/enums/take-mode'
 import { Rundown } from '../../../core/models/rundown'
 import { RundownService } from '../../../core/abstractions/rundown.service'
+import { TooltipDirective } from '../../../shared/directives/tooltip.directive'
+import { SlideToggleComponent } from '../../../shared/components/slide-toggle/slide-toggle.component'
+import { TextTooltipComponent } from '../../../shared/components/text-tooltip/text-tooltip.component'
 
 @Component({
   selector: 'alba-recall-mode-toggle',
   templateUrl: './recall-mode-toggle.component.html',
+  imports: [TooltipDirective, SlideToggleComponent, TextTooltipComponent],
 })
 export class RecallModeToggleComponent {
   protected readonly RundownTakeMode = TakeMode

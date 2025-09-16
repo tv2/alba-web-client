@@ -19,6 +19,7 @@ const RESIZE_DEBOUNCE_DURATION_IN_MS: number = 10
   templateUrl: './timeline-markers.component.html',
   styleUrls: ['./timeline-markers.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
 })
 export class TimelineMarkersComponent implements AfterViewInit, OnChanges {
   @Input()

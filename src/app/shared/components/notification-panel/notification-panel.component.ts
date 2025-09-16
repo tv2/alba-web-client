@@ -6,6 +6,8 @@ import { Notification } from '../../models/notification'
 import { animate, state, style, transition, trigger } from '@angular/animations'
 import { ConnectionStatusObserver } from '../../../core/services/connection-status-observer.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
+import { NgFor } from '@angular/common'
+import { NotificationCardComponent } from '../notification-card/notification-card.component'
 
 @Component({
   selector: 'alba-notification-panel',
@@ -33,6 +35,7 @@ import { EventSubscription } from '../../../event-system/abstractions/event-obse
       transition(':leave', [style({ opacity: 0 }), animate('200ms ease-in-out', style({ height: '0', paddingTop: '0', paddingBottom: '0' }))]),
     ]),
   ],
+  imports: [NgFor, NotificationCardComponent],
 })
 export class NotificationPanelComponent implements OnInit, OnDestroy {
   @HostBinding('@showPanel')

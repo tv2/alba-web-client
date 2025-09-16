@@ -4,6 +4,7 @@ import { Component, HostBinding, Input } from '@angular/core'
   selector: 'alba-editorial-line',
   template: '',
   styleUrls: ['./editorial-line.component.scss'],
+  standalone: true,
 })
 export class EditorialLineComponent {
   @Input()

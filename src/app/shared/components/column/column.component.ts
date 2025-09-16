@@ -4,5 +4,6 @@ import { Component } from '@angular/core'
   selector: 'alba-column',
   templateUrl: './column.component.html',
   styleUrls: ['./column.component.scss'],
+  standalone: true,
 })
 export class ColumnComponent {}

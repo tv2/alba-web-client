@@ -8,7 +8,7 @@ describe('TimelineFlagComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [TimelineFlagComponent],
+      imports: [TimelineFlagComponent],
     }).compileComponents()
 
     fixture = TestBed.createComponent(TimelineFlagComponent)

@@ -10,7 +10,7 @@ describe('ActionPanelComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [Tv2ActionPanelComponent],
+      imports: [Tv2ActionPanelComponent],
       providers: [{ provide: ActionRankService, useValue: instance(mock<ActionRankService>()) }],
     }).compileComponents()
 

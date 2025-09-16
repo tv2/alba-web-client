@@ -8,7 +8,7 @@ describe('ActiveSignalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PulsatingDotComponent],
+      imports: [PulsatingDotComponent],
     }).compileComponents()
 
     fixture = TestBed.createComponent(PulsatingDotComponent)
