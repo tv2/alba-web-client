@@ -1,7 +1,7 @@
-<alba-timeline-markers [time]="scrollOffsetInMs" [pixelsPerSecond]="pixelsPerSecond" />
+<alba-timeline-markers #timelineMarkers [pixelsPerSecond]="pixelsPerSecond" />
 
 <div class="parts" [style.margin-left.px]="(-scrollOffsetInMs * pixelsPerSecond) / 1000">
-  @for (part of segment.parts; track trackPart($index, part)) {
+  @for (part of segment.parts; track part.id) {
     <alba-offsetable-part
       [part]="part"
       [outputLayers]="outputLayers"

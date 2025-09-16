@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, HostListener, Input } from '@angular/core'
-import { Part } from '../../../core/models/part'
+import { AfterViewInit, ChangeDetectionStrategy, Component, HostListener, Input, ViewChild } from '@angular/core'
 import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { PartEntityService } from '../../../core/services/models/part-entity.service'
@@ -20,7 +19,7 @@ const LEFT_MOUSE_BUTTON_IDENTIFIER: number = 0
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TimelineMarkersComponent, OffsetablePartComponent, SegmentEndIndicatorComponent, EditorialLineComponent],
 })
-export class ScrollableTimelineComponent {
+export class ScrollableTimelineComponent implements AfterViewInit {
   public get segment(): Segment {
     return this._segment
   }
@@ -35,6 +34,9 @@ export class ScrollableTimelineComponent {
   @Input() public isRundownActiveOrRehearsal: boolean
   @Input() public isAutoNextStarted: boolean
   @Input() public pixelsPerSecond: number
+
+  @ViewChild('timelineMarkers')
+  private readonly timelineMarkers: TimelineMarkersComponent
 
   public scrollOffsetInMs: number = 0
 
@@ -83,9 +85,14 @@ export class ScrollableTimelineComponent {
     const expectedDurationInMs: number = this.segment.expectedDurationInMs ?? 0
     const upperBoundInMs: number = Math.max(segmentDurationInMs, expectedDurationInMs)
     this.scrollOffsetInMs = Math.min(upperBoundInMs, Math.max(0, this.scrollOffsetInMs + horizontalDeltaInMs))
+    this.renderTimelineMarkers()
   }
 
-  public trackPart(_: number, part: Part): string {
-    return part.id
+  public ngAfterViewInit(): void {
+    this.renderTimelineMarkers()
+  }
+
+  private renderTimelineMarkers(): void {
+    this.timelineMarkers.setTime(this.scrollOffsetInMs)
   }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges } from '@angular/core'
+import { AfterViewInit, Component, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
 import { Part } from '../../../core/models/part'
 import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
@@ -6,7 +6,6 @@ import { PartEntityService } from '../../../core/services/models/part-entity.ser
 import { TimeService } from '../../../core/abstractions/time-service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { SpanningUntilSegmentEndAugmenter } from '../../services/spanning-until-segment-end-augmenter.service'
-import { TimelineMarkersComponent } from '../timeline-markers/timeline-markers.component'
 
 import { OffsetablePartComponent } from '../offsetable-part/offsetable-part.component'
 import { SegmentEndIndicatorComponent } from '../segment-end-indicator/segment-end-indicator.component'
@@ -15,6 +14,7 @@ import { EditorialLineComponent } from '../editorial-line/editorial-line.compone
 import { MinimumPipe } from '../../../shared/pipes/minimum.pipe'
 import { MaximumPipe } from '../../../shared/pipes/maximum.pipe'
 import { Logger } from '../../../core/abstractions/logger.service'
+import { TimelineMarkersComponent } from '../timeline-markers/timeline-markers.component'
 
 const PRE_PLAYHEAD_INSET_IN_PIXELS: number = 40
 const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
@@ -23,10 +23,9 @@ const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
   selector: 'alba-follow-playhead-timeline',
   templateUrl: './follow-playhead-timeline.component.html',
   styleUrls: ['./follow-playhead-timeline.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TimelineMarkersComponent, OffsetablePartComponent, SegmentEndIndicatorComponent, TimelinePlayheadComponent, EditorialLineComponent, MinimumPipe, MaximumPipe],
 })
-export class FollowPlayheadTimelineComponent implements OnChanges, OnDestroy {
+export class FollowPlayheadTimelineComponent implements OnChanges, OnDestroy, AfterViewInit {
   public get segment(): Segment {
     return this._segment
   }
@@ -66,8 +65,12 @@ export class FollowPlayheadTimelineComponent implements OnChanges, OnDestroy {
     return (POST_PLAYHEAD_INSET_IN_PIXELS * 1000) / this.pixelsPerSecond
   }
 
+  @ViewChild('timelineMarkers')
+  private readonly timelineMarkers: TimelineMarkersComponent
+
   protected time: number = 0
   private animationFrameId?: number
+
   private readonly logger: Logger
 
   constructor(
@@ -77,6 +80,14 @@ export class FollowPlayheadTimelineComponent implements OnChanges, OnDestroy {
     logger: Logger
   ) {
     this.logger = logger.tag('FollowPlayheadTimelineComponent')
+  }
+
+  public ngAfterViewInit(): void {
+    this.renderTimelineMarkers()
+  }
+
+  private renderTimelineMarkers(): void {
+    this.timelineMarkers.setTime(Math.max(0, this.time - this.prePlayheadDurationInMs))
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -114,8 +125,10 @@ export class FollowPlayheadTimelineComponent implements OnChanges, OnDestroy {
     if (this.animationFrameId) {
       this.stopAnimation()
     }
+
     this.animationFrameId = window.requestAnimationFrame(() => {
       this.updateTimeReference()
+      this.renderTimelineMarkers()
       this.startAnimation()
     })
   }
