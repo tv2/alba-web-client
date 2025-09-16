@@ -1,6 +1,5 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, HostListener, Input, OnChanges, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
 import { debounceTime, Subject } from 'rxjs'
-import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 import { Canvas, TimelineMarkersRenderer } from '../../services/timeline-markers-renderer.service'
 
 const RESIZE_DEBOUNCE_DURATION_IN_MS: number = 10
@@ -30,8 +29,7 @@ export class TimelineMarkersComponent implements AfterViewInit, OnChanges {
 
   constructor(
     private readonly containerElement: ElementRef,
-    private readonly timelineMarkersRenderer: TimelineMarkersRenderer,
-    private readonly timerPipe: TimerPipe
+    private readonly timelineMarkersRenderer: TimelineMarkersRenderer
   ) {}
 
   @HostListener('window:resize')
