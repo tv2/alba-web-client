@@ -4,7 +4,7 @@
   />
 
 <div class="parts">
-  @for (previousPart of previousParts; track trackPart($index, previousPart)) {
+  @for (previousPart of previousParts; track previousPart.id) {
     <alba-offsetable-part
       [part]="previousPart"
       [outputLayers]="outputLayers"
@@ -30,7 +30,7 @@
       />
   }
 
-  @for (futurePart of futureParts; track trackPart($index, futurePart)) {
+  @for (futurePart of futureParts; track futurePart.id) {
     <alba-offsetable-part
       [part]="futurePart"
       [outputLayers]="outputLayers"

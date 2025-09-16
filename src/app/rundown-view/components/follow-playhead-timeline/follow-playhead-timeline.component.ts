@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChange, SimpleChanges } from '@angular/core'
-import { RundownService } from '../../../core/abstractions/rundown.service'
+import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges } from '@angular/core'
 import { Part } from '../../../core/models/part'
 import { Segment } from '../../../core/models/segment'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
@@ -15,6 +14,7 @@ import { TimelinePlayheadComponent } from '../timeline-playhead/timeline-playhea
 import { EditorialLineComponent } from '../editorial-line/editorial-line.component'
 import { MinimumPipe } from '../../../shared/pipes/minimum.pipe'
 import { MaximumPipe } from '../../../shared/pipes/maximum.pipe'
+import { Logger } from '../../../core/abstractions/logger.service'
 
 const PRE_PLAYHEAD_INSET_IN_PIXELS: number = 40
 const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
@@ -26,7 +26,7 @@ const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TimelineMarkersComponent, OffsetablePartComponent, SegmentEndIndicatorComponent, TimelinePlayheadComponent, EditorialLineComponent, MinimumPipe, MaximumPipe],
 })
-export class FollowPlayheadTimelineComponent implements OnChanges {
+export class FollowPlayheadTimelineComponent implements OnChanges, OnDestroy {
   public get segment(): Segment {
     return this._segment
   }
@@ -36,9 +36,6 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
   }
 
   private _segment: Segment
-
-  @Input()
-  public time: number
 
   @Input()
   public outputLayers: Tv2OutputLayer[]
@@ -69,18 +66,27 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
     return (POST_PLAYHEAD_INSET_IN_PIXELS * 1000) / this.pixelsPerSecond
   }
 
+  protected time: number = 0
+  private animationFrameId?: number
+  private readonly logger: Logger
+
   constructor(
     private readonly partEntityService: PartEntityService,
-    private readonly rundownService: RundownService,
     private readonly timeService: TimeService,
-    private readonly spanningUntilSegmentEndAugmenter: SpanningUntilSegmentEndAugmenter
-  ) {}
-
-  public setPartAsNext(part: Part): void {
-    this.rundownService.setNext(this.segment.rundownId, part.segmentId, part.id).subscribe()
+    private readonly spanningUntilSegmentEndAugmenter: SpanningUntilSegmentEndAugmenter,
+    logger: Logger
+  ) {
+    this.logger = logger.tag('FollowPlayheadTimelineComponent')
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
+    if (this.isGoingOnAir()) {
+      this.startAnimation()
+    }
+    if (this.isGoingOffAir()) {
+      this.stopAnimation()
+    }
+
     const onAirPartIndex: number = this.segment.parts.findIndex(part => part.isOnAir)
     if (onAirPartIndex < 0) {
       return
@@ -94,6 +100,46 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
       const segment: Segment = segmentChange.currentValue
       this.shouldShowPartCountdown = segment.parts.some(part => this.doesPartContainVideoClipOrVoiceOver(part))
     }
+  }
+
+  private isGoingOnAir(): boolean {
+    return this.segment.isOnAir && this.animationFrameId === undefined
+  }
+
+  private isGoingOffAir(): boolean {
+    return !this.segment.isOnAir && this.animationFrameId !== undefined
+  }
+
+  private startAnimation(): void {
+    if (this.animationFrameId) {
+      this.stopAnimation()
+    }
+    this.animationFrameId = window.requestAnimationFrame(() => {
+      this.updateTimeReference()
+      this.startAnimation()
+    })
+  }
+
+  private stopAnimation(): void {
+    if (this.animationFrameId === undefined) {
+      return
+    }
+    window.cancelAnimationFrame(this.animationFrameId)
+    this.animationFrameId = undefined
+  }
+
+  private updateTimeReference(): void {
+    const activePartIndex: number = this.segment.parts.findIndex(part => part.isOnAir)
+    if (activePartIndex < 0) {
+      this.logger.warn(`Expected an active part in segment '${this.segment.name} (${this.segment.id})', but found none.`)
+      return
+    }
+    const activePart: Part = this.segment.parts[activePartIndex]
+    const partsUntilActivePart: Part[] = this.segment.parts.slice(0, activePartIndex)
+    const currentEpochTime: number = this.timeService.getTime()
+    const timeSpendUntilActivePart: number = partsUntilActivePart.reduce((duration, part) => duration + this.partEntityService.getDuration(part, currentEpochTime), 0)
+    const timeSpendInActivePart: number = this.partEntityService.getPlayedDuration(activePart, currentEpochTime)
+    this.time = timeSpendUntilActivePart + timeSpendInActivePart
   }
 
   private getPreviousParts(onAirPartIndex: number): Part[] {
@@ -163,7 +209,7 @@ export class FollowPlayheadTimelineComponent implements OnChanges {
     return part.pieces.some(piece => supportedPlayoutContentTypes.includes(piece.metadata?.playoutContent.type)) ?? false
   }
 
-  public trackPart(_: number, part: Part): string {
-    return part.id
+  public ngOnDestroy(): void {
+    this.stopAnimation()
   }
 }
