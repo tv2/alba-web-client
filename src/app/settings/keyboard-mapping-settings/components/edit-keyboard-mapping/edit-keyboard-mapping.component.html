@@ -1,39 +1,43 @@
 <alba-row class="mb-3">
   <form [formGroup]="triggerForm" class="left-container">
-    <div [formGroupName]="'data'">
+    <div formGroupName="data">
       <div class="relative">
         <alba-text-input
           i18n-label
           label="global.label"
-          [formControlName]="'label'" />
+          formControlName="label" />
         <alba-icon-button
-        [icon]="Icon.KEYBOARD"
-        [iconSize]="IconSize.L"
-        (click)="toggleKeyboardVisibility()"
-        aria-label="edit-keyboard-mapping.toggle-virtual-keyboard.button"
-        class="keyboard-icon"
-        />
-        <div class="triangle" *ngIf="isKeyboardVisible"></div>
+          [icon]="Icon.KEYBOARD"
+          [iconSize]="IconSize.L"
+          (click)="toggleKeyboardVisibility()"
+          aria-label="edit-keyboard-mapping.toggle-virtual-keyboard.button"
+          class="keyboard-icon"
+          />
+        @if (isKeyboardVisible) {
+          <div class="triangle"></div>
+        }
         <alba-keyboard-input
           [isRequired]="true"
           i18n-label
           label="triggers.shortcut.label"
-          [formControlName]="'keys'"
+          formControlName="keys"
           i18n-errorMessage
           errorMessage="triggers.shortcut.error"
-        />
+          />
       </div>
       <alba-spacer />
-      <div *ngIf="isKeyboardVisible" #floatingKeyboard class="floating-keyboard">
-        <alba-virtual-keyboard class="alba-virtual-keyboard"
-          (keyPressed)="updateKeys($event)"
-          [keyBindings]="keyBindings"
-          [keystrokes]="keystrokes" />
-      </div>
+      @if (isKeyboardVisible) {
+        <div #floatingKeyboard class="floating-keyboard">
+          <alba-virtual-keyboard class="alba-virtual-keyboard"
+            (keyPressed)="updateKeys($event)"
+            [keyBindings]="keyBindings"
+            [keystrokes]="keystrokes" />
+        </div>
+      }
       <alba-keyboard-input
         i18n-label
         label="triggers.physical-mapping.label"
-        [formControlName]="'mappedToKeys'"
+        formControlName="mappedToKeys"
         i18n-helpText
         helpText="triggers.physical-mapping-help.tooltip" />
       <alba-color-picker
@@ -43,11 +47,11 @@
         placeholder="color-picker.choose-color.placeholder"
         i18n-helpText
         helpText="triggers.override-color.help-text"
-        [formControlName]="'overrideColor'" />
+        formControlName="overrideColor" />
       <alba-select
         i18n-label
         label="triggers.trigger-on.label"
-        [formControlName]="'triggerOn'"
+        formControlName="triggerOn"
         [options]="triggerOnOptions"
         [isRequired]="true"
         i18n-errorMessage
@@ -58,23 +62,25 @@
         <alba-button (click)="switchToSelectMacro()" [type]="keyboardMappingTypeBeingSelected === KeyboardMappingType.MACRO ? 'PRIMARY' : 'STANDARD'" i18n>edit-trigger.select-macro.selector-button</alba-button>
       </alba-button-group>
 
-      <ng-container [ngSwitch]="keyboardMappingTypeBeingSelected">
-        <alba-action-picker
-            *ngSwitchCase="KeyboardMappingType.ACTION"
+      @switch (keyboardMappingTypeBeingSelected) {
+        @case (KeyboardMappingType.ACTION) {
+          <alba-action-picker
             i18n-label label="edit-trigger.select-action.label"
             i18n-placeholder placeholder="edit-trigger.select-action.placeholder"
             [actionIdFormControl]="getActionIdFormControl()"
             [actionArgumentsFormControl]="getActionArgumentsFormControl()"
             [isRequired]="true"
-        />
-        <alba-macro-picker
-            *ngSwitchCase="KeyboardMappingType.MACRO"
+            />
+        }
+        @case (KeyboardMappingType.MACRO) {
+          <alba-macro-picker
             i18n-label label="edit-trigger.select-macro.label"
             i18n-placeholder placeholder="edit-trigger.select-macro.placeholder"
             [macroIdFormControl]="getMacroIdFormControl()"
             [isRequired]="true"
-        />
-      </ng-container>
+            />
+        }
+      }
     </div>
   </form>
 </alba-row>
@@ -82,8 +88,10 @@
   <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
   <alba-spacer />
 
-  <alba-button *ngIf="!keyboardMapping" (click)="saveAndRemainOpen()" type="STANDARD" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n
-    >common.save-and-create-new</alba-button
-  >
-  <alba-button (click)="saveAndClose()" [type]="'PRIMARY'" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</alba-button>
-</alba-button-group>
+  @if (!keyboardMapping) {
+    <alba-button (click)="saveAndRemainOpen()" type="STANDARD" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n
+      >common.save-and-create-new</alba-button
+      >
+    }
+    <alba-button (click)="saveAndClose()" type="PRIMARY" [isDisabled]="!triggerForm.valid" [tooltip]="invalidControlsErrorMessage" i18n>common.save</alba-button>
+  </alba-button-group>

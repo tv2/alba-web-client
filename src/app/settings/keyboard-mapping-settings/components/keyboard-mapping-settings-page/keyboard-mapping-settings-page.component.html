@@ -1,49 +1,52 @@
 <alba-page i18n-pageTitle pageTitle="settings.keyboard-mappings.title">
-    <alba-card *ngIf="keyboardMappings; else loading">
-        <ng-container cardHeader>
-            <alba-text-input i18n-placeholder placeholder="common-search" [(value)]="searchQuery" />
-            <alba-spacer />
-            <alba-button-group>
-                <alba-button i18n (click)="openCreateKeyboardMapping()">global.create.label</alba-button>
-                <alba-json-export-button [data]="getTriggersFromKeyboardMappings()" [fileName]="keyboardMappingsFileName" />
-                <alba-json-import-button (onUpload)="triggersUploaded($event)" [validator]="validateTriggers.bind(this)" />
-                <alba-button *ngIf="selectedKeyboardMappings.size > 0" [type]="'DANGER'" (click)="deleteSelectedKeyboardMapping()" i18n>global.delete-selected.label</alba-button>
-            </alba-button-group>
-        </ng-container>
-
-        <alba-table
-            [entities]="keyboardMappings"
-            [headers]="headers"
-            [rowTemplate]="tableRowTemplate"
-            [shouldShowRowCallback]="doesKeyboardMappingMatchSearchQuery.bind(this)"
-            [showCheckboxes]="true"
-            [(selectedEntities)]="selectedKeyboardMappings"
+  @if (keyboardMappings) {
+    <alba-card>
+      <ng-container cardHeader>
+        <alba-text-input i18n-placeholder placeholder="common-search" [(value)]="searchQuery" />
+        <alba-spacer />
+        <alba-button-group>
+          <alba-button i18n (click)="openCreateKeyboardMapping()">global.create.label</alba-button>
+          <alba-json-export-button [data]="getTriggersFromKeyboardMappings()" [fileName]="keyboardMappingsFileName" />
+          <alba-json-import-button (onUpload)="triggersUploaded($event)" [validator]="validateTriggers.bind(this)" />
+          @if (selectedKeyboardMappings.size > 0) {
+            <alba-button type="DANGER" (click)="deleteSelectedKeyboardMapping()" i18n>global.delete-selected.label</alba-button>
+          }
+        </alba-button-group>
+      </ng-container>
+      <alba-table
+        [entities]="keyboardMappings"
+        [headers]="headers"
+        [rowTemplate]="tableRowTemplate"
+        [shouldShowRowCallback]="doesKeyboardMappingMatchSearchQuery.bind(this)"
+        [showCheckboxes]="true"
+        [(selectedEntities)]="selectedKeyboardMappings"
         >
-            <ng-template #tableRowTemplate let-keyboardMapping="tableRowData">
-                <td>
-                    {{ getKeyboardMappingName(keyboardMapping) }}
-                </td>
-                <td>
-                    <alba-rounded-box>{{ getShortcutName(keyboardMapping) }}</alba-rounded-box>
-                </td>
-                <td>
-                    <alba-rounded-box *ngIf="keyboardMapping.type === KeyboardMappingType.ACTION; else macroBox" class="{{ keyboardMapping.action.metadata.playoutContent.type | playoutContentColorClass }}">{{ keyboardMapping.action.name }} </alba-rounded-box>
-                    <ng-template #macroBox>
-                      <alba-rounded-box class="macro-color">{{ keyboardMapping.macro.name }}</alba-rounded-box>
-                    </ng-template>
-                </td>
-                <td class="text-right">
-                    <alba-button-group>
-                        <alba-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.edit-action-panel" (click)="openEditKeyboardMapping(keyboardMapping)" />
-                        <alba-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.copy-action-panel" (click)="duplicateKeyboardMapping(keyboardMapping)" />
-                        <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.delete-action-panel" (click)="deleteKeyboardMapping(keyboardMapping)" />
-                    </alba-button-group>
-                </td>
-            </ng-template>
-        </alba-table>
+        <ng-template #tableRowTemplate let-keyboardMapping="tableRowData">
+          <td>
+            {{ getKeyboardMappingName(keyboardMapping) }}
+          </td>
+          <td>
+            <alba-rounded-box>{{ getShortcutName(keyboardMapping) }}</alba-rounded-box>
+          </td>
+          <td>
+            @if (keyboardMapping.type === KeyboardMappingType.ACTION) {
+              <alba-rounded-box class="{{ keyboardMapping.action.metadata.playoutContent.type | playoutContentColorClass }}">{{ keyboardMapping.action.name }} </alba-rounded-box>
+            } @else {
+              <alba-rounded-box class="macro-color">{{ keyboardMapping.macro.name }}</alba-rounded-box>
+            }
+          </td>
+          <td class="text-right">
+            <alba-button-group>
+              <alba-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.edit-action-panel" (click)="openEditKeyboardMapping(keyboardMapping)" />
+              <alba-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.copy-action-panel" (click)="duplicateKeyboardMapping(keyboardMapping)" />
+              <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" i18n-tooltip tooltip="keyboard-mapping-settings-page.delete-action-panel" (click)="deleteKeyboardMapping(keyboardMapping)" />
+            </alba-button-group>
+          </td>
+        </ng-template>
+      </alba-table>
     </alba-card>
+  } @else {
+    <alba-loading />
+  }
 
-    <ng-template #loading>
-        <alba-loading />
-    </ng-template>
 </alba-page>

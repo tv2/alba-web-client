@@ -16,7 +16,7 @@ import { PartEvent } from '../../../core/models/rundown-event'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { RundownEventType } from '../../../core/models/rundown-event-type'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
-import { NgFor, NgIf } from '@angular/common'
+
 import { InvalidSegmentComponent } from '../invalid-segment/invalid-segment.component'
 import { MiniShelfComponent } from '../mini-shelf/mini-shelf.component'
 import { StickySegmentComponent } from '../sticky-segment/sticky-segment.component'
@@ -30,7 +30,7 @@ const SCROLL_MARGIN_IN_PX: number = 140
   selector: 'alba-rundown',
   templateUrl: './rundown.component.html',
   styleUrls: ['./rundown.component.scss'],
-  imports: [NgFor, NgIf, InvalidSegmentComponent, MiniShelfComponent, StickySegmentComponent, SegmentComponent],
+  imports: [InvalidSegmentComponent, MiniShelfComponent, StickySegmentComponent, SegmentComponent],
 })
 export class RundownComponent implements OnInit, OnDestroy, OnChanges {
   @Input()

@@ -3,7 +3,7 @@ import { MacroStateService } from '../../../core/services/macro-state.service'
 import { FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { Macro } from '../../models/macro'
 import { Subject, takeUntil } from 'rxjs'
-import { NgIf, NgFor } from '@angular/common'
+
 import { RequiredMarkComponent } from '../required-mark/required-mark.component'
 import { ErrorMessageComponent } from '../error-message/error-message.component'
 
@@ -11,7 +11,7 @@ import { ErrorMessageComponent } from '../error-message/error-message.component'
   selector: 'alba-macro-picker',
   templateUrl: './macro-picker.component.html',
   styleUrls: ['./macro-picker.component.scss'],
-  imports: [NgIf, RequiredMarkComponent, ReactiveFormsModule, NgFor, ErrorMessageComponent],
+  imports: [RequiredMarkComponent, ReactiveFormsModule, ErrorMessageComponent],
 })
 export class MacroPickerComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public label: string

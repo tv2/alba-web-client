@@ -10,7 +10,7 @@ import { RowComponent } from '../../../../shared/components/row/row.component'
 import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
 import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
 import { MultiSelectComponent } from '../../../../shared/components/multi-select/multi-select.component'
-import { NgSwitch, NgSwitchCase } from '@angular/common'
+
 import { SkaarhojMk48PanelComponent } from '../visual-panel-implementations/skaarhoj-mk48-panel/skaarhoj-mk48-panel.component'
 import { SkaarhojMkt1aPanelComponent } from '../visual-panel-implementations/skaarhoj-mkt1a-panel/skaarhoj-mkt1a-panel.component'
 import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
@@ -27,8 +27,6 @@ import { PanelInputConfigurationSectionComponent } from '../panel-input-configur
     TextInputComponent,
     SpacerComponent,
     MultiSelectComponent,
-    NgSwitch,
-    NgSwitchCase,
     SkaarhojMk48PanelComponent,
     SkaarhojMkt1aPanelComponent,
     ButtonGroupComponent,

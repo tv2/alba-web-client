@@ -2,7 +2,7 @@ import { Component, EventEmitter, HostListener, Input, OnInit, Output } from '@a
 import { Icon, IconSize } from '../../enums/icon'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { SelectOption } from '../../models/select-option'
-import { NgIf, NgFor } from '@angular/common'
+
 import { RequiredMarkComponent } from '../required-mark/required-mark.component'
 import { IconButtonComponent } from '../icon-button/icon-button.component'
 import { ErrorMessageComponent } from '../error-message/error-message.component'
@@ -22,7 +22,7 @@ interface SelectableOption<T> extends SelectOption<T> {
       useExisting: MultiSelectComponent,
     },
   ],
-  imports: [NgIf, RequiredMarkComponent, IconButtonComponent, NgFor, ErrorMessageComponent],
+  imports: [RequiredMarkComponent, IconButtonComponent, ErrorMessageComponent],
 })
 export class MultiSelectComponent<T> implements OnInit, ControlValueAccessor {
   protected Icon = Icon

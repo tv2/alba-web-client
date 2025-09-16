@@ -14,7 +14,7 @@ import { DialogColorScheme, DialogSeverity } from 'src/app/shared/components/con
 import { HeaderComponent } from '../../../shared/components/header/header.component'
 import { PageComponent } from '../../../shared/components/page/page.component'
 import { NotificationPopupContainerComponent } from '../../../shared/components/notification-popup-container/notification-popup-container.component'
-import { NgIf, DatePipe } from '@angular/common'
+import { DatePipe } from '@angular/common'
 import { PulsatingDotComponent } from '../pulsating-dot/pulsating-dot.component'
 import { RouterLink } from '@angular/router'
 import { ButtonGroupComponent } from '../../../shared/components/button-group/button-group.component'
@@ -28,19 +28,7 @@ const ACTIVATION_INDICATOR_COLUMN_NAME: string = ''
   selector: 'alba-rundown-overview',
   templateUrl: './rundown-overview.component.html',
   styleUrls: ['rundown-overview.component.scss'],
-  imports: [
-    HeaderComponent,
-    PageComponent,
-    NotificationPopupContainerComponent,
-    TableComponent,
-    NgIf,
-    PulsatingDotComponent,
-    RouterLink,
-    ButtonGroupComponent,
-    IconButtonComponent,
-    DatePipe,
-    TimerPipe,
-  ],
+  imports: [HeaderComponent, PageComponent, NotificationPopupContainerComponent, TableComponent, PulsatingDotComponent, RouterLink, ButtonGroupComponent, IconButtonComponent, DatePipe, TimerPipe],
 })
 export class RundownOverviewComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon

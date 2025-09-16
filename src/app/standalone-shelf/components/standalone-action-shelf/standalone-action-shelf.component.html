@@ -1,12 +1,13 @@
-<div *ngIf="rundown; else noActiveRundown" class="wrapper">
+@if (rundown) {
+  <div class="wrapper">
     <alba-action-panels class="action-panels" [rundown]="rundown" />
     <alba-static-actions [rundown]="rundown" [centerActions]="true" />
-</div>
-
-
-<ng-template #noActiveRundown>
+  </div>
+} @else {
   <div class="no-active-rundown">
     <span class="title" i18n>standalone-action-shelf.no-active-rundown.title</span>
     <div class="sub-title" i18n>standalone-action-shelf.no-active-rundown.sub-title</div>
   </div>
-</ng-template>
+}
+
+

@@ -1,7 +1,9 @@
 <div class="title">{{ title }}</div>
 <div class="actions" #actionsContainer>
-  <ng-container *ngFor="let action of actions; trackBy: trackAction">
-    <alba-action-playhead *ngIf="action.id === actionIdNearestToOnAirPart" />
+  @for (action of actions; track trackAction($index, action)) {
+    @if (action.id === actionIdNearestToOnAirPart) {
+      <alba-action-playhead />
+    }
     <alba-tv2-action-card
       [attr.data-action-id]="action.id"
       [class.is-from-on-air-part]="actionRankForOnAirPart && action.rank >= actionRankForOnAirPart && action.rank < actionRankForPartAfterOnAirPart"
@@ -9,7 +11,9 @@
       [action]="action"
       [hasPieceOnAir]="actionIdsWithPiecesOnAir.includes(action.id)"
       (click)="onExecuteAction(action)"
-    />
-  </ng-container>
-  <alba-action-playhead *ngIf="isPastLastAction && actions.length > 0" />
+      />
+  }
+  @if (isPastLastAction && actions.length > 0) {
+    <alba-action-playhead />
+  }
 </div>

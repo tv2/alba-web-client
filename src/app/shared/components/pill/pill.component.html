@@ -1,6 +1,8 @@
 <div class="pill ps-3 pe-3 pt-2 pb-2" albaTooltip [albaTooltipTemplate]="tooltipRef">
   <span class="pill-text center" >
-    <fa-icon *ngIf="icon" class="me-2"  [icon]="iconProp" [size]="iconSizeProp" />
+    @if (icon) {
+      <fa-icon class="me-2"  [icon]="iconProp" [size]="iconSizeProp" />
+    }
     {{text}}
   </span>
 </div>

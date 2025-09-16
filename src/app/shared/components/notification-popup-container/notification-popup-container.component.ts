@@ -4,7 +4,7 @@ import { Subject, takeUntil } from 'rxjs'
 import { Notification } from '../../models/notification'
 import { animate, state, style, transition, trigger } from '@angular/animations'
 import { TimeService } from '../../../core/abstractions/time-service'
-import { NgFor } from '@angular/common'
+
 import { NotificationCardComponent } from '../notification-card/notification-card.component'
 
 const NOTIFICATION_DURATION_MS: number = 7000
@@ -21,7 +21,7 @@ const NOTIFICATION_STARTUP_REGISTRATION_DURATION_IN_MS: number = 200
       transition(':leave', [style({ opacity: 0 }), animate('200ms ease-in-out', style({ height: '0', paddingTop: '0', paddingBottom: '0' }))]),
     ]),
   ],
-  imports: [NgFor, NotificationCardComponent],
+  imports: [NotificationCardComponent],
 })
 export class NotificationPopupContainerComponent implements OnInit, OnDestroy {
   protected notificationContexts: { notification: Notification; expirationEpochTime: number }[] = []

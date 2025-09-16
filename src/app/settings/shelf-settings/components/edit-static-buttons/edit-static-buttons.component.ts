@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
 import { Tv2Action } from '../../../../shared/models/tv2-action'
-import { NgFor } from '@angular/common'
+
 import { ActionBoxComponent } from '../../../../shared/components/action-box/action-box.component'
 import { TooltipDirective } from '../../../../shared/directives/tooltip.directive'
 import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
@@ -13,7 +13,7 @@ import { TextTooltipComponent } from '../../../../shared/components/text-tooltip
   selector: 'alba-edit-static-buttons',
   templateUrl: './edit-static-buttons.component.html',
   styleUrls: ['./edit-static-buttons.component.scss'],
-  imports: [NgFor, ActionBoxComponent, TooltipDirective, ButtonGroupComponent, ButtonComponent, SpacerComponent, ActionSelectorComponent, TextTooltipComponent],
+  imports: [ActionBoxComponent, TooltipDirective, ButtonGroupComponent, ButtonComponent, SpacerComponent, ActionSelectorComponent, TextTooltipComponent],
 })
 export class EditStaticButtonsComponent implements OnInit {
   @Input()

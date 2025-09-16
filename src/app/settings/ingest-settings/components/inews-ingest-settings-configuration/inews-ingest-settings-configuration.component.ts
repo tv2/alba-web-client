@@ -17,14 +17,14 @@ import { SpacerComponent } from '../../../../shared/components/spacer/spacer.com
 import { PillComponent } from '../../../../shared/components/pill/pill.component'
 import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
 import { ButtonComponent } from '../../../../shared/components/button/button.component'
-import { NgIf } from '@angular/common'
+
 import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
 
 @Component({
   selector: 'alba-inews-ingest-settings-configuration',
   templateUrl: './inews-ingest-settings-configuration.component.html',
   styleUrls: ['./inews-ingest-settings-configuration.component.scss'],
-  imports: [CardComponent, SpacerComponent, PillComponent, ButtonGroupComponent, ButtonComponent, TableComponent, NgIf, IconButtonComponent],
+  imports: [CardComponent, SpacerComponent, PillComponent, ButtonGroupComponent, ButtonComponent, TableComponent, IconButtonComponent],
 })
 export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon

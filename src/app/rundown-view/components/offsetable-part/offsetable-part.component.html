@@ -1,23 +1,30 @@
 <div [cdkContextMenuTriggerFor]="contextMenu" class="piece-layers" [class.unsynced]="part.isUnsynced" [class.invalid]="part.invalidity" albaTooltip [albaTooltipTemplate]="tooltipTemplate">
-  <div *ngFor="let outputLayer of outputLayers" class="piece-layer">
-    <alba-offsetable-piece
-      *ngFor="let piece of piecesGroupedByOutputLayer[outputLayer]; trackBy: trackPiece"
-      [piece]="piece"
-      [pixelsPerSecond]="pixelsPerSecond"
-      [partDuration]="partDurationInMs()"
-      [playedDurationForPartInMs]="playedDurationInMs"
-      [prePlayheadDurationInMs]="prePlayheadDurationInMs"
-      [postPlayheadDurationInMs]="postPlayheadDurationInMs"
-      [isParentPartOnAir]="part.isOnAir"
-      />
-  </div>
+  @for (outputLayer of outputLayers; track outputLayer) {
+    <div class="piece-layer">
+      @for (piece of piecesGroupedByOutputLayer[outputLayer]; track trackPiece($index, piece)) {
+        <alba-offsetable-piece
+          [piece]="piece"
+          [pixelsPerSecond]="pixelsPerSecond"
+          [partDuration]="partDurationInMs()"
+          [playedDurationForPartInMs]="playedDurationInMs"
+          [prePlayheadDurationInMs]="prePlayheadDurationInMs"
+          [postPlayheadDurationInMs]="postPlayheadDurationInMs"
+          [isParentPartOnAir]="part.isOnAir"
+          />
+      }
+    </div>
+  }
 </div>
 <alba-timeline-flag [label]="part.isNext ? (isAutoNextStarted ? autoLabel : nextLabel) : undefined" [turnedOn]="part.isNext" />
 
 <ng-template #contextMenu>
-  <alba-part-context-menu *ngIf="isRundownActiveOrRehearsal && !part.invalidity" [part]="part" [rundownId]="rundownId" />
+  @if (isRundownActiveOrRehearsal && !part.invalidity) {
+    <alba-part-context-menu [part]="part" [rundownId]="rundownId" />
+  }
 </ng-template>
 
 <ng-template #tooltipTemplate>
-  <alba-invalid-part-tooltip *ngIf="part.invalidity" [invalidity]="part.invalidity" />
+  @if (part.invalidity) {
+    <alba-invalid-part-tooltip [invalidity]="part.invalidity" />
+  }
 </ng-template>

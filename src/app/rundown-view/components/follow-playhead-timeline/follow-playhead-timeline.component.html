@@ -1,58 +1,62 @@
 <alba-timeline-markers
-    [time]="time - prePlayheadDurationInMs | maximum: 0"
-    [pixelsPerSecond]="pixelsPerSecond"
-/>
+  [time]="time - prePlayheadDurationInMs | maximum: 0"
+  [pixelsPerSecond]="pixelsPerSecond"
+  />
 
 <div class="parts">
+  @for (previousPart of previousParts; track trackPart($index, previousPart)) {
     <alba-offsetable-part
-            *ngFor="let previousPart of previousParts; trackBy: trackPart"
-            [part]="previousPart"
-            [outputLayers]="outputLayers"
-            [pixelsPerSecond]="pixelsPerSecond"
-            [offsetDurationInMs]="getPreviousPartOffsetInMs(previousPart)"
-            [rundownId]="segment.rundownId"
-            [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
-            [isAutoNextStarted]="isAutoNextStarted"
-    />
+      [part]="previousPart"
+      [outputLayers]="outputLayers"
+      [pixelsPerSecond]="pixelsPerSecond"
+      [offsetDurationInMs]="getPreviousPartOffsetInMs(previousPart)"
+      [rundownId]="segment.rundownId"
+      [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
+      [isAutoNextStarted]="isAutoNextStarted"
+      />
+  }
 
+  @if (onAirPart) {
     <alba-offsetable-part
-            *ngIf="onAirPart"
-            [part]="onAirPart"
-            [outputLayers]="outputLayers"
-            [pixelsPerSecond]="pixelsPerSecond"
-            [offsetDurationInMs]="getOnAirPartOffsetInMs()"
-            [prePlayheadDurationInMs]="this.prePlayheadDurationInMs"
-            [postPlayheadDurationInMs]="postPlayheadDurationInMs"
-            [rundownId]="segment.rundownId"
-            [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
-            [isAutoNextStarted]="isAutoNextStarted"
-    />
+      [part]="onAirPart"
+      [outputLayers]="outputLayers"
+      [pixelsPerSecond]="pixelsPerSecond"
+      [offsetDurationInMs]="getOnAirPartOffsetInMs()"
+      [prePlayheadDurationInMs]="this.prePlayheadDurationInMs"
+      [postPlayheadDurationInMs]="postPlayheadDurationInMs"
+      [rundownId]="segment.rundownId"
+      [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
+      [isAutoNextStarted]="isAutoNextStarted"
+      />
+  }
 
+  @for (futurePart of futureParts; track trackPart($index, futurePart)) {
     <alba-offsetable-part
-            *ngFor="let futurePart of futureParts; trackBy: trackPart"
-            [part]="futurePart"
-            [outputLayers]="outputLayers"
-            [pixelsPerSecond]="pixelsPerSecond"
-            [offsetDurationInMs]="0"
-            [rundownId]="segment.rundownId"
-            [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
-            [isAutoNextStarted]="isAutoNextStarted"
-    />
+      [part]="futurePart"
+      [outputLayers]="outputLayers"
+      [pixelsPerSecond]="pixelsPerSecond"
+      [offsetDurationInMs]="0"
+      [rundownId]="segment.rundownId"
+      [isRundownActiveOrRehearsal]="isRundownActiveOrRehearsal"
+      [isAutoNextStarted]="isAutoNextStarted"
+      />
+  }
 
-    <alba-segment-end-indicator
-            [lastPartInSegment]="segment.parts[segment.parts.length - 1]"
+  <alba-segment-end-indicator
+    [lastPartInSegment]="segment.parts[segment.parts.length - 1]"
     />
 </div>
 
 <alba-timeline-playhead
-        [time]="time | minimum: prePlayheadDurationInMs"
-        [pixelsPerSecond]="pixelsPerSecond"
-        [timerDurationInMs]="shouldShowPartCountdown && remainingDurationInMsForOnAirPart !== undefined ? -remainingDurationInMsForOnAirPart! : undefined"
-/>
+  [time]="time | minimum: prePlayheadDurationInMs"
+  [pixelsPerSecond]="pixelsPerSecond"
+  [timerDurationInMs]="shouldShowPartCountdown && remainingDurationInMsForOnAirPart !== undefined ? -remainingDurationInMsForOnAirPart! : undefined"
+  />
 
-<alba-editorial-line
-    *ngIf="segment.expectedDurationInMs !== undefined && time - prePlayheadDurationInMs <= segment.expectedDurationInMs"
+@if (segment.expectedDurationInMs !== undefined && time - prePlayheadDurationInMs <= segment.expectedDurationInMs) {
+  <alba-editorial-line
     [expectedDurationInMs]="segment.expectedDurationInMs"
     [pixelsPerSecond]="pixelsPerSecond"
     [offsetInMs]="time - prePlayheadDurationInMs | maximum: 0"
-/>
+    />
+}

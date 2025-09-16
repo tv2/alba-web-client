@@ -1,5 +1,5 @@
 <alba-page i18n-pageTitle pageTitle="settings.shelf.page.title">
-  <ng-container *ngIf="shelfConfiguration; else loading">
+  @if (shelfConfiguration) {
     <alba-shelf-action-panels-configuration [shelfConfiguration]="shelfConfiguration" />
     <div class="mt-5">
       <alba-static-buttons-configuration-card />
@@ -13,8 +13,7 @@
         <alba-slide-toggle [isChecked]="shelfConfiguration.shouldShowShelf" (click)="updateShouldShowShelf()" />
       </div>
     </alba-card>
-  </ng-container>
-  <ng-template #loading>
+  } @else {
     <alba-loading />
-  </ng-template>
+  }
 </alba-page>

@@ -4,7 +4,7 @@ import { IconService } from '../../../core/abstractions/icon.service'
 import { IconProp, SizeProp } from '@fortawesome/fontawesome-svg-core'
 import { Color } from '../../enums/color'
 import { TooltipDirective } from '../../directives/tooltip.directive'
-import { NgIf } from '@angular/common'
+
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome'
 import { TextTooltipComponent } from '../text-tooltip/text-tooltip.component'
 
@@ -12,7 +12,7 @@ import { TextTooltipComponent } from '../text-tooltip/text-tooltip.component'
   selector: 'alba-pill',
   templateUrl: './pill.component.html',
   styleUrls: ['./pill.component.scss'],
-  imports: [TooltipDirective, NgIf, FontAwesomeModule, TextTooltipComponent],
+  imports: [TooltipDirective, FontAwesomeModule, TextTooltipComponent],
 })
 export class PillComponent implements OnChanges {
   @Input() @HostBinding('style.color') public textColor: Color = Color.WHITE

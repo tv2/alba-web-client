@@ -8,7 +8,7 @@ import { TimeService } from '../../../core/abstractions/time-service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { SpanningUntilSegmentEndAugmenter } from '../../services/spanning-until-segment-end-augmenter.service'
 import { TimelineMarkersComponent } from '../timeline-markers/timeline-markers.component'
-import { NgFor, NgIf } from '@angular/common'
+
 import { OffsetablePartComponent } from '../offsetable-part/offsetable-part.component'
 import { SegmentEndIndicatorComponent } from '../segment-end-indicator/segment-end-indicator.component'
 import { TimelinePlayheadComponent } from '../timeline-playhead/timeline-playhead.component'
@@ -24,7 +24,7 @@ const POST_PLAYHEAD_INSET_IN_PIXELS: number = 200
   templateUrl: './follow-playhead-timeline.component.html',
   styleUrls: ['./follow-playhead-timeline.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TimelineMarkersComponent, NgFor, OffsetablePartComponent, NgIf, SegmentEndIndicatorComponent, TimelinePlayheadComponent, EditorialLineComponent, MinimumPipe, MaximumPipe],
+  imports: [TimelineMarkersComponent, OffsetablePartComponent, SegmentEndIndicatorComponent, TimelinePlayheadComponent, EditorialLineComponent, MinimumPipe, MaximumPipe],
 })
 export class FollowPlayheadTimelineComponent implements OnChanges {
   public get segment(): Segment {

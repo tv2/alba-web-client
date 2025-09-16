@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewEncapsulation } from '@angular/core'
 import { Icon, IconSize } from '../../enums/icon'
-import { NgIf, NgFor, NgClass, NgTemplateOutlet } from '@angular/common'
+import { NgClass, NgTemplateOutlet } from '@angular/common'
 import { CheckboxComponent } from '../checkbox/checkbox.component'
 import { IconButtonComponent } from '../icon-button/icon-button.component'
 import { EmptyTableComponent } from '../empty-table/empty-table.component'
@@ -24,7 +24,7 @@ const DOWNWARD_TRIANGLE_ICON_TOP_POSITION_PX: number = -2
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  imports: [NgIf, CheckboxComponent, NgFor, IconButtonComponent, NgClass, NgTemplateOutlet, EmptyTableComponent],
+  imports: [CheckboxComponent, IconButtonComponent, NgClass, NgTemplateOutlet, EmptyTableComponent],
 })
 export class TableComponent<T> implements OnChanges {
   protected readonly IconSize = IconSize

@@ -1,7 +1,13 @@
 <div class="pt-2 pb-2">
   <alba-row class="label-container mb-1">
-    <label *ngIf="label">{{ label }}<alba-required-mark *ngIf="isRequired" /></label>
-    <alba-icon-button *ngIf="helpText" [tooltip]="helpText" [icon]="Icon.CIRCLE_QUESTION" [iconSize]="IconSize.M" />
+    @if (label) {
+      <label>{{ label }}@if (isRequired) {
+        <alba-required-mark />
+      }</label>
+    }
+    @if (helpText) {
+      <alba-icon-button [tooltip]="helpText" [icon]="Icon.CIRCLE_QUESTION" [iconSize]="IconSize.M" />
+    }
   </alba-row>
   <div class="input">
     <input
@@ -11,7 +17,11 @@
       (keydown)="registerKey($event)"
       [placeholder]="placeholder ?? label"
       [value]="value ?? [] | formatKeyboardKeys" />
-      <alba-icon-button *ngIf="!!value && value.length > 0" [icon]="Icon.X_MARK" (click)="clearValue()" />
+    @if (!!value && value.length > 0) {
+      <alba-icon-button [icon]="Icon.X_MARK" (click)="clearValue()" />
+    }
   </div>
-  <alba-error-message *ngIf="errorMessage">{{ errorMessage }}</alba-error-message>
+  @if (errorMessage) {
+    <alba-error-message>{{ errorMessage }}</alba-error-message>
+  }
 </div>

@@ -1,10 +1,11 @@
 <div class="c-timeline-playhead__label">
-    <span>ON AIR</span>
+  <span>ON AIR</span>
+  @if (timerDurationInMs !== undefined) {
     <div
-        *ngIf="timerDurationInMs !== undefined"
-        [class.overtime]="timerDurationInMs > 0"
-        class="timer"
+      [class.overtime]="timerDurationInMs > 0"
+      class="timer"
     >{{ timerDurationInMs | timer: '#+HH?:mm:ss' }}</div>
+  }
 </div>
 <div class="c-timeline-playhead__bar"></div>
 

@@ -3,22 +3,24 @@
   class="c-rundown-header"
   [class.c-rundown-header--active]="rundown.mode === RundownMode.ACTIVE"
   [class.c-rundown-header--rehearsal]="rundown.mode === RundownMode.REHEARSAL">
-    <ng-template #contextMenu>
-        <alba-rundown-header-context-menu class="c-context-access-surface" [rundown]="rundown" [shortenedRundownName]="rundownName" />
-    </ng-template>
+  <ng-template #contextMenu>
+    <alba-rundown-header-context-menu class="c-context-access-surface" [rundown]="rundown" [shortenedRundownName]="rundownName" />
+  </ng-template>
 
-    <alba-rundown-header-panel [label]="rundownPath">{{rundownName}}</alba-rundown-header-panel>
-    <alba-spacer />
-    <alba-rundown-header-panel *ngIf="plannedStart" label="Planned start">{{ plannedStart | date: 'HH:mm:ss' }}</alba-rundown-header-panel>
-    <alba-rundown-header-panel label="Diff"><span [class.overtime]="diff>= 0" class="timer">{{ diff | timer: '#HH:mm:ss' }}</span></alba-rundown-header-panel>
-    <alba-rundown-header-panel label="Planned end">{{ plannedEnd | date: 'HH:mm:ss' }}</alba-rundown-header-panel>
-    <alba-spacer />
-    <alba-rundown-header-panel label="Show Style Variant">{{showStyleVariant?.name ?? ''}}</alba-rundown-header-panel>
-    <alba-rundown-header-panel label="Schema">{{schema ?? defaultSchema}}</alba-rundown-header-panel>
-    <alba-rundown-header-panel label="Design">{{design ?? defaultDesign}}</alba-rundown-header-panel>
-    <alba-rundown-header-panel label="Local Time">{{currentLocalDate | date: 'HH:mm:ss'}}</alba-rundown-header-panel>
+  <alba-rundown-header-panel [label]="rundownPath">{{rundownName}}</alba-rundown-header-panel>
+  <alba-spacer />
+  @if (plannedStart) {
+    <alba-rundown-header-panel label="Planned start">{{ plannedStart | date: 'HH:mm:ss' }}</alba-rundown-header-panel>
+  }
+  <alba-rundown-header-panel label="Diff"><span [class.overtime]="diff>= 0" class="timer">{{ diff | timer: '#HH:mm:ss' }}</span></alba-rundown-header-panel>
+  <alba-rundown-header-panel label="Planned end">{{ plannedEnd | date: 'HH:mm:ss' }}</alba-rundown-header-panel>
+  <alba-spacer />
+  <alba-rundown-header-panel label="Show Style Variant">{{showStyleVariant?.name ?? ''}}</alba-rundown-header-panel>
+  <alba-rundown-header-panel label="Schema">{{schema ?? defaultSchema}}</alba-rundown-header-panel>
+  <alba-rundown-header-panel label="Design">{{design ?? defaultDesign}}</alba-rundown-header-panel>
+  <alba-rundown-header-panel label="Local Time">{{currentLocalDate | date: 'HH:mm:ss'}}</alba-rundown-header-panel>
 
-    <a class="exit-button" [routerLink]="['/', Paths.RUNDOWNS]">
-        <alba-icon-button [icon]="Icon.X_MARK" [iconSize]="IconSize.XL" />
-    </a>
+  <a class="exit-button" [routerLink]="['/', Paths.RUNDOWNS]">
+    <alba-icon-button [icon]="Icon.X_MARK" [iconSize]="IconSize.XL" />
+  </a>
 </div>
