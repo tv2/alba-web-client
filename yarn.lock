@@ -377,13 +377,13 @@ __metadata:
   linkType: hard
 
 "@angular/animations@npm:^20.2.4":
-  version: 20.2.4
-  resolution: "@angular/animations@npm:20.2.4"
+  version: 20.3.0
+  resolution: "@angular/animations@npm:20.3.0"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/core": 20.2.4
-  checksum: 91f04ef041f3e5f1eb7da810b5f6835d413c05979e38cba3391fd7fe3cefc29bf6a15b1c1df0c1b6aa75cd05fd8ebcab7f2386b529674aac1248966a7fe5320b
+    "@angular/core": 20.3.0
+  checksum: 6bd913b6d6889db0d604e3f32e15a220a48d6cd7365f64851fa84e6ba332a226b746066cb95aac2ffe59728fd6659d1996ce21382c9d7f4746fb1571fa6d624a
   languageName: node
   linkType: hard
 

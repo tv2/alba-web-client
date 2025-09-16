@@ -7,7 +7,7 @@ import { DialogService } from '../../../../shared/services/dialog.service'
 import { DialogColorScheme, DialogSeverity } from '../../../../shared/components/confirmation-dialog/confirmation-dialog.component'
 import { PanelInputModifierStateService } from '../../services/panel-input-modifier-state.service'
 import { SelectOption } from '../../../../shared/models/select-option'
-import { NgIf, NgSwitch, NgSwitchCase, NgTemplateOutlet, NgSwitchDefault, NgFor, NgClass } from '@angular/common'
+import { NgTemplateOutlet, NgClass } from '@angular/common'
 import { RowComponent } from '../../../../shared/components/row/row.component'
 import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
 import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
@@ -32,16 +32,11 @@ const PANEL_TYPE_INPUT_OPTIONS: Map<PanelInputType, PanelCommandType[]> = new Ma
   templateUrl: './panel-input-configuration-section.component.html',
   styleUrls: ['./panel-input-configuration-section.component.scss'],
   imports: [
-    NgIf,
     RowComponent,
     SpacerComponent,
     IconButtonComponent,
     ReactiveFormsModule,
-    NgSwitch,
-    NgSwitchCase,
     NgTemplateOutlet,
-    NgSwitchDefault,
-    NgFor,
     ButtonComponent,
     SelectComponent,
     NgClass,

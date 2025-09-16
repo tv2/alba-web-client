@@ -2,6 +2,12 @@
   --scrollbar-thumb-color: var(--rundown-header-scrollbar-thumb-color);
   background: var(--rundown-scrollbar-color);
   overflow: hidden;
+  width: 0;
+  transition: width 0.2s ease-in-out;
+
+  &.is-open {
+    width: 420px;
+  }
 
   div {
     display: flex;
@@ -13,5 +19,38 @@
     border-left: 2px solid var(--background-color);
     overflow-x: hidden;
     overflow-y: auto;
+  }
+}
+
+.slide-in-from-right {
+  overflow-y: hidden;
+  animation: slide-in-from-right .2s ease-in-out;
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(100%);
+    height: 0;
+    padding-bottom: 0;
+    padding-top: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    height: auto;
+  }
+}
+
+.collapse {
+  overflow-y: hidden;
+  animation: collapse .3s ease-in-out;
+}
+
+@keyframes collapse {
+  to {
+    opacity: 0;
+    height: 0;
+    padding-bottom: 0;
+    padding-top: 0;
   }
 }
