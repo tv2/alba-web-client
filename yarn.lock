@@ -613,19 +613,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/material@npm:^20.2.2":
-  version: 20.2.2
-  resolution: "@angular/material@npm:20.2.2"
+"@angular/material@npm:^20.2.3":
+  version: 20.2.3
+  resolution: "@angular/material@npm:20.2.3"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/cdk": 20.2.2
+    "@angular/cdk": 20.2.3
     "@angular/common": ^20.0.0 || ^21.0.0
     "@angular/core": ^20.0.0 || ^21.0.0
     "@angular/forms": ^20.0.0 || ^21.0.0
     "@angular/platform-browser": ^20.0.0 || ^21.0.0
     rxjs: ^6.5.3 || ^7.4.0
-  checksum: 02e9fbe4c2ae63dab6463ae0ee571c8a742e5464c1ac57762a09aed9d4979ecf7ae1c7c1d290cad28ad63fc12f09370410a0a82198a4e7229d70f650e819ffa7
+  checksum: 9998b64cbb9f244e3e6831b37326cea02446aa212b3a8a68165cd2f54d39246f19cce95149c862c1ff83299a93f63360dbd99ce9c7063386aa638cbf30e29731
   languageName: node
   linkType: hard
 
@@ -3483,7 +3483,7 @@ __metadata:
     "@angular/forms": ^20.2.4
     "@angular/language-service": ^20.2.4
     "@angular/localize": 20.2.4
-    "@angular/material": ^20.2.2
+    "@angular/material": ^20.2.3
     "@angular/platform-browser": ^20.2.4
     "@angular/platform-browser-dynamic": ^20.2.4
     "@angular/router": ^20.2.4
