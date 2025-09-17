@@ -1,5 +1,5 @@
 # Build phase
-FROM node:18.19-alpine AS BUILD_PHASE
+FROM node:20.19-alpine AS BUILD_PHASE
 WORKDIR /opt/alba-web-client
 COPY . .
 RUN yarn install --frozen-lockfile
