@@ -150,9 +150,9 @@ export class FollowPlayheadTimelineComponent implements OnChanges, OnDestroy, Af
     const activePart: Part = this.segment.parts[activePartIndex]
     const partsUntilActivePart: Part[] = this.segment.parts.slice(0, activePartIndex)
     const currentEpochTime: number = this.timeService.getTime()
-    const timeSpendUntilActivePart: number = partsUntilActivePart.reduce((duration, part) => duration + this.partEntityService.getDuration(part, currentEpochTime), 0)
-    const timeSpendInActivePart: number = this.partEntityService.getPlayedDuration(activePart, currentEpochTime)
-    this.time = timeSpendUntilActivePart + timeSpendInActivePart
+    const timeSpentUntilActivePart: number = partsUntilActivePart.reduce((duration, part) => duration + this.partEntityService.getDuration(part, currentEpochTime), 0)
+    const timeSpentInActivePart: number = this.partEntityService.getPlayedDuration(activePart, currentEpochTime)
+    this.time = timeSpentUntilActivePart + timeSpentInActivePart
   }
 
   private getPreviousParts(onAirPartIndex: number): Part[] {
