@@ -11,7 +11,7 @@
     "test-watch": "ng test --browsers=ChromeHeadless",
     "lint": "ng lint",
     "lint-fix": "ng lint --fix",
-    "validate": "yarn npm audit --environment production --severity moderate --recursive",
+    "validate": "yarn npm audit --environment production --severity moderate --recursive --code-coverage",
     "clean": "rimraf dist",
     "reset": "rimraf --glob dist node_modules coverage *.log",
     "extract-translations": "ng extract-i18n"
