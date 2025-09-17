@@ -587,10 +587,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/language-service@npm:^20.2.4":
-  version: 20.2.4
-  resolution: "@angular/language-service@npm:20.2.4"
-  checksum: fa9eb242e0c700fd69a75002da0538b72db782e6f8e33c8a588745a82e635c08e9f979eaf4bc88cf94103fbf4e35638994f5ba940b4e2d6dc9482c6d9aff3f07
+"@angular/language-service@npm:^20.3.0":
+  version: 20.3.0
+  resolution: "@angular/language-service@npm:20.3.0"
+  checksum: 21aa02a8967357cf49305fa165869d8a93c876eef2dc0eeea99308e5faa4d7767352e0897c2b4ef9c0746856b234038da77a1817d2787cdea683fe5405ee575e
   languageName: node
   linkType: hard
 
@@ -3481,7 +3481,7 @@ __metadata:
     "@angular/compiler-cli": ^20.2.4
     "@angular/core": ^20.2.4
     "@angular/forms": ^20.2.4
-    "@angular/language-service": ^20.2.4
+    "@angular/language-service": ^20.3.0
     "@angular/localize": 20.2.4
     "@angular/material": ^20.2.2
     "@angular/platform-browser": ^20.2.4
