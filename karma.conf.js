@@ -30,8 +30,10 @@ module.exports = function (config) {
       reporters: [
         { type: 'html' },
         { type: 'text-summary' },
-        { type: 'json', subdir: '.', file: 'coverage-final.json' }
-      ]
+        { type: 'json', subdir: '.', file: 'coverage-final.json' },
+        { type: 'json-summary', subdir: '.', file: 'coverage-summary.json' }
+      ],
+      sourceStore: require('istanbul').libSourceMaps.createSourceMapStore()
     },
     reporters: ['progress', 'kjhtml'],
     port: 9876,
