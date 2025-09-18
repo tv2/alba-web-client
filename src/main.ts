@@ -145,6 +145,7 @@ import { PanelTypeAndModelValidatorService } from './app/settings/panel-settings
 import { PanelFormService } from './app/settings/panel-settings/services/panel-form.service'
 import { SkaarhojPanelService } from './app/settings/panel-settings/services/skaarhoj-panel.service'
 import { PanelInputConfigurationService } from './app/settings/panel-settings/services/panel-input-configuration.service'
+import { TimelineMarkersRenderer } from './app/rundown-view/services/timeline-markers-renderer.service'
 
 if (environment.production) {
   enableProdMode()
@@ -258,5 +259,6 @@ bootstrapApplication(AppComponent, {
     PanelFormService,
     SkaarhojPanelService,
     PanelInputConfigurationService,
+    TimelineMarkersRenderer,
   ],
 }).catch(error => console.error(error)) // eslint-disable-line no-console -- console.error is used here since dependency injection is not set up at this point in time.

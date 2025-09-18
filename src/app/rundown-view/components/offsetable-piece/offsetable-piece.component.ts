@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostBinding, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostBinding, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
 import { Subscription } from 'rxjs'
 import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
 import { Piece, PieceMetadata } from '../../../core/models/piece'
@@ -18,6 +18,7 @@ type AugmentedPiece = Piece & {
   selector: 'alba-offsetable-piece',
   templateUrl: './offsetable-piece.component.html',
   styleUrls: ['./offsetable-piece.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TooltipDirective, NgClass, PieceTooltipComponent],
 })
 export class OffsetablePieceComponent implements OnChanges, OnDestroy {
@@ -53,7 +54,8 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
   constructor(
     private readonly pieceEntityService: PieceEntityService,
-    private readonly mediaStateService: MediaStateService
+    private readonly mediaStateService: MediaStateService,
+    private readonly changeDetectorRef: ChangeDetectorRef
   ) {}
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -162,6 +164,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
       return
     }
     this.media = media
+    this.changeDetectorRef.detectChanges()
   }
 
   public ngOnDestroy(): void {

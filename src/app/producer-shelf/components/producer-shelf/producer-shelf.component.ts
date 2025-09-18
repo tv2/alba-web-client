@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core'
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core'
 import { KeyBinding } from '../../../keyboard/value-objects/key-binding'
 import { Rundown } from '../../../core/models/rundown'
 import { ActionPanelsComponent } from '../action-panels/action-panels.component'
@@ -9,6 +9,7 @@ import { StaticActionsComponent } from '../static-buttons/static-actions.compone
   selector: 'alba-producer-shelf',
   templateUrl: './producer-shelf.component.html',
   styleUrls: ['./producer-shelf.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ActionPanelsComponent, VirtualKeyboardComponent, StaticActionsComponent],
 })
 export class ProducerShelfComponent {
