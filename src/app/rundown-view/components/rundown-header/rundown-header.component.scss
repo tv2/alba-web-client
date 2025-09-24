@@ -1,8 +1,8 @@
 .c-rundown-header {
   --scrollbar-thumb-color: var(--rundown-header-scrollbar-thumb-color);
 
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 3fr 3fr 4fr;
 
   width: auto;
   min-height: 70px;
@@ -23,7 +23,7 @@
   }
 
   .exit-button {
-    align-self: center;
+    place-content: center;
 
     padding: 0 20px;
     height: 100%;

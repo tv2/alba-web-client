@@ -1,10 +1,11 @@
+<div style="display: flex; flex-direction: row; justify-content: flex-start;">
 <div class="subpanel">
   <span [ngClass]="{'selected' : rundown.takeMode === TakeMode.RECALL}" class="subpanel__label">Recall Mode</span>
   <alba-recall-mode-toggle [rundown]="rundown" />
 </div>
+</div>
 
-<alba-spacer />
-
+<div style="display: flex; flex-direction: row; justify-content: center;">
 <div class="subpanel">
   <span class="subpanel__label" i18n>on-air-details-panel.media-countdown.label</span>
   <span class="subpanel__value">
@@ -53,6 +54,8 @@
   <span class="subpanel__label" i18n>on-air-details-panel.end-words.label</span>
   <span class="subpanel__value">{{ endWords }}</span>
 </div>
+</div>
 
-<alba-spacer />
-<alba-notification-icon />
+<div style="display: flex; flex-direction: row; justify-content: flex-end;">
+  <alba-notification-icon />
+</div>
