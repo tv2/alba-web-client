@@ -7,11 +7,11 @@
     <alba-rundown-header-context-menu class="c-context-access-surface" [rundown]="rundown" [shortenedRundownName]="rundownName" />
   </ng-template>
 
-  <div style="display: flex; flex-direction: row; justify-content: flex-start;">
+  <div class="c-rundown-header--left">
   <alba-rundown-header-panel [label]="rundownPath">{{rundownName}}</alba-rundown-header-panel>
   </div>
 
-  <div style="display: flex; flex-direction: row; justify-content: center;">
+  <div class="c-rundown-header--center">
   @if (plannedStart) {
     <alba-rundown-header-panel label="Planned start">{{ plannedStart | date: 'HH:mm:ss' }}</alba-rundown-header-panel>
   }
@@ -19,7 +19,7 @@
   <alba-rundown-header-panel label="Planned end">{{ plannedEnd | date: 'HH:mm:ss' }}</alba-rundown-header-panel>
   </div>
 
-  <div style="display: flex; flex-direction: row; justify-content: flex-end;">
+  <div class="c-rundown-header--right">
   <alba-rundown-header-panel label="Show Style Variant">{{showStyleVariant?.name ?? ''}}</alba-rundown-header-panel>
   <alba-rundown-header-panel label="Schema">{{schema ?? defaultSchema}}</alba-rundown-header-panel>
   <alba-rundown-header-panel label="Design">{{design ?? defaultDesign}}</alba-rundown-header-panel>

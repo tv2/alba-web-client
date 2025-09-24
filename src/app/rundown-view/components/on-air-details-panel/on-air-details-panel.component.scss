@@ -58,3 +58,21 @@
     margin-right: 10px;
   }
 }
+
+.on-air-details-panel-left {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.on-air-details-panel-center {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.on-air-details-panel-right {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
