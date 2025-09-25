@@ -18,8 +18,8 @@
 }
 
 .floating-keyboard {
-  position: absolute;
-  top: 250px;
+  position: fixed;
+  top: 235px;
   left: 25%;
   width: 74%;
   display: flex;
@@ -36,14 +36,13 @@
 
 .triangle {
   position: absolute;
-  right: -15px;
-  top: 35px;
+  right: 10px;
+  top: 40px;
   margin-top: 80px;
   width: 0;
-  border-bottom: 80px solid black;
-  border-left: 20px solid transparent;
-  border-right: 20px solid transparent;
-  border-top: none;
+  border-bottom: 60px solid var(--rundown-keyboard-background-color);
+  border-left: 40px solid transparent;
+  border-right: 0 solid transparent;
   cursor: auto;
   z-index: 101;
 }
