@@ -59,20 +59,19 @@
   }
 }
 
-.on-air-details-panel-left {
+.subpanel-group {
   display: flex;
   flex-direction: row;
-  justify-content: flex-start;
-}
 
-.on-air-details-panel-center {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-}
+  &.left {
+    justify-content: flex-start;
+  }
 
-.on-air-details-panel-right {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
+  &.center {
+    justify-content: center;
+  }
+
+  &.right {
+    justify-content: flex-end;
+  }
 }

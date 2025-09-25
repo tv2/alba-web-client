@@ -22,24 +22,22 @@
     background-color: var(--rehearsal-color);
   }
 
-  &--left {
+  .panel-group {
     display: flex;
     flex-direction: row;
-    justify-content: flex-start;
-  }
 
-  &--center {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-  }
+    &.left {
+      justify-content: flex-start;
+    }
 
-  &--right {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-end;
-  }
+    &.center {
+      justify-content: center;
+    }
 
+    &.right {
+      justify-content: flex-end;
+    }
+  }
   .exit-button {
     place-content: center;
 
