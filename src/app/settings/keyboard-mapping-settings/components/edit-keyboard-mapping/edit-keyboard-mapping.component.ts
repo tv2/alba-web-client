@@ -151,11 +151,10 @@ export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
   }
 
   private addClickOutsideListener(): void {
-    this.removeClickOutsideListener() // Remove any existing listener
+    this.removeClickOutsideListener()
     this.clickOutsideListener = (): void => {
       document.addEventListener('click', this.handleClickOutside.bind(this), { once: true })
     }
-    // Use setTimeout to avoid immediate triggering on the toggle click
     setTimeout(() => {
       if (this.clickOutsideListener) {
         this.clickOutsideListener()
@@ -175,7 +174,6 @@ export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
       this.isKeyboardVisible = false
       this.removeClickOutsideListener()
     } else {
-      // If clicked inside, re-add the listener
       this.addClickOutsideListener()
     }
   }
