@@ -19,9 +19,10 @@
 
 .floating-keyboard {
   position: fixed;
-  top: 235px;
-  left: 25%;
-  width: 74%;
+  top: 210px;
+  right: 20px;
+  width: 100%;
+  max-width: 1300px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -36,8 +37,8 @@
 
 .triangle {
   position: absolute;
-  right: 10px;
-  top: 40px;
+  right: 20px;
+  top: 20px;
   margin-top: 80px;
   width: 0;
   border-bottom: 60px solid var(--rundown-keyboard-background-color);
