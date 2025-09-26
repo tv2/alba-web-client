@@ -7,14 +7,19 @@
     <alba-rundown-header-context-menu class="c-context-access-surface" [rundown]="rundown" [shortenedRundownName]="rundownName" />
   </ng-template>
 
+  <div class="panel-group left">
   <alba-rundown-header-panel [label]="rundownPath">{{rundownName}}</alba-rundown-header-panel>
-  <alba-spacer />
+  </div>
+
+  <div class="panel-group center">
   @if (plannedStart) {
     <alba-rundown-header-panel label="Planned start">{{ plannedStart | date: 'HH:mm:ss' }}</alba-rundown-header-panel>
   }
   <alba-rundown-header-panel label="Diff"><span [class.overtime]="diff>= 0" class="timer">{{ diff | timer: '#HH:mm:ss' }}</span></alba-rundown-header-panel>
   <alba-rundown-header-panel label="Planned end">{{ plannedEnd | date: 'HH:mm:ss' }}</alba-rundown-header-panel>
-  <alba-spacer />
+  </div>
+
+  <div class="panel-group right">
   <alba-rundown-header-panel label="Show Style Variant">{{showStyleVariant?.name ?? ''}}</alba-rundown-header-panel>
   <alba-rundown-header-panel label="Schema">{{schema ?? defaultSchema}}</alba-rundown-header-panel>
   <alba-rundown-header-panel label="Design">{{design ?? defaultDesign}}</alba-rundown-header-panel>
@@ -23,4 +28,5 @@
   <a class="exit-button" [routerLink]="['/', Paths.RUNDOWNS]">
     <alba-icon-button [icon]="Icon.X_MARK" [iconSize]="IconSize.XL" />
   </a>
+  </div>
 </div>

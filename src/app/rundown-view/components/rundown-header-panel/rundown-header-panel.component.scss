@@ -1,7 +1,6 @@
 :host {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
-  flex: 1 1;
   padding: 15px;
   color: var(--text-color);
 
@@ -12,6 +11,7 @@
     font-weight: normal;
     text-align: center;
     text-transform: uppercase;
+
     white-space: nowrap;
   }
 
