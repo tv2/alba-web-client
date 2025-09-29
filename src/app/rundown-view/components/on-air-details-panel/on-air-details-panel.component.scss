@@ -1,10 +1,14 @@
 :host {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 1fr 5fr 1fr;
   min-height: 50px;
+
   border-bottom: 1px solid var(--background-color);
   background-color: var(--black-color);
   color: var(--text-color);
+
+  overflow-x: auto;
+  overflow-y: hidden;
 
   .subpanel {
     display: flex;
@@ -16,6 +20,7 @@
       display: inline-block;
       font-size: .65rem;
       text-transform: uppercase;
+      white-space: nowrap;
       opacity: .7;
 
       &.selected {
@@ -51,5 +56,22 @@
 
   alba-notification-icon {
     margin-right: 10px;
+  }
+}
+
+.subpanel-group {
+  display: flex;
+  flex-direction: row;
+
+  &.left {
+    justify-content: flex-start;
+  }
+
+  &.center {
+    justify-content: center;
+  }
+
+  &.right {
+    justify-content: flex-end;
   }
 }

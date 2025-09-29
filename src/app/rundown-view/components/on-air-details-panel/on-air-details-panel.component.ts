@@ -13,7 +13,6 @@ import { Icon, IconSize } from '../../../shared/enums/icon'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { NgClass } from '@angular/common'
 import { RecallModeToggleComponent } from '../toggle-recall-mode-button/recall-mode-toggle.component'
-import { SpacerComponent } from '../../../shared/components/spacer/spacer.component'
 import { NotificationIconComponent } from '../../../shared/components/notification-icon/notification-icon.component'
 import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
 
@@ -21,7 +20,7 @@ import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
   selector: 'alba-on-air-details-panel',
   templateUrl: './on-air-details-panel.component.html',
   styleUrls: ['./on-air-details-panel.component.scss'],
-  imports: [NgClass, RecallModeToggleComponent, SpacerComponent, NotificationIconComponent, TimerPipe],
+  imports: [NgClass, RecallModeToggleComponent, NotificationIconComponent, TimerPipe],
 })
 export class OnAirDetailsPanelComponent implements OnChanges, OnInit, OnDestroy {
   @Input()
