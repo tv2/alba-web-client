@@ -61,8 +61,8 @@ export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
   @Output() public onSave: EventEmitter<EditKeyboardMappingResponse> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
 
-  @ViewChild('floatingKeyboard', { static: false })
-  private readonly floatingKeyboardElement?: ElementRef<HTMLDivElement>
+  @ViewChild('albaVirtualKeyboard', { static: false, read: ElementRef })
+  private readonly floatingKeyboardElement?: ElementRef<HTMLElement>
 
   public isKeyboardVisible: boolean = false
   protected readonly Icon = Icon
@@ -79,7 +79,7 @@ export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
   protected keyboardMappingTypeBeingSelected: KeyboardMappingType = KeyboardMappingType.ACTION
   protected readonly KeyboardMappingType = KeyboardMappingType
 
-  private clickOutsideListener?: () => void
+  private clickOutsideListener?: (event: Event) => void
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
@@ -152,14 +152,10 @@ export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
 
   private addClickOutsideListener(): void {
     this.removeClickOutsideListener()
-    this.clickOutsideListener = (): void => {
-      document.addEventListener('click', this.handleClickOutside.bind(this), { once: true })
-    }
     setTimeout(() => {
-      if (this.clickOutsideListener) {
-        this.clickOutsideListener()
-      }
-    })
+      this.clickOutsideListener = (event: Event): void => this.handleClickOutside(event)
+      document.addEventListener('click', this.clickOutsideListener)
+    }, 0)
   }
 
   private removeClickOutsideListener(): void {
@@ -170,11 +166,10 @@ export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
   }
 
   private handleClickOutside(event: Event): void {
-    if (this.floatingKeyboardElement && !this.floatingKeyboardElement.nativeElement.contains(event.target as Node)) {
+    const target = event.target as Node
+    if (this.floatingKeyboardElement && !this.floatingKeyboardElement.nativeElement.contains(target)) {
       this.isKeyboardVisible = false
       this.removeClickOutsideListener()
-    } else {
-      this.addClickOutsideListener()
     }
   }
   public updateKeys($keys: string[]): void {

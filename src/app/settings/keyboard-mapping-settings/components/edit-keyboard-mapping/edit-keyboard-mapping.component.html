@@ -13,9 +13,6 @@
           aria-label="edit-keyboard-mapping.toggle-virtual-keyboard.button"
           class="keyboard-icon"
           />
-        @if (isKeyboardVisible) {
-          <div class="triangle"></div>
-        }
         <alba-keyboard-input
           [isRequired]="true"
           i18n-label
@@ -25,14 +22,11 @@
           errorMessage="triggers.shortcut.error"
           />
       </div>
-      <alba-spacer />
       @if (isKeyboardVisible) {
-        <div #floatingKeyboard class="floating-keyboard">
-          <alba-virtual-keyboard class="alba-virtual-keyboard"
+          <alba-virtual-keyboard #albaVirtualKeyboard class="floating-keyboard"
             (keyPressed)="updateKeys($event)"
             [keyBindings]="keyBindings"
             [keystrokes]="keystrokes" />
-        </div>
       }
       <alba-keyboard-input
         i18n-label
