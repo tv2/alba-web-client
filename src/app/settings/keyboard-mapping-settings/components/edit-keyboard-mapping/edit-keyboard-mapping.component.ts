@@ -152,10 +152,8 @@ export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
 
   private addClickOutsideListener(): void {
     this.removeClickOutsideListener()
-    setTimeout(() => {
-      this.clickOutsideListener = (event: Event): void => this.handleClickOutside(event)
-      document.addEventListener('click', this.clickOutsideListener)
-    }, 0)
+    this.clickOutsideListener = (event: Event): void => this.handleClickOutside(event)
+    document.addEventListener('click', this.clickOutsideListener)
   }
 
   private removeClickOutsideListener(): void {

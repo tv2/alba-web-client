@@ -9,7 +9,7 @@
         <alba-icon-button
           [icon]="Icon.KEYBOARD"
           [iconSize]="IconSize.L"
-          (click)="toggleKeyboardVisibility()"
+          (click)="$event.stopImmediatePropagation(); toggleKeyboardVisibility()"
           aria-label="edit-keyboard-mapping.toggle-virtual-keyboard.button"
           class="keyboard-icon"
           />
