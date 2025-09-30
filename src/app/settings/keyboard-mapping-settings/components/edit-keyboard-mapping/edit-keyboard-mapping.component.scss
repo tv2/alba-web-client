@@ -18,34 +18,24 @@
 }
 
 .floating-keyboard {
-  position: absolute;
-  top: 250px;
-  left: 25%;
-  width: 74%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
+  position: fixed;
+  top: 202px;
+  right: 10px;
+  width: calc(100% - 20px);
+  max-width: 1600px;
+  --text-color: white;
   z-index: 100;
-}
 
-.alba-virtual-keyboard {
-  display: flex;
-  color: var(--white-color);
-}
-
-.triangle {
-  position: absolute;
-  right: -15px;
-  top: 35px;
-  margin-top: 80px;
-  width: 0;
-  border-bottom: 80px solid black;
-  border-left: 20px solid transparent;
-  border-right: 20px solid transparent;
-  border-top: none;
-  cursor: auto;
-  z-index: 101;
+  &::before {
+    content: "";
+    position: absolute;
+    right: 20px;
+    bottom: 100%;
+    width: 0;
+    border-bottom: 40px solid var(--rundown-keyboard-background-color);
+    border-left: 30px solid transparent;
+    border-right: 0 solid transparent;
+  }
 }
 
 .relative {

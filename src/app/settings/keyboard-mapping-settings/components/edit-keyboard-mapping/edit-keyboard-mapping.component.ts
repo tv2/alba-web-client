@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef, OnDestroy } from '@angular/core'
 import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
 import { FormControl, FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
 import { KeyEventType } from '../../../../keyboard/value-objects/key-event-type'
@@ -55,11 +55,14 @@ export interface EditKeyboardMappingResponse {
     MacroPickerComponent,
   ],
 })
-export class EditKeyboardMappingComponent implements OnInit {
+export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
   @Input() public keyboardMapping?: KeyboardMapping
 
   @Output() public onSave: EventEmitter<EditKeyboardMappingResponse> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
+
+  @ViewChild('albaVirtualKeyboard', { static: false, read: ElementRef })
+  private readonly floatingKeyboardElement?: ElementRef<HTMLElement>
 
   public isKeyboardVisible: boolean = false
   protected readonly Icon = Icon
@@ -75,6 +78,8 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   protected keyboardMappingTypeBeingSelected: KeyboardMappingType = KeyboardMappingType.ACTION
   protected readonly KeyboardMappingType = KeyboardMappingType
+
+  private clickOutsideListener?: (event: Event) => void
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
@@ -138,8 +143,33 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public toggleKeyboardVisibility(): void {
     this.isKeyboardVisible = !this.isKeyboardVisible
+    if (this.isKeyboardVisible) {
+      this.addClickOutsideListener()
+    } else {
+      this.removeClickOutsideListener()
+    }
   }
 
+  private addClickOutsideListener(): void {
+    this.removeClickOutsideListener()
+    this.clickOutsideListener = (event: Event): void => this.handleClickOutside(event)
+    document.addEventListener('click', this.clickOutsideListener)
+  }
+
+  private removeClickOutsideListener(): void {
+    if (this.clickOutsideListener) {
+      document.removeEventListener('click', this.clickOutsideListener)
+      this.clickOutsideListener = undefined
+    }
+  }
+
+  private handleClickOutside(event: Event): void {
+    const target = event.target as Node
+    if (this.floatingKeyboardElement && !this.floatingKeyboardElement.nativeElement.contains(target)) {
+      this.isKeyboardVisible = false
+      this.removeClickOutsideListener()
+    }
+  }
   public updateKeys($keys: string[]): void {
     const currentValue: string[] = this.triggerDataForm.get('keys')?.value ?? []
 
@@ -253,5 +283,9 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public getMacroIdFormControl(): FormControl {
     return this.triggerForm.get(KEYBOARD_MACRO_CONTROL_ID) as FormControl
+  }
+
+  public ngOnDestroy(): void {
+    this.removeClickOutsideListener()
   }
 }
