@@ -659,17 +659,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/router@npm:^20.2.4":
-  version: 20.2.4
-  resolution: "@angular/router@npm:20.2.4"
+"@angular/router@npm:^20.3.2":
+  version: 20.3.2
+  resolution: "@angular/router@npm:20.3.2"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/common": 20.2.4
-    "@angular/core": 20.2.4
-    "@angular/platform-browser": 20.2.4
+    "@angular/common": 20.3.2
+    "@angular/core": 20.3.2
+    "@angular/platform-browser": 20.3.2
     rxjs: ^6.5.3 || ^7.4.0
-  checksum: f0fc9dd3fccad0439c5681727c8c95632c67e3c21dcf9d3c6c7d2e84ca3b0e94aae2d150d56470fe7cb9dae3d0585fdc6b2369bee6b837eb1ddf963ceadbcd53
+  checksum: dde548cdd40234e043854ff8c14b34c47983e7fb11d85e430761ee82cb14b7b034d08c3cb22b10473da94ea151e40101f93f87c8478525f05e556f7639f8f2f0
   languageName: node
   linkType: hard
 
@@ -3480,7 +3480,7 @@ __metadata:
     "@angular/material": ^20.2.3
     "@angular/platform-browser": ^20.2.4
     "@angular/platform-browser-dynamic": ^20.2.4
-    "@angular/router": ^20.2.4
+    "@angular/router": ^20.3.2
     "@fortawesome/angular-fontawesome": 0.13.0
     "@fortawesome/fontawesome-svg-core": ^6.4.2
     "@fortawesome/free-solid-svg-icons": ^6.4.2
