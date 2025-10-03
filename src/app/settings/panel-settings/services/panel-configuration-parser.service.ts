@@ -7,8 +7,8 @@ import { PanelConfiguration } from '../models/panel-configuration'
 export class PanelConfigurationParser {
   private readonly panelConfigurationParser = zod.object({
     id: zod.string().min(1),
-    type: zod.nativeEnum(PanelType),
-    model: zod.nativeEnum(SkaarhojModel),
+    type: zod.enum(PanelType),
+    model: zod.enum(SkaarhojModel),
     hostname: zod.string(),
     panelGroupId: zod.string(),
     panelLayoutConfigurationId: zod.string().optional(),

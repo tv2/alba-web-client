@@ -5,13 +5,11 @@ import * as zod from 'zod'
 import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 export class ZodTv2ActionParser implements Tv2ActionParser {
-  private readonly tv2ActionMetadataParser = zod
-    .object({
-      playoutContent: zod.object({
-        type: zod.nativeEnum(PlayoutContentType),
-      }),
-    })
-    .passthrough()
+  private readonly tv2ActionMetadataParser = zod.looseObject({
+    playoutContent: zod.object({
+      type: zod.enum(PlayoutContentType),
+    }),
+  })
 
   public parseTv2Action(action: Action): Tv2Action {
     return {

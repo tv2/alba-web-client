@@ -16,10 +16,7 @@ export class ZodConfigurationEventParser extends ConfigurationEventParser {
       .object({
         type: zod.literal(ConfigurationEventType.SHELF_CONFIGURATION_UPDATED),
         timestamp: zod.number(),
-        shelfConfiguration: zod
-          .object({})
-          .passthrough()
-          .transform((shelfConfiguration: unknown) => this.configurationParser.parseShelfConfiguration(shelfConfiguration)),
+        shelfConfiguration: zod.looseObject({}).transform((shelfConfiguration: unknown) => this.configurationParser.parseShelfConfiguration(shelfConfiguration)),
       })
       .parse(event)
   }

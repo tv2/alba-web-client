@@ -14,10 +14,7 @@ export class IngestEventParser {
       .object({
         type: zod.literal(IngestEventType.INEWS_INGEST_CONFIGURATION_UPDATED),
         timestamp: zod.number(),
-        inewsIngestConfiguration: zod
-          .object({})
-          .passthrough()
-          .transform((inewsIngestConfiguration: unknown) => this.inewsIngestConfigurationParser.parseInewsIngestConfiguration(inewsIngestConfiguration)),
+        inewsIngestConfiguration: zod.looseObject({}).transform((inewsIngestConfiguration: unknown) => this.inewsIngestConfigurationParser.parseInewsIngestConfiguration(inewsIngestConfiguration)),
       })
       .parse(event)
   }
@@ -27,7 +24,7 @@ export class IngestEventParser {
       .object({
         type: zod.literal(IngestEventType.HEALTH_STATUS),
         timestamp: zod.number(),
-        healthStatusCode: zod.nativeEnum(IngestHealthStatus),
+        healthStatusCode: zod.enum(IngestHealthStatus),
       })
       .parse(event)
   }

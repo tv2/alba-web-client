@@ -6,7 +6,7 @@ import { PartActionType, PieceActionType, SystemActionType } from '../models/act
 export class ZodActionParser implements ActionParser {
   private readonly actionParser = zod.object({
     id: zod.string().min(1),
-    type: zod.nativeEnum(SystemActionType).or(zod.nativeEnum(PartActionType).or(zod.nativeEnum(PieceActionType))),
+    type: zod.enum(SystemActionType).or(zod.enum(PartActionType).or(zod.enum(PieceActionType))),
     name: zod.string(),
     rank: zod.number(),
     description: zod.string().optional(),
@@ -15,7 +15,7 @@ export class ZodActionParser implements ActionParser {
       .object({
         description: zod.string(),
         name: zod.string(),
-        type: zod.nativeEnum(ActionArgumentSchemaType),
+        type: zod.enum(ActionArgumentSchemaType),
       })
       .optional(),
     rundownId: zod.string().optional(),

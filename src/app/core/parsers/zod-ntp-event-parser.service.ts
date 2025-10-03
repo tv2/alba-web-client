@@ -9,7 +9,7 @@ export class ZodNtpEventParser implements NtpEventParser {
   public parseNtpEvent(event: unknown): NtpEvent {
     return zod
       .object({
-        type: zod.nativeEnum(NtpEventType),
+        type: zod.enum(NtpEventType),
         timestamp: zod.number(),
         clientTimestamp: zod.number(),
       })

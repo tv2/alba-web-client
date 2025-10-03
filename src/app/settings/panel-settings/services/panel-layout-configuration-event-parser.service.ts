@@ -13,10 +13,7 @@ export class PanelLayoutConfigurationEventParser {
       .object({
         type: zod.literal(PanelEventType.PANEL_LAYOUT_CONFIGURATION_CREATED),
         timestamp: zod.number(),
-        panelLayoutConfiguration: zod
-          .object({})
-          .passthrough()
-          .transform(panelLayoutConfiguration => this.panelLayoutConfigurationParser.parsePanelLayoutConfiguration(panelLayoutConfiguration)),
+        panelLayoutConfiguration: zod.looseObject({}).transform(panelLayoutConfiguration => this.panelLayoutConfigurationParser.parsePanelLayoutConfiguration(panelLayoutConfiguration)),
       })
       .parse(event)
   }
@@ -26,10 +23,7 @@ export class PanelLayoutConfigurationEventParser {
       .object({
         type: zod.literal(PanelEventType.PANEL_LAYOUT_CONFIGURATION_UPDATED),
         timestamp: zod.number(),
-        panelLayoutConfiguration: zod
-          .object({})
-          .passthrough()
-          .transform(panelLayoutConfiguration => this.panelLayoutConfigurationParser.parsePanelLayoutConfiguration(panelLayoutConfiguration)),
+        panelLayoutConfiguration: zod.looseObject({}).transform(panelLayoutConfiguration => this.panelLayoutConfigurationParser.parsePanelLayoutConfiguration(panelLayoutConfiguration)),
       })
       .parse(event)
   }

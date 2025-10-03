@@ -24,18 +24,14 @@ export class PanelInputConfigurationParser {
   })
 
   private readonly panelInputConfigurationParser = zod.object({
-    type: zod.nativeEnum(PanelInputType),
+    type: zod.enum(PanelInputType),
     color: zod.string().optional(),
     text: zod.string().optional(),
-    triggersOn: zod.nativeEnum(KeyEvent).array().optional(),
-    command: zod.any(zod.union([this.actionCommand, this.modifierCommand, this.tBarCommand, this.displayCommand])),
+    triggersOn: zod.enum(KeyEvent).array().optional(),
+    command: zod.union([this.actionCommand, this.modifierCommand, this.tBarCommand, this.displayCommand]),
   })
 
   public parsePanelInputConfigurationWithoutId(panelInputConfiguration: unknown): Omit<PanelInputConfiguration, 'id'> {
     return this.panelInputConfigurationParser.parse(panelInputConfiguration)
-  }
-
-  public parsePanelInputConfigurationsWithoutId(panelInputConfigurations: unknown): Omit<PanelInputConfiguration, 'id'>[] {
-    return this.panelInputConfigurationParser.array().parse(panelInputConfigurations)
   }
 }

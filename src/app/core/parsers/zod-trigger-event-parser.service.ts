@@ -13,10 +13,7 @@ export class ZodTriggerEventParser implements TriggerEventParser {
       .object({
         type: zod.literal(TriggerEventType.TRIGGER_CREATED),
         timestamp: zod.number(),
-        trigger: zod
-          .object({})
-          .passthrough()
-          .transform((trigger: unknown) => this.triggerParser.parseTrigger(trigger)),
+        trigger: zod.looseObject({}).transform((trigger: unknown) => this.triggerParser.parseTrigger(trigger)),
       })
       .parse(event)
   }
@@ -26,10 +23,7 @@ export class ZodTriggerEventParser implements TriggerEventParser {
       .object({
         type: zod.literal(TriggerEventType.TRIGGER_UPDATED),
         timestamp: zod.number(),
-        trigger: zod
-          .object({})
-          .passthrough()
-          .transform((trigger: unknown) => this.triggerParser.parseTrigger(trigger)),
+        trigger: zod.looseObject({}).transform((trigger: unknown) => this.triggerParser.parseTrigger(trigger)),
       })
       .parse(event)
   }

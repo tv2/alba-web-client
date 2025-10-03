@@ -13,10 +13,7 @@ export class ZodMacroEventParser implements MacroEventParser {
       .object({
         type: zod.literal(MacroEventType.MACRO_CREATED),
         timestamp: zod.number(),
-        macro: zod
-          .object({})
-          .passthrough()
-          .transform((macro: unknown) => this.macroParser.parseMacro(macro)),
+        macro: zod.looseObject({}).transform((macro: unknown) => this.macroParser.parseMacro(macro)),
       })
       .parse(event)
   }
@@ -26,10 +23,7 @@ export class ZodMacroEventParser implements MacroEventParser {
       .object({
         type: zod.literal(MacroEventType.MACRO_UPDATED),
         timestamp: zod.number(),
-        macro: zod
-          .object({})
-          .passthrough()
-          .transform((macro: unknown) => this.macroParser.parseMacro(macro)),
+        macro: zod.looseObject({}).transform((macro: unknown) => this.macroParser.parseMacro(macro)),
       })
       .parse(event)
   }
