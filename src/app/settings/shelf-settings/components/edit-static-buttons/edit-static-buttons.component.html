@@ -1,7 +1,7 @@
 <div class="edit-static-buttons-menu">
-  <div class="selected-actions">
+  <div class="selected-actions" cdkDropList cdkDropListOrientation="mixed" (cdkDropListDropped)="dropDraggedItem($event)">
     @for (action of updatedSelectedStaticActions; track action.id) {
-      <alba-action-box [action]="action" class="p-1" (click)="removeAction(action)" albaTooltip [albaTooltipTemplate]="tooltipRef" />
+      <alba-action-box cdkDrag [action]="action" class="p-1" (click)="removeAction(action)" albaTooltip [albaTooltipTemplate]="tooltipRef" />
     }
   </div>
   <alba-button-group class="mt-4 width-full">
@@ -15,4 +15,3 @@
 <ng-template #tooltipRef>
   <alba-text-tooltip i18n-text text="edit-static-buttons.remove-static-button.tooltip" />
 </ng-template>
-

@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
+import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop'
 import { Tv2Action } from '../../../../shared/models/tv2-action'
 
 import { ActionBoxComponent } from '../../../../shared/components/action-box/action-box.component'
@@ -13,7 +14,7 @@ import { TextTooltipComponent } from '../../../../shared/components/text-tooltip
   selector: 'alba-edit-static-buttons',
   templateUrl: './edit-static-buttons.component.html',
   styleUrls: ['./edit-static-buttons.component.scss'],
-  imports: [ActionBoxComponent, TooltipDirective, ButtonGroupComponent, ButtonComponent, SpacerComponent, ActionSelectorComponent, TextTooltipComponent],
+  imports: [ActionBoxComponent, TooltipDirective, ButtonGroupComponent, ButtonComponent, SpacerComponent, ActionSelectorComponent, TextTooltipComponent, DragDropModule],
 })
 export class EditStaticButtonsComponent implements OnInit {
   @Input()
@@ -41,6 +42,10 @@ export class EditStaticButtonsComponent implements OnInit {
 
   public removeAction(actionToRemove: Tv2Action): void {
     this.updatedSelectedStaticActions = this.updatedSelectedStaticActions.filter(action => action.id !== actionToRemove.id)
+  }
+
+  public dropDraggedItem(event: CdkDragDrop<Tv2Action[]>): void {
+    moveItemInArray(this.updatedSelectedStaticActions, event.previousIndex, event.currentIndex)
   }
 
   public save(): void {
