@@ -1,11 +1,19 @@
-.static-actions-display {
-  padding-bottom: 20px;
-  overflow-y: auto;
-  overflow-x: hidden;
+:host {
+  display: flex;
+  flex-direction: row;
 
-  .action-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  .static-actions-display {
+    height: 600px;
+    padding-bottom: 20px;
+
+    overflow-y: scroll;
+
+    .action-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-right: 5px;
+    }
   }
+
 }
