@@ -3273,13 +3273,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typestrong/ts-mockito@npm:^2.6.6":
-  version: 2.6.6
-  resolution: "@typestrong/ts-mockito@npm:2.6.6"
+"@typestrong/ts-mockito@npm:^2.7.12":
+  version: 2.7.12
+  resolution: "@typestrong/ts-mockito@npm:2.7.12"
   dependencies:
+    "@babel/parser": ^7.24.7
     lodash: ^4.17.5
     safe-json-stringify: ^1.2.0
-  checksum: 9b09040d638a9ee1a8d87ed4697e2352550f2c6493a247de0f750fa76dd9e5ea3b6634358e1ff98bdb965961cf37149645eeb3e556497e2f87dc7fcc24d56f43
+  checksum: 3172da60daf1d020affcf06b4902580e11afc479b72054baf635f6b28f0f3ab003518f186feb03512cb1763efd044195c8fb68cedd6c8849346f961de8716def
   languageName: node
   linkType: hard
 
@@ -3490,7 +3491,7 @@ __metadata:
     "@types/uuid": ^9.0.8
     "@typescript-eslint/eslint-plugin": ^8.43.0
     "@typescript-eslint/parser": ^8.43.0
-    "@typestrong/ts-mockito": ^2.6.6
+    "@typestrong/ts-mockito": ^2.7.12
     eslint: ^9.35.0
     eslint-config-prettier: ^9.1.0
     eslint-plugin-prettier: ^5.1.3
