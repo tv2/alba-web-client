@@ -11,14 +11,11 @@ export class PanelLayoutConfigurationParser {
   private readonly panelLayoutConfigurationParser = zod.object({
     id: zod.string().min(1),
     name: zod.string(),
-    type: zod.nativeEnum(PanelType),
-    model: zod.nativeEnum(SkaarhojModel),
+    type: zod.enum(PanelType),
+    model: zod.enum(SkaarhojModel),
     inputConfigurations: zod.record(
       zod.string(),
-      zod
-        .object({})
-        .passthrough()
-        .transform(panelInputConfiguration => this.panelInputConfigurationParser.parsePanelInputConfigurationWithoutId(panelInputConfiguration))
+      zod.looseObject({}).transform(panelInputConfiguration => this.panelInputConfigurationParser.parsePanelInputConfigurationWithoutId(panelInputConfiguration))
     ),
   })
 

@@ -16,7 +16,7 @@ export class ZodTriggerParser extends TriggerParser {
   private readonly zodTriggerDataParser = zod.object({
     keys: zod.string().array().min(1) as unknown as zod.ZodType<Keys>,
     mappedToKeys: zod.string().array().optional() as unknown as zod.ZodType<Keys>,
-    triggerOn: zod.nativeEnum(KeyEventType),
+    triggerOn: zod.enum(KeyEventType),
     label: zod.string(),
     overrideColor: zod.string().default(''),
   })
@@ -26,20 +26,14 @@ export class ZodTriggerParser extends TriggerParser {
     actionId: zod.string().min(1),
     type: zod.literal(TriggerType.ACTION),
     actionArguments: zod.number().or(zod.string().optional()).optional(),
-    data: zod
-      .object({})
-      .passthrough()
-      .transform((data: unknown) => this.parseTriggerData(data)),
+    data: zod.looseObject({}).transform((data: unknown) => this.parseTriggerData(data)),
   })
 
   private readonly zodMacroTriggerParser = zod.object({
     id: zod.string().min(1),
     type: zod.literal(TriggerType.MACRO),
     macroId: zod.string().min(1),
-    data: zod
-      .object({})
-      .passthrough()
-      .transform((data: unknown) => this.parseTriggerData(data)),
+    data: zod.looseObject({}).transform((data: unknown) => this.parseTriggerData(data)),
   })
 
   private readonly triggerSchema = zod.discriminatedUnion('type', [this.zodTriggerParser, this.zodMacroTriggerParser])

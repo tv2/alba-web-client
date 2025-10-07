@@ -14,10 +14,7 @@ export class ZodStatusMessageEventParser implements StatusMessageEventParser {
       .object({
         type: zod.literal(StatusMessageEventType.STATUS_MESSAGE),
         timestamp: zod.number(),
-        statusMessage: zod
-          .object({})
-          .passthrough()
-          .transform(statusMessage => this.entityParser.parseStatusMessage(statusMessage)),
+        statusMessage: zod.looseObject({}).transform(statusMessage => this.entityParser.parseStatusMessage(statusMessage)),
       })
       .parse(event)
   }
