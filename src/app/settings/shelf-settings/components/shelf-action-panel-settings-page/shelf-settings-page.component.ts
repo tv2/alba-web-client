@@ -15,6 +15,7 @@ import { LoadingComponent } from '../../../../shared/components/loading/loading.
 @Component({
   selector: 'alba-settings-page',
   templateUrl: './shelf-settings-page.component.html',
+  styleUrls: ['./shelf-settings-page.component.scss'],
   imports: [PageComponent, ShelfActionPanelsConfigurationComponent, StaticButtonsConfigurationCardComponent, CardComponent, SlideToggleComponent, LoadingComponent],
 })
 export class ShelfSettingsPageComponent implements OnInit, OnDestroy {
