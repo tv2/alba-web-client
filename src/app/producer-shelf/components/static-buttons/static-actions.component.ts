@@ -83,7 +83,7 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
   }
 
   private updateStaticActions(): void {
-    this.staticActions = this.actions.filter(action => this.shelfConfiguration?.staticActionIds.includes(action.id))
+    this.staticActions = this.actions.filter(action => this.shelfConfiguration?.staticActions.flatMap(staticAction => staticAction.action).includes(action))
   }
 
   public executeAction(action: Tv2Action): void {

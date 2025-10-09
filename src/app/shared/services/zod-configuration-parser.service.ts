@@ -29,7 +29,7 @@ export class ZodConfigurationParser extends ConfigurationParser {
   private readonly shelfConfigurationParser = zod.object({
     id: zod.string(),
     actionPanelConfigurations: zod.array(this.shelfActionPanelConfigurationParser),
-    staticActionIds: zod.string().array(),
+    staticActions: zod.any().array(), //TODO Either parse the Tv2Actions or get rid of them and use Actions.
     shouldShowShelf: zod.boolean(),
   })
 

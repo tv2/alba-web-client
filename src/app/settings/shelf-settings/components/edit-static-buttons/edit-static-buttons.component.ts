@@ -9,6 +9,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
 import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
 import { ActionSelectorComponent } from '../../../../shared/components/action-selector/action-selector.component'
 import { TextTooltipComponent } from '../../../../shared/components/text-tooltip/text-tooltip.component'
+import { StaticAction } from '../../../../shared/models/static-action'
 
 @Component({
   selector: 'alba-edit-static-buttons',
@@ -18,13 +19,13 @@ import { TextTooltipComponent } from '../../../../shared/components/text-tooltip
 })
 export class EditStaticButtonsComponent implements OnInit {
   @Input()
-  public selectedStaticActions?: Tv2Action[]
+  public selectedStaticActions?: StaticAction[]
 
-  @Output() public onSave: EventEmitter<Tv2Action[]> = new EventEmitter()
+  @Output() public onSave: EventEmitter<StaticAction[]> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
 
-  public updatedSelectedStaticActions: Tv2Action[] = []
-  public selectedAction: Tv2Action
+  public updatedSelectedStaticActions: StaticAction[] = []
+  public selectedStaticAction: StaticAction
 
   public ngOnInit(): void {
     if (this.selectedStaticActions) {
@@ -33,19 +34,27 @@ export class EditStaticButtonsComponent implements OnInit {
   }
 
   public addSelectedAction(action: Tv2Action): void {
-    this.selectedAction = action
-    if (this.updatedSelectedStaticActions.includes(this.selectedAction)) {
+    this.selectedStaticAction = { action, rank: 0 }
+    if (this.updatedSelectedStaticActions.includes(this.selectedStaticAction)) {
       return
     }
-    this.updatedSelectedStaticActions.push(this.selectedAction)
+    this.updatedSelectedStaticActions.push(this.selectedStaticAction)
+    this.updateStaticActionRanks()
   }
 
-  public removeAction(actionToRemove: Tv2Action): void {
-    this.updatedSelectedStaticActions = this.updatedSelectedStaticActions.filter(action => action.id !== actionToRemove.id)
+  public removeAction(staticActionRank: number): void {
+    this.updatedSelectedStaticActions = this.updatedSelectedStaticActions.filter(staticAction => staticAction.rank !== staticActionRank)
   }
 
   public dropDraggedItem(event: CdkDragDrop<Tv2Action[]>): void {
     moveItemInArray(this.updatedSelectedStaticActions, event.previousIndex, event.currentIndex)
+    this.updateStaticActionRanks()
+  }
+
+  public updateStaticActionRanks(): void {
+    this.updatedSelectedStaticActions.forEach((staticAction, index) => {
+      staticAction.rank = index + 1
+    })
   }
 
   public save(): void {

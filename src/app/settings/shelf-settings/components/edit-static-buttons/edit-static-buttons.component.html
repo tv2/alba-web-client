@@ -1,7 +1,7 @@
 <div class="edit-static-buttons-menu">
   <div class="selected-actions" cdkDropList cdkDropListOrientation="mixed" (cdkDropListDropped)="dropDraggedItem($event)">
-    @for (action of updatedSelectedStaticActions; track action.id) {
-      <alba-action-box cdkDrag [action]="action" class="p-1" (click)="removeAction(action)" albaTooltip [albaTooltipTemplate]="tooltipRef" />
+    @for (staticAction of updatedSelectedStaticActions; track staticAction.action.id) {
+      <alba-action-box cdkDrag [action]="staticAction.action" class="p-1" (click)="removeAction(staticAction.rank)" albaTooltip [albaTooltipTemplate]="tooltipRef" />
     }
   </div>
   <alba-button-group class="mt-4 width-full">

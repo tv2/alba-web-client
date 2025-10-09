@@ -1,7 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
-import { Tv2Action } from '../../../../shared/models/tv2-action'
-import { ActionStateService } from '../../../../shared/services/action-state.service'
 import { Logger } from '../../../../core/abstractions/logger.service'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditStaticButtonsDialogComponent } from '../edit-static-buttons-dialog/edit-static-buttons-dialog.component'
@@ -17,6 +15,7 @@ import { IconButtonComponent } from '../../../../shared/components/icon-button/i
 
 import { ActionBoxComponent } from '../../../../shared/components/action-box/action-box.component'
 import { EmptyTableComponent } from '../../../../shared/components/empty-table/empty-table.component'
+import { StaticAction } from '../../../../shared/models/static-action'
 
 @Component({
   selector: 'alba-static-buttons-configuration-card',
@@ -26,8 +25,7 @@ import { EmptyTableComponent } from '../../../../shared/components/empty-table/e
 })
 export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestroy {
   public shelfConfiguration: ShelfConfiguration
-  public availableActions: Tv2Action[] = []
-  public selectedStaticActions: Tv2Action[] = []
+  public selectedStaticActions: StaticAction[] = []
 
   protected readonly IconSize = IconSize
   protected readonly Icon = Icon
@@ -36,7 +34,6 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
   private readonly destroySubject: Subject<void> = new Subject()
 
   constructor(
-    private readonly actionStateService: ActionStateService,
     private readonly dialogService: DialogService,
     private readonly notificationService: NotificationService,
     private readonly configurationService: ConfigurationService,
@@ -59,20 +56,13 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
       this.updateShelfConfiguration(shelfConfigurationUpdateEvent.shelfConfiguration)
       this.updateStaticActions()
     })
-    this.actionStateService
-      .subscribeToSystemActions()
-      .then(observable => {
-        observable.pipe(takeUntil(this.destroySubject)).subscribe(actions => (this.availableActions = actions as Tv2Action[]))
-        this.updateStaticActions()
-      })
-      .catch(error => this.logger.data(error).error('Error while listening to Action events'))
   }
 
   private updateStaticActions(): void {
     if (!this.shelfConfiguration) {
       return
     }
-    this.selectedStaticActions = this.availableActions.filter(action => this.shelfConfiguration.staticActionIds.includes(action.id))
+    this.selectedStaticActions = this.shelfConfiguration.staticActions
   }
 
   private updateShelfConfiguration(shelfConfiguration: ShelfConfiguration): void {
@@ -82,11 +72,11 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
   public openEditStaticButtons(): void {
     this.dialogService.openSidebarDialog(
       EditStaticButtonsDialogComponent,
-      (updatedSelectedStaticActions?: Tv2Action[]) => {
+      (updatedSelectedStaticActions?: StaticAction[]) => {
         if (!updatedSelectedStaticActions) {
           return
         }
-        this.shelfConfiguration.staticActionIds = updatedSelectedStaticActions.map(action => action.id)
+        this.shelfConfiguration.staticActions = updatedSelectedStaticActions
         this.selectedStaticActions = updatedSelectedStaticActions
         this.configurationService.updateShelfConfiguration(this.shelfConfiguration).subscribe()
         this.notificationService.createInfoNotification($localize`static-buttons-configuration.edit-configuration.success`)

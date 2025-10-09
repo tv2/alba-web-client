@@ -1,9 +1,10 @@
 import { PlayoutContentType } from '../../core/enums/playout-content-type'
+import { StaticAction } from './static-action'
 
 export interface ShelfConfiguration {
   id: string
   actionPanelConfigurations: ShelfActionPanelConfiguration[]
-  staticActionIds: string[]
+  staticActions: StaticAction[]
   shouldShowShelf: boolean
 }
 
