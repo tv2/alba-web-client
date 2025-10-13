@@ -1,12 +1,12 @@
 <alba-page i18n-pageTitle pageTitle="settings.shelf.page.title">
   @if (shelfConfiguration) {
-    <div class="sub-grouping">
+    <div class="page-content">
       <alba-shelf-action-panels-configuration [shelfConfiguration]="shelfConfiguration" />
 
-      <div>
+      <div class="sub-grouping">
         <alba-static-buttons-configuration-card />
 
-        <alba-card class="miscellaneous mt-5">
+        <alba-card>
           <ng-container cardHeader i18n> shelf-settings.misc.title </ng-container>
           <div>
             <span i18n>shelf-configuration.show-shelf.label</span>:

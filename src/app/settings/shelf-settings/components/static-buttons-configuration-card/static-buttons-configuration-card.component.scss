@@ -3,15 +3,13 @@
   flex-direction: row;
 
   .static-actions-display {
-    height: 600px;
     padding-bottom: 20px;
 
     overflow-y: scroll;
 
     .action-container {
-      display: grid;
-
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       margin-right: 5px;
     }
