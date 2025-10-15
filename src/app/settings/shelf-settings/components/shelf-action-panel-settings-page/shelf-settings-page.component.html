@@ -1,18 +1,20 @@
 <alba-page i18n-pageTitle pageTitle="settings.shelf.page.title">
   @if (shelfConfiguration) {
-    <alba-shelf-action-panels-configuration [shelfConfiguration]="shelfConfiguration" />
-    <div class="mt-5">
-      <alba-static-buttons-configuration-card />
-    </div>
-    <alba-card class="mt-5 pb-3">
-      <ng-container cardHeader i18n>
-        shelf-settings.misc.title
-      </ng-container>
-      <div>
-        <span i18n>shelf-configuration.show-shelf.label</span>:
-        <alba-slide-toggle [isChecked]="shelfConfiguration.shouldShowShelf" (click)="updateShouldShowShelf()" />
+    <div class="page-content">
+      <alba-shelf-action-panels-configuration [shelfConfiguration]="shelfConfiguration" />
+
+      <div class="sub-grouping">
+        <alba-static-buttons-configuration-card />
+
+        <alba-card>
+          <ng-container cardHeader i18n> shelf-settings.misc.title </ng-container>
+          <div>
+            <span i18n>shelf-configuration.show-shelf.label</span>:
+            <alba-slide-toggle [isChecked]="shelfConfiguration.shouldShowShelf" (click)="updateShouldShowShelf()" />
+          </div>
+        </alba-card>
       </div>
-    </alba-card>
+    </div>
   } @else {
     <alba-loading />
   }

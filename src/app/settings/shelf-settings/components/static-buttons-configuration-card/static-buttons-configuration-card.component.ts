@@ -70,9 +70,14 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
 
   private updateStaticActions(): void {
     if (!this.shelfConfiguration) {
+      this.selectedStaticActions = []
       return
     }
-    this.selectedStaticActions = this.availableActions.filter(action => this.shelfConfiguration.staticActionIds.includes(action.id))
+
+    this.selectedStaticActions = this.shelfConfiguration.staticActionIds.reduce((staticActions, staticActionId) => {
+      const staticAction: Tv2Action | undefined = this.availableActions.find(action => action.id == staticActionId)
+      return staticAction ? [...staticActions, staticAction] : staticActions
+    }, [] as Tv2Action[])
   }
 
   private updateShelfConfiguration(shelfConfiguration: ShelfConfiguration): void {

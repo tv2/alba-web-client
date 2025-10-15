@@ -6,6 +6,7 @@ div {
   text-overflow: ellipsis;
   font-size: 0.9rem;
   border-radius: 4px;
+  word-break: break-word;
   background: var(--background-color);
   color: var(--white-color);
 
