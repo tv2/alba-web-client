@@ -14,7 +14,7 @@ export class PanelInputIdValidator {
    * - The id can consist of UUIDs followed by a number all separated by ';' e.g. "e90f88f8-ddef-4ef9-a975-1bb0bcef3909;af5fedad-c743-41e7-8da6-353d521a38ba;21".
    * The id is not allowed to start with a semicolon.
    */
-  public static isPanelInputIdValid(): ValidatorFn {
+  public static validate(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const value = control.value
       if (typeof value !== 'string') {

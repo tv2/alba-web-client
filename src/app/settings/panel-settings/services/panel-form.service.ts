@@ -66,7 +66,7 @@ export class PanelFormService {
 
   private buildInputConfigurationFormGroup(id: string, inputConfiguration: Omit<PanelInputConfiguration, 'id'>): FormGroup {
     const formGroup: FormGroup = this.formBuilder.group({
-      id: this.formBuilder.control(id, [Validators.required, PanelInputIdValidator.isPanelInputIdValid()]),
+      id: this.formBuilder.control(id, [Validators.required, PanelInputIdValidator.validate()]),
       type: this.formBuilder.control(inputConfiguration.type, Validators.required),
     })
 
