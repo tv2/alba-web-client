@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core'
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { Rundown } from '../../../core/models/rundown'
 import { ActionService } from '../../../shared/abstractions/action.service'
@@ -6,10 +6,6 @@ import { Action } from '../../../shared/models/action'
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
-import { ConfigurationService } from '../../../shared/services/configuration.service'
-import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
-import { ShelfConfigurationUpdatedEvent } from '../../../core/models/configuration-event'
-import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { SubscriptionLike } from 'rxjs'
 import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.component'
@@ -20,20 +16,16 @@ import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.co
   styleUrls: ['./static-actions.component.scss'],
   imports: [Tv2ActionPanelComponent],
 })
-export class StaticActionsComponent implements OnInit, OnDestroy {
-  @Input()
-  public rundown: Rundown
-
-  @Input()
-  public centerActions: boolean = false
+export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
+  @Input() public rundown: Rundown
+  @Input() public centerActions: boolean = false
+  @Input() public shelfConfiguration?: ShelfConfiguration
 
   public staticActions: Tv2Action[] = []
 
-  private shelfConfiguration?: ShelfConfiguration
   private actions: Tv2Action[] = []
 
   private systemActionSubscription?: SubscriptionLike
-  private configurationEventSubscription?: EventSubscription
 
   private readonly logger: Logger
 
@@ -41,8 +33,6 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
     private readonly actionService: ActionService,
     private readonly actionStateService: ActionStateService,
     private readonly tv2ActionParser: Tv2ActionParser,
-    private readonly configurationService: ConfigurationService,
-    private readonly configurationEventObserver: ConfigurationEventObserver,
     logger: Logger
   ) {
     this.logger = logger.tag('StaticButtonsComponent')
@@ -59,16 +49,13 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
       )
       .then(subscription => (this.systemActionSubscription = subscription))
       .catch(error => this.logger.data(error).error('Error while listening to Action events'))
+  }
 
-    this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => {
-      this.shelfConfiguration = shelfConfiguration
+  public ngOnChanges(changes: SimpleChanges): void {
+    const shelfConfigurationChange: SimpleChange | undefined = changes['shelfConfiguration']
+    if (shelfConfigurationChange) {
       this.updateStaticActions()
-    })
-
-    this.configurationEventSubscription = this.configurationEventObserver.subscribeToShelfUpdated((event: ShelfConfigurationUpdatedEvent) => {
-      this.shelfConfiguration = event.shelfConfiguration
-      this.updateStaticActions()
-    })
+    }
   }
 
   private getValidTv2Actions(actions: Action[]): Tv2Action[] {
@@ -100,6 +87,5 @@ export class StaticActionsComponent implements OnInit, OnDestroy {
 
   public ngOnDestroy(): void {
     this.systemActionSubscription?.unsubscribe()
-    this.configurationEventSubscription?.unsubscribe()
   }
 }
