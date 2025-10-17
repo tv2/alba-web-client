@@ -5,7 +5,7 @@ import { PanelModel, PanelType, SkaarhojModel } from '../../models/panel-enums'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { PanelLayoutConfiguration } from '../../models/panel-layout-configuration'
 import { PanelLayoutConfigurationStateService } from '../../services/panel-layout-configuration-state.service'
-import { PanelTypeAndModelValidatorService } from '../../services/panel-type-and-model-validator.service'
+import { PanelTypeAndModelValidator } from '../../services/panel-type-and-model-validator.service'
 import { SelectComponent } from '../../../../shared/components/select/select.component'
 import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
 import { CheckboxComponent } from '../../../../shared/components/checkbox/checkbox.component'
@@ -43,7 +43,7 @@ export class EditPanelConfigurationComponent implements OnInit {
   constructor(
     private readonly formBuilder: NonNullableFormBuilder,
     private readonly panelLayoutConfigurationStateService: PanelLayoutConfigurationStateService,
-    private readonly panelTypeAndModelValidator: PanelTypeAndModelValidatorService
+    private readonly panelTypeAndModelValidator: PanelTypeAndModelValidator
   ) {}
 
   public ngOnInit(): void {

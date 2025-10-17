@@ -141,7 +141,7 @@ import { PanelInputModifierEventParser } from './app/settings/panel-settings/ser
 import { IngestEventObserver } from './app/settings/ingest-settings/services/ingest-event-observer.service'
 import { IngestEventParser } from './app/settings/ingest-settings/services/ingest-event-parser.service'
 import { provideRouter } from '@angular/router'
-import { PanelTypeAndModelValidatorService } from './app/settings/panel-settings/services/panel-type-and-model-validator.service'
+import { PanelTypeAndModelValidator } from './app/settings/panel-settings/services/panel-type-and-model-validator.service'
 import { PanelFormService } from './app/settings/panel-settings/services/panel-form.service'
 import { SkaarhojPanelService } from './app/settings/panel-settings/services/skaarhoj-panel.service'
 import { PanelInputConfigurationService } from './app/settings/panel-settings/services/panel-input-configuration.service'
@@ -255,7 +255,7 @@ bootstrapApplication(AppComponent, {
     PanelConfigurationStateService,
     PanelLayoutConfigurationStateService,
     PanelInputModifierStateService,
-    PanelTypeAndModelValidatorService,
+    PanelTypeAndModelValidator,
     PanelFormService,
     SkaarhojPanelService,
     PanelInputConfigurationService,
