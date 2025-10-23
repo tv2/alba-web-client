@@ -5,7 +5,7 @@ import { RundownClockComponent } from './components/rundown-clock/rundown-clock.
 
 export enum StandalonePaths {
   ACTION_SHELF = 'action-shelf',
-  RUNDOWN_CLOCK = 'rundown-clock/native', // TODO: Remove `/native` when we have upgraded to newer version of CasparCG.
+  RUNDOWN_CLOCK = 'rundown-clock',
 }
 
 const routes: Routes = [

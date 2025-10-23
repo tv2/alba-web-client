@@ -7,6 +7,16 @@ import { Rundown } from '../../../core/models/rundown'
 import { Subscription } from 'rxjs'
 import { Logger } from '../../../core/abstractions/logger.service'
 
+declare global {
+  interface Window {
+    update(): void
+    play(): void
+    next(): void
+    stop(): void
+    remove(): void
+  }
+}
+
 @Component({
   templateUrl: './rundown-clock.component.html',
   styleUrls: ['./rundown-clock.component.scss'],
@@ -23,6 +33,15 @@ export class RundownClockComponent implements OnInit, OnDestroy {
     logger: Logger
   ) {
     this.logger = logger.tag('RundownClockComponent')
+
+    function noop(): void {
+      return
+    }
+    window.update = noop
+    window.play = noop
+    window.next = noop
+    window.stop = noop
+    window.remove = noop
   }
 
   public ngOnInit(): void {
