@@ -1,8 +1,16 @@
 <div class="pt-2 pb-2">
-  <span *ngIf="label || helpText" class="mb-1">
-    <label *ngIf="label">{{ label }}<alba-required-mark *ngIf="isRequired" /></label>
-    <alba-icon-button *ngIf="helpText" [tooltip]="helpText" [icon]="Icon.CIRCLE_QUESTION" [iconSize]="IconSize.M" />
-  </span>
+  @if (label || helpText) {
+    <span class="mb-1">
+      @if (label) {
+        <label>{{ label }}@if (isRequired) {
+          <alba-required-mark />
+        }</label>
+      }
+      @if (helpText) {
+        <alba-icon-button [tooltip]="helpText" [icon]="Icon.CIRCLE_QUESTION" [iconSize]="IconSize.M" />
+      }
+    </span>
+  }
   <input
     [placeholder]="placeholder ?? label"
     type="text"
@@ -10,5 +18,7 @@
     (ngModelChange)="onChange($event)"
     (focusout)="markAsTouched()"
     [disabled]="isDisabled" />
-  <alba-error-message *ngIf="errorMessage">{{ errorMessage }}</alba-error-message>
+  @if (errorMessage) {
+    <alba-error-message>{{ errorMessage }}</alba-error-message>
+  }
 </div>

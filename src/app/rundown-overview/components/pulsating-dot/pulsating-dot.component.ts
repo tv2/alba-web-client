@@ -4,6 +4,7 @@ import { Component, Input } from '@angular/core'
   selector: 'alba-pulsating-dot',
   templateUrl: './pulsating-dot.component.html',
   styleUrls: ['./pulsating-dot.component.scss'],
+  standalone: true,
 })
 export class PulsatingDotComponent {
   @Input()

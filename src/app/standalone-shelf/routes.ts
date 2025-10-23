@@ -1,6 +1,5 @@
-import { RouterModule, Routes } from '@angular/router'
 import { StandaloneActionShelfComponent } from './components/standalone-action-shelf/standalone-action-shelf.component'
-import { NgModule } from '@angular/core'
+import { Routes } from '@angular/router'
 import { RundownClockComponent } from './components/rundown-clock/rundown-clock.component'
 
 export enum StandalonePaths {
@@ -8,7 +7,7 @@ export enum StandalonePaths {
   RUNDOWN_CLOCK = 'rundown-clock',
 }
 
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: StandalonePaths.ACTION_SHELF,
     component: StandaloneActionShelfComponent,
@@ -18,9 +17,3 @@ const routes: Routes = [
     component: RundownClockComponent,
   },
 ]
-
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
-})
-export class StandaloneRoutingModule {}

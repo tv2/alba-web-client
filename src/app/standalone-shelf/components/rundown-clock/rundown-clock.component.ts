@@ -6,6 +6,8 @@ import { RundownEventObserver } from '../../../core/services/rundown-event-obser
 import { Rundown } from '../../../core/models/rundown'
 import { Subscription } from 'rxjs'
 import { Logger } from '../../../core/abstractions/logger.service'
+import { OnAirRundownClockComponent } from '../on-air-rundown-clock/on-air-rundown-clock.component'
+import { OffAirRundownClockComponent } from '../off-air-rundown-clock/off-air-rundown-clock.component'
 
 declare global {
   interface Window {
@@ -20,6 +22,7 @@ declare global {
 @Component({
   templateUrl: './rundown-clock.component.html',
   styleUrls: ['./rundown-clock.component.scss'],
+  imports: [OnAirRundownClockComponent, OffAirRundownClockComponent],
 })
 export class RundownClockComponent implements OnInit, OnDestroy {
   protected onAirRundown?: Rundown

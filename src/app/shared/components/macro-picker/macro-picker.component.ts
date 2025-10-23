@@ -1,13 +1,17 @@
 import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
 import { MacroStateService } from '../../../core/services/macro-state.service'
-import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms'
+import { FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { Macro } from '../../models/macro'
 import { Subject, takeUntil } from 'rxjs'
+
+import { RequiredMarkComponent } from '../required-mark/required-mark.component'
+import { ErrorMessageComponent } from '../error-message/error-message.component'
 
 @Component({
   selector: 'alba-macro-picker',
   templateUrl: './macro-picker.component.html',
   styleUrls: ['./macro-picker.component.scss'],
+  imports: [RequiredMarkComponent, ReactiveFormsModule, ErrorMessageComponent],
 })
 export class MacroPickerComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public label: string

@@ -7,10 +7,14 @@ import { RundownStateService } from '../../../core/services/rundown-state.servic
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { Logger } from '../../../core/abstractions/logger.service'
 
+import { ActionPanelsComponent } from '../../../producer-shelf/components/action-panels/action-panels.component'
+import { StaticActionsComponent } from '../../../producer-shelf/components/static-buttons/static-actions.component'
+
 @Component({
   selector: 'alba-standalone-action-shelf',
   templateUrl: './standalone-action-shelf.component.html',
   styleUrls: ['./standalone-action-shelf.component.scss'],
+  imports: [ActionPanelsComponent, StaticActionsComponent],
 })
 export class StandaloneActionShelfComponent implements OnInit, OnDestroy {
   public rundown?: Rundown

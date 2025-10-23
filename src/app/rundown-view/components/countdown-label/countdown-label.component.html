@@ -1,2 +1,5 @@
-<ng-container *ngIf="showTimestamp; else showCountdown">{{ currentEpochTime + durationInMs | date: 'HH:mm:ss' }}</ng-container>
-<ng-template #showCountdown>{{ durationInMs | timer: 'HH?:mm:ss' }}</ng-template>
+@if (showTimestamp) {
+  {{ currentEpochTime + durationInMs | date: 'HH:mm:ss' }}
+} @else {
+  {{ durationInMs | timer: 'HH?:mm:ss' }}
+}

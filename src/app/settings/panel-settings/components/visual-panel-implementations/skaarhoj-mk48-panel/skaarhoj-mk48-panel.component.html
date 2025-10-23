@@ -1,30 +1,41 @@
 <div class="skaarhoj-panel">
-    <alba-row class="pt-1 pb-1 center" *ngFor="let topRow of skaarhojMk48.top">
-        <alba-panel-input
-                *ngFor="let input of topRow"
-                [panelInputConfiguration]="input"
-                (inputClicked)="markInputConfigurationAsSelected($event)"
-                [isSelected]="isPanelInputConfigurationSelected(input)"
-        />
-    </alba-row>
+  @for (topRow of skaarhojMk48.top; track $index) {
     <alba-row class="pt-1 pb-1 center">
-        <div class="skaarhoj-display-section ms-1 me-1" *ngFor="let displaySection of skaarhojMk48.displays">
-            <alba-row class="center" *ngFor="let displayRow of displaySection">
-                <alba-panel-input
-                        *ngFor="let display of displayRow"
-                        [panelInputConfiguration]="display"
-                        (inputClicked)="markInputConfigurationAsSelected($event)"
-                        [isSelected]="isPanelInputConfigurationSelected(display)"
-                />
-            </alba-row>
-        </div>
-    </alba-row>
-    <alba-row class="pt-1 pb-1 center" *ngFor="let bottomRow of skaarhojMk48.bottom">
+      @for (input of topRow; track input.id) {
         <alba-panel-input
-                *ngFor="let input of bottomRow"
-                [panelInputConfiguration]="input"
-                (inputClicked)="markInputConfigurationAsSelected($event)"
-                [isSelected]="isPanelInputConfigurationSelected(input)"
-        />
+          [panelInputConfiguration]="input"
+          (inputClicked)="markInputConfigurationAsSelected($event)"
+          [isSelected]="isPanelInputConfigurationSelected(input)"
+          />
+      }
     </alba-row>
+  }
+  <alba-row class="pt-1 pb-1 center">
+    @for (displaySection of skaarhojMk48.displays; track $index) {
+      <div class="skaarhoj-display-section ms-1 me-1">
+        @for (displayRow of displaySection; track $index) {
+          <alba-row class="center">
+            @for (display of displayRow; track display.id) {
+              <alba-panel-input
+                [panelInputConfiguration]="display"
+                (inputClicked)="markInputConfigurationAsSelected($event)"
+                [isSelected]="isPanelInputConfigurationSelected(display)"
+                />
+            }
+          </alba-row>
+        }
+      </div>
+    }
+  </alba-row>
+  @for (bottomRow of skaarhojMk48.bottom; track $index) {
+    <alba-row class="pt-1 pb-1 center">
+      @for (input of bottomRow; track input.id) {
+        <alba-panel-input
+          [panelInputConfiguration]="input"
+          (inputClicked)="markInputConfigurationAsSelected($event)"
+          [isSelected]="isPanelInputConfigurationSelected(input)"
+          />
+      }
+    </alba-row>
+  }
 </div>

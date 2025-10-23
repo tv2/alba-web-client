@@ -4,6 +4,7 @@ import { Component, HostBinding, HostListener } from '@angular/core'
   selector: 'alba-unfocused',
   templateUrl: './unfocused.component.html',
   styleUrls: ['./unfocused.component.scss'],
+  standalone: true,
 })
 export class UnfocusedComponent {
   public marginTop: number = window.innerHeight / 2

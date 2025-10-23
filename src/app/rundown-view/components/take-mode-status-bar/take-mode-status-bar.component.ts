@@ -7,6 +7,7 @@ import { TakeMode } from '../../../core/enums/take-mode'
   templateUrl: 'take-mode-status-bar.component.html',
   styleUrls: ['./take-mode-status-bar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
 })
 export class TakeModeStatusBarComponent {
   @Input() public rundown: Rundown

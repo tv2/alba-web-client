@@ -12,7 +12,7 @@ describe('SofieSettingsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [SofieSettingsComponent],
+      imports: [SofieSettingsComponent],
       providers: [
         { provide: ConfigurationService, useValue: instance(mock()) },
         { provide: DialogService, useValue: instance(mock()) },

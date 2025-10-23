@@ -12,11 +12,17 @@ import { ShelfConfigurationUpdatedEvent } from '../../../../core/models/configur
 import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
 import { ConfigurationEventObserver } from '../../../../core/services/configuration-event-observer'
 import { Subject, takeUntil } from 'rxjs'
+import { CardComponent } from '../../../../shared/components/card/card.component'
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
+
+import { ActionBoxComponent } from '../../../../shared/components/action-box/action-box.component'
+import { EmptyTableComponent } from '../../../../shared/components/empty-table/empty-table.component'
 
 @Component({
   selector: 'alba-static-buttons-configuration-card',
   templateUrl: './static-buttons-configuration-card.component.html',
   styleUrls: ['./static-buttons-configuration-card.component.scss'],
+  imports: [CardComponent, IconButtonComponent, ActionBoxComponent, EmptyTableComponent],
 })
 export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestroy {
   public shelfConfiguration: ShelfConfiguration
@@ -64,9 +70,14 @@ export class StaticButtonsConfigurationCardComponent implements OnInit, OnDestro
 
   private updateStaticActions(): void {
     if (!this.shelfConfiguration) {
+      this.selectedStaticActions = []
       return
     }
-    this.selectedStaticActions = this.availableActions.filter(action => this.shelfConfiguration.staticActionIds.includes(action.id))
+
+    this.selectedStaticActions = this.shelfConfiguration.staticActionIds.reduce((staticActions, staticActionId) => {
+      const staticAction: Tv2Action | undefined = this.availableActions.find(action => action.id == staticActionId)
+      return staticAction ? [...staticActions, staticAction] : staticActions
+    }, [] as Tv2Action[])
   }
 
   private updateShelfConfiguration(shelfConfiguration: ShelfConfiguration): void {

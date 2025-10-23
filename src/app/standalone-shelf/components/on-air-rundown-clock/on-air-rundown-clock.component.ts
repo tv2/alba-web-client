@@ -10,6 +10,10 @@ import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { Segment } from '../../../core/models/segment'
+import { DatePipe } from '@angular/common'
+import { SpacerComponent } from '../../../shared/components/spacer/spacer.component'
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
+import { PlayoutContentColorClassPipe } from '../../../shared/pipes/playout-content-color-class.pipe'
 
 const NON_BREAKING_SPACE: string = '\u00a0'
 
@@ -18,6 +22,7 @@ const NON_BREAKING_SPACE: string = '\u00a0'
   selector: 'alba-on-air-rundown-clock',
   templateUrl: './on-air-rundown-clock.component.html',
   styleUrls: ['./on-air-rundown-clock.component.scss'],
+  imports: [SpacerComponent, DatePipe, TimerPipe, PlayoutContentColorClassPipe],
 })
 export class OnAirRundownClockComponent implements OnInit {
   @Input()

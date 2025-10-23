@@ -2,6 +2,9 @@ import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { SelectOption } from '../../models/select-option'
 
+import { RequiredMarkComponent } from '../required-mark/required-mark.component'
+import { ErrorMessageComponent } from '../error-message/error-message.component'
+
 @Component({
   selector: 'alba-select',
   templateUrl: './select.component.html',
@@ -13,6 +16,7 @@ import { SelectOption } from '../../models/select-option'
       useExisting: SelectComponent,
     },
   ],
+  imports: [RequiredMarkComponent, ErrorMessageComponent],
 })
 export class SelectComponent<T> implements ControlValueAccessor {
   @Input() public options: SelectOption<T>[] = []

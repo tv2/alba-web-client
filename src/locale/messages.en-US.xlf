@@ -444,15 +444,15 @@
       </trans-unit>
       <trans-unit id="3407985762844707521" datatype="html">
         <source>static-buttons-configuration.card-header</source>
-        <target>Static Buttons</target>
+        <target>Static Actions</target>
       </trans-unit>
       <trans-unit id="6692919644654752745" datatype="html">
         <source>edit-static-buttons-dialog.header</source>
-        <target>Add or Remove Static Buttons</target>
+        <target>Add or Remove Static Actions</target>
       </trans-unit>
       <trans-unit id="5375689081015240470" datatype="html">
         <source>static-buttons-configuration.edit-configuration.success</source>
-        <target>Changed static buttons successfully!</target>
+        <target>Changed static actions successfully!</target>
       </trans-unit>
       <trans-unit id="4296700921833037953" datatype="html">
         <source>edit-static-buttons.remove-static-button.tooltip</source>

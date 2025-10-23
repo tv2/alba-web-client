@@ -4,7 +4,7 @@ import { Macro, OperationType } from '../models/macro'
 import { MacroParser } from '../abstractions/macro-parser.service'
 
 const actionOperationSchema = zod.object({
-  type: zod.nativeEnum(OperationType),
+  type: zod.enum(OperationType),
   delayNextOperationMs: zod.number(),
   actionId: zod.string(),
 })

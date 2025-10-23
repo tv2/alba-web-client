@@ -2,11 +2,13 @@ import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { NotificationService } from '../../services/notification.service'
 import { DialogService } from '../../services/dialog.service'
 import { DialogColorScheme, DialogSeverity } from '../confirmation-dialog/confirmation-dialog.component'
+import { ButtonComponent } from '../button/button.component'
 
 @Component({
   selector: 'alba-json-import-button',
   templateUrl: './json-import-button.component.html',
   styleUrls: ['./json-import-button.component.scss'],
+  imports: [ButtonComponent],
 })
 export class JsonImportButtonComponent<T> {
   @Input() public validator: (data: T) => boolean

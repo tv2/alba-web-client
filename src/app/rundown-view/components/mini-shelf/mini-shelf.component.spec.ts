@@ -248,7 +248,7 @@ async function configureTestBed(
   const mockedRundownEventObserver: RundownEventObserver = params.mockedRundownEventObserver ?? mock<RundownEventObserver>()
 
   await TestBed.configureTestingModule({
-    declarations: [MiniShelfComponent, TimerPipe, TooltipComponent, VideoHoverScrubComponent],
+    imports: [MiniShelfComponent, TimerPipe, TooltipComponent, VideoHoverScrubComponent],
     providers: [
       { provide: ConfigurationService, useValue: instance(mockedConfigurationService) },
       { provide: ActionStateService, useValue: instance(mockedActionStateService) },

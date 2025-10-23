@@ -3,10 +3,14 @@ import { PanelInputConfiguration } from '../../../models/panel-input-configurati
 import { SkaarhojMk48, SkaarhojPanelService } from '../../../services/skaarhoj-panel.service'
 import { PanelInputConfigurationService } from '../../../services/panel-input-configuration.service'
 
+import { RowComponent } from '../../../../../shared/components/row/row.component'
+import { PanelInputComponent } from '../panel-input/panel-input.component'
+
 @Component({
   selector: 'alba-skaarhoj-mk48-panel',
   templateUrl: './skaarhoj-mk48-panel.component.html',
   styleUrls: ['./skaarhoj-mk48-panel.component.scss'],
+  imports: [RowComponent, PanelInputComponent],
 })
 export class SkaarhojMk48PanelComponent implements OnInit, OnChanges {
   @Input()

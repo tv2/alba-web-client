@@ -9,7 +9,7 @@ describe('SegmentContextMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [SegmentContextMenuComponent],
+      imports: [SegmentContextMenuComponent],
       providers: [{ provide: RundownService, useValue: instance(mock<RundownService>()) }],
     }).compileComponents()
 

@@ -5,6 +5,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core'
   templateUrl: './alba-logo.component.html',
   styleUrls: ['./alba-logo.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [],
 })
 export class AlbaLogoComponent {
   @Input()

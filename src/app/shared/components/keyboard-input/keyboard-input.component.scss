@@ -24,6 +24,11 @@ label {
   font-weight: 300;
 }
 
+.label-container {
+  display: flex;
+  justify-content: space-between;
+}
+
 input {
   min-width: 250px;
   padding: 0.5rem 1rem;

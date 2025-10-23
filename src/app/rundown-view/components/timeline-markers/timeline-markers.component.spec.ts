@@ -3,8 +3,9 @@ import { TestBed } from '@angular/core/testing'
 import { TimelineMarkersComponent } from './timeline-markers.component'
 import { instance, mock } from '@typestrong/ts-mockito'
 import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
+import { TimelineMarkersRenderer } from '../../services/timeline-markers-renderer.service'
 
-describe('TimelineComponent', () => {
+describe('TimelineMarkersComponent', () => {
   it('should create', async () => {
     await configureTestBed()
     const fixture = TestBed.createComponent(TimelineMarkersComponent)
@@ -16,7 +17,7 @@ describe('TimelineComponent', () => {
 async function configureTestBed(): Promise<void> {
   const mockedTimerPipe: TimerPipe = mock<TimerPipe>()
   await TestBed.configureTestingModule({
-    declarations: [TimelineMarkersComponent],
-    providers: [{ provide: TimerPipe, useValue: instance(mockedTimerPipe) }],
+    imports: [TimelineMarkersComponent],
+    providers: [{ provide: TimelineMarkersRenderer, useValue: instance(mockedTimerPipe) }],
   }).compileComponents()
 }

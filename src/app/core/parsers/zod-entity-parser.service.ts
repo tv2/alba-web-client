@@ -60,14 +60,14 @@ export class ZodEntityParser implements EntityParser {
     takenOffAirTimestamp: zod.number(),
     isPlanned: zod.boolean(),
     createdFromActionId: zod.string().optional(),
-    lifespan: zod.nativeEnum(PieceLifespan),
+    lifespan: zod.enum(PieceLifespan),
     // TODO: Should this be less TV2 specific.
     metadata: zod.object({
       playoutContent: zod.object({
-        type: zod.nativeEnum(PlayoutContentType),
+        type: zod.enum(PlayoutContentType),
       }),
-      outputLayer: zod.nativeEnum(Tv2OutputLayer).optional(),
-      audioMode: zod.nativeEnum(Tv2AudioMode).optional(),
+      outputLayer: zod.enum(Tv2OutputLayer).optional(),
+      audioMode: zod.enum(Tv2AudioMode).optional(),
       sourceName: zod.string().optional(),
       graphicTemplateName: zod.string().optional(),
     }),
@@ -127,8 +127,8 @@ export class ZodEntityParser implements EntityParser {
   private readonly basicRundownParser = zod.object({
     id: zod.string().min(1),
     name: zod.string(),
-    mode: zod.nativeEnum(RundownMode),
-    takeMode: zod.nativeEnum(TakeMode),
+    mode: zod.enum(RundownMode),
+    takeMode: zod.enum(TakeMode),
     modifiedAt: zod.number(),
     timing: zod
       .object({
@@ -164,10 +164,10 @@ export class ZodEntityParser implements EntityParser {
     id: zod.string(),
     name: zod.string(),
     rank: zod.number(),
-    type: zod.nativeEnum(PartActionType).or(zod.nativeEnum(PieceActionType)),
+    type: zod.enum(PartActionType).or(zod.enum(PieceActionType)),
     metadata: zod.object({
       playoutContent: zod.object({
-        type: zod.nativeEnum(PlayoutContentType),
+        type: zod.enum(PlayoutContentType),
       }),
     }),
   })
@@ -188,7 +188,7 @@ export class ZodEntityParser implements EntityParser {
     id: zod.string(),
     title: zod.string(),
     message: zod.string(),
-    statusCode: zod.nativeEnum(StatusCode),
+    statusCode: zod.enum(StatusCode),
   })
 
   private readonly statusMessagesParser = this.statusMessageParser.array()

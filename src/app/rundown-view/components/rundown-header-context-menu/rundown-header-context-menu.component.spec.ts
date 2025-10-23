@@ -26,13 +26,12 @@ async function configureTestBed(
   const mockedRundownService = params.mockedRundownService ?? mock<RundownService>()
   const mockedDialogService = params.mockedDialogService ?? mock<DialogService>()
   await TestBed.configureTestingModule({
-    imports: [RouterModule.forRoot([])],
+    imports: [RouterModule.forRoot([]), RundownHeaderContextMenuComponent],
     providers: [
       { provide: RundownService, useValue: instance(mockedRundownService) },
       { provide: DialogService, useValue: instance(mockedDialogService) },
       { provide: DialogConfirmationService, useValue: instance(mock<DialogConfirmationService>()) },
     ],
-    declarations: [RundownHeaderContextMenuComponent],
   }).compileComponents()
   const fixture: ComponentFixture<RundownHeaderContextMenuComponent> = TestBed.createComponent(RundownHeaderContextMenuComponent)
   return fixture.componentInstance

@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core'
 
 @Pipe({
   name: 'minimum',
+  standalone: true,
 })
 export class MinimumPipe implements PipeTransform {
   public transform(value: number, ...values: number[]): number {

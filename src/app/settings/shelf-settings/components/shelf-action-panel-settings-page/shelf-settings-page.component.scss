@@ -1,0 +1,27 @@
+:host {
+  $breakpoint: 1700px;
+
+  .page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    @media (min-width: $breakpoint) {
+      flex-direction: row;
+    }
+
+    & > * {
+      flex: 1 1;
+    }
+
+    .sub-grouping {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+
+      @media (min-width: $breakpoint) {
+        flex: 0 0 400px;
+      }
+    }
+  }
+}

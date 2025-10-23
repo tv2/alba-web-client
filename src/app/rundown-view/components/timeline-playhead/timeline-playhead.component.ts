@@ -1,9 +1,12 @@
 import { Component, HostBinding, Input } from '@angular/core'
 
+import { TimerPipe } from '../../../shared/pipes/timer/timer.pipe'
+
 @Component({
   selector: 'alba-timeline-playhead',
   templateUrl: './timeline-playhead.component.html',
   styleUrls: ['./timeline-playhead.component.scss'],
+  imports: [TimerPipe],
 })
 export class TimelinePlayheadComponent {
   @Input()

@@ -13,10 +13,7 @@ export class PanelConfigurationEventParser {
       .object({
         type: zod.literal(PanelEventType.PANEL_CONFIGURATION_CREATED),
         timestamp: zod.number(),
-        panelConfiguration: zod
-          .object({})
-          .passthrough()
-          .transform(panelConfiguration => this.panelConfigurationParser.parsePanelConfiguration(panelConfiguration)),
+        panelConfiguration: zod.looseObject({}).transform(panelConfiguration => this.panelConfigurationParser.parsePanelConfiguration(panelConfiguration)),
       })
       .parse(event)
   }
@@ -26,10 +23,7 @@ export class PanelConfigurationEventParser {
       .object({
         type: zod.literal(PanelEventType.PANEL_CONFIGURATION_UPDATED),
         timestamp: zod.number(),
-        panelConfiguration: zod
-          .object({})
-          .passthrough()
-          .transform(panelConfiguration => this.panelConfigurationParser.parsePanelConfiguration(panelConfiguration)),
+        panelConfiguration: zod.looseObject({}).transform(panelConfiguration => this.panelConfigurationParser.parsePanelConfiguration(panelConfiguration)),
       })
       .parse(event)
   }

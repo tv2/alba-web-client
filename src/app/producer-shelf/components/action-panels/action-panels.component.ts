@@ -5,12 +5,9 @@ import { Logger } from '../../../core/abstractions/logger.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Action } from '../../../shared/models/action'
-import { ShelfConfigurationUpdatedEvent } from '../../../core/models/configuration-event'
 import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { ActionService } from '../../../shared/abstractions/action.service'
-import { ConfigurationService } from '../../../shared/services/configuration.service'
-import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
 import { RundownEventObserver } from '../../../core/services/rundown-event-observer.service'
 import { RundownService } from '../../../core/abstractions/rundown.service'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
@@ -20,6 +17,8 @@ import { Part } from '../../../core/models/part'
 import { Segment } from '../../../core/models/segment'
 import { RundownMode } from '../../../core/enums/rundown-mode'
 import { Piece } from '../../../core/models/piece'
+import { UpperCasePipe } from '@angular/common'
+import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.component'
 
 interface ActionPanel {
   name: string
@@ -32,9 +31,11 @@ const CHECK_ON_AIR_PIECES_INTERVAL_IN_MS: number = 200
   selector: 'alba-action-panels',
   templateUrl: './action-panels.component.html',
   styleUrls: ['./action-panels.component.scss'],
+  imports: [Tv2ActionPanelComponent, UpperCasePipe],
 })
 export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public rundown: Rundown
+  @Input() public shelfConfiguration?: ShelfConfiguration
 
   public resolvedActionPanels: ActionPanel[] = []
 
@@ -42,11 +43,9 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   protected actionIdsWithPiecesOnAir: string[] = []
   protected actionRankForOnAirPart?: number
 
-  private shelfConfiguration?: ShelfConfiguration
   private actions: Tv2Action[] = []
 
   private actionsSubscription?: EventSubscription
-  private configurationEventSubscription?: EventSubscription
   private rundownEvenSubscriptions: EventSubscription[] = []
 
   private readonly logger: Logger
@@ -55,8 +54,6 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     private readonly actionStateService: ActionStateService,
     private readonly tv2ActionParser: Tv2ActionParser,
     private readonly actionService: ActionService,
-    private readonly configurationService: ConfigurationService,
-    private readonly configurationEventObserver: ConfigurationEventObserver,
     private readonly rundownEventObserver: RundownEventObserver,
     private readonly rundownService: RundownService,
     private readonly actionRankService: ActionRankService,
@@ -77,16 +74,6 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
       this.rundownEventObserver.subscribeToRundownReset(() => (this.actionRankForOnAirPart = 0)),
     ]
     this.updateActionRankForOnAirPartFromRundownState()
-
-    this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => {
-      this.shelfConfiguration = shelfConfiguration
-      this.updateActionPanels()
-    })
-
-    this.configurationEventSubscription = this.configurationEventObserver.subscribeToShelfUpdated((event: ShelfConfigurationUpdatedEvent) => {
-      this.shelfConfiguration = event.shelfConfiguration
-      this.updateActionPanels()
-    })
 
     setInterval(() => this.updateActionPieceRelations(), CHECK_ON_AIR_PIECES_INTERVAL_IN_MS)
   }
@@ -207,6 +194,11 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
+    const shelfConfigurationChange: SimpleChange | undefined = changes['shelfConfiguration']
+    if (shelfConfigurationChange) {
+      this.updateActionPanels()
+    }
+
     const rundownChange: SimpleChange | undefined = changes['rundown']
     if (!rundownChange) {
       return
@@ -231,7 +223,6 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
 
   public ngOnDestroy(): void {
     this.actionsSubscription?.unsubscribe()
-    this.configurationEventSubscription?.unsubscribe()
     this.rundownEvenSubscriptions.forEach(subscription => subscription.unsubscribe())
   }
 }

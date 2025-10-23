@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core'
 import { Icon, IconSize } from '../../../shared/enums/icon'
+import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component'
 
 @Component({
   selector: 'alba-attention-banner',
   templateUrl: './attention-banner.component.html',
   styleUrls: ['./attention-banner.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [IconButtonComponent],
 })
 export class AttentionBannerComponent {
   protected readonly Icon = Icon

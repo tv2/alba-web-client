@@ -7,11 +7,10 @@
     }
   }
 
-  &.ng-valid {
-    &.ng-untouched {
-      alba-error-message {
-        display: none;
-      }
+  &.ng-valid,
+  &.ng-untouched {
+    alba-error-message {
+      display: none;
     }
   }
 }

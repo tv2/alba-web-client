@@ -31,7 +31,7 @@ async function configureTestBed(
   when(notificationService.subscribeToNotificationPanelIsOpen()).thenReturn(new Observable())
 
   await TestBed.configureTestingModule({
-    imports: [RouterModule.forRoot([])],
+    imports: [RouterModule.forRoot([]), RundownViewComponent],
     providers: [
       { provide: ActivatedRoute, useValue: instance(createMockOfActivatedRoute()) },
       { provide: RundownStateService, useValue: mockedRundownStateService },
@@ -42,7 +42,6 @@ async function configureTestBed(
       { provide: ConfigurationEventObserver, useValue: instance(mock<ConfigurationEventObserver>()) },
       { provide: Logger, useValue: createLogger() },
     ],
-    declarations: [RundownViewComponent],
   }).compileComponents()
 
   const fixture: ComponentFixture<RundownViewComponent> = TestBed.createComponent(RundownViewComponent)

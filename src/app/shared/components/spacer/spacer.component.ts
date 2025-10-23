@@ -5,5 +5,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core'
   template: '',
   styleUrls: ['./spacer.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
 })
 export class SpacerComponent {}

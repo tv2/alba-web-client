@@ -1,10 +1,13 @@
-import { AfterViewInit, Component, ElementRef, Input, OnDestroy } from '@angular/core'
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy } from '@angular/core'
 import { Segment } from '../../../core/models/segment'
+import { SegmentComponent } from '../segment/segment.component'
 
 @Component({
   selector: 'alba-sticky-segment',
   templateUrl: './sticky-segment.component.html',
   styleUrls: ['./sticky-segment.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SegmentComponent],
 })
 export class StickySegmentComponent implements AfterViewInit, OnDestroy {
   @Input()

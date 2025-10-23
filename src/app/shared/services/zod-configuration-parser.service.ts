@@ -23,7 +23,7 @@ export class ZodConfigurationParser extends ConfigurationParser {
     id: zod.string(),
     name: zod.string(),
     rank: zod.number(),
-    actionFilter: zod.nativeEnum(PlayoutContentType).array(),
+    actionFilter: zod.enum(PlayoutContentType).array(),
   })
 
   private readonly shelfConfigurationParser = zod.object({

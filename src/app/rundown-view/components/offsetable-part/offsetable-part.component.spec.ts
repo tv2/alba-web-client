@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing'
 
 import { OffsetablePartComponent } from './offsetable-part.component'
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { instance, mock, when } from '@typestrong/ts-mockito'
 import { Part } from '../../../core/models/part'
 import { RundownService } from '../../../core/abstractions/rundown.service'
@@ -33,8 +32,7 @@ function getMockedPart(): Part {
 
 async function configureTestBed(): Promise<void> {
   await TestBed.configureTestingModule({
-    declarations: [OffsetablePartComponent],
-    imports: [BrowserAnimationsModule],
+    imports: [OffsetablePartComponent],
     providers: [
       { provide: RundownService, useValue: instance(mock()) },
       { provide: PartEntityService, useValue: instance(mock()) },

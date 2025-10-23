@@ -7,7 +7,9 @@
   [albaTooltipTemplate]="pieceTooltip"
   (tooltipMetadataChange)="updatePositionInVideo($event)">
   <div class="label" [style.margin-left.px]="labelOffsetInPixels">
-    <span *ngIf="!piece.isSpanningSegment || isParentPartOnAir" #labelTextElement>{{ piece.name }}</span>
+    @if (!piece.isSpanningSegment || isParentPartOnAir) {
+      <span #labelTextElement>{{ piece.name }}</span>
+    }
   </div>
 </div>
 

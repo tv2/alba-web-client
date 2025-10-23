@@ -14,10 +14,7 @@ export class ZodMediaEventParserService implements MediaEventParser {
       .object({
         type: zod.literal(MediaEventType.MEDIA_CREATED),
         timestamp: zod.number(),
-        media: zod
-          .object({})
-          .passthrough()
-          .transform((media: unknown) => this.entityParser.parseMediaAsset(media)),
+        media: zod.looseObject({}).transform((media: unknown) => this.entityParser.parseMediaAsset(media)),
       })
       .parse(event)
   }
@@ -37,10 +34,7 @@ export class ZodMediaEventParserService implements MediaEventParser {
       .object({
         type: zod.literal(MediaEventType.MEDIA_UPDATED),
         timestamp: zod.number(),
-        media: zod
-          .object({})
-          .passthrough()
-          .transform((media: unknown) => this.entityParser.parseMediaAsset(media)),
+        media: zod.looseObject({}).transform((media: unknown) => this.entityParser.parseMediaAsset(media)),
       })
       .parse(event)
   }

@@ -4,5 +4,6 @@ import { Component } from '@angular/core'
   selector: 'alba-action-playhead',
   templateUrl: './action-playhead.component.html',
   styleUrls: ['./action-playhead.component.scss'],
+  standalone: true,
 })
 export class ActionPlayheadComponent {}

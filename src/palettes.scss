@@ -33,11 +33,11 @@ $alba-blue: (
     )
 );
 
-$alba-primary: mat.define-palette($alba-blue, 500);
-$alba-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
-$alba-danger: mat.define-palette(mat.$red-palette, 800);
+$alba-primary: mat.m2-define-palette($alba-blue, 500);
+$alba-accent: mat.m2-define-palette(mat.$m2-pink-palette, A200, A100, A400);
+$alba-danger: mat.m2-define-palette(mat.$m2-red-palette, 800);
 
-$alba-theme: mat.define-light-theme((
+$alba-theme: mat.m2-define-light-theme((
   color: (
     primary: $alba-primary,
     accent: $alba-accent,

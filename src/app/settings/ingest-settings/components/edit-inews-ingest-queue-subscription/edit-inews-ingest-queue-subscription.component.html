@@ -1,16 +1,16 @@
 <form [formGroup]="form" class="mb-3 container">
   <alba-text-input
-      [formControlName]="'queueId'"
+      formControlName="queueId"
       i18n-label label="edit-inews-ingest-queue-subscription.queue-id.label"
       i18n-placeholder placeholder="edit-inews-ingest-queue-subscription.queue-id.placeholder"
       [isRequired]="true"
   />
-  <alba-checkbox [formControlName]="'isDisabled'" />
+  <alba-checkbox formControlName="isDisabled" />
   <label class="p-2" i18n>edit-inews-ingest-queue-subscription.is-disabled.label</label>
 </form>
 
 <alba-button-group>
   <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
   <alba-spacer />
-  <alba-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</alba-button>
+  <alba-button (click)="save()" type="PRIMARY" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</alba-button>
 </alba-button-group>

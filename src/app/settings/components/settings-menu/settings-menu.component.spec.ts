@@ -10,8 +10,8 @@ describe('SettingsMenuComponent', () => {
 
 async function configureTestBed(): Promise<SettingsMenuComponent> {
   await TestBed.configureTestingModule({
+    imports: [SettingsMenuComponent],
     providers: [],
-    declarations: [SettingsMenuComponent],
   }).compileComponents()
 
   const fixture: ComponentFixture<SettingsMenuComponent> = TestBed.createComponent(SettingsMenuComponent)
