@@ -3,7 +3,7 @@ import { AbstractControl, FormArray, FormControl, FormGroup, NonNullableFormBuil
 import { PanelLayoutConfiguration } from '../models/panel-layout-configuration'
 import { KeyEvent, PanelCommand, PanelCommandType, PanelInputConfiguration, PanelInputType } from '../models/panel-input-configuration'
 import { Logger } from '../../../core/abstractions/logger.service'
-import { PanelInputIdValidator } from './panel-input-id-validator.service'
+import { PanelInputIdValidatorFactory } from './panel-input-id-validator.factory'
 
 interface AbstractControlWithId {
   id: string
@@ -66,7 +66,7 @@ export class PanelFormService {
 
   private buildInputConfigurationFormGroup(id: string, inputConfiguration: Omit<PanelInputConfiguration, 'id'>): FormGroup {
     const formGroup: FormGroup = this.formBuilder.group({
-      id: this.formBuilder.control(id, [Validators.required, PanelInputIdValidator.validate()]),
+      id: this.formBuilder.control(id, [Validators.required, PanelInputIdValidatorFactory.createAngularFormsValidator()]),
       type: this.formBuilder.control(inputConfiguration.type, Validators.required),
     })
 
