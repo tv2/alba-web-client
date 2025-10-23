@@ -37,7 +37,7 @@ export class Tv2KeyBindingEventService implements KeyBindingEventService {
       return
     }
     event.preventDefault()
-    const matchedKeyBindings: KeyBinding[] = this.keyBindings.filter(keyBinding => this.keyBindingMatcher.isMatching(keyBinding, this.keystrokes, KeyEventType.RELEASED))
+    const matchedKeyBindings: KeyBinding[] = this.keyBindings.filter(keyBinding => this.matchKeyBinding(keyBinding, this.keystrokes, KeyEventType.RELEASED))
     this.deregisterKeystroke(keyCode)
     if (matchedKeyBindings.length === 0) {
       return
@@ -68,11 +68,26 @@ export class Tv2KeyBindingEventService implements KeyBindingEventService {
     }
     const keyCode: string = event.code
     this.registerKeystroke(keyCode)
-    const matchedKeyBindings: KeyBinding[] = this.keyBindings.filter(keyBinding => this.keyBindingMatcher.isMatching(keyBinding, this.keystrokes, KeyEventType.PRESSED))
+    const matchedKeyBindings: KeyBinding[] = this.keyBindings.filter(keyBinding => this.matchKeyBinding(keyBinding, this.keystrokes, KeyEventType.PRESSED))
     if (matchedKeyBindings.length === 0) {
       return
     }
     matchedKeyBindings.forEach(keyBinding => keyBinding.onMatched())
+  }
+
+  private matchKeyBinding(keyBinding: KeyBinding, keystrokes: string[], keyEventType: KeyEventType): boolean {
+    return this.keyBindingMatcher.isMatching(this.getKeyBindingWithMappedKeysIfPresent(keyBinding), keystrokes, keyEventType)
+  }
+
+  private getKeyBindingWithMappedKeysIfPresent(keyBinding: KeyBinding): KeyBinding {
+    if (!keyBinding.mappedKeys || keyBinding.mappedKeys.length === 0) {
+      return keyBinding
+    }
+    return {
+      ...keyBinding,
+      keys: keyBinding.mappedKeys,
+      mappedKeys: undefined,
+    }
   }
 
   private registerKeystroke(keystroke: string): void {
