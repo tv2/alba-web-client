@@ -39,6 +39,7 @@ export class OnAirRundownClockComponent implements OnInit {
 
   protected onAirPartName: string = ''
   protected onAirPartPlayoutContentType: PlayoutContentType = PlayoutContentType.UNKNOWN
+  protected shouldShowPartCountdown: boolean = false
   protected isOnAirPartVoiceOver: boolean = false
 
   protected nextPartName: string = ''
@@ -92,6 +93,7 @@ export class OnAirRundownClockComponent implements OnInit {
       this.onAirPartName = ''
       this.onAirPartPlayoutContentType = PlayoutContentType.UNKNOWN
       this.isOnAirPartVoiceOver = false
+      this.shouldShowPartCountdown = false
       this.remainingDurationInMsForOnAirPart = 0
 
       this.remainingDurationInMsForOnAirSegment = 0
@@ -101,6 +103,9 @@ export class OnAirRundownClockComponent implements OnInit {
     this.onAirPartName = onAirPart.name
     this.onAirPartPlayoutContentType = this.getPlayoutContentTypeForPart(onAirPart)
     this.isOnAirPartVoiceOver = this.hasPartVoiceOverAudio(onAirPart)
+    this.shouldShowPartCountdown = onAirPart.pieces.some(
+      piece => piece.metadata !== undefined && [PlayoutContentType.VIDEO_CLIP, PlayoutContentType.VOICE_OVER].includes(piece.metadata.playoutContent.type)
+    )
     this.remainingDurationInMsForOnAirPart = rundownTimingContext.playedDurationInMsForOnAirPart - this.partEntityService.getExpectedDuration(onAirPart)
 
     const expectedDurationInMsForOnAirSegment: number = rundownTimingContext.expectedDurationsInMsForSegments[onAirPart.segmentId] ?? 0

@@ -129,6 +129,6 @@ export class RundownTimingService {
       return media.duration - timings.cutOffDurationInMs
     }
     const playedDurationInMs: number = Math.max(0, timings.currentEpochTime - timings.startEpochTimestamp)
-    return media?.duration - playedDurationInMs - timings.cutOffDurationInMs
+    return media.duration - playedDurationInMs - timings.cutOffDurationInMs
   }
 }
