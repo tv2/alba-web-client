@@ -50,8 +50,11 @@
 
     <div class="box filled bordered">
       <div class="label" i18n>rundown-clock.active-part-count-down.label</div>
-      <div class="value" *ngIf="shouldShowPartCountdown" [class.overtime]="remainingDurationInMsForOnAirPart > 0">{{ remainingDurationInMsForOnAirPart | timer: '#+HH?:mm:ss' }}</div>
-      <div class="value" *ngIf="!shouldShowPartCountdown">&nbsp;</div>
+      @if (shouldShowPartCountdown) {
+        <div class="value" [class.overtime]="remainingDurationInMsForOnAirPart > 0">{{ remainingDurationInMsForOnAirPart | timer: '#+HH?:mm:ss' }}</div>
+      } @else {
+        <div class="value">&nbsp;</div>
+      }
     </div>
 
     <div class="box filled" [class]="nextPartPlayoutContentType | playoutContentColorClass" [class.voice-over]="isNextPartVoiceOver">
