@@ -6,10 +6,14 @@ import { Media } from '../../../../shared/services/media'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { PlayoutContentType } from '../../../../core/enums/playout-content-type'
 
+import { VideoHoverScrubComponent } from '../../../../shared/components/video-hover-scrub/video-hover-scrub.component'
+import { AttentionBannerComponent } from '../../attention-banner/attention-banner.component'
+
 @Component({
   selector: 'alba-piece-tooltip',
   templateUrl: './piece-tooltip.component.html',
   styleUrls: ['./piece-tooltip.component.scss'],
+  imports: [VideoHoverScrubComponent, AttentionBannerComponent],
 })
 export class PieceTooltipComponent implements OnChanges {
   protected readonly Icon = Icon

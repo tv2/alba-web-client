@@ -5,12 +5,20 @@ import { Tv2PieceGroupService } from '../../services/tv2-piece-group.service'
 import { Piece } from '../../../core/models/piece'
 import { Tv2OutputLayer } from '../../../core/models/tv2-output-layer'
 import { TimeService } from '../../../core/abstractions/time-service'
+import { TooltipDirective } from '../../../shared/directives/tooltip.directive'
+import { CdkContextMenuTrigger } from '@angular/cdk/menu'
+
+import { OffsetablePieceComponent } from '../offsetable-piece/offsetable-piece.component'
+import { TimelineFlagComponent } from '../timeline-flag/timeline-flag.component'
+import { PartContextMenuComponent } from '../part-context-menu/part-context-menu.component'
+import { InvalidPartTooltipComponent } from '../rundown-tooltips/invalid-part-tooltip/invalid-part-tooltip.component'
 
 @Component({
   selector: 'alba-offsetable-part',
   templateUrl: './offsetable-part.component.html',
   styleUrls: ['./offsetable-part.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TooltipDirective, CdkContextMenuTrigger, OffsetablePieceComponent, TimelineFlagComponent, PartContextMenuComponent, InvalidPartTooltipComponent],
 })
 export class OffsetablePartComponent implements OnChanges {
   @Input()

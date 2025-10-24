@@ -19,7 +19,7 @@ describe('VirtualKeyboardComponent', () => {
     const mockedPhysicalKeyboardLayoutService: PhysicalKeyboardLayoutService = createMockOfPhysicalKeyboardLayoutService()
 
     await TestBed.configureTestingModule({
-      declarations: [VirtualKeyboardComponent],
+      imports: [VirtualKeyboardComponent],
       providers: [
         { provide: KeyBindingMatcher, useValue: instance(mock<KeyBindingMatcher>()) },
         { provide: KeyAliasService, useValue: instance(mock<KeyAliasService>()) },

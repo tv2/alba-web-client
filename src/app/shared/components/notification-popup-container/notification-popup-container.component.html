@@ -1,7 +1,9 @@
-<alba-notification-card
-  *ngFor="let notificationContext of notificationContexts"
-  @notification
-  [notification]="notificationContext.notification"
-  [isRemovable]="true"
-  [onRemoveCallback]="removeNotification"
-/>
+@for (notificationContext of notificationContexts; track notificationContext.notification.id) {
+  <alba-notification-card
+    [notification]="notificationContext.notification"
+    [isRemovable]="true"
+    [onRemoveCallback]="removeNotification"
+    animate.enter="slide-in-from-right"
+    animate.leave="collapse"
+    />
+}

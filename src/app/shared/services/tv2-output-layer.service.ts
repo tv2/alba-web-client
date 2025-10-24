@@ -4,7 +4,7 @@ import { Tv2OutputLayer } from '../../core/models/tv2-output-layer'
 import { Piece, PieceMetadata } from '../../core/models/piece'
 
 export class Tv2OutputLayerService {
-  public getOutputLayersForParts(parts: Readonly<Part[]>): Set<Tv2OutputLayer> {
+  public getOutputLayersForParts(parts: readonly Part[]): Set<Tv2OutputLayer> {
     const pieces: Piece[] = parts.flatMap(part => part.pieces)
     const outputLayersWithDuplicates: Tv2OutputLayer[] = pieces
       .map(piece => (piece.metadata as PieceMetadata).outputLayer)

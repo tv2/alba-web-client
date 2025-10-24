@@ -4,5 +4,6 @@ import { Component } from '@angular/core'
   selector: 'alba-required-mark',
   templateUrl: './required-mark.component.html',
   styleUrls: ['./required-mark.component.scss'],
+  standalone: true,
 })
 export class RequiredMarkComponent {}

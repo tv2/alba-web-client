@@ -1,7 +1,18 @@
-<ng-container [ngSwitch]="panelInputConfiguration.type">
-    <alba-panel-button-input *ngSwitchCase="PanelInputType.BUTTON" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-    <alba-panel-display-input *ngSwitchCase="PanelInputType.DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-    <alba-panel-led-display *ngSwitchCase="PanelInputType.LED_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-    <alba-panel-button-with-display *ngSwitchCase="PanelInputType.BUTTON_WITH_DISPLAY" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-    <alba-panel-t-bar-input *ngSwitchCase="PanelInputType.FADER" [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
-</ng-container>
+
+@switch (panelInputConfiguration.type) {
+  @case (PanelInputType.BUTTON) {
+    <alba-panel-button-input [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+  }
+  @case (PanelInputType.DISPLAY) {
+    <alba-panel-display-input [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+  }
+  @case (PanelInputType.LED_DISPLAY) {
+    <alba-panel-led-display [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+  }
+  @case (PanelInputType.BUTTON_WITH_DISPLAY) {
+    <alba-panel-button-with-display [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+  }
+  @case (PanelInputType.FADER) {
+    <alba-panel-t-bar-input [panelInputConfiguration]="panelInputConfiguration" [isSelected]="isSelected" />
+  }
+}

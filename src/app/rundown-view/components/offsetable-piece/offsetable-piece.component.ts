@@ -1,11 +1,13 @@
-import { Component, ElementRef, HostBinding, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostBinding, Input, OnChanges, OnDestroy, SimpleChange, SimpleChanges, ViewChild } from '@angular/core'
 import { Subscription } from 'rxjs'
 import { Tv2AudioMode } from '../../../core/enums/tv2-audio-mode'
 import { Piece, PieceMetadata } from '../../../core/models/piece'
-import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
+import { TooltipMetadata, TooltipDirective } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { PieceEntityService } from '../../../core/services/models/piece-entity.service'
+import { NgClass } from '@angular/common'
+import { PieceTooltipComponent } from '../rundown-tooltips/piece-tooltip/piece-tooltip.component'
 
 const LABEL_TEXT_INSET_IN_PIXELS: number = 14
 type AugmentedPiece = Piece & {
@@ -16,6 +18,8 @@ type AugmentedPiece = Piece & {
   selector: 'alba-offsetable-piece',
   templateUrl: './offsetable-piece.component.html',
   styleUrls: ['./offsetable-piece.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TooltipDirective, NgClass, PieceTooltipComponent],
 })
 export class OffsetablePieceComponent implements OnChanges, OnDestroy {
   @Input()
@@ -50,7 +54,8 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
 
   constructor(
     private readonly pieceEntityService: PieceEntityService,
-    private readonly mediaStateService: MediaStateService
+    private readonly mediaStateService: MediaStateService,
+    private readonly changeDetectorRef: ChangeDetectorRef
   ) {}
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -159,6 +164,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
       return
     }
     this.media = media
+    this.changeDetectorRef.detectChanges()
   }
 
   public ngOnDestroy(): void {

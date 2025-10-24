@@ -5,35 +5,39 @@
         {{panelLayoutConfiguration.type}} - {{panelLayoutConfiguration.model}}
       </span>
       <span class="ps-3 pe-1" i18n>edit-panel-layout-configuration.name.label</span>
-      <alba-text-input [formControlName]="'name'" [placeholder]="'Name'" [isRequired]="true"/>
+      <alba-text-input formControlName="name" placeholder="Name" [isRequired]="true"/>
       <alba-spacer />
       <span class="ps-3 pe-1" i18n>edit-panel-layout-configuration.modifier-select.label</span>
       <alba-multi-select
-          i18n-placeholder placeholder="edit-panel-layout-configuration.modifier-select.placeholder"
-          [options]="modifierOptions"
-          (onChange)="updateSelectedModifierIds($event)"
-      />
+        i18n-placeholder placeholder="edit-panel-layout-configuration.modifier-select.placeholder"
+        [options]="modifierOptions"
+        (onChange)="updateSelectedModifierIds($event)"
+        />
     </alba-row>
-    <ng-container [ngSwitch]="panelLayoutConfiguration.type">
-      <ng-container *ngSwitchCase="PanelType.SKAARHOJ" [ngSwitch]="panelLayoutConfiguration.model">
-        <alba-skaarhoj-mk48-panel
-            *ngSwitchCase="SkaarhojModel.MK48"
-            [panelInputConfigurations]="getPanelInputConfigurations()"
-            [activeModifierIds]="selectedModifierIds"
-            (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
-        />
-        <alba-skaarhoj-mkt1a-panel
-            *ngSwitchCase="SkaarhojModel.MKT1A"
-            [panelInputConfigurations]="getPanelInputConfigurations()"
-            [activeModifierIds]="selectedModifierIds"
-            (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
-        />
-      </ng-container>
-    </ng-container>
+    @switch (panelLayoutConfiguration.type) {
+      @case (PanelType.SKAARHOJ) {
+        @switch (panelLayoutConfiguration.model) {
+          @case (SkaarhojModel.MK48) {
+            <alba-skaarhoj-mk48-panel
+              [panelInputConfigurations]="getPanelInputConfigurations()"
+              [activeModifierIds]="selectedModifierIds"
+              (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
+              />
+          }
+          @case (SkaarhojModel.MKT1A) {
+            <alba-skaarhoj-mkt1a-panel
+              [panelInputConfigurations]="getPanelInputConfigurations()"
+              [activeModifierIds]="selectedModifierIds"
+              (panelInputConfigurationClicked)="updateSelectedPanelInputConfigurationForm($event)"
+              />
+          }
+        }
+      }
+    }
     <alba-button-group class="mt-3">
       <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
       <alba-spacer />
-      <alba-button (click)="save()" [type]="'PRIMARY'" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</alba-button>
+      <alba-button (click)="save()" type="PRIMARY" [isDisabled]="!form.valid" [tooltip]="saveButtonTooltip" i18n>common.save</alba-button>
     </alba-button-group>
   </div>
   <alba-panel-input-configuration-section [panelInputConfigurationForm]="selectedPanelInputFormGroup" [parentForm]="form" />

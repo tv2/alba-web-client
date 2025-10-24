@@ -1,6 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef, OnDestroy } from '@angular/core'
 import { KeyBinding } from 'src/app/keyboard/value-objects/key-binding'
-import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { FormControl, FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
 import { KeyEventType } from '../../../../keyboard/value-objects/key-event-type'
 import { Tv2PartAction } from '../../../../shared/models/tv2-action'
 import { SelectOption } from '../../../../shared/models/select-option'
@@ -8,6 +8,19 @@ import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { TriggerType } from '../../../../shared/enums/trigger-type'
 import { ActionKeyboardMapping, KeyboardMapping, KeyboardMappingType, MacroKeyboardMapping } from '../../model/keyboard-mapping'
 import { Macro } from '../../../../shared/models/macro'
+import { RowComponent } from '../../../../shared/components/row/row.component'
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
+
+import { KeyboardInputComponent } from '../../../../shared/components/keyboard-input/keyboard-input.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { VirtualKeyboardComponent } from '../../../../keyboard/components/virtual-keyboard/virtual-keyboard.component'
+import { ColorPickerComponent } from '../../../../shared/components/color-picker/color-picker.component'
+import { SelectComponent } from '../../../../shared/components/select/select.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { ActionPickerComponent } from '../../../../shared/components/action-picker/action-picker.component'
+import { MacroPickerComponent } from '../../../../shared/components/macro-picker/macro-picker.component'
 
 const KEYBOARD_ACTION_CONTROL_ID: string = 'actionId'
 const KEYBOARD_ACTION_ARGUMENTS_CONTROL_ID: string = 'actionArguments'
@@ -26,12 +39,30 @@ export interface EditKeyboardMappingResponse {
   selector: 'alba-edit-keyboard-mapping',
   templateUrl: './edit-keyboard-mapping.component.html',
   styleUrls: ['./edit-keyboard-mapping.component.scss'],
+  imports: [
+    RowComponent,
+    ReactiveFormsModule,
+    TextInputComponent,
+    IconButtonComponent,
+    KeyboardInputComponent,
+    SpacerComponent,
+    VirtualKeyboardComponent,
+    ColorPickerComponent,
+    SelectComponent,
+    ButtonGroupComponent,
+    ButtonComponent,
+    ActionPickerComponent,
+    MacroPickerComponent,
+  ],
 })
-export class EditKeyboardMappingComponent implements OnInit {
+export class EditKeyboardMappingComponent implements OnInit, OnDestroy {
   @Input() public keyboardMapping?: KeyboardMapping
 
   @Output() public onSave: EventEmitter<EditKeyboardMappingResponse> = new EventEmitter()
   @Output() public onCancel: EventEmitter<void> = new EventEmitter()
+
+  @ViewChild('albaVirtualKeyboard', { static: false, read: ElementRef })
+  private readonly floatingKeyboardElement?: ElementRef<HTMLElement>
 
   public isKeyboardVisible: boolean = false
   protected readonly Icon = Icon
@@ -47,6 +78,8 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   protected keyboardMappingTypeBeingSelected: KeyboardMappingType = KeyboardMappingType.ACTION
   protected readonly KeyboardMappingType = KeyboardMappingType
+
+  private clickOutsideListener?: (event: Event) => void
 
   constructor(private readonly formBuilder: NonNullableFormBuilder) {}
 
@@ -110,8 +143,33 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public toggleKeyboardVisibility(): void {
     this.isKeyboardVisible = !this.isKeyboardVisible
+    if (this.isKeyboardVisible) {
+      this.addClickOutsideListener()
+    } else {
+      this.removeClickOutsideListener()
+    }
   }
 
+  private addClickOutsideListener(): void {
+    this.removeClickOutsideListener()
+    this.clickOutsideListener = (event: Event): void => this.handleClickOutside(event)
+    document.addEventListener('click', this.clickOutsideListener)
+  }
+
+  private removeClickOutsideListener(): void {
+    if (this.clickOutsideListener) {
+      document.removeEventListener('click', this.clickOutsideListener)
+      this.clickOutsideListener = undefined
+    }
+  }
+
+  private handleClickOutside(event: Event): void {
+    const target = event.target as Node
+    if (this.floatingKeyboardElement && !this.floatingKeyboardElement.nativeElement.contains(target)) {
+      this.isKeyboardVisible = false
+      this.removeClickOutsideListener()
+    }
+  }
   public updateKeys($keys: string[]): void {
     const currentValue: string[] = this.triggerDataForm.get('keys')?.value ?? []
 
@@ -225,5 +283,9 @@ export class EditKeyboardMappingComponent implements OnInit {
 
   public getMacroIdFormControl(): FormControl {
     return this.triggerForm.get(KEYBOARD_MACRO_CONTROL_ID) as FormControl
+  }
+
+  public ngOnDestroy(): void {
+    this.removeClickOutsideListener()
   }
 }

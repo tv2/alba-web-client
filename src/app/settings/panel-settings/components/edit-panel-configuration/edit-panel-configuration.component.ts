@@ -1,17 +1,24 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
-import { FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms'
+import { FormGroup, NonNullableFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
 import { PanelConfiguration } from '../../models/panel-configuration'
 import { PanelModel, PanelType, SkaarhojModel } from '../../models/panel-enums'
 import { SelectOption } from '../../../../shared/models/select-option'
 import { PanelLayoutConfiguration } from '../../models/panel-layout-configuration'
 import { PanelLayoutConfigurationStateService } from '../../services/panel-layout-configuration-state.service'
-import { PanelTypeAndModelValidatorService } from '../../services/panel-type-and-model-validator.service'
+import { PanelTypeAndModelValidator } from '../../services/panel-type-and-model-validator.service'
+import { SelectComponent } from '../../../../shared/components/select/select.component'
+import { TextInputComponent } from '../../../../shared/components/text-input/text-input.component'
+import { CheckboxComponent } from '../../../../shared/components/checkbox/checkbox.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
 
 const PANEL_GROUP_ID: string = 'DEFAULT_PANEL_GROUP_ID'
 
 @Component({
   selector: 'alba-edit-panel-configuration',
   templateUrl: './edit-panel-configuration.component.html',
+  imports: [ReactiveFormsModule, SelectComponent, TextInputComponent, CheckboxComponent, ButtonGroupComponent, ButtonComponent, SpacerComponent],
 })
 export class EditPanelConfigurationComponent implements OnInit {
   @Input() public panelConfiguration?: PanelConfiguration
@@ -36,7 +43,7 @@ export class EditPanelConfigurationComponent implements OnInit {
   constructor(
     private readonly formBuilder: NonNullableFormBuilder,
     private readonly panelLayoutConfigurationStateService: PanelLayoutConfigurationStateService,
-    private readonly panelTypeAndModelValidator: PanelTypeAndModelValidatorService
+    private readonly panelTypeAndModelValidator: PanelTypeAndModelValidator
   ) {}
 
   public ngOnInit(): void {

@@ -5,6 +5,7 @@ import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular
   templateUrl: './timeline-flag.component.html',
   styleUrls: ['./timeline-flag.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
 })
 export class TimelineFlagComponent {
   @Input()

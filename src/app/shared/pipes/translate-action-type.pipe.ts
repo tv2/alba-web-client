@@ -3,6 +3,7 @@ import { PlayoutContentType } from '../../core/enums/playout-content-type'
 
 @Pipe({
   name: 'translatePlayoutContentType',
+  standalone: true,
 })
 export class TranslatePlayoutContentTypePipe implements PipeTransform {
   public transform(value: PlayoutContentType): string {

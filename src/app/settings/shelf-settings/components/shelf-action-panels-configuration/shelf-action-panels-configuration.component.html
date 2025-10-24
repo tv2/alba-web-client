@@ -1,25 +1,27 @@
 <alba-card>
   <ng-container cardHeader>
     <span class="pe-2" i18n>settings.shelf.action-panels.title</span>
-    <alba-text-input class="me-2" [placeholder]="'Search'" [(value)]="actionPanelNameSearchQuery" />
-    <alba-multi-select [placeholder]="'Filters'" [options]="actionContentMultiSelectOptions" (onChange)="updateActionContentQuery($event)" />
+    <alba-text-input class="me-2" placeholder="Search" [(value)]="actionPanelNameSearchQuery" />
+    <alba-multi-select placeholder="Filters" [options]="actionContentMultiSelectOptions" (onChange)="updateActionContentQuery($event)" />
     <alba-spacer />
     <alba-button-group>
       <alba-button (click)="openCreateActionPanel()" i18n>global.create.label</alba-button>
       <alba-json-export-button [data]="shelfConfiguration" [fileName]="shelfConfigurationFileName" />
       <alba-json-import-button (onUpload)="shelfConfigurationUploaded($event)" [validator]="validateShelfConfiguration.bind(this)" />
-      <alba-button *ngIf="selectedActionPanels.size > 0" [type]="'DANGER'" (click)="deleteSelectedActionPanels()" i18n>global.delete-selected.label</alba-button>
+      @if (selectedActionPanels.size > 0) {
+        <alba-button type="DANGER" (click)="deleteSelectedActionPanels()" i18n>global.delete-selected.label</alba-button>
+      }
     </alba-button-group>
   </ng-container>
 
   <alba-table
-      [entities]="shelfConfiguration.actionPanelConfigurations"
-      [headers]="headers"
-      [rowTemplate]="tableRowTemplate"
-      [shouldShowRowCallback]="doesActionPanelMatchSearchFilter.bind(this)"
-      [showCheckboxes]="true"
-      [(selectedEntities)]="selectedActionPanels"
-  >
+    [entities]="shelfConfiguration.actionPanelConfigurations"
+    [headers]="headers"
+    [rowTemplate]="tableRowTemplate"
+    [shouldShowRowCallback]="doesActionPanelMatchSearchFilter.bind(this)"
+    [showCheckboxes]="true"
+    [(selectedEntities)]="selectedActionPanels"
+    >
     <ng-template #tableRowTemplate let-actionPanel="tableRowData">
       <td>
         {{ actionPanel.name }}
@@ -29,16 +31,18 @@
       </td>
       <td >
         <div class="action-filters">
-          <alba-rounded-box *ngFor="let filter of actionPanel.actionFilter" [class]="filter | playoutContentColorClass">
-            {{ filter | translatePlayoutContentType }}
-          </alba-rounded-box>
+          @for (filter of actionPanel.actionFilter; track filter) {
+            <alba-rounded-box [class]="filter | playoutContentColorClass">
+              {{ filter | translatePlayoutContentType }}
+            </alba-rounded-box>
+          }
         </div>
       </td>
       <td class="text-right">
         <alba-button-group>
-          <alba-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" [tooltip]="'Edit Action Panel'" (click)="openEditActionPanel(actionPanel)" />
-          <alba-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.M" [tooltip]="'Copy Action Panel'" (click)="duplicateActionPanel(actionPanel)" />
-          <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" [tooltip]="'Delete Action Panel'" (click)="deleteActionPanel(actionPanel)" />
+          <alba-icon-button [icon]="Icon.PEN" [iconSize]="IconSize.M" tooltip="Edit Action Panel" (click)="openEditActionPanel(actionPanel)" />
+          <alba-icon-button [icon]="Icon.TWO_SHEETS_COPY" [iconSize]="IconSize.M" tooltip="Copy Action Panel" (click)="duplicateActionPanel(actionPanel)" />
+          <alba-icon-button [icon]="Icon.TRASH_CAN" [iconSize]="IconSize.M" tooltip="Delete Action Panel" (click)="deleteActionPanel(actionPanel)" />
         </alba-button-group>
       </td>
     </ng-template>

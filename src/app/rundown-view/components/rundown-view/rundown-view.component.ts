@@ -14,10 +14,33 @@ import { ConfigurationEventObserver } from '../../../core/services/configuration
 import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 
+import { ButtonComponent } from '../../../shared/components/button/button.component'
+import { UnfocusedComponent } from '../unfocused/unfocused.component'
+import { RundownHeaderComponent } from '../rundown-header/rundown-header.component'
+import { OnAirDetailsPanelComponent } from '../on-air-details-panel/on-air-details-panel.component'
+import { TakeModeStatusBarComponent } from '../take-mode-status-bar/take-mode-status-bar.component'
+import { NotificationPopupContainerComponent } from '../../../shared/components/notification-popup-container/notification-popup-container.component'
+import { RundownComponent } from '../rundown/rundown.component'
+import { NotificationPanelComponent } from '../../../shared/components/notification-panel/notification-panel.component'
+import { DraggableShelfComponent } from '../../../shared/components/draggable-shelf/draggable-shelf.component'
+import { ProducerShelfComponent } from '../../../producer-shelf/components/producer-shelf/producer-shelf.component'
+
 @Component({
   selector: 'alba-rundown-view',
   templateUrl: './rundown-view.component.html',
   styleUrls: ['./rundown-view.component.scss'],
+  imports: [
+    ButtonComponent,
+    UnfocusedComponent,
+    RundownHeaderComponent,
+    OnAirDetailsPanelComponent,
+    TakeModeStatusBarComponent,
+    NotificationPopupContainerComponent,
+    RundownComponent,
+    NotificationPanelComponent,
+    DraggableShelfComponent,
+    ProducerShelfComponent,
+  ],
 })
 export class RundownViewComponent implements OnInit, OnDestroy {
   public rundown?: Rundown

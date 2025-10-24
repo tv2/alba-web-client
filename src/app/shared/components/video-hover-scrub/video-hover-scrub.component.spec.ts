@@ -13,7 +13,7 @@ describe('VideoHoverScrubComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [VideoHoverScrubComponent, TimerPipe],
+      imports: [VideoHoverScrubComponent, TimerPipe],
       providers: [{ provide: ConfigurationService, useValue: mockedConfigurationService }],
     }).compileComponents()
 

@@ -34,7 +34,9 @@
 
       <div class="box filled large bordered">
         <div class="label" i18n>rundown-clock.media-count-down.label</div>
-        <div class="value" *ngIf="negatedRemainingDurationInMsForActiveMedia !== undefined" [class.overtime]="negatedRemainingDurationInMsForActiveMedia > 0">{{ negatedRemainingDurationInMsForActiveMedia | timer: '#+HH?:mm:ss' }}</div>
+        @if (negatedRemainingDurationInMsForActiveMedia !== undefined) {
+          <div class="value" [class.overtime]="negatedRemainingDurationInMsForActiveMedia > 0">{{ negatedRemainingDurationInMsForActiveMedia | timer: '#+HH?:mm:ss' }}</div>
+        }
       </div>
     </div>
 

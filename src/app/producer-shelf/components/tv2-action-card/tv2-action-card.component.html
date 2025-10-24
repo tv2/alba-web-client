@@ -1,6 +1,6 @@
 <div #title class="title pt-1 ps-2 pe-2">{{ action.name }}</div>
-<img
-    *ngIf="isVideoClipAction(action) && videoClipThumbnailUrl"
+@if (isVideoClipAction(action) && videoClipThumbnailUrl) {
+  <img
     [style.pointer-events]="existsInStandaloneShelf() ? 'none' : 'auto'"
     [ngSrc]="videoClipThumbnailUrl"
     [width]="getThumbnailWidth()"
@@ -9,8 +9,11 @@
     albaTooltip
     [albaTooltipTemplate]="videoClipTooltip"
     (tooltipMetadataChange)="updatePositionInVideo($event)"
->
+    >
+}
 
 <ng-template #videoClipTooltip>
-    <alba-video-hover-scrub *ngIf="isDesktop()" [filename]="getVideoClipFilename()" [positionInVideoInMs]="positionInVideoInMs" />
+  @if (isDesktop()) {
+    <alba-video-hover-scrub [filename]="getVideoClipFilename()" [positionInVideoInMs]="positionInVideoInMs" />
+  }
 </ng-template>

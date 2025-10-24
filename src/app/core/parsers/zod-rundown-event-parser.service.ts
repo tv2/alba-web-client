@@ -76,8 +76,7 @@ export class ZodRundownEventParser implements RundownEventParser {
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
     infinitePieces: zod
-      .object({})
-      .passthrough()
+      .looseObject({})
       .transform((piece: unknown) => this.entityParser.parsePiece(piece))
       .array(),
   })
@@ -86,20 +85,14 @@ export class ZodRundownEventParser implements RundownEventParser {
     type: zod.literal(RundownEventType.PART_INSERTED_AS_ON_AIR),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    part: zod
-      .object({})
-      .passthrough()
-      .transform((part: unknown) => this.entityParser.parsePart(part)),
+    part: zod.looseObject({}).transform((part: unknown) => this.entityParser.parsePart(part)),
   })
 
   private readonly rundownPartInsertedAsNextEventParser = zod.object({
     type: zod.literal(RundownEventType.PART_INSERTED_AS_NEXT),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    part: zod
-      .object({})
-      .passthrough()
-      .transform((part: unknown) => this.entityParser.parsePart(part)),
+    part: zod.looseObject({}).transform((part: unknown) => this.entityParser.parsePart(part)),
   })
 
   private readonly rundownPieceInsertedEventParser = zod.object({
@@ -108,10 +101,7 @@ export class ZodRundownEventParser implements RundownEventParser {
     rundownId: zod.string().min(1),
     segmentId: zod.string().min(1),
     partId: zod.string().min(1),
-    piece: zod
-      .object({})
-      .passthrough()
-      .transform((piece: unknown) => this.entityParser.parsePiece(piece)),
+    piece: zod.looseObject({}).transform((piece: unknown) => this.entityParser.parsePiece(piece)),
   })
 
   private readonly rundownPieceReplacedEventParser = zod.object({
@@ -121,10 +111,7 @@ export class ZodRundownEventParser implements RundownEventParser {
     segmentId: zod.string().min(1),
     partId: zod.string().min(1),
     replacedPieceId: zod.string().min(1),
-    newPiece: zod
-      .object({})
-      .passthrough()
-      .transform((piece: unknown) => this.entityParser.parsePiece(piece)),
+    newPiece: zod.looseObject({}).transform((piece: unknown) => this.entityParser.parsePiece(piece)),
   })
 
   private readonly rundownPieceStoppedEventParser = zod.object({
@@ -133,30 +120,21 @@ export class ZodRundownEventParser implements RundownEventParser {
     rundownId: zod.string().min(1),
     segmentId: zod.string().min(1),
     partId: zod.string().min(1),
-    piece: zod
-      .object({})
-      .passthrough()
-      .transform((piece: unknown) => this.entityParser.parsePiece(piece)),
+    piece: zod.looseObject({}).transform((piece: unknown) => this.entityParser.parsePiece(piece)),
   })
 
   private readonly rundownCreatedEventParser = zod.object({
     type: zod.literal(RundownEventType.RUNDOWN_CREATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    rundown: zod
-      .object({})
-      .passthrough()
-      .transform((rundown: unknown) => this.entityParser.parseRundown(rundown)),
+    rundown: zod.looseObject({}).transform((rundown: unknown) => this.entityParser.parseRundown(rundown)),
   })
 
   private readonly rundownUpdatedEventParser = zod.object({
     type: zod.literal(RundownEventType.RUNDOWN_UPDATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    basicRundown: zod
-      .object({})
-      .passthrough()
-      .transform((basicRundown: unknown) => this.entityParser.parseBasicRundown(basicRundown)),
+    basicRundown: zod.looseObject({}).transform((basicRundown: unknown) => this.entityParser.parseBasicRundown(basicRundown)),
   })
 
   private readonly rundownDeletedEventParser = zod.object({
@@ -169,20 +147,14 @@ export class ZodRundownEventParser implements RundownEventParser {
     type: zod.literal(RundownEventType.SEGMENT_CREATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    segment: zod
-      .object({})
-      .passthrough()
-      .transform((segment: unknown) => this.entityParser.parseSegment(segment)),
+    segment: zod.looseObject({}).transform((segment: unknown) => this.entityParser.parseSegment(segment)),
   })
 
   private readonly segmentUpdatedEventParser = zod.object({
     type: zod.literal(RundownEventType.SEGMENT_UPDATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    segment: zod
-      .object({})
-      .passthrough()
-      .transform((segment: unknown) => this.entityParser.parseSegment(segment)),
+    segment: zod.looseObject({}).transform((segment: unknown) => this.entityParser.parseSegment(segment)),
   })
 
   private readonly segmentDeletedEventParser = zod.object({
@@ -196,10 +168,7 @@ export class ZodRundownEventParser implements RundownEventParser {
     type: zod.literal(RundownEventType.SEGMENT_UNSYNCED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    unsyncedSegment: zod
-      .object({})
-      .passthrough()
-      .transform((segment: unknown) => this.entityParser.parseSegment(segment)),
+    unsyncedSegment: zod.looseObject({}).transform((segment: unknown) => this.entityParser.parseSegment(segment)),
     originalSegmentId: zod.string().min(1),
   })
 
@@ -207,20 +176,14 @@ export class ZodRundownEventParser implements RundownEventParser {
     type: zod.literal(RundownEventType.PART_CREATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    part: zod
-      .object({})
-      .passthrough()
-      .transform((part: unknown) => this.entityParser.parsePart(part)),
+    part: zod.looseObject({}).transform((part: unknown) => this.entityParser.parsePart(part)),
   })
 
   private readonly partUpdatedEventParser = zod.object({
     type: zod.literal(RundownEventType.PART_UPDATED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    part: zod
-      .object({})
-      .passthrough()
-      .transform((part: unknown) => this.entityParser.parsePart(part)),
+    part: zod.looseObject({}).transform((part: unknown) => this.entityParser.parsePart(part)),
   })
 
   private readonly partDeletedEventParser = zod.object({
@@ -235,10 +198,7 @@ export class ZodRundownEventParser implements RundownEventParser {
     type: zod.literal(RundownEventType.PART_UNSYNCED),
     timestamp: zod.number(),
     rundownId: zod.string().min(1),
-    part: zod
-      .object({})
-      .passthrough()
-      .transform((part: unknown) => this.entityParser.parsePart(part)),
+    part: zod.looseObject({}).transform((part: unknown) => this.entityParser.parsePart(part)),
     originalPartId: zod.string(),
   })
 

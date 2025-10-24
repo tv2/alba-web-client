@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 $fontFaces: (
   (900, normal, url(../../assets/fonts/roboto/Roboto-Black.woff2)),
   (900, italic, url(../../assets/fonts/roboto/Roboto-BlackItalic.woff2)),
@@ -16,9 +18,9 @@ $fontFaces: (
 @each $fontFace in $fontFaces {
   @font-face {
     font-family: "Roboto";
-    font-weight: nth($fontFace, 1);
-    font-style: nth($fontFace, 2);
+    font-weight: list.nth($fontFace, 1);
+    font-style: list.nth($fontFace, 2);
     font-display: swap;
-    src: nth($fontFace, 3) format("woff2");
+    src: list.nth($fontFace, 3) format("woff2");
   }
 }

@@ -1,16 +1,18 @@
 <div class="edit-static-buttons-menu">
-    <div class="selected-actions">
-        <alba-action-box *ngFor="let action of updatedSelectedStaticActions" [action]="action" class="p-1" (click)="removeAction(action)" albaTooltip [albaTooltipTemplate]="tooltipRef" />
-    </div>
-    <alba-button-group class="mt-4 width-full">
-        <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
-        <alba-spacer />
-        <alba-button (click)="save()" [type]="'PRIMARY'" i18n>common.save</alba-button>
-    </alba-button-group>
+  <div class="selected-actions" cdkDropList cdkDropListOrientation="mixed" (cdkDropListDropped)="dropDraggedItem($event)">
+    @for (action of updatedSelectedStaticActions; track action.id) {
+      <alba-action-box cdkDrag [action]="action" class="p-1" (click)="removeAction(action)" albaTooltip [albaTooltipTemplate]="tooltipRef" />
+    }
+  </div>
+  <alba-button-group class="mt-4 width-full">
+    <alba-button (click)="cancel()" i18n>global.close.button</alba-button>
+    <alba-spacer />
+    <alba-button (click)="save()" type="PRIMARY" i18n>common.save</alba-button>
+  </alba-button-group>
 </div>
 <alba-action-selector class="ps-5" (actionSelected)="addSelectedAction($event)" [disableHighlighting]="true" />
 
 <ng-template #tooltipRef>
-    <alba-text-tooltip i18n-text text="edit-static-buttons.remove-static-button.tooltip" />
+  <alba-text-tooltip i18n-text text="edit-static-buttons.remove-static-button.tooltip" />
 </ng-template>
 

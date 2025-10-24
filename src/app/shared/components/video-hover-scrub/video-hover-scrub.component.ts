@@ -4,10 +4,13 @@ import { ConfigurationService } from 'src/app/shared/services/configuration.serv
 import { StudioConfiguration } from 'src/app/shared/models/studio-configuration'
 import { Icon, IconSize } from 'src/app/shared/enums/icon'
 
+import { TimerPipe } from '../../pipes/timer/timer.pipe'
+
 @Component({
   selector: 'alba-video-hover-scrub',
   templateUrl: './video-hover-scrub.component.html',
   styleUrls: ['./video-hover-scrub.component.scss'],
+  imports: [TimerPipe],
 })
 export class VideoHoverScrubComponent implements OnInit, OnDestroy, OnChanges {
   @Input() public filename: string = ''

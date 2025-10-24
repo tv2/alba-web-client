@@ -1,37 +1,41 @@
 <div class="segments">
-    <ng-container #segmentList *ngFor="let segment of rundown?.segments; trackBy: trackSegment">
-        <alba-invalid-segment *ngIf="segment.invalidity; else miniShelfTemplate" [segment]="segment" />
-        <ng-template #miniShelfTemplate>
-            <alba-mini-shelf
-                    *ngIf="segment.metadata?.miniShelfVideoClipFile; else onAirSegmentTemplate"
-                    [segment]="segment"
-                    [videoClipAction]="miniShelfSegmentActionMappings[segment.id]"
-            />
-        </ng-template>
-        <ng-template #onAirSegmentTemplate>
-            <alba-sticky-segment
-                    *ngIf="segment.isOnAir; else segmentTemplate"
-                    [attr.data-segment-id]="segment.id"
-                    [segment]="segment"
-                    [isRundownActiveOrRehearsal]="isActiveOrRehearsal"
-                    [isAutoNextStarted]="isAutoNextStarted"
-                    [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
-                    [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
-                    [currentEpochTime]="currentEpochTime"
-            />
-        </ng-template>
-        <ng-template #segmentTemplate>
-          <alba-segment
-            *ngIf="!segment.isHidden"
-            [attr.data-segment-id]="segment.id"
+  @for (segment of rundown.segments; track trackSegment($index, segment)) {
+    <ng-container #segmentList>
+      @if (segment.invalidity) {
+        <alba-invalid-segment [segment]="segment" />
+      } @else {
+        @if (segment.metadata?.miniShelfVideoClipFile) {
+          <alba-mini-shelf
             [segment]="segment"
-            [isRundownActiveOrRehearsal]="isActiveOrRehearsal"
-            [isAutoNextStarted]="isAutoNextStarted"
-            [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
-            [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
-            [currentEpochTime]="currentEpochTime"
-          />
-        </ng-template>
+            [videoClipAction]="miniShelfSegmentActionMappings[segment.id]"
+            />
+        } @else {
+          @if (segment.isOnAir) {
+            <alba-sticky-segment
+              [attr.data-segment-id]="segment.id"
+              [segment]="segment"
+              [isRundownActiveOrRehearsal]="isActiveOrRehearsal"
+              [isAutoNextStarted]="isAutoNextStarted"
+              [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
+              [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
+              [currentEpochTime]="currentEpochTime"
+              />
+          } @else {
+            @if (!segment.isHidden) {
+              <alba-segment
+                [attr.data-segment-id]="segment.id"
+                [segment]="segment"
+                [isRundownActiveOrRehearsal]="isActiveOrRehearsal"
+                [isAutoNextStarted]="isAutoNextStarted"
+                [durationInMsUntilSegmentIsPutOnAir]="startOffsetsInMsFromPlayheadForSegments[segment.id]"
+                [remainingDurationInMsForOnAirPart]="remainingDurationInMsForOnAirPart"
+                [currentEpochTime]="currentEpochTime"
+                />
+            }
+          }
+        }
+      }
     </ng-container>
+  }
 </div>
 

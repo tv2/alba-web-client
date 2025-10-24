@@ -19,6 +19,6 @@ export class IngestParser {
   }
 
   public parseIngestHealthStatus(ingestHealthStatus: unknown): IngestHealthStatus {
-    return zod.nativeEnum(IngestHealthStatus).parse(ingestHealthStatus)
+    return zod.enum(IngestHealthStatus).parse(ingestHealthStatus)
   }
 }

@@ -8,7 +8,7 @@ describe('VirtualKeyboardKeyComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [VirtualKeyboardKeyComponent],
+      imports: [VirtualKeyboardKeyComponent],
     }).compileComponents()
 
     fixture = TestBed.createComponent(VirtualKeyboardKeyComponent)

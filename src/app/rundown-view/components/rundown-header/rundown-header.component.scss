@@ -1,8 +1,8 @@
 .c-rundown-header {
   --scrollbar-thumb-color: var(--rundown-header-scrollbar-thumb-color);
 
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 3fr 3fr 4fr;
 
   width: auto;
   min-height: 70px;
@@ -22,8 +22,24 @@
     background-color: var(--rehearsal-color);
   }
 
+  .panel-group {
+    display: flex;
+    flex-direction: row;
+
+    &.left {
+      justify-content: flex-start;
+    }
+
+    &.center {
+      justify-content: center;
+    }
+
+    &.right {
+      justify-content: flex-end;
+    }
+  }
   .exit-button {
-    align-self: center;
+    place-content: center;
 
     padding: 0 20px;
     height: 100%;
@@ -47,3 +63,4 @@
     }
   }
 }
+

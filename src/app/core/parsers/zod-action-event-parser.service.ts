@@ -15,8 +15,7 @@ export class ZodActionEventParser implements ActionEventParser {
         type: zod.literal(ActionEventType.ACTIONS_UPDATED),
         timestamp: zod.number(),
         actions: zod
-          .object({})
-          .passthrough()
+          .looseObject({})
           .transform(action => this.actionParser.parseAction(action))
           .array(),
         rundownId: zod.string().optional(),

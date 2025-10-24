@@ -108,12 +108,12 @@ export class RundownTimingService {
     return rundown.segments
       .slice(nextSegmentIndex)
       .filter(segment => !segment.isOnAir)
-      .reduce((sumOfExpectedDurationsInMs, segment) => sumOfExpectedDurationsInMs + expectedDurationsInMsForSegments[segment.id] ?? 0, 0)
+      .reduce((sumOfExpectedDurationsInMs, segment) => sumOfExpectedDurationsInMs + (expectedDurationsInMsForSegments[segment.id] ?? 0), 0)
   }
 
   public getStartOffsetsInMsFromNextCursorForSegments(rundown: Rundown, expectedDurationsInMsForSegments: Record<string, number>): Record<string, number> {
     const nextSegmentIndex: number = rundown.segments.findIndex(segment => segment.isNext)
-    const futureSegments: Readonly<Segment[]> = nextSegmentIndex < 0 ? rundown.segments : rundown.segments.slice(nextSegmentIndex).filter(segment => !segment.isOnAir)
+    const futureSegments: readonly Segment[] = nextSegmentIndex < 0 ? rundown.segments : rundown.segments.slice(nextSegmentIndex).filter(segment => !segment.isOnAir)
 
     let accumulatedStartOffsetInMs: number = 0
     const startOffsetsInMsForFutureSegments: Record<string, number> = {}

@@ -9,7 +9,7 @@ describe(CountdownLabelComponent.name, () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CountdownLabelComponent, TimerPipe],
+      imports: [CountdownLabelComponent, TimerPipe],
     }).compileComponents()
 
     fixture = TestBed.createComponent(CountdownLabelComponent)

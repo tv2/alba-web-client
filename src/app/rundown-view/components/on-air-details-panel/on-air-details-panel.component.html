@@ -1,50 +1,61 @@
+<div class="subpanel-group left">
 <div class="subpanel">
-    <span [ngClass]="{'selected' : rundown.takeMode === TakeMode.RECALL}" class="subpanel__label">Recall Mode</span>
-    <alba-recall-mode-toggle [rundown]="rundown" />
+  <span [ngClass]="{'selected' : rundown.takeMode === TakeMode.RECALL}" class="subpanel__label">Recall Mode</span>
+  <alba-recall-mode-toggle [rundown]="rundown" />
+</div>
 </div>
 
-<alba-spacer />
-
+<div class="subpanel-group center">
 <div class="subpanel">
   <span class="subpanel__label" i18n>on-air-details-panel.media-countdown.label</span>
   <span class="subpanel__value">
-      <span *ngIf="negatedRemainingDurationInMsForActiveMedia !== undefined" [class.overtime]="negatedRemainingDurationInMsForActiveMedia >= 0" class="timer">
+    @if (negatedRemainingDurationInMsForActiveMedia !== undefined) {
+      <span [class.overtime]="negatedRemainingDurationInMsForActiveMedia >= 0" class="timer">
         {{ negatedRemainingDurationInMsForActiveMedia | timer: '#+HH?:mm:ss' }}
       </span>
-    </span>
+    }
+  </span>
 </div>
 
 <div class="subpanel">
-    <span class="subpanel__label" i18n>on-air-details-panel.part-countdown.label</span>
-    <span class="subpanel__value">
-      <span *ngIf="remainingDurationInMsForOnAirPart !== undefined" [class.overtime]="remainingDurationInMsForOnAirPart > 0" class="timer">
+  <span class="subpanel__label" i18n>on-air-details-panel.part-countdown.label</span>
+  <span class="subpanel__value">
+    @if (remainingDurationInMsForOnAirPart !== undefined) {
+      <span [class.overtime]="remainingDurationInMsForOnAirPart > 0" class="timer">
         {{ remainingDurationInMsForOnAirPart | timer: '#+HH?:mm:ss' }}
       </span>
-    </span>
+    }
+  </span>
 </div>
 
 <div class="subpanel">
-    <span class="subpanel__label" i18n>on-air-details-panel.segment-countdown.label</span>
-    <span class="subpanel__value">
-      <span *ngIf="remainingDurationInMsForOnAirSegment !== undefined" [class.overtime]="remainingDurationInMsForOnAirSegment > 0" class="timer">
+  <span class="subpanel__label" i18n>on-air-details-panel.segment-countdown.label</span>
+  <span class="subpanel__value">
+    @if (remainingDurationInMsForOnAirSegment !== undefined) {
+      <span [class.overtime]="remainingDurationInMsForOnAirSegment > 0" class="timer">
         {{ remainingDurationInMsForOnAirSegment | timer: '#+HH?:mm:ss' }}
       </span>
-    </span>
+    }
+  </span>
 </div>
 
 <div class="subpanel">
-    <span class="subpanel__label" i18n>on-air-details-panel.segment-timer.label</span>
-    <span class="subpanel__value">
-      <span *ngIf="durationInMsSpentInOnAirSegment !== undefined">
+  <span class="subpanel__label" i18n>on-air-details-panel.segment-timer.label</span>
+  <span class="subpanel__value">
+    @if (durationInMsSpentInOnAirSegment !== undefined) {
+      <span>
         {{ durationInMsSpentInOnAirSegment | timer: 'HH?:mm:ss' }}
       </span>
-    </span>
+    }
+  </span>
 </div>
 
 <div class="subpanel end-words">
-    <span class="subpanel__label" i18n>on-air-details-panel.end-words.label</span>
-    <span class="subpanel__value">{{ endWords }}</span>
+  <span class="subpanel__label" i18n>on-air-details-panel.end-words.label</span>
+  <span class="subpanel__value">{{ endWords }}</span>
+</div>
 </div>
 
-<alba-spacer />
-<alba-notification-icon />
+<div class="subpanel-group right">
+  <alba-notification-icon />
+</div>

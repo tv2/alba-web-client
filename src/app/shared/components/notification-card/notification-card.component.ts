@@ -2,10 +2,13 @@ import { Component, HostBinding, Input } from '@angular/core'
 import { Icon, IconSize } from '../../enums/icon'
 import { Notification } from '../../models/notification'
 
+import { IconButtonComponent } from '../icon-button/icon-button.component'
+
 @Component({
   selector: 'alba-notification-card',
   templateUrl: './notification-card.component.html',
   styleUrls: ['./notification-card.component.scss'],
+  imports: [IconButtonComponent],
 })
 export class NotificationCardComponent {
   @Input()

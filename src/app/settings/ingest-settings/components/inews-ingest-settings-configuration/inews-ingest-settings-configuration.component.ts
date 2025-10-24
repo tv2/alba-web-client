@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core'
 import { IngestHttpService } from '../../services/ingest-http.service'
 import { InewsIngestQueueSubscription } from '../../models/inews-ingest-queue-subscription'
 import { InewsIngestConfiguration } from '../../models/inews-ingest-configuration'
-import { AlbaTableHeader } from '../../../../shared/components/table/table.component'
+import { AlbaTableHeader, TableComponent } from '../../../../shared/components/table/table.component'
 import { Icon, IconSize } from '../../../../shared/enums/icon'
 import { DialogService } from '../../../../shared/services/dialog.service'
 import { EditInewsIngestQueueSubscriptionDialogComponent } from '../edit-inews-ingest-queue-subscription-dialog/edit-inews-ingest-queue-subscription-dialog.component'
@@ -12,11 +12,19 @@ import { EventSubscription } from '../../../../event-system/abstractions/event-o
 import { InewsIngestConfigurationUpdatedEvent, IngestHealthStatusEvent } from '../../models/ingest-event'
 import { IngestHealthStatus } from '../../models/ingest-health-status'
 import { Color } from '../../../../shared/enums/color'
+import { CardComponent } from '../../../../shared/components/card/card.component'
+import { SpacerComponent } from '../../../../shared/components/spacer/spacer.component'
+import { PillComponent } from '../../../../shared/components/pill/pill.component'
+import { ButtonGroupComponent } from '../../../../shared/components/button-group/button-group.component'
+import { ButtonComponent } from '../../../../shared/components/button/button.component'
+
+import { IconButtonComponent } from '../../../../shared/components/icon-button/icon-button.component'
 
 @Component({
   selector: 'alba-inews-ingest-settings-configuration',
   templateUrl: './inews-ingest-settings-configuration.component.html',
   styleUrls: ['./inews-ingest-settings-configuration.component.scss'],
+  imports: [CardComponent, SpacerComponent, PillComponent, ButtonGroupComponent, ButtonComponent, TableComponent, IconButtonComponent],
 })
 export class InewsIngestSettingsConfigurationComponent implements OnInit, OnDestroy {
   protected readonly Icon = Icon

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Host
 import { Tv2Action, Tv2GraphicsAction, Tv2VideoClipAction } from '../../../shared/models/tv2-action'
 import { ConfigurationService } from '../../../shared/services/configuration.service'
 import { StudioConfiguration } from '../../../shared/models/studio-configuration'
-import { TooltipMetadata } from '../../../shared/directives/tooltip.directive'
+import { TooltipMetadata, TooltipDirective } from '../../../shared/directives/tooltip.directive'
 import { Media } from '../../../shared/services/media'
 import { MediaStateService } from '../../../shared/services/media-state.service'
 import { Subject, takeUntil } from 'rxjs'
@@ -10,7 +10,9 @@ import { DeviceType } from '../../../shared/enums/device-type'
 import { DeviceDetectorService } from '../../../shared/services/device-detector.service'
 import { PlayoutContentType } from '../../../core/enums/playout-content-type'
 import { Router } from '@angular/router'
-import { Paths } from '../../../app-routing.module'
+import { NgOptimizedImage } from '@angular/common'
+import { VideoHoverScrubComponent } from '../../../shared/components/video-hover-scrub/video-hover-scrub.component'
+import { Paths } from '../../../paths'
 
 const ASPECT_RATIO: number = 16 / 9
 const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
@@ -20,6 +22,7 @@ const THUMBNAIL_URL_PART: string = '/media/thumbnail/'
   templateUrl: './tv2-action-card.component.html',
   styleUrls: ['./tv2-action-card.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgOptimizedImage, TooltipDirective, VideoHoverScrubComponent],
 })
 export class Tv2ActionCardComponent implements OnInit, OnDestroy {
   @Input()

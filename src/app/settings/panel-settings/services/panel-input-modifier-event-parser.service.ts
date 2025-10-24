@@ -13,10 +13,7 @@ export class PanelInputModifierEventParser {
       .object({
         type: zod.literal(PanelEventType.PANEL_INPUT_MODIFIER_CREATED),
         timestamp: zod.number(),
-        panelInputModifier: zod
-          .object({})
-          .passthrough()
-          .transform(panelInputModifier => this.panelInputModifierParser.parsePanelInputModifier(panelInputModifier)),
+        panelInputModifier: zod.looseObject({}).transform(panelInputModifier => this.panelInputModifierParser.parsePanelInputModifier(panelInputModifier)),
       })
       .parse(event)
   }

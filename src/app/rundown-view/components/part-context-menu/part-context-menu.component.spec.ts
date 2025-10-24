@@ -10,7 +10,7 @@ describe('PartContextMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PartContextMenuComponent],
+      imports: [PartContextMenuComponent],
       providers: [{ provide: RundownService, useValue: instance(mock<RundownService>()) }],
     }).compileComponents()
 

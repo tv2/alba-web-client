@@ -2,11 +2,14 @@ import { Component, Inject } from '@angular/core'
 import { InewsIngestQueueSubscription } from '../../models/inews-ingest-queue-subscription'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 import { EditMacroDialogComponent } from '../../../macro-settings/components/edit-macro-dialog/edit-macro-dialog.component'
+import { SidebarContainerComponent } from '../../../../shared/components/sidebar-container/sidebar-container.component'
+import { EditInewsIngestQueueSubscriptionComponent } from '../edit-inews-ingest-queue-subscription/edit-inews-ingest-queue-subscription.component'
 
 @Component({
   selector: 'alba-edit-inews-ingest-queue-subscription-dialog',
   templateUrl: './edit-inews-ingest-queue-subscription-dialog.component.html',
   styleUrls: ['./edit-inews-ingest-queue-subscription-dialog.component.scss'],
+  imports: [SidebarContainerComponent, EditInewsIngestQueueSubscriptionComponent],
 })
 export class EditInewsIngestQueueSubscriptionDialogComponent {
   public inewsIngestQueueSubscription?: InewsIngestQueueSubscription

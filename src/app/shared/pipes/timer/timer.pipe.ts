@@ -5,6 +5,7 @@ const NEGATIVE_SIGN: string = '-'
 
 @Pipe({
   name: 'timer',
+  standalone: true,
 })
 export class TimerPipe implements PipeTransform {
   public transform(durationInMs: number, format: string): string {
