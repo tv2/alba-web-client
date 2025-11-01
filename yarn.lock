@@ -302,6 +302,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@angular-eslint/bundled-angular-compiler@npm:20.5.0":
+  version: 20.5.0
+  resolution: "@angular-eslint/bundled-angular-compiler@npm:20.5.0"
+  checksum: 4086ef2a71d2a64bf895f01752123b9df178ae593c4819d3ba56ab266fea4865a3b98e8347566f3b7f44fe18d4821b25b1490dbfd6191203c5c3e3ad525b869c
+  languageName: node
+  linkType: hard
+
 "@angular-eslint/eslint-plugin-template@npm:20.2.0":
   version: 20.2.0
   resolution: "@angular-eslint/eslint-plugin-template@npm:20.2.0"
@@ -332,6 +339,21 @@ __metadata:
     eslint: ^8.57.0 || ^9.0.0
     typescript: "*"
   checksum: ee2bc25e628b6af66197a6f22d104fe00e904ffc13f8a0e3fed1ad1d2f005d098c230e5c414b7caec7db5cec20d4ea23037f880947ab304ad3ba07bf5fa1f9f6
+  languageName: node
+  linkType: hard
+
+"@angular-eslint/eslint-plugin@npm:20.5.0":
+  version: 20.5.0
+  resolution: "@angular-eslint/eslint-plugin@npm:20.5.0"
+  dependencies:
+    "@angular-eslint/bundled-angular-compiler": 20.5.0
+    "@angular-eslint/utils": 20.5.0
+    ts-api-utils: ^2.1.0
+  peerDependencies:
+    "@typescript-eslint/utils": ^7.11.0 || ^8.0.0
+    eslint: ^8.57.0 || ^9.0.0
+    typescript: "*"
+  checksum: ce6d83b4ce44eee63e220b47148ac8fd68cc48f210d138d1d8fc180f89cb15150ee46e6f85162a483526a49a986736fd610120f698fb1563b98d0c7f6b91cb8d
   languageName: node
   linkType: hard
 
@@ -373,6 +395,19 @@ __metadata:
     eslint: ^8.57.0 || ^9.0.0
     typescript: "*"
   checksum: 6d2308c5f2ec6fd0b1bfe633d48208fc4b3d2e8ecf1f4e015d5d4f7c8bf4858ab57fa20fbe7f10cb4a8611c7df2aa7a68cc86560465b014a16898776af42b298
+  languageName: node
+  linkType: hard
+
+"@angular-eslint/utils@npm:20.5.0":
+  version: 20.5.0
+  resolution: "@angular-eslint/utils@npm:20.5.0"
+  dependencies:
+    "@angular-eslint/bundled-angular-compiler": 20.5.0
+  peerDependencies:
+    "@typescript-eslint/utils": ^7.11.0 || ^8.0.0
+    eslint: ^8.57.0 || ^9.0.0
+    typescript: "*"
+  checksum: fd3e9bb0ca94d95374f661af3a75f75af80c30b6ac9a56abdb22a4dfba35d75c812adef84bfff11e41c82646678336bab50ba17f02a3cf35be6a6c0da9c2c8c7
   languageName: node
   linkType: hard
 
@@ -3463,7 +3498,7 @@ __metadata:
   resolution: "alba-web-client@workspace:."
   dependencies:
     "@angular-eslint/builder": 20.2.0
-    "@angular-eslint/eslint-plugin": 20.2.0
+    "@angular-eslint/eslint-plugin": 20.5.0
     "@angular-eslint/eslint-plugin-template": 20.2.0
     "@angular-eslint/schematics": 20.2.0
     "@angular-eslint/template-parser": 20.2.0
