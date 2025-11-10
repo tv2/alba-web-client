@@ -1,7 +1,7 @@
 @if (rundown) {
   <div class="wrapper">
-    <alba-action-panels class="action-panels" [rundown]="rundown" />
-    <alba-static-actions [rundown]="rundown" [centerActions]="true" />
+    <alba-action-panels class="action-panels" [rundown]="rundown" [shelfConfiguration]="shelfConfiguration" />
+    <alba-static-actions [rundown]="rundown" [centerActions]="true" [shelfConfiguration]="shelfConfiguration" />
   </div>
 } @else {
   <div class="no-active-rundown">

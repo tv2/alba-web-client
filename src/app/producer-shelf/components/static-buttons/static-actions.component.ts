@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { Rundown } from '../../../core/models/rundown'
 import { ActionService } from '../../../shared/abstractions/action.service'
@@ -14,6 +14,7 @@ import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.co
   selector: 'alba-static-actions',
   templateUrl: './static-actions.component.html',
   styleUrls: ['./static-actions.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Tv2ActionPanelComponent],
 })
 export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
@@ -33,6 +34,7 @@ export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
     private readonly actionService: ActionService,
     private readonly actionStateService: ActionStateService,
     private readonly tv2ActionParser: Tv2ActionParser,
+    private readonly changeDetectorRef: ChangeDetectorRef,
     logger: Logger
   ) {
     this.logger = logger.tag('StaticButtonsComponent')
@@ -72,6 +74,7 @@ export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
   private updateStaticActions(): void {
     if (!this.shelfConfiguration) {
       this.staticActions = []
+      this.changeDetectorRef.markForCheck()
       return
     }
 
@@ -79,6 +82,7 @@ export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
       const staticAction: Tv2Action | undefined = this.actions.find(action => action.id == staticActionId)
       return staticAction ? [...staticActions, staticAction] : staticActions
     }, [] as Tv2Action[])
+    this.changeDetectorRef.markForCheck()
   }
 
   public executeAction(action: Tv2Action): void {

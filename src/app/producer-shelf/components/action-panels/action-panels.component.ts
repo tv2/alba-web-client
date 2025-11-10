@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Rundown } from '../../../core/models/rundown'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
@@ -31,6 +31,7 @@ const CHECK_ON_AIR_PIECES_INTERVAL_IN_MS: number = 200
   selector: 'alba-action-panels',
   templateUrl: './action-panels.component.html',
   styleUrls: ['./action-panels.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Tv2ActionPanelComponent, UpperCasePipe],
 })
 export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
@@ -59,6 +60,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     private readonly actionRankService: ActionRankService,
     private readonly pieceEntityService: PieceEntityService,
     private readonly timeService: TimeService,
+    private readonly changeDetectorRef: ChangeDetectorRef,
     logger: Logger
   ) {
     this.logger = logger.tag('ActionPanelsComponent')
@@ -135,6 +137,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
 
   private updateActionPanels(): void {
     if (!this.shelfConfiguration || !this.rundown) {
+      this.changeDetectorRef.markForCheck()
       return
     }
     this.resolvedActionPanels = this.shelfConfiguration.actionPanelConfigurations
@@ -145,6 +148,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
           actions: this.actions.filter(action => !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.playoutContent.type)).sort((a, b) => a.rank - b.rank),
         }
       })
+    this.changeDetectorRef.markForCheck()
   }
 
   private onActionsChanged(actions: Action[]): void {
@@ -208,7 +212,10 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     const currentRundown: Rundown | undefined = rundownChange.currentValue
 
     if (previousRundown?.id !== currentRundown?.id && currentRundown) {
+      this.actions = []
+      this.onActionsChanged(this.actions)
       this.subscribeToRundownActions()
+      return
     }
 
     const previousOnAirPart: Part | undefined = previousRundown?.segments.find(segment => segment.isOnAir)?.parts.find(part => part.isOnAir)
