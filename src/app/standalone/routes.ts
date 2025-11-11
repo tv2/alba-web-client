@@ -3,12 +3,12 @@ import { Routes } from '@angular/router'
 import { RundownClockComponent } from './components/rundown-clock/rundown-clock.component'
 
 export enum StandalonePaths {
-  RUNDOWN = 'rundown'
+  RUNDOWN = 'rundown',
 }
 
 export enum RundownPaths {
   CLOCK = 'clock',
-  ACTION_OVERVIEW = 'action-overview'
+  ACTION_OVERVIEW = 'action-overview',
 }
 
 export const routes: Routes = [
