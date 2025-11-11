@@ -5,7 +5,7 @@ import { Logger } from '../../../core/abstractions/logger.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Action } from '../../../shared/models/action'
-import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
+import { ShelfActionPanelConfiguration } from '../../../shared/models/shelf-configuration'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { ActionService } from '../../../shared/abstractions/action.service'
 import { RundownEventObserver } from '../../../core/services/rundown-event-observer.service'
@@ -36,7 +36,7 @@ const CHECK_ON_AIR_PIECES_INTERVAL_IN_MS: number = 200
 })
 export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public rundown: Rundown
-  @Input() public shelfConfiguration?: ShelfConfiguration
+  @Input() public actionPanelConfigurations: ShelfActionPanelConfiguration[]
 
   public resolvedActionPanels: ActionPanel[] = []
 
@@ -136,11 +136,11 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   private updateActionPanels(): void {
-    if (!this.shelfConfiguration || !this.rundown) {
+    if (!this.actionPanelConfigurations || !this.rundown) {
       this.changeDetectorRef.markForCheck()
       return
     }
-    this.resolvedActionPanels = this.shelfConfiguration.actionPanelConfigurations
+    this.resolvedActionPanels = this.actionPanelConfigurations
       .sort((a, b) => a.rank - b.rank)
       .map(actionPanel => {
         return {
@@ -198,8 +198,8 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    const shelfConfigurationChange: SimpleChange | undefined = changes['shelfConfiguration']
-    if (shelfConfigurationChange) {
+    const actionPanelConfigurationsChange: SimpleChange | undefined = changes['actionPanelConfigurations']
+    if (actionPanelConfigurationsChange) {
       this.updateActionPanels()
     }
 

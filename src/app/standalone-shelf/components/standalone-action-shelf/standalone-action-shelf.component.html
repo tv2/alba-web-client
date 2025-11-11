@@ -1,7 +1,9 @@
 @if (rundown) {
   <div class="wrapper">
     @if (shelfConfiguration) {
-      <alba-action-panels class="action-panels" [rundown]="rundown" [shelfConfiguration]="shelfConfiguration" />
+      @if (shelfConfiguration.actionPanelConfigurations.length > 0) {
+        <alba-action-panels class="action-panels" [rundown]="rundown" [actionPanelConfigurations]="shelfConfiguration.actionPanelConfigurations" />
+      }
       @if (shelfConfiguration.staticActionIds.length > 0) {
         <alba-static-actions [rundown]="rundown" [centerActions]="true" [staticActionIds]="shelfConfiguration.staticActionIds" />
       }
