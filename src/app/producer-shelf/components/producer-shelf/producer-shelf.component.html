@@ -1,12 +1,12 @@
 <div class="wrapper">
     <div class="main">
-      @if (actionPanelConfigurations.length > 0) {
+      @if (actionPanelConfigurations && actionPanelConfigurations.length > 0) {
         <alba-action-panels [rundown]="rundown" [actionPanelConfigurations]="actionPanelConfigurations" />
       }
       <alba-virtual-keyboard [keyBindings]="keyBindings" [keystrokes]="keystrokes" />
     </div>
 
-      @if (staticActionIds.length > 0) {
+      @if (staticActionIds && staticActionIds.length > 0) {
         <div class="sidebar">
           <alba-static-actions [rundown]="rundown" [staticActionIds]="staticActionIds" [centerActions]="true" />
         </div>
