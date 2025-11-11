@@ -1,10 +1,16 @@
 <div class="wrapper">
     <div class="main">
-      <alba-action-panels [rundown]="rundown" [shelfConfiguration]="shelfConfiguration" />
+      @if (shelfConfiguration?.actionPanelConfigurations) {
+        <alba-action-panels [rundown]="rundown" [shelfConfiguration]="shelfConfiguration" />
+      }
       <alba-virtual-keyboard [keyBindings]="keyBindings" [keystrokes]="keystrokes" />
     </div>
 
-    <div class="sidebar">
-        <alba-static-actions [rundown]="rundown" [shelfConfiguration]="shelfConfiguration" [centerActions]="true" />
-    </div>
+      @if (shelfConfiguration) {
+        @if (shelfConfiguration.staticActionIds.length > 0) {
+          <div class="sidebar">
+            <alba-static-actions [rundown]="rundown" [staticActionIds]="shelfConfiguration.staticActionIds" [centerActions]="true" />
+          </div>
+        }
+      }
 </div>

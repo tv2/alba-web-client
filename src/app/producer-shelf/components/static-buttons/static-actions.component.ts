@@ -5,7 +5,6 @@ import { ActionService } from '../../../shared/abstractions/action.service'
 import { Action } from '../../../shared/models/action'
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Logger } from '../../../core/abstractions/logger.service'
-import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { SubscriptionLike } from 'rxjs'
 import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.component'
@@ -20,7 +19,7 @@ import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.co
 export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public rundown: Rundown
   @Input() public centerActions: boolean = false
-  @Input() public shelfConfiguration?: ShelfConfiguration
+  @Input() public staticActionIds: string[]
 
   public staticActions: Tv2Action[] = []
 
@@ -54,8 +53,8 @@ export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    const shelfConfigurationChange: SimpleChange | undefined = changes['shelfConfiguration']
-    if (shelfConfigurationChange) {
+    const staticActionsIdsChange: SimpleChange | undefined = changes['staticActionIds']
+    if (staticActionsIdsChange) {
       this.updateStaticActions()
     }
   }
@@ -72,13 +71,13 @@ export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   private updateStaticActions(): void {
-    if (!this.shelfConfiguration) {
+    if (!this.staticActionIds) {
       this.staticActions = []
       this.changeDetectorRef.markForCheck()
       return
     }
 
-    this.staticActions = this.shelfConfiguration.staticActionIds.reduce((staticActions, staticActionId) => {
+    this.staticActions = this.staticActionIds.reduce((staticActions, staticActionId) => {
       const staticAction: Tv2Action | undefined = this.actions.find(action => action.id == staticActionId)
       return staticAction ? [...staticActions, staticAction] : staticActions
     }, [] as Tv2Action[])
