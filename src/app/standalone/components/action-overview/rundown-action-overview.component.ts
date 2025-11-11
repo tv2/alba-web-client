@@ -11,12 +11,12 @@ import { ActionPanelsComponent } from '../../../producer-shelf/components/action
 import { StaticActionsComponent } from '../../../producer-shelf/components/static-buttons/static-actions.component'
 
 @Component({
-  selector: 'alba-standalone-action-shelf',
-  templateUrl: './standalone-action-shelf.component.html',
-  styleUrls: ['./standalone-action-shelf.component.scss'],
+  selector: 'alba-rundown-action-overview',
+  templateUrl: './rundown-action-overview.component.html',
+  styleUrls: ['./rundown-action-overview.component.scss'],
   imports: [ActionPanelsComponent, StaticActionsComponent],
 })
-export class StandaloneActionShelfComponent implements OnInit, OnDestroy {
+export class RundownActionOverviewComponent implements OnInit, OnDestroy {
   public rundown?: Rundown
 
   private rundownSubscription?: EventSubscription

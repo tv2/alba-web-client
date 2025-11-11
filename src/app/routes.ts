@@ -30,6 +30,6 @@ export const routes: Routes = [
   },
   {
     path: `${Paths.STANDALONE}`,
-    loadChildren: () => import('./standalone-shelf/routes').then(({ routes }) => routes),
+    loadChildren: () => import('./standalone/routes').then(({ routes }) => routes),
   },
 ]
