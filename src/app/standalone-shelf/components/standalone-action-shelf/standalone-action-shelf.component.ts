@@ -24,6 +24,8 @@ export class StandaloneActionShelfComponent implements OnInit, OnDestroy {
   public shelfConfiguration?: ShelfConfiguration
 
   private rundownSubscription?: EventSubscription
+  private shelfConfigurationEventSubscription?: EventSubscription
+
   private readonly logger: Logger
 
   constructor(
@@ -64,10 +66,11 @@ export class StandaloneActionShelfComponent implements OnInit, OnDestroy {
 
   private subscribeToShelfConfiguration(): void {
     this.configurationService.getShelfConfiguration().subscribe(shelfConfiguration => (this.shelfConfiguration = shelfConfiguration))
-    this.configurationEventObserver.subscribeToShelfUpdated(event => (this.shelfConfiguration = event.shelfConfiguration))
+    this.shelfConfigurationEventSubscription = this.configurationEventObserver.subscribeToShelfUpdated(event => (this.shelfConfiguration = event.shelfConfiguration))
   }
 
   public ngOnDestroy(): void {
     this.rundownSubscription?.unsubscribe()
+    this.shelfConfigurationEventSubscription?.unsubscribe()
   }
 }
