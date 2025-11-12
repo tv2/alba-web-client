@@ -136,7 +136,8 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   private updateActionPanels(): void {
-    if (!this.actionPanelConfigurations || !this.rundown) {
+    if (!this.rundown) {
+      this.resolvedActionPanels = []
       this.changeDetectorRef.markForCheck()
       return
     }
