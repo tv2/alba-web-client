@@ -19,7 +19,7 @@ import { Tv2ActionPanelComponent } from '../tv2-action-panel/tv2-action-panel.co
 export class StaticActionsComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public rundown: Rundown
   @Input() public centerActions: boolean = false
-  @Input() public staticActionIds: string[]
+  @Input() public staticActionIds: string[] = []
 
   public staticActions: Tv2Action[] = []
 

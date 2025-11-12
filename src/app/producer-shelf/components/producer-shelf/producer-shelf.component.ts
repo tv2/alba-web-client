@@ -17,6 +17,6 @@ export class ProducerShelfComponent {
   @Input() public keyBindings: KeyBinding[]
   @Input() public keystrokes: string[]
   @Input() public rundown: Rundown
-  @Input() public staticActionIds?: string[]
-  @Input() public actionPanelConfigurations?: ShelfActionPanelConfiguration[]
+  @Input() public staticActionIds: string[] = []
+  @Input() public actionPanelConfigurations: ShelfActionPanelConfiguration[] = []
 }
