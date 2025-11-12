@@ -26,9 +26,9 @@
           [keyBindings]="keyBindings"
           [keystrokes]="keystrokes"
           [rundown]="rundown"
-          [actionPanelConfigurations]="shelfConfiguration ? shelfConfiguration.actionPanelConfigurations : []"
-          [staticActionIds]="shelfConfiguration ? shelfConfiguration.staticActionIds : []"
-          />s
+          [actionPanelConfigurations]="shelfConfiguration?.actionPanelConfigurations ?? []"
+          [staticActionIds]="shelfConfiguration?.staticActionIds ?? []"
+          />
       </alba-draggable-shelf>
     }
   } @else {
