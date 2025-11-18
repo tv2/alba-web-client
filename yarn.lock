@@ -594,9 +594,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/compiler-cli@npm:^20.2.4":
-  version: 20.2.4
-  resolution: "@angular/compiler-cli@npm:20.2.4"
+"@angular/compiler-cli@npm:^20.3.9":
+  version: 20.3.9
+  resolution: "@angular/compiler-cli@npm:20.3.9"
   dependencies:
     "@babel/core": 7.28.3
     "@jridgewell/sourcemap-codec": ^1.4.14
@@ -607,7 +607,7 @@ __metadata:
     tslib: ^2.3.0
     yargs: ^18.0.0
   peerDependencies:
-    "@angular/compiler": 20.2.4
+    "@angular/compiler": 20.3.9
     typescript: ">=5.8 <6.0"
   peerDependenciesMeta:
     typescript:
@@ -615,7 +615,7 @@ __metadata:
   bin:
     ng-xi18n: bundles/src/bin/ng_xi18n.js
     ngc: bundles/src/bin/ngc.js
-  checksum: b5062eb5f65425293676783a0cbdb7ab85fb765d589e86865aa6336808d2a9a1a71f80ebfd72729a79539ba14e140a4924fc6d655ad795209d5d307f7b9d720a
+  checksum: 9802e9829264168ecf459e8f1959a936d87e0580cb18508ec9ec9878d13aa8460878c815cd9c40a2b39335ee851d15c6e67f9ff1d2aca562e9f6bfeede459365
   languageName: node
   linkType: hard
 
@@ -3546,7 +3546,7 @@ __metadata:
     "@angular/cli": ~20.2.2
     "@angular/common": ^20.2.4
     "@angular/compiler": ^20.2.4
-    "@angular/compiler-cli": ^20.2.4
+    "@angular/compiler-cli": ^20.3.9
     "@angular/core": ^20.2.4
     "@angular/forms": ^20.2.4
     "@angular/language-service": ^20.3.0
