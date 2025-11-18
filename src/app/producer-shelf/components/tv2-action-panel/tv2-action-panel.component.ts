@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, HostBinding, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core'
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, HostBinding, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { ActionRankService } from '../../../shared/services/action-rank.service'
 
@@ -12,6 +12,7 @@ const SCROLL_MARGIN_IN_PX: number = 60
   selector: 'alba-tv2-action-panel',
   templateUrl: './tv2-action-panel.component.html',
   styleUrls: ['./tv2-action-panel.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ActionPlayheadComponent, Tv2ActionCardComponent],
 })
 export class Tv2ActionPanelComponent implements OnInit, OnChanges {
