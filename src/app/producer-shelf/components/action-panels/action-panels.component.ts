@@ -1,11 +1,11 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChange, SimpleChanges } from '@angular/core'
 import { Rundown } from '../../../core/models/rundown'
 import { Tv2Action } from '../../../shared/models/tv2-action'
 import { Logger } from '../../../core/abstractions/logger.service'
 import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
 import { ActionStateService } from '../../../shared/services/action-state.service'
 import { Action } from '../../../shared/models/action'
-import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
+import { ShelfActionPanelConfiguration } from '../../../shared/models/shelf-configuration'
 import { Tv2ActionParser } from '../../../shared/abstractions/tv2-action-parser.service'
 import { ActionService } from '../../../shared/abstractions/action.service'
 import { RundownEventObserver } from '../../../core/services/rundown-event-observer.service'
@@ -31,11 +31,12 @@ const CHECK_ON_AIR_PIECES_INTERVAL_IN_MS: number = 200
   selector: 'alba-action-panels',
   templateUrl: './action-panels.component.html',
   styleUrls: ['./action-panels.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Tv2ActionPanelComponent, UpperCasePipe],
 })
 export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public rundown: Rundown
-  @Input() public shelfConfiguration?: ShelfConfiguration
+  @Input() public actionPanelConfigurations: ShelfActionPanelConfiguration[]
 
   public resolvedActionPanels: ActionPanel[] = []
 
@@ -59,6 +60,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     private readonly actionRankService: ActionRankService,
     private readonly pieceEntityService: PieceEntityService,
     private readonly timeService: TimeService,
+    private readonly changeDetectorRef: ChangeDetectorRef,
     logger: Logger
   ) {
     this.logger = logger.tag('ActionPanelsComponent')
@@ -134,10 +136,12 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   private updateActionPanels(): void {
-    if (!this.shelfConfiguration || !this.rundown) {
+    if (!this.rundown) {
+      this.resolvedActionPanels = []
+      this.changeDetectorRef.markForCheck()
       return
     }
-    this.resolvedActionPanels = this.shelfConfiguration.actionPanelConfigurations
+    this.resolvedActionPanels = this.actionPanelConfigurations
       .sort((a, b) => a.rank - b.rank)
       .map(actionPanel => {
         return {
@@ -145,6 +149,7 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
           actions: this.actions.filter(action => !!action.rundownId && actionPanel.actionFilter.includes(action.metadata.playoutContent.type)).sort((a, b) => a.rank - b.rank),
         }
       })
+    this.changeDetectorRef.markForCheck()
   }
 
   private onActionsChanged(actions: Action[]): void {
@@ -194,8 +199,8 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    const shelfConfigurationChange: SimpleChange | undefined = changes['shelfConfiguration']
-    if (shelfConfigurationChange) {
+    const actionPanelConfigurationsChange: SimpleChange | undefined = changes['actionPanelConfigurations']
+    if (actionPanelConfigurationsChange) {
       this.updateActionPanels()
     }
 
@@ -208,7 +213,10 @@ export class ActionPanelsComponent implements OnInit, OnChanges, OnDestroy {
     const currentRundown: Rundown | undefined = rundownChange.currentValue
 
     if (previousRundown?.id !== currentRundown?.id && currentRundown) {
+      this.actions = []
+      this.onActionsChanged(this.actions)
       this.subscribeToRundownActions()
+      return
     }
 
     const previousOnAirPart: Part | undefined = previousRundown?.segments.find(segment => segment.isOnAir)?.parts.find(part => part.isOnAir)

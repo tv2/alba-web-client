@@ -26,7 +26,8 @@
           [keyBindings]="keyBindings"
           [keystrokes]="keystrokes"
           [rundown]="rundown"
-          [shelfConfiguration]="shelfConfiguration"
+          [actionPanelConfigurations]="shelfConfiguration?.actionPanelConfigurations ?? []"
+          [staticActionIds]="shelfConfiguration?.staticActionIds ?? []"
           />
       </alba-draggable-shelf>
     }
