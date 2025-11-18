@@ -309,6 +309,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@angular-eslint/bundled-angular-compiler@npm:20.6.0":
+  version: 20.6.0
+  resolution: "@angular-eslint/bundled-angular-compiler@npm:20.6.0"
+  checksum: 1e6201119ff1644be228d2444fab3c1ebed7070d32e334ce56baf20039ba210e513e252932f150137d72042f3715d77de420d008fd984b7226e1aa88a7cda2ff
+  languageName: node
+  linkType: hard
+
 "@angular-eslint/eslint-plugin-template@npm:20.2.0":
   version: 20.2.0
   resolution: "@angular-eslint/eslint-plugin-template@npm:20.2.0"
@@ -324,6 +331,24 @@ __metadata:
     eslint: ^8.57.0 || ^9.0.0
     typescript: "*"
   checksum: 1104f1c801ad73082556329cd8a26d398976ee65c3f8518b70d7ea56cd372c3577d363e2e1e31a34db4db9e91ce6d3acb71639cd63b243f154dd66c1d4f06977
+  languageName: node
+  linkType: hard
+
+"@angular-eslint/eslint-plugin-template@npm:20.6.0":
+  version: 20.6.0
+  resolution: "@angular-eslint/eslint-plugin-template@npm:20.6.0"
+  dependencies:
+    "@angular-eslint/bundled-angular-compiler": 20.6.0
+    "@angular-eslint/utils": 20.6.0
+    aria-query: 5.3.2
+    axobject-query: 4.1.0
+  peerDependencies:
+    "@angular-eslint/template-parser": 20.6.0
+    "@typescript-eslint/types": ^7.11.0 || ^8.0.0
+    "@typescript-eslint/utils": ^7.11.0 || ^8.0.0
+    eslint: ^8.57.0 || ^9.0.0
+    typescript: "*"
+  checksum: 6eaa84a7c7c4819e6bce23961c7fa310107054d1465fb3a7b78f79620d9023a2edc1eb315d30416eda1e60559e1ba7c3707d0c78267cfebaabf3e8f4a17ab42c
   languageName: node
   linkType: hard
 
@@ -408,6 +433,19 @@ __metadata:
     eslint: ^8.57.0 || ^9.0.0
     typescript: "*"
   checksum: fd3e9bb0ca94d95374f661af3a75f75af80c30b6ac9a56abdb22a4dfba35d75c812adef84bfff11e41c82646678336bab50ba17f02a3cf35be6a6c0da9c2c8c7
+  languageName: node
+  linkType: hard
+
+"@angular-eslint/utils@npm:20.6.0":
+  version: 20.6.0
+  resolution: "@angular-eslint/utils@npm:20.6.0"
+  dependencies:
+    "@angular-eslint/bundled-angular-compiler": 20.6.0
+  peerDependencies:
+    "@typescript-eslint/utils": ^7.11.0 || ^8.0.0
+    eslint: ^8.57.0 || ^9.0.0
+    typescript: "*"
+  checksum: de728777a4e8b47cd47114be50352a042cd62075ae843cb2851405c797f604218d362bf2e53a1851e5d933023d090b1c0a3c5fd2329fda39477f103cc3a90f0e
   languageName: node
   linkType: hard
 
@@ -3499,7 +3537,7 @@ __metadata:
   dependencies:
     "@angular-eslint/builder": 20.2.0
     "@angular-eslint/eslint-plugin": 20.5.0
-    "@angular-eslint/eslint-plugin-template": 20.2.0
+    "@angular-eslint/eslint-plugin-template": 20.6.0
     "@angular-eslint/schematics": 20.2.0
     "@angular-eslint/template-parser": 20.2.0
     "@angular/animations": ^20.2.4
