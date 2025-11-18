@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core'
-import { TimeService } from '../../../core/abstractions/time-service'
-import { SystemInformationService } from '../../../shared/services/system-information.service'
+import { TimeService } from '../../../../core/abstractions/time-service'
+import { SystemInformationService } from '../../../../shared/services/system-information.service'
 import { DatePipe } from '@angular/common'
 
 interface Vector {

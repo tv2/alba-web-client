@@ -1,22 +1,22 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
-import { RundownService } from '../../../core/abstractions/rundown.service'
-import { Rundown } from '../../../core/models/rundown'
-import { RundownEventObserver } from '../../../core/services/rundown-event-observer.service'
-import { RundownActivatedEvent } from '../../../core/models/rundown-event'
-import { RundownStateService } from '../../../core/services/rundown-state.service'
-import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
-import { Logger } from '../../../core/abstractions/logger.service'
+import { RundownService } from '../../../../core/abstractions/rundown.service'
+import { Rundown } from '../../../../core/models/rundown'
+import { RundownEventObserver } from '../../../../core/services/rundown-event-observer.service'
+import { RundownActivatedEvent } from '../../../../core/models/rundown-event'
+import { RundownStateService } from '../../../../core/services/rundown-state.service'
+import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
+import { Logger } from '../../../../core/abstractions/logger.service'
 
-import { ActionPanelsComponent } from '../../../producer-shelf/components/action-panels/action-panels.component'
-import { StaticActionsComponent } from '../../../producer-shelf/components/static-buttons/static-actions.component'
+import { ActionPanelsComponent } from '../../../../producer-shelf/components/action-panels/action-panels.component'
+import { StaticActionsComponent } from '../../../../producer-shelf/components/static-buttons/static-actions.component'
 
 @Component({
-  selector: 'alba-rundown-action-overview',
-  templateUrl: './rundown-action-overview.component.html',
-  styleUrls: ['./rundown-action-overview.component.scss'],
+  selector: 'alba-rundown-actions',
+  templateUrl: './rundown-actions.component.html',
+  styleUrls: ['./rundown-actions.component.scss'],
   imports: [ActionPanelsComponent, StaticActionsComponent],
 })
-export class RundownActionOverviewComponent implements OnInit, OnDestroy {
+export class RundownActionsComponent implements OnInit, OnDestroy {
   public rundown?: Rundown
 
   private rundownSubscription?: EventSubscription
