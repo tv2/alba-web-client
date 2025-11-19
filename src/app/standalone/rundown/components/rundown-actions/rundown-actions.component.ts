@@ -1,25 +1,24 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
-import { RundownService } from '../../../core/abstractions/rundown.service'
-import { Rundown } from '../../../core/models/rundown'
-import { RundownEventObserver } from '../../../core/services/rundown-event-observer.service'
-import { RundownActivatedEvent } from '../../../core/models/rundown-event'
-import { RundownStateService } from '../../../core/services/rundown-state.service'
-import { EventSubscription } from '../../../event-system/abstractions/event-observer.service'
-import { Logger } from '../../../core/abstractions/logger.service'
-
-import { ActionPanelsComponent } from '../../../producer-shelf/components/action-panels/action-panels.component'
-import { StaticActionsComponent } from '../../../producer-shelf/components/static-buttons/static-actions.component'
-import { ConfigurationService } from '../../../shared/services/configuration.service'
-import { ConfigurationEventObserver } from '../../../core/services/configuration-event-observer'
-import { ShelfConfiguration } from '../../../shared/models/shelf-configuration'
+import { RundownService } from '../../../../core/abstractions/rundown.service'
+import { Rundown } from '../../../../core/models/rundown'
+import { RundownEventObserver } from '../../../../core/services/rundown-event-observer.service'
+import { RundownActivatedEvent } from '../../../../core/models/rundown-event'
+import { RundownStateService } from '../../../../core/services/rundown-state.service'
+import { EventSubscription } from '../../../../event-system/abstractions/event-observer.service'
+import { Logger } from '../../../../core/abstractions/logger.service'
+import { ActionPanelsComponent } from '../../../../producer-shelf/components/action-panels/action-panels.component'
+import { StaticActionsComponent } from '../../../../producer-shelf/components/static-buttons/static-actions.component'
+import { ShelfConfiguration } from '../../../../shared/models/shelf-configuration'
+import { ConfigurationService } from '../../../../shared/services/configuration.service'
+import { ConfigurationEventObserver } from '../../../../core/services/configuration-event-observer'
 
 @Component({
-  selector: 'alba-standalone-action-shelf',
-  templateUrl: './standalone-action-shelf.component.html',
-  styleUrls: ['./standalone-action-shelf.component.scss'],
+  selector: 'alba-rundown-actions',
+  templateUrl: './rundown-actions.component.html',
+  styleUrls: ['./rundown-actions.component.scss'],
   imports: [ActionPanelsComponent, StaticActionsComponent],
 })
-export class StandaloneActionShelfComponent implements OnInit, OnDestroy {
+export class RundownActionsComponent implements OnInit, OnDestroy {
   public rundown?: Rundown
   public shelfConfiguration?: ShelfConfiguration
 
