@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   status:
-    uses: 'tv2/ag-github-actions/.github/workflows/status-check.yml@v0.4.0'
+    uses: 'tv2/ag-github-actions/.github/workflows/status-check.yml@v0'
     with:
       node-version: '24.8.0'
     secrets:
