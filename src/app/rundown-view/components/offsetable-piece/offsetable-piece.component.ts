@@ -76,11 +76,13 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
     if (previousMediaSourceName === this.getPieceMediaSourceName(pieceChange.currentValue)) {
       return
     }
-    this.mediaSubscription?.unsubscribe()
     this.updatePieceMedia()
   }
 
   public updatePieceMedia(): void {
+    this.mediaSubscription?.unsubscribe()
+    this.mediaSubscription = undefined
+    this.changeDetectorRef.markForCheck()
     if (!this.doesPieceContainMedia()) {
       return
     }
@@ -164,7 +166,7 @@ export class OffsetablePieceComponent implements OnChanges, OnDestroy {
       return
     }
     this.media = media
-    this.changeDetectorRef.detectChanges()
+    this.changeDetectorRef.markForCheck()
   }
 
   public ngOnDestroy(): void {
