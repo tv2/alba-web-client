@@ -628,21 +628,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/core@npm:^20.2.4":
-  version: 20.2.4
-  resolution: "@angular/core@npm:20.2.4"
+"@angular/core@npm:^21.0.2":
+  version: 21.0.2
+  resolution: "@angular/core@npm:21.0.2"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/compiler": 20.2.4
+    "@angular/compiler": 21.0.2
     rxjs: ^6.5.3 || ^7.4.0
-    zone.js: ~0.15.0
+    zone.js: ~0.15.0 || ~0.16.0
   peerDependenciesMeta:
     "@angular/compiler":
       optional: true
     zone.js:
       optional: true
-  checksum: 9be7a7790ecbdb69d62607b36106985dc16a3ba003aba8ba745bed7293a1dfb787bf00e131b5936a23b3414902cf39a12f2eb1682429df564bcc3e87aa075590
+  checksum: eeb2d2a6ec9dee429eecb5b8b9286c98c389c4bb78c06bd66a50cd940029d5fd4e9dfb504b7e2d5588d65cbd6ccc8e030fa0dc39570578395543482fcab05121
   languageName: node
   linkType: hard
 
@@ -3547,7 +3547,7 @@ __metadata:
     "@angular/common": ^20.2.4
     "@angular/compiler": ^20.2.4
     "@angular/compiler-cli": ^20.3.9
-    "@angular/core": ^20.2.4
+    "@angular/core": ^21.0.2
     "@angular/forms": ^20.3.9
     "@angular/language-service": ^20.3.0
     "@angular/localize": 20.2.4
