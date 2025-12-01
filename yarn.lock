@@ -646,17 +646,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/forms@npm:^20.3.9":
-  version: 20.3.9
-  resolution: "@angular/forms@npm:20.3.9"
+"@angular/forms@npm:^21.0.2":
+  version: 21.0.2
+  resolution: "@angular/forms@npm:21.0.2"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/common": 20.3.9
-    "@angular/core": 20.3.9
-    "@angular/platform-browser": 20.3.9
+    "@angular/common": 21.0.2
+    "@angular/core": 21.0.2
+    "@angular/platform-browser": 21.0.2
+    "@standard-schema/spec": ^1.0.0
     rxjs: ^6.5.3 || ^7.4.0
-  checksum: de556802c44559562796cef296920051e459d66efce5a01fcaacef428c6e20e3083cb5f0ab34a5066096028b9666d66b5d6b6bb6d857ffe8ce3e8511c7a3789c
+  checksum: 7544f7e57c7997436c627379da2fbdcf2063e8d55c45fa75e9f72a22e9ef49f9a98643eeb09a768ae24b75ea13fd9edbd93fa632e704146eec5d572af91ccdc9
   languageName: node
   linkType: hard
 
@@ -3548,7 +3549,7 @@ __metadata:
     "@angular/compiler": ^20.2.4
     "@angular/compiler-cli": ^20.3.9
     "@angular/core": ^20.2.4
-    "@angular/forms": ^20.3.9
+    "@angular/forms": ^21.0.2
     "@angular/language-service": ^20.3.0
     "@angular/localize": 20.2.4
     "@angular/material": ^20.2.3
