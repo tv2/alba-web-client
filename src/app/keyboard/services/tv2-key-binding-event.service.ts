@@ -79,11 +79,11 @@ export class Tv2KeyBindingEventService implements KeyBindingEventService {
     const hasMappedKeys: boolean = keyBinding.mappedKeys !== undefined && keyBinding.mappedKeys.length > 0
     return (
       this.keyBindingMatcher.isMatching(keyBinding, keystrokes, keyEventType) ||
-      (hasMappedKeys && this.keyBindingMatcher.isMatching(this.getKeyBindingWithMappedKeys(keyBinding), keystrokes, keyEventType))
+      (hasMappedKeys && this.keyBindingMatcher.isMatching(this.getKeyBindingWithMappedKeysIfPresent(keyBinding), keystrokes, keyEventType))
     )
   }
 
-  private getKeyBindingWithMappedKeys(keyBinding: KeyBinding): KeyBinding {
+  private getKeyBindingWithMappedKeysIfPresent(keyBinding: KeyBinding): KeyBinding {
     if (!keyBinding.mappedKeys || keyBinding.mappedKeys.length === 0) {
       return keyBinding
     }
