@@ -11,7 +11,13 @@
       }
     </div>
   }
-  <div class="color-picker" ngx-colors-trigger [(ngModel)]="value" [palette]="palette" colorPickerControls="no-alpha" format="hex" (input)="emitChanges()" (click)="markAsTouched()">
+  <div
+    cdkOverlayOrigin
+    #trigger="cdkOverlayOrigin"
+    class="color-picker"
+    (click)="toggleOpen()"
+    tabindex="0"
+  >
     @if (value) {
       <span class="color-box" [style.background]="getColor()"></span>
     }
@@ -26,3 +32,47 @@
     <alba-error-message>{{ errorMessage }}</alba-error-message>
   }
 </div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+  (backdropClick)="close()"
+>
+  <div class="color-picker-panel opened">
+    <div class="colors">
+      @for (color of palette; track color) {
+        <div class="circle wrapper color">
+          <div
+            class="circle color circle-border"
+            [style.background]="color"
+            (click)="selectColor(color); close()"
+          >
+            @if (value === color) {
+              <div class="selected"></div>
+            }
+          </div>
+        </div>
+      }
+      <div class="circle wrapper">
+        <input class="color-input circle" type="color" [ngModel]="value" (ngModelChange)="selectColor($event)" title="Custom color">
+        <div class="add-icon">
+          <alba-icon-button [icon]="Icon.DOWNWARD_TRIANGLE" [iconSize]="IconSize.S" />
+        </div>
+      </div>
+    </div>
+    <div class="manual-input-wrapper">
+      <p>HEX</p>
+      <div class="g-input">
+        <input
+          type="text"
+          [ngModel]="value"
+          (ngModelChange)="selectColor($event)"
+          placeholder="#000000"
+        />
+      </div>
+    </div>
+  </div>
+</ng-template>

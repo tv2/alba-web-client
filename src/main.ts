@@ -4,7 +4,6 @@ import { environment } from './environments/environment'
 import { DeviceDetectorService } from './app/shared/services/device-detector.service'
 import { CommonModule } from '@angular/common'
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser'
-import { provideAnimations } from '@angular/platform-browser/animations'
 import { routes } from './app/routes'
 import { AppComponent } from './app/app.component'
 import { KeyboardConfigurationService } from './app/rundown-view/abstractions/keyboard-configuration.service'
@@ -156,7 +155,6 @@ bootstrapApplication(AppComponent, {
     importProvidersFrom(CommonModule, BrowserModule),
     provideRouter(routes),
     DeviceDetectorService,
-    provideAnimations(),
     { provide: KeyboardConfigurationService, useClass: ProducerKeyboardConfigurationService },
     { provide: KeyBindingService, useClass: TriggerProducerKeyBindingService },
     { provide: KeyBindingEventService, useClass: Tv2KeyBindingEventService },

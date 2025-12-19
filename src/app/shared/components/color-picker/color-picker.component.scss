@@ -56,3 +56,177 @@
 label {
   font-weight: 300;
 }
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInItem {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::ng-deep .color-picker-panel {
+  $radius: 5px;
+  
+  &.opened {
+    box-sizing: border-box;
+    box-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+      0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+    background: #fff;
+    width: 250px;
+    border-radius: $radius;
+    position: relative;
+    animation: slideDownFade 0.3s ease-out;
+
+    .colors {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 15px;
+      
+      .circle {
+        $size: 34px;
+        height: $size;
+        width: $size;
+        box-sizing: border-box;
+        border-radius: 100%;
+        cursor: pointer;
+        
+        .selected {
+          border: 2px solid white;
+          border-radius: 100%;
+          height: 28px;
+          width: 28px;
+          box-sizing: border-box;
+          margin: 2px;
+          box-shadow: 0 0 2px rgba(0,0,0,0.5);
+        }
+      }
+
+      .circle.wrapper {
+        margin: 0 5px;
+        margin-bottom: 5px;
+        flex: 34px 0 0;
+        animation: slideInItem 0.3s ease-out backwards;
+
+        @for $i from 1 through 20 {
+          &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.03}s;
+          }
+        }
+      }
+      
+      .circle.wrapper.color {
+        background-image: linear-gradient(45deg, #ccc 25%, transparent 25%),
+          linear-gradient(-45deg, #ccc 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #ccc 75%),
+          linear-gradient(-45deg, transparent 75%, #ccc 75%);
+        background-size: 16px 16px;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      }
+      
+      .circle-border {
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+
+      .add-icon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        --icon-button-color: #595b65;
+        background-color: #f0f0f0;
+        border-radius: 50%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .color-input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 2;
+        padding: 0;
+        border: none;
+      }
+      
+      .circle.wrapper {
+        position: relative;
+        margin: 0 5px;
+        margin-bottom: 5px;
+        flex: 34px 0 0;
+        animation: slideInItem 0.3s ease-out backwards;
+
+        @for $i from 1 through 20 {
+          &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.03}s;
+          }
+        }
+      }
+    }
+
+    .manual-input-wrapper {
+      $height: 45px;
+      display: flex;
+      margin: 15px;
+      font-family: sans-serif;
+
+      p {
+        margin: 0;
+        margin-right: 5px;
+        text-align: center;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        line-height: 48px;
+        width: 30px;
+        user-select: none;
+        color: #595b65;
+      }
+
+      .g-input {
+        border: 1px solid #e8ebed;
+        height: $height;
+        border-radius: $radius;
+        width: 100%;
+
+        input {
+          font-size: 12px;
+          border: none;
+          width: 100%;
+          text-transform: uppercase;
+          outline: none;
+          text-align: center;
+          letter-spacing: 1px;
+          color: #595b65;
+          height: 100%;
+          border-radius: $radius;
+          margin: 0;
+          padding: 0;
+        }
+      }
+    }
+  }
+}
