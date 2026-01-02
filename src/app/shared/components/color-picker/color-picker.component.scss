@@ -178,7 +178,7 @@ label {
   @keyframes verticalSlideInWithFadeIn {
     from {
       opacity: 0;
-      transform: translateY(var(--slide-down-fade-in-translate-y));
+      transform: translateY(var(--slide-down-fade-in-translate-y, -10px));
     }
     to {
       opacity: 1;
