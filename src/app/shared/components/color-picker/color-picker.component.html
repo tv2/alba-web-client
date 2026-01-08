@@ -14,7 +14,7 @@
   <div
     cdkOverlayOrigin
     #trigger="cdkOverlayOrigin"
-    class="color-picker"
+    class="color-picker-input-field"
     (click)="toggleOpen()"
     tabindex="0"
   >
@@ -41,37 +41,32 @@
   [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
   (backdropClick)="close()"
 >
-  <div class="color-picker-panel opened">
-    <div class="colors">
-      @for (color of palette; track color; let i = $index) {
-        <div class="circle wrapper color" [style.animation-delay]="(i + 1) * 0.03 + 's'">
+  <div class="color-picker-modal">
+    <div class="manual-color-selector">
+      <label for="color-code">HEX</label>
+      <input
+        id="color-code"
+        type="text"
+        [ngModel]="value"
+        (ngModelChange)="selectColor($event)"
+        placeholder="#000000"
+      />
+      <input type="color" class="color-box" [ngModel]="value" (ngModelChange)="selectColor($event)" title="Custom color">
+    </div>
+
+    <div class="color-palette">
+      <h4>Color presets</h4>
+      <div class="colors">
+        @for (color of palette; track color; let i = $index) {
           <div
-            class="circle color circle-border"
+            class="color-circle"
+            [style.animation-delay]="(i + 1) * 0.03 + 's'"
             [style.background]="color"
+            [class.selected]="value === color"
             (click)="selectColor(color); close()"
           >
-            @if (value === color) {
-              <div class="selected"></div>
-            }
           </div>
-        </div>
-      }
-      <div class="circle wrapper" [style.animation-delay]="(palette.length + 1) * 0.03 + 's'">
-        <input class="color-input circle" type="color" [ngModel]="value" (ngModelChange)="selectColor($event)" title="Custom color">
-        <div class="add-icon">
-          <alba-icon-button [icon]="Icon.DOWNWARD_TRIANGLE" [iconSize]="IconSize.S" />
-        </div>
-      </div>
-    </div>
-    <div class="manual-input-wrapper">
-      <p>HEX</p>
-      <div class="g-input">
-        <input
-          type="text"
-          [ngModel]="value"
-          (ngModelChange)="selectColor($event)"
-          placeholder="#000000"
-        />
+        }
       </div>
     </div>
   </div>

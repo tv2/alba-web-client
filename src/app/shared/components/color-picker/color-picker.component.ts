@@ -28,23 +28,7 @@ export class ColorPickerComponent implements ControlValueAccessor {
   protected readonly IconSize = IconSize
   public isOpen = false
 
-  protected readonly palette: string[] = [
-    '#343434',
-    '#005919',
-    '#8d1010',
-    '#c40000',
-    '#ac29a5',
-    '#b99000',
-    '#00a99c',
-    '#265753',
-    '#370020',
-    '#1769ff',
-    '#370020',
-    '#016492',
-    '#003c58',
-    '#00ac17',
-    '#ef6c00',
-  ]
+  protected readonly palette: string[] = ['#343434', '#005919', '#8d1010', '#c40000', '#ac29a5', '#b99000', '#00a99c', '#265753', '#370020', '#1769ff', '#016492', '#003c58', '#00ac17', '#ef6c00']
 
   @Input() public label: string
   @Input() public placeholder?: string
