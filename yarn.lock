@@ -449,17 +449,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/animations@npm:^20.2.4":
-  version: 20.3.0
-  resolution: "@angular/animations@npm:20.3.0"
-  dependencies:
-    tslib: ^2.3.0
-  peerDependencies:
-    "@angular/core": 20.3.0
-  checksum: 6bd913b6d6889db0d604e3f32e15a220a48d6cd7365f64851fa84e6ba332a226b746066cb95aac2ffe59728fd6659d1996ce21382c9d7f4746fb1571fa6d624a
-  languageName: node
-  linkType: hard
-
 "@angular/build@npm:^20.2.2":
   version: 20.2.2
   resolution: "@angular/build@npm:20.2.2"
@@ -3540,7 +3529,6 @@ __metadata:
     "@angular-eslint/eslint-plugin-template": 20.6.0
     "@angular-eslint/schematics": 20.2.0
     "@angular-eslint/template-parser": 20.2.0
-    "@angular/animations": ^20.2.4
     "@angular/build": ^20.2.2
     "@angular/cdk": ^20.2.3
     "@angular/cli": ~20.2.2
@@ -3576,7 +3564,6 @@ __metadata:
     karma-jasmine-html-reporter: ~2.0.0
     ng-extract-i18n-merge: 2.8.3
     ng-mocks: ^14.13.5
-    ngx-colors: 3.1.4
     ngx-device-detector: ^9.0.0
     prettier: ^3.6.2
     prettier-eslint: ^16.4.2
@@ -7029,20 +7016,6 @@ __metadata:
     "@angular/forms": 5.0.0-alpha - 5 || 6.0.0-alpha - 6 || 7.0.0-alpha - 7 || 8.0.0-alpha - 8 || 9.0.0-alpha - 9 || 10.0.0-alpha - 10 || 11.0.0-alpha - 11 || 12.0.0-alpha - 12 || 13.0.0-alpha - 13 || 14.0.0-alpha - 14 || 15.0.0-alpha - 15 || 16.0.0-alpha - 16 || 17.0.0-alpha - 17 || 18.0.0-alpha - 18 || 19.0.0-alpha - 19 || 20.0.0-alpha - 20
     "@angular/platform-browser": 5.0.0-alpha - 5 || 6.0.0-alpha - 6 || 7.0.0-alpha - 7 || 8.0.0-alpha - 8 || 9.0.0-alpha - 9 || 10.0.0-alpha - 10 || 11.0.0-alpha - 11 || 12.0.0-alpha - 12 || 13.0.0-alpha - 13 || 14.0.0-alpha - 14 || 15.0.0-alpha - 15 || 16.0.0-alpha - 16 || 17.0.0-alpha - 17 || 18.0.0-alpha - 18 || 19.0.0-alpha - 19 || 20.0.0-alpha - 20
   checksum: b288727aed5d7b9ca19ece09b95a69c262eaa668bb0a8ce6a00f06b1d41886d7ca34507406e6ea559bd969848a5cc88e410c1f053927e320415b6144fdb62267
-  languageName: node
-  linkType: hard
-
-"ngx-colors@npm:3.1.4":
-  version: 3.1.4
-  resolution: "ngx-colors@npm:3.1.4"
-  dependencies:
-    tslib: ^2.0.0
-  peerDependencies:
-    "@angular/animations": ">=13.1.1"
-    "@angular/common": ">=13.1.1"
-    "@angular/core": ">=13.1.1"
-    "@angular/forms": ">=13.1.1"
-  checksum: d9e92d838c10fc10b7732e00ba6a40ae704f66d78a4852bfd0b35707fbb016bf0329c7e2fa2ce0e7197cf239d397a163102c309be8262c08357b08452fae2c6d
   languageName: node
   linkType: hard
 

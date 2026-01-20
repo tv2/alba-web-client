@@ -21,7 +21,6 @@
     "node": ">=22.11.1"
   },
   "dependencies": {
-    "@angular/animations": "^20.2.4",
     "@angular/cdk": "^20.2.3",
     "@angular/common": "^20.2.4",
     "@angular/compiler": "^20.2.4",
@@ -36,7 +35,6 @@
     "@fortawesome/free-solid-svg-icons": "^6.4.2",
     "@tv2media/logger": "^2.0.2",
     "@types/node": "22",
-    "ngx-colors": "3.1.4",
     "ngx-device-detector": "^9.0.0",
     "rxjs": "~7.5.0",
     "tslib": "~2.8.1",

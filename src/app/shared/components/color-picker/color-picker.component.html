@@ -11,7 +11,13 @@
       }
     </div>
   }
-  <div class="color-picker" ngx-colors-trigger [(ngModel)]="value" [palette]="palette" colorPickerControls="no-alpha" format="hex" (input)="emitChanges()" (click)="markAsTouched()">
+  <div
+    cdkOverlayOrigin
+    #trigger="cdkOverlayOrigin"
+    class="color-picker-input-field"
+    (click)="toggleOpen()"
+    tabindex="0"
+  >
     @if (value) {
       <span class="color-box" [style.background]="getColor()"></span>
     }
@@ -26,3 +32,42 @@
     <alba-error-message>{{ errorMessage }}</alba-error-message>
   }
 </div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+  (backdropClick)="close()"
+>
+  <div class="color-picker-modal">
+    <div class="manual-color-selector">
+      <label for="color-code">HEX</label>
+      <input
+        id="color-code"
+        type="text"
+        [ngModel]="value"
+        (ngModelChange)="selectColor($event)"
+        placeholder="#000000"
+      />
+      <input type="color" class="color-box" [ngModel]="value" (ngModelChange)="selectColor($event)" title="Custom color">
+    </div>
+
+    <div class="color-palette">
+      <h4>Color presets</h4>
+      <div class="colors">
+        @for (color of palette; track color; let i = $index) {
+          <div
+            class="color-circle"
+            [style.animation-delay]="(i + 1) * 0.03 + 's'"
+            [style.background]="color"
+            [class.selected]="value === color"
+            (click)="selectColor(color); close()"
+          >
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</ng-template>

@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule, FormsModule } from '@angular/forms'
+import { OverlayModule } from '@angular/cdk/overlay'
 import { Icon, IconSize } from '../../enums/icon'
 
 import { RequiredMarkComponent } from '../required-mark/required-mark.component'
 import { IconButtonComponent } from '../icon-button/icon-button.component'
-import { NgxColorsModule } from 'ngx-colors'
 import { ErrorMessageComponent } from '../error-message/error-message.component'
 
 const DEFAULT_COLOR: string = '#FFFFFF00'
@@ -21,29 +21,14 @@ const NO_COLOR: string = ''
       useExisting: ColorPickerComponent,
     },
   ],
-  imports: [RequiredMarkComponent, IconButtonComponent, NgxColorsModule, ReactiveFormsModule, FormsModule, ErrorMessageComponent],
+  imports: [RequiredMarkComponent, IconButtonComponent, OverlayModule, ReactiveFormsModule, FormsModule, ErrorMessageComponent],
 })
 export class ColorPickerComponent implements ControlValueAccessor {
   protected readonly Icon = Icon
   protected readonly IconSize = IconSize
+  public isOpen = false
 
-  protected readonly palette: string[] = [
-    '#343434',
-    '#005919',
-    '#8d1010',
-    '#c40000',
-    '#ac29a5',
-    '#b99000',
-    '#00a99c',
-    '#265753',
-    '#370020',
-    '#1769ff',
-    '#370020',
-    '#016492',
-    '#003c58',
-    '#00ac17',
-    '#ef6c00',
-  ]
+  protected readonly palette: string[] = ['#343434', '#005919', '#8d1010', '#c40000', '#ac29a5', '#b99000', '#00a99c', '#265753', '#370020', '#1769ff', '#016492', '#003c58', '#00ac17', '#ef6c00']
 
   @Input() public label: string
   @Input() public placeholder?: string
@@ -63,6 +48,31 @@ export class ColorPickerComponent implements ControlValueAccessor {
 
   protected getColor(): string {
     return this.value ?? DEFAULT_COLOR
+  }
+
+  public toggleOpen(): void {
+    if (this.isOpen) {
+      this.close()
+    } else {
+      this.open()
+    }
+  }
+
+  public open(): void {
+    if (this.isOpen) {
+      return
+    }
+    this.isOpen = true
+    this.markAsTouched()
+  }
+
+  public close(): void {
+    this.isOpen = false
+  }
+
+  public selectColor(color: string): void {
+    this.value = color
+    this.emitChanges()
   }
 
   protected emitChanges(): void {

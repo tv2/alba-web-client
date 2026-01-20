@@ -15,7 +15,7 @@
   }
 }
 
-.color-picker {
+.color-picker-input-field {
   position: relative;
   display: flex;
   z-index: 0;
@@ -55,4 +55,134 @@
 
 label {
   font-weight: 300;
+}
+
+.color-picker-modal {
+  --slide-down-fade-in-translate-y: -20px;
+  $input-border-radius: 4px;
+
+  box-sizing: border-box;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+  background-color: var(--light-gray-color);
+  width: 300px;
+  border-radius: $input-border-radius;
+  position: relative;
+  animation: verticalSlideInWithFadeIn 0.3s ease-out;
+
+  .manual-color-selector {
+    $color-selector-height: 30px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    padding: 15px;
+    background-color: var(--white-color);
+
+    label {
+      display: block;
+      flex: 1 0;
+      text-wrap: nowrap;
+      user-select: none;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      height: $color-selector-height;
+      padding: 8px;
+
+      border: 1px solid var(--gray-color);
+      border-radius: $input-border-radius;
+
+      text-align: center;
+
+      outline: none;
+    }
+
+    input[type="color"] {
+      position: relative;
+      height: $color-selector-height;
+      padding: 0;
+
+      border: 1px solid var(--gray-color);
+
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+
+      transition: scale .2s;
+
+      &::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+
+      &::-webkit-color-swatch {
+        border: none;
+      }
+
+      &:hover {
+        scale: 1.2;
+      }
+    }
+  }
+
+  .color-palette {
+    h4 {
+      margin: 15px;
+      font-weight: 300;
+    }
+
+    .colors {
+      $color-circle-diameter: 34px;
+      $selected-color-circle-inset: 4px;
+      $selected-color-circle-thickness: 2px;
+
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 15px;
+
+      .color-circle {
+        position: relative;
+        height: $color-circle-diameter;
+        width: $color-circle-diameter;
+        border-radius: 100%;
+        cursor: pointer;
+
+        --slide-down-fade-in-translate-y: -10px;
+        animation: verticalSlideInWithFadeIn 0.3s ease-out backwards;
+
+        transition: scale .2s;
+
+        &.selected::before {
+          position: absolute;
+          display: block;
+          top: $selected-color-circle-inset;
+          right: $selected-color-circle-inset;
+          bottom: $selected-color-circle-inset;
+          left: $selected-color-circle-inset;
+          content: '';
+          border: $selected-color-circle-thickness solid white;
+          border-radius: 100%;
+        }
+
+        &:hover,
+        &.selected {
+          scale: 1.2;
+        }
+      }
+    }
+  }
+
+  @keyframes verticalSlideInWithFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(var(--slide-down-fade-in-translate-y, -10px));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
