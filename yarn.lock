@@ -3556,7 +3556,7 @@ __metadata:
     eslint: ^9.35.0
     eslint-config-prettier: ^10.1.8
     eslint-plugin-prettier: ^5.1.3
-    jasmine-core: ~4.3.0
+    jasmine-core: ~6.0.1
     karma: ~6.4.4
     karma-chrome-launcher: ~3.1.0
     karma-coverage: ~2.2.0
@@ -6124,10 +6124,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jasmine-core@npm:^4.1.0, jasmine-core@npm:~4.3.0":
+"jasmine-core@npm:^4.1.0":
   version: 4.3.0
   resolution: "jasmine-core@npm:4.3.0"
   checksum: dc77281b84ca38e9c842958d913f45ddeaf5abafa5d7618f6954c21b9bcb5f32e56698934d607091a5fe1dfd6066e324681ebff8b0e0f8393a543dc06db656cb
+  languageName: node
+  linkType: hard
+
+"jasmine-core@npm:~6.0.1":
+  version: 6.0.1
+  resolution: "jasmine-core@npm:6.0.1"
+  checksum: f8c2ecb7c503d8ceb5268ef3f6a88f0767ca1d9ad6474becb33431886129793fac58ba6ce06885a80527f5011a29e2c43da11b647337ece028c4831d6e012c86
   languageName: node
   linkType: hard
 
