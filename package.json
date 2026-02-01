@@ -28,7 +28,7 @@
     "@angular/forms": "^20.3.9",
     "@angular/material": "^20.2.3",
     "@angular/platform-browser": "^20.2.4",
-    "@angular/platform-browser-dynamic": "^20.2.4",
+    "@angular/platform-browser-dynamic": "^21.1.2",
     "@angular/router": "^20.3.2",
     "@fortawesome/angular-fontawesome": "0.13.0",
     "@fortawesome/fontawesome-svg-core": "^6.4.2",

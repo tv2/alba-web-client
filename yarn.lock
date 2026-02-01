@@ -691,17 +691,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/platform-browser-dynamic@npm:^20.2.4":
-  version: 20.2.4
-  resolution: "@angular/platform-browser-dynamic@npm:20.2.4"
+"@angular/platform-browser-dynamic@npm:^21.1.2":
+  version: 21.1.2
+  resolution: "@angular/platform-browser-dynamic@npm:21.1.2"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/common": 20.2.4
-    "@angular/compiler": 20.2.4
-    "@angular/core": 20.2.4
-    "@angular/platform-browser": 20.2.4
-  checksum: 0197fb66d0284b926f3c09fc5869a826d4283269c2217d51bb25f4c3ddaf32f5f1f094d36fc699ec2f8eec7b08b39602d1223b5945d3f39f0779093a0e8de1f1
+    "@angular/common": 21.1.2
+    "@angular/compiler": 21.1.2
+    "@angular/core": 21.1.2
+    "@angular/platform-browser": 21.1.2
+  checksum: 4f2bddf2b35987ea27c9980fbf265eb7a61a32e57e1e133aad176ce51aada0787a833f6372a5feb3d55ed4804c2ec276639cf704661ccf61a8ef1a08e3f24a5d
   languageName: node
   linkType: hard
 
@@ -3541,7 +3541,7 @@ __metadata:
     "@angular/localize": 20.2.4
     "@angular/material": ^20.2.3
     "@angular/platform-browser": ^20.2.4
-    "@angular/platform-browser-dynamic": ^20.2.4
+    "@angular/platform-browser-dynamic": ^21.1.2
     "@angular/router": ^20.3.2
     "@fortawesome/angular-fontawesome": 0.13.0
     "@fortawesome/fontawesome-svg-core": ^6.4.2
