@@ -608,12 +608,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/compiler@npm:^20.2.4":
-  version: 20.2.4
-  resolution: "@angular/compiler@npm:20.2.4"
+"@angular/compiler@npm:^21.1.2":
+  version: 21.1.2
+  resolution: "@angular/compiler@npm:21.1.2"
   dependencies:
     tslib: ^2.3.0
-  checksum: ec9831501cb3f4b257884988d9d18186520b1a4231b047659c7ccbb08f4ff44b307e866deb443dcc503270b08a2c9ef4c2b794ec16ef415419a7d5f8cb5905cb
+  checksum: adbf6e9666d0471321ce3055e82c5fb1f17f51ab08af545a8ca82f148912c238c10b6c70758515d0dbba615d704d7c1842abfe152a61b0d100615af2de8b5c94
   languageName: node
   linkType: hard
 
@@ -3533,7 +3533,7 @@ __metadata:
     "@angular/cdk": ^20.2.3
     "@angular/cli": ~20.2.2
     "@angular/common": ^20.2.4
-    "@angular/compiler": ^20.2.4
+    "@angular/compiler": ^21.1.2
     "@angular/compiler-cli": ^20.3.9
     "@angular/core": ^20.2.4
     "@angular/forms": ^20.3.9
