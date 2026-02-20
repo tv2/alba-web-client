@@ -571,15 +571,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/common@npm:^20.2.4":
-  version: 20.2.4
-  resolution: "@angular/common@npm:20.2.4"
+"@angular/common@npm:^21.1.5":
+  version: 21.1.5
+  resolution: "@angular/common@npm:21.1.5"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/core": 20.2.4
+    "@angular/core": 21.1.5
     rxjs: ^6.5.3 || ^7.4.0
-  checksum: c2be3a21f5e1c5b11dcb2c78d489ab6acf3b45be8175d9b87d3bfe01dd2470633d4fae37dd778ca438a6787ff773d6b943d83e09a7d453ce3ace7675035a04b6
+  checksum: 00878547a307d201bf81b8e1a35659c7d2c7876a6cc537ed68da299f067a76df2003c917bacedfce6db4e88066e3c779f5928098065678523f31a492952008a4
   languageName: node
   linkType: hard
 
@@ -3532,7 +3532,7 @@ __metadata:
     "@angular/build": ^20.2.2
     "@angular/cdk": ^20.2.3
     "@angular/cli": ~20.2.2
-    "@angular/common": ^20.2.4
+    "@angular/common": ^21.1.5
     "@angular/compiler": ^20.2.4
     "@angular/compiler-cli": ^20.3.9
     "@angular/core": ^20.2.4
